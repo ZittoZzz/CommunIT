@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T12:23:15.868900+00:00",
+  "title": "Design System: CommunIT community tool prototype",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f7f8fc",
+        "tonalRamp": [
+          "oklch(15% 0.0019 275.0)",
+          "oklch(26% 0.0035 275.0)",
+          "oklch(38% 0.0046 275.0)",
+          "oklch(49% 0.0054 275.0)",
+          "oklch(61% 0.0054 275.0)",
+          "oklch(72% 0.0046 275.0)",
+          "oklch(84% 0.0030 275.0)",
+          "oklch(95% 0.0011 275.0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 89.9)",
+          "oklch(26% 0.0000 89.9)",
+          "oklch(38% 0.0000 89.9)",
+          "oklch(49% 0.0000 89.9)",
+          "oklch(61% 0.0000 89.9)",
+          "oklch(72% 0.0000 89.9)",
+          "oklch(84% 0.0000 89.9)",
+          "oklch(95% 0.0000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#172c49",
+        "tonalRamp": [
+          "oklch(15% 0.0209 256.8)",
+          "oklch(26% 0.0389 256.8)",
+          "oklch(38% 0.0509 256.8)",
+          "oklch(49% 0.0598 256.8)",
+          "oklch(61% 0.0598 256.8)",
+          "oklch(72% 0.0509 256.8)",
+          "oklch(84% 0.0329 256.8)",
+          "oklch(95% 0.0120 256.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#52627a",
+        "tonalRamp": [
+          "oklch(15% 0.0152 258.3)",
+          "oklch(26% 0.0282 258.3)",
+          "oklch(38% 0.0369 258.3)",
+          "oklch(49% 0.0434 258.3)",
+          "oklch(61% 0.0434 258.3)",
+          "oklch(72% 0.0369 258.3)",
+          "oklch(84% 0.0239 258.3)",
+          "oklch(95% 0.0087 258.3)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Blue",
+        "canonical": "#2446cb",
+        "tonalRamp": [
+          "oklch(15% 0.0525 266.4)",
+          "oklch(26% 0.0975 266.4)",
+          "oklch(38% 0.1275 266.4)",
+          "oklch(49% 0.1500 266.4)",
+          "oklch(61% 0.1500 266.4)",
+          "oklch(72% 0.1275 266.4)",
+          "oklch(84% 0.0825 266.4)",
+          "oklch(95% 0.0300 266.4)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#ccd4e2",
+        "tonalRamp": [
+          "oklch(15% 0.0074 261.8)",
+          "oklch(26% 0.0138 261.8)",
+          "oklch(38% 0.0180 261.8)",
+          "oklch(49% 0.0212 261.8)",
+          "oklch(61% 0.0212 261.8)",
+          "oklch(72% 0.0180 261.8)",
+          "oklch(84% 0.0117 261.8)",
+          "oklch(95% 0.0042 261.8)"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft",
+        "canonical": "#eaf0ff",
+        "tonalRamp": [
+          "oklch(15% 0.0074 268.4)",
+          "oklch(26% 0.0138 268.4)",
+          "oklch(38% 0.0180 268.4)",
+          "oklch(49% 0.0212 268.4)",
+          "oklch(61% 0.0212 268.4)",
+          "oklch(72% 0.0180 268.4)",
+          "oklch(84% 0.0116 268.4)",
+          "oklch(95% 0.0042 268.4)"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "canonical": "#f4ba49",
+        "tonalRamp": [
+          "oklch(15% 0.0499 80.8)",
+          "oklch(26% 0.0927 80.8)",
+          "oklch(38% 0.1212 80.8)",
+          "oklch(49% 0.1426 80.8)",
+          "oklch(61% 0.1426 80.8)",
+          "oklch(72% 0.1212 80.8)",
+          "oklch(84% 0.0784 80.8)",
+          "oklch(95% 0.0285 80.8)"
+        ]
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Amber Ink",
+        "canonical": "#624100",
+        "tonalRamp": [
+          "oklch(15% 0.0296 76.3)",
+          "oklch(26% 0.0549 76.3)",
+          "oklch(38% 0.0719 76.3)",
+          "oklch(49% 0.0845 76.3)",
+          "oklch(61% 0.0845 76.3)",
+          "oklch(72% 0.0719 76.3)",
+          "oklch(84% 0.0465 76.3)",
+          "oklch(95% 0.0169 76.3)"
+        ]
+      },
+      "amber-soft": {
+        "role": "secondary",
+        "displayName": "Amber Soft",
+        "canonical": "#fff2d5",
+        "tonalRamp": [
+          "oklch(15% 0.0141 86.7)",
+          "oklch(26% 0.0263 86.7)",
+          "oklch(38% 0.0343 86.7)",
+          "oklch(49% 0.0404 86.7)",
+          "oklch(61% 0.0404 86.7)",
+          "oklch(72% 0.0343 86.7)",
+          "oklch(84% 0.0222 86.7)",
+          "oklch(95% 0.0081 86.7)"
+        ]
+      },
+      "confirmed": {
+        "role": "secondary",
+        "displayName": "Confirmed",
+        "canonical": "#256049",
+        "tonalRamp": [
+          "oklch(15% 0.0255 164.7)",
+          "oklch(26% 0.0473 164.7)",
+          "oklch(38% 0.0618 164.7)",
+          "oklch(49% 0.0728 164.7)",
+          "oklch(61% 0.0728 164.7)",
+          "oklch(72% 0.0618 164.7)",
+          "oklch(84% 0.0400 164.7)",
+          "oklch(95% 0.0146 164.7)"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Dark Canvas",
+        "canonical": "#101c2c",
+        "tonalRamp": [
+          "oklch(15% 0.0125 255.9)",
+          "oklch(26% 0.0233 255.9)",
+          "oklch(38% 0.0305 255.9)",
+          "oklch(49% 0.0358 255.9)",
+          "oklch(61% 0.0358 255.9)",
+          "oklch(72% 0.0305 255.9)",
+          "oklch(84% 0.0197 255.9)",
+          "oklch(95% 0.0072 255.9)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "canonical": "#15263d",
+        "tonalRamp": [
+          "oklch(15% 0.0171 256.3)",
+          "oklch(26% 0.0318 256.3)",
+          "oklch(38% 0.0416 256.3)",
+          "oklch(49% 0.0490 256.3)",
+          "oklch(61% 0.0490 256.3)",
+          "oklch(72% 0.0416 256.3)",
+          "oklch(84% 0.0269 256.3)",
+          "oklch(95% 0.0098 256.3)"
+        ]
+      },
+      "dark-ink": {
+        "role": "primary",
+        "displayName": "Dark Ink",
+        "canonical": "#ecf1fc",
+        "tonalRamp": [
+          "oklch(15% 0.0055 266.3)",
+          "oklch(26% 0.0102 266.3)",
+          "oklch(38% 0.0134 266.3)",
+          "oklch(49% 0.0157 266.3)",
+          "oklch(61% 0.0157 266.3)",
+          "oklch(72% 0.0134 266.3)",
+          "oklch(84% 0.0086 266.3)",
+          "oklch(95% 0.0031 266.3)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "canonical": "#b4c2da",
+        "tonalRamp": [
+          "oklch(15% 0.0130 261.3)",
+          "oklch(26% 0.0242 261.3)",
+          "oklch(38% 0.0317 261.3)",
+          "oklch(49% 0.0373 261.3)",
+          "oklch(61% 0.0373 261.3)",
+          "oklch(72% 0.0317 261.3)",
+          "oklch(84% 0.0205 261.3)",
+          "oklch(95% 0.0075 261.3)"
+        ]
+      },
+      "dark-blue": {
+        "role": "primary",
+        "displayName": "Dark Blue",
+        "canonical": "#a4baff",
+        "tonalRamp": [
+          "oklch(15% 0.0355 270.4)",
+          "oklch(26% 0.0659 270.4)",
+          "oklch(38% 0.0862 270.4)",
+          "oklch(49% 0.1014 270.4)",
+          "oklch(61% 0.1014 270.4)",
+          "oklch(72% 0.0862 270.4)",
+          "oklch(84% 0.0557 270.4)",
+          "oklch(95% 0.0203 270.4)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Line",
+        "canonical": "#3b506c",
+        "tonalRamp": [
+          "oklch(15% 0.0188 255.8)",
+          "oklch(26% 0.0349 255.8)",
+          "oklch(38% 0.0456 255.8)",
+          "oklch(49% 0.0537 255.8)",
+          "oklch(61% 0.0537 255.8)",
+          "oklch(72% 0.0456 255.8)",
+          "oklch(84% 0.0295 255.8)",
+          "oklch(95% 0.0107 255.8)"
+        ]
+      },
+      "dark-soft": {
+        "role": "neutral",
+        "displayName": "Dark Soft",
+        "canonical": "#233c65",
+        "tonalRamp": [
+          "oklch(15% 0.0273 259.8)",
+          "oklch(26% 0.0507 259.8)",
+          "oklch(38% 0.0663 259.8)",
+          "oklch(49% 0.0780 259.8)",
+          "oklch(61% 0.0780 259.8)",
+          "oklch(72% 0.0663 259.8)",
+          "oklch(84% 0.0429 259.8)",
+          "oklch(95% 0.0156 259.8)"
+        ]
+      },
+      "dark-amber-ink": {
+        "role": "secondary",
+        "displayName": "Dark Amber Ink",
+        "canonical": "#ffe0a1",
+        "tonalRamp": [
+          "oklch(15% 0.0304 84.6)",
+          "oklch(26% 0.0565 84.6)",
+          "oklch(38% 0.0738 84.6)",
+          "oklch(49% 0.0869 84.6)",
+          "oklch(61% 0.0869 84.6)",
+          "oklch(72% 0.0738 84.6)",
+          "oklch(84% 0.0478 84.6)",
+          "oklch(95% 0.0174 84.6)"
+        ]
+      },
+      "dark-amber-soft": {
+        "role": "secondary",
+        "displayName": "Dark Amber Soft",
+        "canonical": "#403319",
+        "tonalRamp": [
+          "oklch(15% 0.0155 83.4)",
+          "oklch(26% 0.0288 83.4)",
+          "oklch(38% 0.0377 83.4)",
+          "oklch(49% 0.0444 83.4)",
+          "oklch(61% 0.0444 83.4)",
+          "oklch(72% 0.0377 83.4)",
+          "oklch(84% 0.0244 83.4)",
+          "oklch(95% 0.0089 83.4)"
+        ]
+      },
+      "dark-confirmed": {
+        "role": "secondary",
+        "displayName": "Dark Confirmed",
+        "canonical": "#98dbb8",
+        "tonalRamp": [
+          "oklch(15% 0.0294 161.1)",
+          "oklch(26% 0.0545 161.1)",
+          "oklch(38% 0.0713 161.1)",
+          "oklch(49% 0.0839 161.1)",
+          "oklch(61% 0.0839 161.1)",
+          "oklch(72% 0.0713 161.1)",
+          "oklch(84% 0.0461 161.1)",
+          "oklch(95% 0.0168 161.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Barlow Condensed invitation",
+        "purpose": "Hero and major headings; self-hosted as ToolDisplay."
+      },
+      "title": {
+        "displayName": "Manrope event title",
+        "purpose": "Full wrapping event titles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-week-day",
+        "value": "inset 0 0 0 2px var(--tool-blue)",
+        "purpose": "Selection indicator, not elevation."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "toolbar-wrap",
+        "value": "1050px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quick filter",
+      "kind": "button",
+      "description": "Surface pill; amber marks a selected shortcut.",
+      "html": "<button class=\"ds-quick\" aria-pressed=\"true\">This week</button>",
+      "css": ".ds-quick{font-family:Manrope,sans-serif;font-size:13px;min-height:44px;padding:8px 18px;border:1px solid var(--tool-line,#ccd4e2);border-radius:24px;background:var(--tool-surface,#fff);color:var(--tool-ink,#172c49);font-weight:650;cursor:pointer}.ds-quick:hover{border-color:var(--tool-blue,#2446cb)}.ds-quick[aria-pressed=true]{background:var(--tool-accent-soft,#fff2d5);color:var(--tool-accent-ink,#624100);border-color:var(--tool-accent-ink,#624100)}.ds-quick:focus-visible{outline:3px solid var(--tool-blue,#2446cb);outline-offset:4px}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}",
+      "refersTo": "quick-filter"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "description": "Persistent search with an inline SVG and a full border.",
+      "html": "<label class=\"ds-search\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6.5\"/><path d=\"m15 15 6 6\"/></svg><input type=\"search\" aria-label=\"Search events\" placeholder=\"Try hackathon, seminar or workshop\"/></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:12px;max-width:480px;padding:0 14px;border:1px solid var(--tool-line,#ccd4e2);border-radius:5px;background:var(--tool-surface,#fff);color:var(--tool-muted,#52627a)}.ds-search input{font-family:Manrope,sans-serif;font-size:13px;height:46px;min-width:0;width:100%;border:0;background:transparent;color:var(--tool-ink,#172c49)}.ds-search input::placeholder{color:var(--tool-muted,#52627a);opacity:1}.ds-search input:focus-visible{outline:3px solid var(--tool-blue,#2446cb);outline-offset:4px;outline-offset:0}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}",
+      "refersTo": "search"
+    },
+    {
+      "name": "List and Week navigation",
+      "kind": "nav",
+      "description": "Ink-filled selected segment; keyboard behavior is provided by React.",
+      "html": "<div class=\"ds-views\" role=\"tablist\" aria-label=\"Board view\"><button role=\"tab\" aria-selected=\"true\">List</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Week</button></div>",
+      "css": ".ds-views{display:inline-flex;padding:3px;border:1px solid var(--tool-line,#ccd4e2);border-radius:6px;background:var(--tool-surface,#fff)}.ds-views button{font-family:Manrope,sans-serif;font-size:13px;min-height:40px;padding:8px 20px;border:0;border-radius:3px;background:transparent;color:var(--tool-muted,#52627a);font-weight:650;cursor:pointer}.ds-views button[aria-selected=true]{background:var(--tool-ink,#172c49);color:var(--tool-canvas,#f7f8fc)}.ds-views button:focus-visible{outline:3px solid var(--tool-blue,#2446cb);outline-offset:4px}@media(max-width:600px){.ds-views button{min-height:44px;padding:8px 13px}}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}",
+      "refersTo": "view-tab-selected"
+    },
+    {
+      "name": "Topic tag",
+      "kind": "chip",
+      "description": "A noninteractive supported topic label.",
+      "html": "<span class=\"ds-topic\">Cybersecurity</span>",
+      "css": ".ds-topic{font-family:Manrope,sans-serif;font-size:13px;display:inline-block;border:1px solid var(--tool-line,#ccd4e2);border-radius:3px;padding:3px 8px;background:var(--tool-soft,#eaf0ff);color:var(--tool-blue,#2446cb);font-size:12px;font-weight:650;line-height:1.5}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}",
+      "refersTo": "topic-tag"
+    },
+    {
+      "name": "Event row",
+      "kind": "card",
+      "description": "Flat event summary with a date chip, wrapping title and organizer; sample text is illustrative.",
+      "html": "<article class=\"ds-row\"><time class=\"ds-date\" datetime=\"2026-12-03\">Thu Dec 3</time><h4><button>Community workshop<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button></h4><p>Community organizer</p></article>",
+      "css": ".ds-row{font-family:Manrope,sans-serif;border-bottom:1px solid var(--tool-line,#ccd4e2);padding:22px 0;color:var(--tool-ink,#172c49)}.ds-date{display:inline-block;background:var(--tool-soft,#eaf0ff);color:var(--tool-blue,#2446cb);padding:4px 8px;border:1px solid var(--tool-line,#ccd4e2);border-radius:3px;font-size:12px;font-weight:750;line-height:1.5}.ds-row h4{margin:10px 0 5px;font-size:19px;line-height:1.45;letter-spacing:-.015em;font-weight:750}.ds-row button{font:inherit;min-height:28px;padding:0;border:0;background:transparent;color:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}.ds-row button svg{display:inline-block;vertical-align:middle;margin-left:10px;color:var(--tool-blue,#2446cb)}.ds-row button:hover{color:var(--tool-blue,#2446cb)}.ds-row button:focus-visible{outline:3px solid var(--tool-blue,#2446cb);outline-offset:4px}.ds-row p{margin:0;font-size:13px;line-height:1.6;color:var(--tool-muted,#52627a)}@media(max-width:600px){.ds-row button{min-height:44px}.ds-row h4{font-size:18px;line-height:1.5}}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}"
+    },
+    {
+      "name": "Week day",
+      "kind": "button",
+      "description": "A selectable day uses a blue inset outline and retains its count.",
+      "html": "<button class=\"ds-day\" aria-pressed=\"true\" aria-label=\"Thursday December 3: 2 events. Filter this day.\"><span>Thu</span><strong>3</strong><span class=\"ds-count\">2 events</span></button>",
+      "css": ".ds-day{font-family:Manrope,sans-serif;font-size:13px;display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:8px;padding:12px;border:1px solid var(--tool-line,#ccd4e2);background:var(--tool-surface,#fff);color:var(--tool-ink,#172c49);cursor:pointer}.ds-day>span:first-child{font-size:12px;color:var(--tool-muted,#52627a)}.ds-day strong{font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.ds-day[aria-pressed=true]{background:var(--tool-soft,#eaf0ff);box-shadow:inset 0 0 0 2px var(--tool-blue,#2446cb)}.ds-count{font-size:12px;font-weight:750;color:var(--tool-blue,#2446cb)}.ds-day:focus-visible{outline:3px solid var(--tool-blue,#2446cb);outline-offset:4px}@media(forced-colors:active){:focus-visible{outline-color:Highlight}[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}"
+    }
+  ],
+  "narrative": {
+    "overview": "The supplied direction is a compact community tool: familiar controls, a strong typographic invitation and visible source context. This is a code-led extension of CommunIT's navy/cobalt identity, with amber secondary details, rather than a catalog-world identity replacement. The existing two-note mark remains the brand asset.\n\nThis record describes only `/prototypes/community-tool.html` and its scoped CSS. It does not replace the main app's design system. The prototype uses text-led weekly rows; the shared event reader and Sources page retain their established presentation. Functional and data boundaries are recorded in [README.md](README.md).\n",
+    "keyCharacteristics": [
+      "Condensed headings paired with readable Manrope controls and event titles.",
+      "Flat surfaces, thin dividers and compact bordered controls.",
+      "Visible saved-data counts, source credit and review state.",
+      "Equivalent light and dark appearances with wrapping phone layouts."
+    ],
+    "rules": [
+      {
+        "name": "The Visible State Rule",
+        "body": "Pair status color with text and an icon; selected controls retain their border, underline or inset outline. Dark mode uses the dark token counterparts, while amber itself remains unchanged.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full Title Rule",
+        "body": "Preserve complete titles and metadata through wrapping, including narrow screens; do not replace the event title with an ellipsis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Stationary Scroll Rule",
+        "body": "Do not transform scrolling ancestors or sticky group headers. The prototype introduces no new UI animation; shared navigation and appearance feedback retain their reduced-motion and forced-colors behavior.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve the existing CommunIT mark, navy/cobalt identity and theme-aware focus.",
+      "**Do** retain full wrapping titles, source hosts and review information.",
+      "**Do** keep interactive quick filters and dropdown chips at least 44px high.",
+      "**Do** use saved event facts and actual source counts, with missing values left unstated."
+    ],
+    "donts": [
+      "**Don't** apply this prototype's compact layout or weekly selector to the canonical app without adoption approval.",
+      "**Don't** use amber or green alone to communicate state.",
+      "**Don't** turn a saved page check into a claim that every event field is confirmed.",
+      "**Don't** add new motion to sticky or scrolling ancestors."
+    ]
+  }
+}
