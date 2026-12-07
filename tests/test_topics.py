@@ -9,6 +9,7 @@ import pytest
 from backend import db
 from backend.app import create_app
 from backend.topics import project_topics
+from backend.domain import parse_moment
 from backend.event_text import project_content
 
 
@@ -183,8 +184,10 @@ def test_normal_api_includes_topics_for_old_and_new_rows_without_changing_legacy
     path = tmp_path / 'events.sqlite3'
     conn = db.connect(path)
     payload = announcement('Build AI apps in this workshop.')
+    payload['facts']['start'] = parse_moment('2035-12-01')
     _seed(conn, payload)
     unknown = announcement('', name='Legacy gathering', identity={**payload['identity'], 'edition': 'legacy'})
+    unknown['facts']['start'] = parse_moment('2035-12-01')
     _seed(conn, unknown)
     conn.close()
     app = create_app(path).test_client()
@@ -196,8 +199,10 @@ def test_normal_api_includes_topics_for_old_and_new_rows_without_changing_legacy
     assert by_name['Legacy gathering']['topics'] == []
 
     conn = db.connect(path)
-    _seed(conn, announcement('Computer networks workshop.', name='Systems meetup',
-        identity={**payload['identity'], 'edition': 'systems'}))
+    systems = announcement('Computer networks workshop.', name='Systems meetup',
+        identity={**payload['identity'], 'edition': 'systems'})
+    systems['facts']['start'] = parse_moment('2035-12-02')
+    _seed(conn, systems)
     conn.close()
     rows = app.get('/api/events').json['events']
     assert next(row for row in rows if row['name'] == 'Systems meetup')['topics'] == ['networking_systems']
@@ -315,6 +320,7 @@ def test_saved_legacy_program_recovery_through_normal_api_preserves_storage(tmp_
     path = tmp_path / 'events.sqlite3'
     conn = db.connect(path)
     payload = program_announcement('Workshops equip student builders with practical AWS skills, AI, and software engineering.', field='eligibility')
+    payload['facts']['start'] = parse_moment('2035-12-01')
     _seed(conn, payload)
     before = conn.execute('SELECT payload, first_seen FROM announcements').fetchone()
     conn.close()
@@ -404,7 +410,10 @@ def test_normal_api_repairs_stored_topics_without_reprocessing_or_verifying_lead
     before = list(conn.execute('SELECT payload,first_seen FROM announcements ORDER BY id'))
     conn.close()
     client = create_app(path).test_client()
-    rows = client.get('/api/events').json['events']
+    assert client.get('/api/events').json['events'] == []
+    reader = db.connect(path)
+    rows = db.events(reader, NOW, window_days=45)
+    reader.close()
     by_name = {row['name']: row for row in rows}
     assert by_name['Student Community Day 2035']['topics'] == []
     event = by_name['HackForGov 2035']

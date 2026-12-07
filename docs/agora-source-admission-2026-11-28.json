@@ -1,0 +1,97 @@
+{
+  "checked_on": "2026-11-28",
+  "timezone": "Asia/Manila",
+  "source_id": "agora-events",
+  "state": "enabled_provisional_user_requested",
+  "recurring_url": "https://www.agora.io/en/events/",
+  "scope": "Official upcoming section -> official detail -> actually linked Luma event; PH physical and public online only.",
+  "review_by": "2026-12-28",
+  "review_is_manual": true,
+  "automatic_expiry": false,
+  "admission_reason": "User explicitly requested adding Agora after reconnaissance. Permitted time-bound provisional keep: recurring invitations and historical Philippine coverage, readable traversal, but current contribution unestablished.",
+  "strict_trial_metrics": [
+    {
+      "source_id": "agora-events",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 8,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    }
+  ],
+  "normal_collection": {
+    "status": "ok",
+    "accepted": 0,
+    "new_announcements": 0,
+    "discovery_metrics": {
+      "public_page_checks": 8,
+      "resumed_deferred": 0,
+      "search_page_checks": 0,
+      "incomplete_directories": 0,
+      "deferred": 0
+    }
+  },
+  "normal_collection_started_at": "2026-11-28T04:10:14.441679+00:00",
+  "current_event_outcomes": [
+    {
+      "url": "https://luma.com/wui8rm7g",
+      "decision": "rejected",
+      "reason": "No confirmed Philippine venue; calendar membership alone is insufficient"
+    },
+    {
+      "url": "https://luma.com/voice-ai-mixer-awsreinvent",
+      "decision": "rejected",
+      "reason": "No confirmed Philippine venue; calendar membership alone is insufficient"
+    },
+    {
+      "url": "https://luma.com/agora-ai-summit-nyc",
+      "decision": "rejected",
+      "reason": "No confirmed Philippine venue; calendar membership alone is insufficient"
+    }
+  ],
+  "community_routes": {
+    "enabled": 21,
+    "disabled": 17
+  },
+  "implementation": [
+    "sources.community.json",
+    "backend/opportunity_pages.py",
+    "backend/opportunity_search.py",
+    "backend/source_index.py",
+    "tests/test_configured_directory.py"
+  ],
+  "verification": {
+    "parser_suite": "161 passed; tests-focused.log",
+    "configuration_collection_retention_suite": "108 passed; tests-integration.log (overlaps configured-directory tests)",
+    "integrity": "ok",
+    "baseline_history_preserved": [
+      "events",
+      "announcements",
+      "revisions",
+      "announcement_discovery"
+    ],
+    "full_community_profile_reconciled": true,
+    "baseline_and_default_config_and_frozen_benchmarks_unchanged": true
+  },
+  "evidence_directory": "data/agora-admission-2026-11-28",
+  "earlier_attempts": [
+    "trial-initial: sandbox DNS failed; no claim about publisher health.",
+    "trial-public: generic traversal used 16 checks on archive details, 21 deferred, no primary Luma checks.",
+    "trial-selected: reviewed upcoming-section selection; 8 checks, no deferred, no accepted events."
+  ],
+  "limitations": [
+    "No current in-scope contribution demonstrated; no blind benchmark gain.",
+    "The three current invitations are foreign in-person events and were excluded.",
+    "Empty or changed selected markup remains an error until an explicit empty schema is supported.",
+    "Selectors and page budget define a bounded slice, not completeness.",
+    "No historical event backfill, unverified host-profile monitor or individual-event seed.",
+    "Active preview, main database, services, schedules and deployment were not changed. Future community collections include the monitor; no scheduler was created."
+  ]
+}

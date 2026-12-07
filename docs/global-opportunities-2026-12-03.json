@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "scope": "PH events primary; separate global programs for remote participation or locally redeemable benefits",
+  "profile_counts": {
+    "enabled": 22,
+    "disabled": 21
+  },
+  "public_events": 48,
+  "upcoming_events": 23,
+  "global_opportunities": 1,
+  "baseline_event_ids_preserved": 75,
+  "database": "/home/miguel/Documents/GitHub/CommunIT/data/global-opportunities-2026-12-03/final-preview.sqlite3",
+  "api_pid": 97362,
+  "sources": [
+    {
+      "id": "isc2-global-program",
+      "published": 1,
+      "state": "existing_holders_only",
+      "url": "https://www.isc2.org/landing/1mcc"
+    },
+    {
+      "id": "microsoft-skills-watch",
+      "published": 0,
+      "lead_count": 3,
+      "url": "https://techcommunity.microsoft.com/category/skillshub/blog/skills-hub-blog"
+    }
+  ],
+  "limits": [
+    "ISC2 new enrollment closed; individual code expiry and Philippine exam appointments require account checks",
+    "Microsoft article leads require program verification; no generic automatic offer verifier",
+    "Microsoft Data Days official offer pages HTTP403; not published",
+    "Microsoft AI Skills Fest 2026 historical; not published",
+    "AWS still needs bounded browser transport and dedicated parser; DEVCON excluded",
+    "Scheduled database remains separate from served snapshot"
+  ],
+  "evidence": "data/global-opportunities-2026-12-03/",
+  "checks": {
+    "backend_passed": 86,
+    "browser_passed": 24,
+    "build": "pass",
+    "sqlite_integrity": "ok",
+    "foreign_keys": "ok"
+  },
+  "services_changed": false,
+  "main_database_written": false,
+  "scheduled_database_written": false,
+  "visual_review": {
+    "disposition": "ship",
+    "scope": "new global opportunities section and jump link, desktop/mobile; interactions independently tested by main agent"
+  }
+}

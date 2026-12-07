@@ -8,10 +8,23 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 from pathlib import Path
+from .public_sources import validate_public_listing
 
 
 class SourceConfigurationError(ValueError):
     pass
+
+
+def _public_listing(source):
+    if source.get('collection_tier', 'automated') not in ('automated', 'semi_automated', 'manual'):
+        raise SourceConfigurationError('collection_tier must be automated, semi_automated or manual')
+    if 'hide_saved_events' in source and not isinstance(source['hide_saved_events'], bool):
+        raise SourceConfigurationError('hide_saved_events must be boolean')
+    if 'public_listing' in source:
+        try:
+            source['public_listing'] = validate_public_listing(source['public_listing'])
+        except ValueError as exc:
+            raise SourceConfigurationError(f"Source {source['id']}: invalid public_listing") from exc
 
 
 def _validate_source(source, supported):
@@ -22,27 +35,110 @@ def _validate_source(source, supported):
             raise SourceConfigurationError(f'Source requires a nonempty {field}')
     if source['kind'] not in supported:
         raise SourceConfigurationError(f"Unknown source adapter: {source['kind']}")
+    if source['kind'] == 'reviewed_submission' and source.get('collection_tier') != 'manual':
+        raise SourceConfigurationError('Reviewed submissions must declare manual collection')
+    if source.get('watch'):
+        from .learning_discovery import validate
+        if source['kind'] != 'global_opportunity_watch':
+            raise SourceConfigurationError('Learning discovery watches cannot publish programs or events')
+        try:
+            validate(source)
+        except ValueError as exc:
+            raise SourceConfigurationError(str(exc)) from exc
+    if 'auto_review' in source:
+        from .learning_auto_review import configured
+        try:
+            configured(source)
+        except (ValueError, TypeError) as exc:
+            raise SourceConfigurationError('Invalid automatic learning review policy') from exc
+    if 'browser_transport' in source:
+        from .browser_pages import allowed_aws_url
+        roots = source.get('calendar_urls') or [source['url']]
+        if (source['browser_transport'] != 'aws_builder' or source['kind'] != 'opportunity_calendar'
+                or source.get('allow_external_pages') is not True
+                or not isinstance(roots, list) or source['url'] not in roots
+                or not all(allowed_aws_url(root) and '/connect/events?' in root for root in roots)):
+            raise SourceConfigurationError('AWS browser transport requires reviewed recurring Philippine directories')
     if 'enabled' in source and not isinstance(source['enabled'], bool):
         raise SourceConfigurationError(f"Source {source['id']}: enabled must be boolean")
+    _public_listing(source)
+    if 'online_scope' in source and source['online_scope'] not in ('verified', 'public'):
+        raise SourceConfigurationError(f"Source {source['id']}: invalid online_scope")
+    if 'directory_links' in source:
+        selectors = source['directory_links']
+        if (source['kind'] != 'opportunity_calendar' or source.get('allow_external_pages') is not True
+                or not isinstance(selectors, dict) or set(selectors) != {'container', 'card', 'link'}
+                or any(not isinstance(value, str) or not value.strip() for value in selectors.values())):
+            raise SourceConfigurationError('directory_links requires an external-page calendar and nonempty container, card and link selectors')
+    if source['kind'] == 'opportunity_search':
+        if source.get('search_provider', 'tavily') not in ('tavily', 'luma_public'):
+            raise SourceConfigurationError('Unsupported opportunity search provider')
+        from .opportunity_queries import validate_query_groups
+        try:
+            validate_query_groups(source)
+        except ValueError as exc:
+            raise SourceConfigurationError(f"Source {source['id']}: {exc}") from exc
 
 
 def _overrides(sources, config):
     """Profile-local scheduling decisions; inherited/default routes stay intact."""
+    online_scope = config.get('online_scope')
+    listing_scope = config.get('listing_scope')
+    if listing_scope is not None and listing_scope not in ('all', 'philippines'):
+        raise SourceConfigurationError('listing_scope must be all or philippines')
+    if online_scope is not None and online_scope not in ('verified', 'public'):
+        raise SourceConfigurationError('online_scope must be verified or public')
     overrides = config.get('source_overrides', {})
     if not isinstance(overrides, dict) or set(overrides) - {s['id'] for s in sources}:
         raise SourceConfigurationError('source_overrides requires known source IDs')
     for source in sources:
+        if listing_scope is not None:
+            source['listing_scope'] = listing_scope
+        if online_scope is not None and (source['kind'] in ('opportunity_calendar', 'opportunity_search', 'mlh')
+                or (source['kind'] == 'luma' and source.get('event_scope') == 'community')):
+            source['online_scope'] = online_scope
         patch = overrides.get(source['id'], {})
-        if not isinstance(patch, dict) or set(patch) - {'enabled', 'reason'}:
-            raise SourceConfigurationError('Source overrides support enabled and reason only')
+        if not isinstance(patch, dict) or set(patch) - {'enabled', 'reason', 'public_listing', 'hide_saved_events', 'collection_tier'}:
+            raise SourceConfigurationError('Source overrides support enabled, reason, public_listing, hide_saved_events and collection_tier only')
         if 'enabled' in patch and not isinstance(patch['enabled'], bool):
             raise SourceConfigurationError('Source override enabled must be boolean')
         if 'reason' in patch and not isinstance(patch['reason'], str):
             raise SourceConfigurationError('Source override reason must be text')
         source.update(patch)
+        _public_listing(source)
         if patch.get('reason'):
             source['index_reason'] = patch['reason']
     return sources
+
+
+def load_listing_scope(config_path, _parents=()):
+    """Resolve the public scope even for an empty or inherited source profile."""
+    path = Path(config_path).resolve()
+    if path in _parents:
+        raise SourceConfigurationError('Source configuration inheritance cycle')
+    config = json.loads(path.read_text())
+    scope = config.get('listing_scope')
+    if scope is not None:
+        if scope not in ('all', 'philippines'):
+            raise SourceConfigurationError('listing_scope must be all or philippines')
+        return scope
+    if config.get('extends'):
+        return load_listing_scope(path.parent / config['extends'], (*_parents, path))
+    return 'all'
+
+
+def load_exclude_paid_training(config_path, _parents=()):
+    path = Path(config_path).resolve()
+    if path in _parents:
+        raise SourceConfigurationError('Source configuration inheritance cycle')
+    config = json.loads(path.read_text())
+    if 'exclude_paid_training' in config:
+        if not isinstance(config['exclude_paid_training'], bool):
+            raise SourceConfigurationError('exclude_paid_training must be boolean')
+        return config['exclude_paid_training']
+    if config.get('extends'):
+        return load_exclude_paid_training(path.parent / config['extends'], (*_parents, path))
+    return False
 
 
 def load_sources(config_path, *, supported_adapters=None, _parents=()):
@@ -56,7 +152,7 @@ def load_sources(config_path, *, supported_adapters=None, _parents=()):
     if supported_adapters is None:
         from .adapters import ADAPTERS
         supported_adapters = ADAPTERS
-    supported = set(supported_adapters) | {'restricted'}
+    supported = set(supported_adapters) | {'restricted', 'reviewed_submission'}
     config_path = Path(config_path).resolve()
     if config_path in _parents:
         raise SourceConfigurationError('Source configuration inheritance cycle')

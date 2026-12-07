@@ -49,7 +49,7 @@ for (const width of [1366, 390, 320]) {
     await expect(page.getByRole('region',{name:'What we found'})).toContainText('Missing:');
     await expect(collected).not.toContainText('Some details may be unavailable.');
     await expect(collected.locator('.actions')).toHaveCount(0);
-    await expect(page.locator('.found-note > h3')).toHaveCSS('font-size','17px');
+    await expect(page.locator('.note-heading h3')).toHaveCSS('font-size','19px');
     await expect(page.locator('.schedule-detail dt')).toHaveText('When');
     await expect(page.locator('.location-detail dt')).toHaveText('Where');
     const when = await page.locator('.schedule-detail').boundingBox();
@@ -89,7 +89,7 @@ for (const width of [1366, 390, 320]) {
     await expect(page.locator('.collected-grid')).toContainText('Open to all');
     await expect(page.locator('.collected-grid')).toContainText('Not required');
     await expect(page.locator('.signup-detail')).toHaveCount(0);
-    await expect(page.locator('#notice-multi').locator('..').locator('..').locator('.price-free')).toHaveText('Free');
+    await expect(page.locator('#notice-multi').locator('..').locator('..').locator('.event-metadata .badge')).toHaveText('Free');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await page.screenshot({path:testInfo.outputPath(`multi-${width}.png`),fullPage:width < 761});
     await select(page, base.name);

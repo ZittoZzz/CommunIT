@@ -7,6 +7,7 @@ dates must all belong to the same self-canonical page.
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
+from .event_images import retain_event_image
 from .domain import canonical_url, norm, parse_moment, region_from
 from .event_text import retain_description
 from .luma import community_topic
@@ -88,6 +89,7 @@ def parse_event(raw, url, source, now):
         proof['eligibility'] = {'url': url, 'quote': eligibility}
     if signup:
         proof['registration_url'] = {'url': url, 'quote': 'Advertised ticket link: ' + signup + '; availability unverified'}
+    retain_event_image(raw, url, facts, proof)
     retain_description(facts, proof, description, url)
     return {'url': url, 'title': title, 'external_id': 'web:' + norm(title), 'posted_at': None,
             'official': True, 'access': 'full', 'kind': 'announcement',

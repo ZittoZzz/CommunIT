@@ -1,0 +1,77 @@
+{
+  "observed_on": "2026-12-03",
+  "timezone": "Asia/Manila",
+  "purpose": "Deeper public-source testing requested after the initial AWS/Google trial returned no accepted events.",
+  "conclusion": "AWS has a discoverable future Philippine event in its public JavaScript-rendered directory. Existing collection cannot yet extract and verify this format. Additional GDG trials accepted no events under unchanged Philippine scope gates.",
+  "evidence_root": "data/aws-google-deeper-2026-12-03",
+  "aws": {
+    "root": "https://builder.aws.com/connect/events",
+    "method": "Fresh anonymous browser, normal public UI, Country/region = Philippines. Followed the resulting event link and read its own rendered detail page. No account login or registration action.",
+    "filtered_url": "https://builder.aws.com/connect/events?country=PH",
+    "unfiltered_unique_event_links": 25,
+    "filtered_visible_upcoming_events": 1,
+    "event": {
+      "title": "AWS re:Invent Watch & Build Party CEBU Philippines",
+      "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+      "canonical_matches": true,
+      "unique_h1_matches": true,
+      "start": "2026-12-04T09:00:00+08:00",
+      "end": "2026-12-04T19:00:00+08:00",
+      "format": "in_person",
+      "venue": "DICT Mandaue Conference Room",
+      "city": "Mandaue City, Central Visayas, Philippines",
+      "organizers": ["AWS Users Group Cebu (AWSUG Cebu)", "AWS Student Builder Group CTU"],
+      "price": "free, explicitly stated in event description",
+      "signup": "registration_closed",
+      "attendees_display": "60/60",
+      "signup_note": "The current page explicitly says Registration closed. Older invitation prose says Select Register; capacity alone was not used to infer closure.",
+      "verification_kind": "Manual assessment of primary rendered page; not an accepted collector record",
+      "baseline_comparison": "No matching Cebu URL/edition found in the read-only 72-identity saved baseline. The existing University of Batangas watch party has a different URL, location and December 2 date. This is not a blind benchmark result."
+    },
+    "existing_verifier": {
+      "static_page": "Primary Event structured metadata unavailable; page may require JavaScript",
+      "rendered_page": "Primary Event structured metadata unavailable; page may require JavaScript",
+      "detail_jsonld": "WebSite only; no Event object",
+      "required_support": "Bounded public JavaScript directory reader and AWS-specific primary detail verification. Rendering alone does not make the current verifier accept it."
+    },
+    "evidence": ["aws-browser.json", "aws-events-rendered.response", "aws-ph-links.json", "aws-ph-rendered.response", "aws-cebu-http-check.json", "aws-cebu-page.json", "aws-cebu-text.txt", "aws-cebu-rendered.response", "aws-cebu-rendered-parser.json"],
+    "limitations": "Current visible directory slice, not proof of comprehensive coverage or historical advance notice. Event starts tomorrow but registration is already closed."
+  },
+  "google": {
+    "additional_chapters": ["GDG Baguio", "GDG Bacolod", "GDG on Campus Cebu Institute of Technology", "GDG Zamboanga", "GDG on Campus University of St. La Salle"],
+    "isolated_trials": ["trial-01/qualification.json", "trial-02-usls/qualification.json"],
+    "public_page_checks": 26,
+    "accepted_events": 0,
+    "new_verified_upcoming": 0,
+    "chapter_observations": "The first four chapter roots explicitly report no upcoming events. USLS exposes an ongoing online AI contest; normal verification rejects its geographic classification under the current Philippine-only scope. Other USLS links fail supported-topic checks.",
+    "combined_directory": {
+      "url": "https://gdg.community.dev/events/",
+      "method": "Public browser listing plus four Load More actions",
+      "unique_event_links": 24,
+      "philippines_filter_applied": false,
+      "filter_note": "Entering Philippines in the location input produced no selectable suggestion; the saved links remain an unfiltered slice.",
+      "evidence": ["gdg-more-links.json", "gdg-more-rendered.response", "gdg-ph-links.json"]
+    },
+    "ongoing_event": {
+      "title": "Gemini Prompt Maxxing Contest '26",
+      "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-st-la-salle-bacolod-philippines-presents-gemini-prompt-maxxing-contest-26/",
+      "linked_chapter": "https://gdg.community.dev/gdg-on-campus-university-of-st-la-salle-bacolod-philippines/",
+      "start": "2026-11-01T00:00:00+08:00",
+      "end": "2026-12-31T23:30:00+08:00",
+      "format": "online",
+      "existing_verifier_reason": "International event outside the Philippine community listing scope",
+      "scope_note": "Bacolod chapter affiliation and UTC+08 timestamps do not independently establish Philippine event geography or eligibility. The approved original Asia/Manila timezone fallback is specific to Luma. No scope rule was relaxed.",
+      "evidence": ["gdg-bacolod-contest.response", "gdg-bacolod-contest-check.json", "trial-02-usls/report.json"]
+    },
+    "limitations": "No qualifying future-start Google event found in these bounded checks; this does not establish that none exist. The ongoing contest was discovered in the combined directory and then reproduced through its actual recurring chapter root."
+  },
+  "safety_and_validation": {
+    "trial_database_integrity": "Both isolated trial databases pass PRAGMA integrity_check",
+    "runtime_configs": "sources.community.json, sources.json, source-index.json and data/local-preview-sources.json match pre-test hashes",
+    "no_runtime_source_admission": true,
+    "no_operational_event_insertion": true,
+    "no_service_or_schedule_changes": true,
+    "checks": "data/aws-google-deeper-2026-12-03/final-checks.json",
+    "benchmark": "Existing frozen scores and artifacts unchanged; researched detail URLs were not runtime discovery seeds"
+  }
+}

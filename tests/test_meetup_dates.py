@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from backend import domain
+from backend import domain, event_retention
 from backend.adapters import rss
 from backend.app import create_app
 from backend.db import connect, events, ingest, register_sources
@@ -30,6 +30,7 @@ def fixed_clock(monkeypatch, at):
         def now(cls, tz=None):
             return at.astimezone(tz) if tz else at.replace(tzinfo=None)
     monkeypatch.setattr(domain, 'datetime', FixedDatetime)
+    monkeypatch.setattr(event_retention, 'datetime', FixedDatetime)
 
 
 def api_listing(tmp_path, monkeypatch, announcements, at=NOW):
@@ -66,7 +67,12 @@ def test_saved_rss_date_survives_extraction_storage_and_normal_listing(tmp_path,
     assert ann['facts']['competition_date'] == parse_moment('November 4, 2026')
     assert 'Happening on November 4, 2026' in ann['field_evidence']['competition_date']['quote']
     assert 'Capture the Flag (CTF) competition' in ann['field_evidence']['competition_date']['quote']
-    event, = api_listing(tmp_path, monkeypatch, [ann])
+    # The original dated fixture is now beyond the seven-day retention period.
+    assert api_listing(tmp_path, monkeypatch, [ann]) == []
+    db = connect(':memory:'); register_sources(db, [SOURCE])
+    ingest(db, SOURCE['id'], ann, NOW.isoformat())
+    event, = events(db, NOW)
+    db.close()
     assert event['status'] == 'past_date' and event['section'] == 'past'
     assert event['start'] is event['end'] is event['deadline'] is None
     assert event['competition_date'] == parse_moment('November 4, 2026')
@@ -99,7 +105,10 @@ def test_conflicting_days_preserve_evidence_without_upcoming_choice(tmp_path, mo
     else:
         body = '\n'.join(ENTRY['description'].replace('November 4, 2026', day) for day in parts)
     ann = announcement(body)
-    event, = api_listing(tmp_path, monkeypatch, [ann])
+    assert api_listing(tmp_path, monkeypatch, [ann]) == []
+    db = connect(tmp_path / 'test.sqlite3')
+    event, = events(db, NOW)
+    db.close()
     assert event['status'] == 'date_conflict' and event['section'] == 'unconfirmed'
     assert event['start'] is event['end'] is event['competition_date'] is None
     assert {c['date']['value'] for c in event['date_conflicts']} == {'2026-11-04', '2026-12-04'}

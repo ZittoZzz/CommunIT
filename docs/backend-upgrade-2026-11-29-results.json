@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-29",
+  "mode": "Known-reference regression after a targeted backend upgrade; not blind discovery evaluation.",
+  "before": {
+    "discovered": 3,
+    "stored": 3,
+    "public": 3,
+    "references": 6,
+    "in_window_public": 3,
+    "in_window_references": 5
+  },
+  "after": {
+    "discovered": 5,
+    "stored": 5,
+    "public": 4,
+    "references": 6,
+    "in_window_public": 4,
+    "in_window_references": 5
+  },
+  "events": {
+    "aivf": {
+      "discovered": true,
+      "stored": true,
+      "public": true,
+      "facts": [
+        {
+          "id": "0293a0d1aed9cef8ffce59bd",
+          "name": "AIVF Manila Intellectual Salon",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-03T06:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-03T14:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-03T09:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-03T17:00:00+08:00"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "price": {
+            "amount": 0,
+            "kind": "free"
+          },
+          "registration_state": "approval_required",
+          "format": "in_person",
+          "review": {
+            "required": false,
+            "reasons": [],
+            "expired": false,
+            "expires_at": null
+          },
+          "summary": null
+        }
+      ]
+    },
+    "digital-frontiers": {
+      "discovered": true,
+      "stored": true,
+      "public": true,
+      "facts": [
+        {
+          "id": "1f9e70098f7151f4bc2c5252",
+          "name": "Digital Frontiers 2026",
+          "start": {
+            "precision": "date",
+            "raw": "December 10, 2026",
+            "timezone": null,
+            "value": "2026-12-10"
+          },
+          "end": null,
+          "deadline": null,
+          "registration_opens": null,
+          "price": {
+            "kind": "unknown"
+          },
+          "registration_state": "unknown",
+          "format": "in_person",
+          "review": {
+            "required": true,
+            "reasons": [
+              "The event confirms its Philippine city, but the exact venue is still to be announced.",
+              "The event schedule was checked, but the linked ticket terms could not be verified."
+            ],
+            "expired": false,
+            "expires_at": null
+          },
+          "summary": null
+        }
+      ]
+    },
+    "copilot": {
+      "discovered": true,
+      "stored": true,
+      "public": true,
+      "facts": [
+        {
+          "id": "412479fb706bf8ceeb6e0348",
+          "name": "From Copilot to Coding Agent: The New Developer Workflow",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-12T20:00:00+08:00",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-12T20:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-12T23:00:00+08:00",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-12T23:00:00+08:00"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "price": {
+            "kind": "unknown"
+          },
+          "registration_state": "open",
+          "format": "hybrid",
+          "review": {
+            "required": false,
+            "reasons": [],
+            "expired": false,
+            "expires_at": null
+          },
+          "summary": null
+        }
+      ]
+    },
+    "writeathon": {
+      "discovered": true,
+      "stored": true,
+      "public": true,
+      "facts": [
+        {
+          "id": "e582b200366bd7c82d42a4a4",
+          "name": "WRITEATHON Season 2: Build a Website With Claude Code",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-13T01:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-13T09:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-13T10:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-13T18:00:00+08:00"
+          },
+          "deadline": {
+            "precision": "date",
+            "raw": "December 7, 2026",
+            "timezone": null,
+            "value": "2026-12-07"
+          },
+          "registration_opens": null,
+          "price": {
+            "kind": "paid"
+          },
+          "registration_state": "approval_required",
+          "format": "in_person",
+          "review": {
+            "required": false,
+            "reasons": [],
+            "expired": false,
+            "expires_at": null
+          },
+          "summary": null
+        }
+      ]
+    },
+    "evolve": {
+      "discovered": false,
+      "stored": false,
+      "public": false,
+      "facts": []
+    },
+    "aicd": {
+      "discovered": true,
+      "stored": true,
+      "public": false,
+      "facts": [
+        {
+          "id": "4b1e4a5b363c11f1090dc8cf",
+          "name": "Philippines · AICD Global Hackathon 2027: App + Agent",
+          "start": null,
+          "end": null,
+          "deadline": {
+            "precision": "date",
+            "raw": "5 Jan 2027",
+            "timezone": null,
+            "value": "2027-01-05"
+          },
+          "registration_opens": {
+            "precision": "date",
+            "raw": "1 Dec 2026",
+            "timezone": null,
+            "value": "2026-12-01"
+          },
+          "price": {
+            "kind": "unknown"
+          },
+          "registration_state": "not_yet_open",
+          "format": "online",
+          "review": {
+            "required": true,
+            "reasons": [
+              "The event schedule or completion needs confirmation."
+            ],
+            "expired": false,
+            "expires_at": null
+          },
+          "summary": "Country demo day: Between Mon 8 and Sun 21 Feb 2027, in Philippines time. Exact event date is unconfirmed. Applications have a separate cutoff."
+        }
+      ]
+    }
+  },
+  "profile": {
+    "enabled": 19,
+    "disabled": 21,
+    "provisional": [
+      "ict-davao-public",
+      "aicd-public"
+    ],
+    "manual_review_due": "2026-12-29"
+  },
+  "validation": {
+    "backend_tests": 1189,
+    "benchmark": {
+      "at": "2026-11-29T09:50:44.764811+00:00",
+      "api_counts": {
+        "fresh": {
+          "total": 23,
+          "sections": {
+            "upcoming": 23
+          }
+        },
+        "baseline": {
+          "total": 47,
+          "sections": {
+            "upcoming": 24,
+            "finished": 23
+          }
+        }
+      },
+      "databases": {
+        "fresh": {
+          "counts": {
+            "events": 27,
+            "announcements": 28,
+            "revisions": 32,
+            "runs": 2,
+            "sources": 40,
+            "source_membership": 40
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        },
+        "baseline": {
+          "counts": {
+            "events": 72,
+            "announcements": 75,
+            "revisions": 169,
+            "runs": 17,
+            "sources": 39,
+            "source_membership": 108
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        }
+      },
+      "profile_matches": true,
+      "references_absent_from_profile": true,
+      "protected_count": 62,
+      "protected_changes": []
+    },
+    "runs": [
+      {
+        "run": 1,
+        "started_at": "2026-11-29T09:46:39.863870+00:00",
+        "finished_at": "2026-11-29T09:49:38.911496+00:00",
+        "statuses": {
+          "ok": 16,
+          "disabled": 21,
+          "partial": 3
+        },
+        "events": 27,
+        "announcements": 28,
+        "read_count": 220,
+        "successful_reads": 215
+      },
+      {
+        "run": 2,
+        "started_at": "2026-11-29T09:49:39.160131+00:00",
+        "finished_at": "2026-11-29T09:50:27.604355+00:00",
+        "statuses": {
+          "partial": 1
+        },
+        "events": 27,
+        "announcements": 28,
+        "read_count": 56,
+        "successful_reads": 56
+      }
+    ],
+    "activation": {
+      "old_pid": 18831,
+      "new_pid": 27374,
+      "health": {
+        "status": "ok"
+      },
+      "events_equal": true,
+      "public_events": 47,
+      "operational_tables_unchanged": true,
+      "units_unchanged": true,
+      "main_absent": true
+    }
+  },
+  "evidence": "data/backend-upgrade-2026-11-29/",
+  "limitations": [
+    "Evolve has no demonstrated recurring discovery route and its online-build year is not independently confirmed by the supported primary-page contract.",
+    "Digital Frontiers exact venue and ticket terms remain unconfirmed; its actual linked ticket host blocks robots access.",
+    "AICD is stored internally with an application cutoff; unresolved February competition date stays out of the public projection.",
+    "Directory discovery remains bounded; partial redirects and search slices are not healthy exhaustive results."
+  ]
+}

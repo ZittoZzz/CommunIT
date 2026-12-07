@@ -1,13 +1,18 @@
 """Visitor projection. Collection diagnostics stay in SQLite and CLI reports."""
 from datetime import datetime
+from .event_images import image_url
 from urllib.parse import urlsplit
+from .domain import manila_day
+from .event_retention import expired_event, retention_deadline
+from .listing_scope import in_listing_scope
+from .opportunity_taxonomy import normalize, platform
 
 EVENT_FIELDS = set('''id name organizer region format eligibility announcement_url
 announcement_label registration_url registration_status registration_state status section
 competition_date start end deadline registration_opens posted_at first_seen summary description
 stage edition notices geography topic topics price account_required submission_deadline
 attendance_options ticket_options parent_event_start parent_event_end date_conflicts review
-verification organizer_event_url lifecycle series'''.split())
+verification organizer_event_url lifecycle series image_url image_source_url retention_expires_at venue'''.split())
 ANNOUNCEMENT_FIELDS = set('''url title kind posted_at first_seen last_seen access evidence
 revision_count publisher_role'''.split())
 # Explicit evidence fields, never discovery queries, traversal paths or source IDs.
@@ -35,9 +40,31 @@ def evidence_map(evidence, *, topics=False):
             and (url := public_url(proof.get('url')))}
 
 
+def public_listing(event, now=None, *, scope='all'):
+    """Only resolved event dates in Upcoming/Past, never deadline-only leads."""
+    return (in_listing_scope(event, scope)
+            and event.get('section') in ('upcoming', 'past', 'finished')
+            and not event.get('date_conflicts') and event.get('lifecycle') != 'postponed'
+            and event.get('status') not in ('date_conflict', 'postponed')
+            and bool(manila_day(event.get('start')) or manila_day(event.get('competition_date')))
+            and not expired_event(event, now))
+
+
 def public_event(event):
     result = {k: v for k, v in event.items() if k in EVENT_FIELDS}
+    result['taxonomy'] = normalize(event)
+    result['source_credit'] = platform(event)
+    deadline = retention_deadline(event)
+    result['retention_expires_at'] = deadline.isoformat() if deadline else None
     result['field_evidence'] = evidence_map(event.get('field_evidence'))
+    # Artwork is optional, public, and must retain its own event-page citation.
+    proof = result['field_evidence'].get('image_url', {})
+    source = public_url(event.get('image_source_url'))
+    poster = image_url(event.get('image_url'))
+    if not (poster and source and proof.get('url') == source):
+        poster = source = None
+    result['image_url'] = poster
+    result['image_source_url'] = source
     result['topic_evidence'] = evidence_map(event.get('topic_evidence'), topics=True)
     result['announcements'] = []
     for ann in event.get('announcements', []):

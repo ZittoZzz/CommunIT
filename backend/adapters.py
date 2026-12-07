@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 import feedparser
 from bs4 import BeautifulSoup
 
+from .event_images import retain_event_image
 from .domain import canonical_url, facebook_post, norm, parse_moment, region_from
 from .extract import CTF, clean_html, extract
 from .network import FetchError, RateLimited
@@ -256,6 +257,7 @@ def html(source, client, known, now):
             if eligible_title:
                 ann = extract(title, text, url, source, posted_at=posted, links=article_links)
                 if ann:
+                    retain_event_image(raw, url, ann['facts'], ann['field_evidence'])
                     result.announcements.append(attach_discovery(ann, article_links, paths[url]))
                 result.decisions.append({'url': url, 'title': title[:240], 'accepted': bool(ann),
                                          'reason': 'Identified CTF announcement' if ann else 'Body/title does not establish an in-scope competition and edition'})
@@ -274,6 +276,8 @@ def html(source, client, known, now):
                         continue
                     ann = extract(node['name'], node.get('description', ''), node.get('url', url), source, posted_at=node.get('datePublished'))
                     if ann:
+                        if canonical_url(node.get('url', url)) == canonical_url(url):
+                            retain_event_image(raw, url, ann['facts'], ann['field_evidence'], event_node=node)
                         for k, field in [('startDate', 'start'), ('endDate', 'end')]:
                             if node.get(k):
                                 ann['facts'][field] = parse_moment(node[k])
@@ -359,12 +363,14 @@ def rss(source, client, known, now):
                     result.announcements = [a for a in result.announcements if a['url'] != url]
                     result.announcements.append(attach_discovery(ann, [], paths[url]))
                 continue
-            soup, title, text, links = article_parts(client.public_page(url, allowed), url, source)
+            raw = client.public_page(url, allowed)
+            soup, title, text, links = article_parts(raw, url, source)
             article = soup.select_one(source['article_selector']) if source.get('article_selector') else soup.find('article') or soup.find('main') or soup
             context, leads = publisher_context_from_content(source, article, url)
             ann = extract(title or fallback_title, text, url, context,
                           posted_at=posted_from_html(soup) or fallback_posted, links=links)
             if ann:
+                retain_event_image(raw, url, ann['facts'], ann['field_evidence'])
                 ann['publisher_leads'] = leads
                 attach_article_context(ann, article)
                 # Prefer the rechecked current article over its feed excerpt.
@@ -503,4 +509,7 @@ from .luma import luma
 from .mlh import mlh
 from .opportunity_search import opportunity_search
 
-ADAPTERS = {'bluesky': bluesky, 'html': html, 'rss': rss, 'ctftime': ctftime, 'brave': brave, 'tavily': tavily, 'luma': luma, 'mlh': mlh, 'opportunity_search': opportunity_search, 'opportunity_calendar': opportunity_search}
+from .global_opportunities import collect_program, collect_watch
+
+ADAPTERS = {'bluesky': bluesky, 'html': html, 'rss': rss, 'ctftime': ctftime, 'brave': brave, 'tavily': tavily, 'luma': luma, 'mlh': mlh, 'opportunity_search': opportunity_search, 'opportunity_calendar': opportunity_search,
+            'global_program': collect_program, 'global_opportunity_watch': collect_watch}

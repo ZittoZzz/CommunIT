@@ -1,0 +1,286 @@
+/* Adopted main presentation, shared with the no-filters comparison. */
+:root[data-no-filters] { --discovery-canvas: #dfe1df; --discovery-muted: #596269; }
+[data-no-filters] :is(.warm-board, .source-page) {
+  background-color: var(--discovery-surface);
+  background-image: linear-gradient(to bottom, var(--discovery-canvas) 50%, var(--discovery-surface) 85%);
+  background-size: 100% 100svh;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+[data-no-filters] .source-page-footer { background: transparent; }
+[data-no-filters] .warm-board a.explore-select { text-decoration: none; }
+/* Keep short supporting paragraphs together without changing their content. */
+[data-no-filters] :is(.warm-hero-copy > p, .warm-footer-main p, .submission-invitation-copy p, .learning-program-benefit,
+  .source-introduction > div > p, .source-section-intro p, .source-prose p) { text-wrap: pretty; }
+/* Reference footer: identity left, check date and links right, copyright below. */
+[data-no-filters] .warm-footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 28ch);
+  gap: 24px 40px;
+  padding-block: 24px 16px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+[data-no-filters] .warm-footer-main > * { min-width: 0; }
+[data-no-filters] .warm-footer-main .warm-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+[data-no-filters] .warm-footer-main .warm-footer-brand img { flex-shrink: 0; }
+[data-no-filters] .warm-footer-main .warm-footer-identity p { max-width: 24ch; }
+[data-no-filters] .warm-footer-main .warm-footer-meta { padding-top: 8px; }
+[data-no-filters] .warm-footer-main .warm-footer-updated time {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+[data-no-filters] .warm-footer-main .warm-footer-check-note { margin-top: 4px; }
+[data-no-filters] .warm-footer-main .warm-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  column-gap: 24px;
+  margin-top: 4px;
+}
+[data-no-filters] .warm-footer-main .warm-footer-links > * { min-width: 0; }
+[data-no-filters] .warm-footer-main .analytics-privacy { width: auto; flex-basis: auto; }
+[data-no-filters] .warm-footer-main .analytics-privacy[open] { flex-basis: 100%; }
+[data-no-filters] .warm-footer-main :is(.contact-link, .analytics-privacy summary) { font-size: 12px; font-weight: 500; }
+[data-no-filters] .warm-footer-main .analytics-privacy summary { list-style: none; }
+[data-no-filters] .warm-footer-main .analytics-privacy summary::-webkit-details-marker { display: none; }
+[data-no-filters] .warm-footer-main .analytics-privacy summary:hover { text-decoration-thickness: 2px; }
+[data-no-filters] .warm-footer-main .warm-footer-copyright {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 600px) {
+  [data-no-filters] .warm-footer-main { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  [data-no-filters] .warm-footer-main .warm-footer-meta { padding-top: 0; }
+}
+@media (forced-colors: active) {
+  [data-no-filters] .warm-footer-main .warm-footer-brand img { display: none; }
+}
+/* Leave the events heading, date and first row in the opening viewport. */
+[data-no-filters] .warm-hero { min-height: calc(100svh - 304px); }
+/* Inspect the saved artwork inside a stationary hit area. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-no-filters] .warm-hero-poster { filter: none; }
+  [data-no-filters] .warm-hero[data-poster-interactive] .warm-hero-poster { pointer-events: auto; }
+  [data-no-filters] .warm-hero-poster-surface {
+    opacity: .46;
+    pointer-events: none;
+    transform-origin: center 65%;
+    transition: transform 180ms cubic-bezier(.16, 1, .3, 1), opacity 160ms ease-out;
+  }
+  [data-no-filters] .warm-hero-poster[data-hovered] { z-index: 2; }
+  [data-no-filters] .warm-hero-poster[data-hovered] .warm-hero-poster-surface {
+    opacity: 1;
+    transform: perspective(700px) translateY(-8px) rotate(var(--poster-unrotate, 0deg)) rotateX(var(--poster-tilt-x, 0deg)) rotateY(var(--poster-tilt-y, 0deg)) scale(1.18);
+    transition-duration: 280ms, 180ms;
+  }
+}
+@media (max-height: 820px) and (min-width: 601px) {
+  [data-no-filters] .warm-hero { gap: 8px; padding-block: 8px 20px; }
+  [data-no-filters] .warm-hero-posters { height: 112px; }
+  [data-no-filters] .warm-hero-poster { width: 78px; height: 96px; }
+  [data-no-filters] .warm-hero h2 { font-size: clamp(44px, 5vw, 64px); }
+  [data-no-filters] .warm-hero-copy > p { margin-top: 14px; }
+  [data-no-filters] .warm-magnetic { padding-block: 0; }
+}
+@media (max-height: 820px) and (min-width: 1000px) {
+  [data-no-filters] .warm-hero-posters { --hero-side-drop: 260; }
+  [data-no-filters] .warm-hero-poster:is([data-slot="0"], [data-slot="6"]) { --poster-y: 240px; }
+}
+[data-no-filters] :is(.warm-masthead, .source-masthead) {
+  background: transparent;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: none;
+}
+[data-no-filters] :is(.warm-masthead, .source-masthead) nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+[data-no-filters] .intro-sources-link { text-decoration: none; border-bottom: 0; }
+[data-no-filters] .intro-sources-link:hover { color: var(--accent); text-decoration: none; }
+[data-no-filters] :is(.warm-brand, .source-brand) { flex-shrink: 0; }
+[data-no-filters] .glass-navigation { position: relative; isolation: isolate; min-height: 44px; min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+[data-no-filters] .glass-navigation .intro-sources-link {
+  position: relative;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding-inline: 12px;
+  border-radius: 10px;
+  color: var(--text);
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+[data-no-filters] .glass-navigation-highlight {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 100px;
+  height: 36px;
+  z-index: -1;
+  border-radius: 12px;
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-no-filters] .glass-navigation-pop { display: block; width: 100%; height: 100%; border-radius: inherit; background: rgb(36 84 211 / .09); transform-origin: center; }
+[data-no-filters] .glass-navigation-label { display: inline-block; pointer-events: none; transform-origin: center; }
+[data-no-filters] .glass-navigation .intro-sources-link:hover { color: var(--text); }
+[data-no-filters] .glass-navigation .intro-sources-link:is(:focus-visible, [aria-current="page"]) { color: var(--accent); background: var(--tint); }
+[data-no-filters] .glass-navigation .intro-sources-link:active { background: var(--tint); color: var(--action-hover); }
+[data-no-filters] .glass-navigation .intro-sources-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+[data-no-filters] .glass-navigation .intro-sources-link:disabled { color: var(--muted); background: transparent; }
+[data-no-filters] #global-opportunities { scroll-margin-top: 80px; }
+[data-no-filters] :is(#events, #courses) { scroll-margin-top: 80px; }
+[data-no-filters] :is(#events, #courses):focus-visible { outline: none; }
+[data-no-filters] .warm-browse { display: grid; grid-template-columns: minmax(0, 1fr) 252px; grid-template-rows: auto; gap: 108px; align-items: start; }
+[data-no-filters] .warm-reading .warm-browse { display: block; }
+[data-no-filters] .warm-columns { padding-top: 8px; }
+[data-no-filters] .warm-browse > .warm-columns { grid-column: 1; grid-row: 1; }
+[data-no-filters] .warm-board .explore-day { padding-bottom: 20px; }
+[data-no-filters] .warm-board .explore-day-heading { margin-bottom: 8px; scroll-margin-top: 80px; }
+[data-no-filters] .warm-board .explore-day-heading time span { display: none; }
+[data-no-filters] .warm-board .explore-card { grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 8px 10px; align-items: center; border: 0; }
+[data-no-filters] .warm-board .explore-card .cover-thumb { grid-column: 1; grid-row: 1; width: 160px; height: 160px; align-self: center; }
+[data-no-filters] .warm-board .explore-card .cover-thumb.generated { background: var(--tint); color: var(--muted); }
+[data-no-filters] .event-image-placeholder { display: block; width: 100%; height: 100%; }
+[data-no-filters] .warm-board :is(.explore-card, .warm-detail) .event-image-placeholder img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-no-filters] .warm-board .explore-card-copy { grid-column: 2; grid-row: 1; }
+[data-no-filters] .warm-board .explore-card-title { font-size: 20px; line-height: 1.4; }
+[data-no-filters] .warm-board .explore-card-top { margin-bottom: 4px; }
+[data-no-filters] .warm-board :is(.explore-start-time, .explore-organizer, .explore-card-meta, .explore-topic) { font-size: 14px; }
+[data-no-filters] .warm-board .explore-organizer { margin-top: 8px; }
+[data-no-filters] .warm-board .explore-card-meta { margin-top: 8px; }
+[data-no-filters] .explore-day-events {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 4px;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) and (pointer: fine) {
+  [data-no-filters] .warm-card-frame > .explore-card {
+    transform: perspective(1600px) translateX(var(--event-hover-shift, 0px)) rotateX(calc(var(--tilt-x, 0deg) * 1.6)) rotateY(calc(var(--tilt-y, 0deg) * 1.6));
+    transition-duration: 180ms, 150ms;
+  }
+  [data-no-filters] .warm-card-frame[data-tilting] > .explore-card { --event-hover-shift: 8px; transition-duration: 220ms, 150ms; }
+}
+[data-no-filters] .listing-calendar { grid-column: 2; grid-row: 1; position: sticky; top: 80px; min-width: 0; padding-top: 0; }
+[data-no-filters] .listing-calendar details { position: relative; isolation: isolate; }
+[data-no-filters] .listing-calendar details::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgb(250 249 246 / .7), rgb(250 249 246 / .3));
+  box-shadow: 0 12px 32px rgb(30 37 43 / .08);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+}
+[data-no-filters] .listing-calendar summary { display: none; }
+[data-no-filters] .listing-calendar-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+[data-no-filters] .listing-calendar h3 { font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+[data-no-filters] .listing-calendar-navigation { display: flex; }
+[data-no-filters] .listing-calendar-navigation button { display: grid; place-items: center; width: 36px; min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--text); border-radius: 12px; }
+[data-no-filters] .listing-calendar-navigation button:first-child svg { transform: rotate(90deg); }
+[data-no-filters] .listing-calendar-navigation button:last-child svg { transform: rotate(-90deg); }
+[data-no-filters] .listing-calendar-navigation button:disabled { opacity: .35; cursor: default; }
+[data-no-filters] .listing-calendar-navigation button:not(:disabled):hover { --calendar-control-fill: var(--soft); }
+[data-no-filters] .listing-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px 0; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+[data-no-filters] .listing-calendar-grid abbr { display: block; padding-bottom: 8px; text-decoration: none; color: var(--muted); font-size: 12px; }
+[data-no-filters] .listing-calendar-day, [data-no-filters] .listing-calendar-grid button { min-height: 36px; display: grid; place-content: center; position: relative; }
+[data-no-filters] .listing-calendar-day { color: var(--muted); }
+[data-no-filters] .listing-calendar-grid button { padding: 4px; border: 2px solid transparent; border-radius: 12px; background: transparent; --calendar-control-fill: var(--tint); color: var(--accent); font-weight: 700; }
+[data-no-filters] .listing-calendar-grid button i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; position: absolute; bottom: 4px; left: calc(50% - 2px); }
+[data-no-filters] .listing-calendar-grid button:hover { --calendar-control-fill: var(--accent); color: var(--discovery-on-accent); }
+[data-no-filters] .listing-calendar-grid [aria-current=date] { background: var(--accent); background-clip: padding-box; color: var(--discovery-on-accent); border: 2px solid transparent; border-radius: 12px; font-weight: 750; }
+[data-no-filters] .listing-calendar-grid button[aria-current=date] { background: transparent; --calendar-control-fill: var(--accent); }
+/* Match the navbar's initial pop without moving a number, icon or hit target. */
+[data-no-filters] .listing-calendar button { position: relative; isolation: isolate; }
+[data-no-filters] .listing-calendar button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--calendar-control-fill, transparent);
+  transform-origin: center;
+}
+/* The pseudo-element sits inside the existing transparent 2px date gutter. */
+[data-no-filters] .listing-calendar-grid button::before { border-radius: 10px; }
+@keyframes calendar-hover-pop {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.07, .94); }
+  70% { transform: scale(.98, 1.04); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) and (hover: hover) and (pointer: fine) {
+  [data-no-filters] .listing-calendar button:not(:disabled):hover::before { animation: calendar-hover-pop 280ms ease-out; }
+}
+[data-no-filters] .listing-calendar-note { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 12px; max-width: 32ch; }
+@media (max-width: 1099px) {
+  /* The collapsed calendar needs another 64px before the first event. */
+  [data-no-filters] .warm-hero { min-height: calc(100svh - 368px); }
+  [data-no-filters] .warm-browse { display: flex; flex-direction: column; gap: 20px; }
+  [data-no-filters] .warm-browse > .warm-columns { width: 100%; }
+  [data-no-filters] .listing-calendar { position: static; width: 100%; }
+  [data-no-filters] .listing-calendar details::before { inset: -8px -12px; }
+  [data-no-filters] .listing-calendar summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: 14px; font-weight: 650; cursor: pointer; list-style: none; }
+  [data-no-filters] .listing-calendar summary::-webkit-details-marker { display: none; }
+  [data-no-filters] .listing-calendar details[open] summary svg { transform: rotate(180deg); }
+  [data-no-filters] .listing-calendar-content { max-width: 308px; margin: 12px auto 0; }
+  [data-no-filters] .listing-calendar-day, [data-no-filters] .listing-calendar-grid button { min-height: 44px; }
+  [data-no-filters] .listing-calendar-navigation button { width: 44px; min-height: 44px; }
+}
+@media (max-width: 360px) {
+  [data-no-filters] :is(.warm-masthead, .source-masthead) { gap: 8px; }
+  [data-no-filters] :is(.warm-brand, .source-brand) { font-size: 16px; gap: 6px; }
+  [data-no-filters] :is(.warm-brand, .source-brand) img { width: 28px; height: 28px; }
+  [data-no-filters] .intro-sources-link { font-size: 11px; }
+  [data-no-filters] .listing-calendar-content { width: 308px; max-width: none; margin-inline: calc((100% - 308px) / 2); }
+}
+@media (max-width: 600px) {
+  [data-no-filters] .warm-board .explore-card { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+  [data-no-filters] .warm-board .explore-card .cover-thumb { width: 112px; height: 140px; }
+  [data-no-filters] .warm-board .explore-card-title { font-size: 18px; }
+  [data-no-filters] :is(.warm-brand, .source-brand) > span { display: none; }
+  [data-no-filters] .source-brand { font-size: 0; gap: 0; }
+  [data-no-filters] .source-brand strong { font-size: 0; }
+  [data-no-filters] :is(.warm-masthead, .source-masthead) nav { gap: 0; }
+  [data-no-filters] .glass-navigation .intro-sources-link { padding-inline: 6px; }
+  [data-no-filters] .intro-sources-link { font-size: 13px; }
+}
+@media (max-width: 360px) {
+  [data-no-filters] .warm-board .explore-card { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  [data-no-filters] .warm-board .explore-card .cover-thumb { width: 96px; height: 120px; }
+}
+@supports not ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  [data-no-filters] .listing-calendar details::before { background: var(--surface); }
+  [data-no-filters] :is(.warm-masthead, .source-masthead) { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  [data-no-filters] .listing-calendar details::before { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-no-filters] :is(.warm-masthead, .source-masthead) { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  [data-no-filters] :is(.warm-masthead, .source-masthead) { background: Canvas; box-shadow: none; border-bottom: 1px solid CanvasText; }
+  [data-no-filters] .glass-navigation-highlight { display: none; }
+  [data-no-filters] .glass-navigation .intro-sources-link { color: LinkText; }
+  [data-no-filters] .glass-navigation .intro-sources-link:is(:hover, :active, :focus-visible, [aria-current="page"]) { color: LinkText; background: Canvas; outline: 2px solid Highlight; outline-offset: -2px; }
+  [data-no-filters] :is(.warm-board, .source-page) { background-color: Canvas; background-image: none; }
+  [data-no-filters] .warm-board :is(.explore-card, .warm-detail) .event-image-placeholder img { display: none; }
+  [data-no-filters] .listing-calendar details::before { background: Canvas; box-shadow: none; }
+  [data-no-filters] .listing-calendar button::before { display: none; }
+  [data-no-filters] .listing-calendar-grid button { border: 1px solid LinkText; background: Canvas; color: LinkText; }
+  [data-no-filters] .listing-calendar-grid button:not([aria-current=date]):hover { color: LinkText; }
+  [data-no-filters] .listing-calendar-grid [aria-current=date], [data-no-filters] .listing-calendar-grid button[aria-current=date] { background: Highlight; color: HighlightText; border: 1px solid Highlight; outline: 2px solid Highlight; outline-offset: -2px; forced-color-adjust: none; }
+}

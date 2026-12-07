@@ -1,0 +1,65 @@
+.brand-loading-content { display: contents; }
+.brand-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  contain: layout paint;
+  color: var(--discovery-text, #202830);
+}
+.brand-loading-backdrop {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--discovery-canvas, #f1f0eb), var(--discovery-surface, #faf9f6) 55%);
+}
+.brand-loading-identity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.2vw, 32px);
+}
+.brand-loading-logo {
+  display: block;
+  width: clamp(76px, 12vw, 144px);
+  height: clamp(76px, 12vw, 144px);
+  flex: none;
+  color: #0909ae;
+  transform-origin: 0 0;
+}
+.brand-loading-c { animation: brand-c-draw 850ms cubic-bezier(.65, 0, .2, 1) both; }
+.brand-loading-person { transform-box: fill-box; transform-origin: center bottom; animation: brand-person-arrive 620ms cubic-bezier(.16, 1, .3, 1) both; }
+.brand-loading-junior { animation-delay: 170ms; }
+.brand-loading-senior { animation-delay: 290ms; }
+.brand-loading-name {
+  display: block;
+  overflow: clip;
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.04em;
+  transform-origin: 0 0;
+}
+.brand-loading-name strong { font-weight: 900; }
+.brand-loading-name-reveal { display: block; animation: brand-name-arrive 650ms 350ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes brand-c-draw {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .15; }
+  20% { opacity: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes brand-person-arrive {
+  from { transform: translateY(100px) scaleY(.65); opacity: 0; }
+  to { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+@keyframes brand-name-arrive {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .brand-loading-c, .brand-loading-person, .brand-loading-name-reveal { animation: none; }
+}
+@media (forced-colors: active) {
+  .brand-loading-backdrop { background: Canvas; }
+  .brand-loading { color: CanvasText; }
+  .brand-loading-logo { color: LinkText; }
+}

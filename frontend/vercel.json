@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "node scripts/vercel-build.mjs",
+  "outputDirectory": "dist",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
+    },
+    {
+      "src": "/api/(.*)",
+      "headers": {"Referrer-Policy": "no-referrer", "Cache-Control": "no-store"},
+      "dest": "${COMMUNIT_BACKEND_ORIGIN}/api/$1",
+      "env": ["COMMUNIT_BACKEND_ORIGIN"]
+    },
+    {
+      "src": "/",
+      "has": [{"type": "query", "key": "event"}],
+      "dest": "${COMMUNIT_BACKEND_ORIGIN}/",
+      "env": ["COMMUNIT_BACKEND_ORIGIN"]
+    },
+    {"handle": "filesystem"}
+  ]
+}

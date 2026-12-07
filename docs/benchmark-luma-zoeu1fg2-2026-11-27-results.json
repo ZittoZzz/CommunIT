@@ -1,0 +1,256 @@
+{
+  "benchmark": "Single supplied Luma event, unchanged configured Luma routes; known-reference regression, not blind evaluation",
+  "reference": {
+    "mode": "direct reference diagnostic; no discovery credit",
+    "at": "2026-11-27T14:36:29.351477+00:00",
+    "url": "https://luma.com/zoeu1fg2",
+    "accepted": false,
+    "reason": "No confirmed Philippine venue; calendar membership alone is insufficient",
+    "metadata": {
+      "api_id": "evt-4dWjoCOLH3KlM2h",
+      "name": "TD Webinars Episode 1: Agentic Labs",
+      "start_at": "2026-11-27T14:00:00.000Z",
+      "end_at": "2026-11-27T15:30:00.000Z",
+      "timezone": "Asia/Manila",
+      "location_type": "zoom",
+      "geo_address_info": null,
+      "calendar_api_id": "cal-5jFFDxA8Fo9JGsC",
+      "visibility": "public"
+    }
+  },
+  "saved_matches": [],
+  "saved_trace_matches": [],
+  "runs": [
+    {
+      "run": 1,
+      "started_at": "2026-11-27T14:36:33.899289+00:00",
+      "finished_at": "2026-11-27T14:38:00.807584+00:00",
+      "sources": [
+        {
+          "id": "safeai-luma-calendar",
+          "status": "ok",
+          "discovered": 1,
+          "accepted": 1,
+          "metrics": null,
+          "reference_search_hits": [],
+          "reference_decisions": [],
+          "reference_discoveries": [],
+          "next_retry_at": null
+        },
+        {
+          "id": "cyberph-luma-calendar",
+          "status": "ok",
+          "discovered": 3,
+          "accepted": 1,
+          "metrics": null,
+          "reference_search_hits": [],
+          "reference_decisions": [],
+          "reference_discoveries": [],
+          "next_retry_at": null
+        },
+        {
+          "id": "luma-tech-community",
+          "status": "ok",
+          "discovered": 4,
+          "accepted": 7,
+          "metrics": {
+            "public_page_checks": 34,
+            "resumed_deferred": 0,
+            "search_page_checks": 0,
+            "incomplete_directories": 0,
+            "deferred": 0
+          },
+          "reference_search_hits": [],
+          "reference_decisions": [],
+          "reference_discoveries": [],
+          "next_retry_at": null
+        },
+        {
+          "id": "luma-public-search",
+          "status": "partial",
+          "discovered": 85,
+          "accepted": 9,
+          "metrics": {
+            "public_page_checks": 60,
+            "resumed_deferred": 0,
+            "search_page_checks": 6,
+            "incomplete_directories": 0,
+            "deferred": 37
+          },
+          "reference_search_hits": [],
+          "reference_decisions": [],
+          "reference_discoveries": [],
+          "next_retry_at": null
+        }
+      ],
+      "request_count": 108,
+      "reference_links_in_fetched_pages": [
+        {
+          "url": "https://luma.com/tutorialsdojo?k=c",
+          "at": "2026-11-27T14:37:43.010212+00:00",
+          "capture": "captures/087-06a45cc4508a.bin",
+          "reference_link": "https://luma.com/zoeu1fg2",
+          "extractable_by_existing_link_parser": true
+        }
+      ],
+      "reference_requests": [],
+      "reference_listings": []
+    },
+    {
+      "run": 2,
+      "started_at": "2026-11-27T14:38:00.914989+00:00",
+      "finished_at": "2026-11-27T14:38:55.540992+00:00",
+      "sources": [
+        {
+          "id": "luma-public-search",
+          "status": "partial",
+          "discovered": 85,
+          "accepted": 12,
+          "metrics": {
+            "public_page_checks": 60,
+            "resumed_deferred": 37,
+            "search_page_checks": 6,
+            "incomplete_directories": 0,
+            "deferred": 40
+          },
+          "reference_search_hits": [],
+          "reference_decisions": [],
+          "reference_discoveries": [],
+          "next_retry_at": null
+        }
+      ],
+      "request_count": 68,
+      "reference_links_in_fetched_pages": [],
+      "reference_requests": [],
+      "reference_listings": []
+    }
+  ],
+  "api": {
+    "status": 200,
+    "events": 22,
+    "reference_matches": []
+  },
+  "scores": {
+    "saved_listing": 0,
+    "reference_link_visible_in_fetched_page": 1,
+    "queued_or_directly_searched": 0,
+    "direct_primary_parser_acceptance": 0,
+    "public_listing": 0
+  },
+  "runtime_inputs_unseeded": true,
+  "backend_code_unchanged": true,
+  "protected_hashes": {
+    "sources.community.json": true,
+    "sources.json": true,
+    "source-index.json": true,
+    "data/ctfinder.sqlite3": true,
+    "data/deduplicated-preview.sqlite3": false,
+    "data/search-refreshed-preview.sqlite3": true,
+    "data/refreshed-preview.sqlite3": true,
+    "data/local-preview.sqlite3": true,
+    "docs/benchmark-luma-2026-11-26.md": true,
+    "docs/benchmark-2026-11-23.md": true,
+    "docs/community-benchmark-research.json": true,
+    "docs/benchmark-luma-2026-11-26-results.json": true,
+    "docs/community-benchmark-results.json": true,
+    "docs/source-index-benchmark-results.json": true,
+    "docs/luma-benchmark-results.json": true,
+    "docs/benchmark-2026-11-23-results.json": true
+  },
+  "preview_logical_comparison": {
+    "announcement_discovery": {
+      "snapshot_rows": 103,
+      "current_rows": 103,
+      "identical": true
+    },
+    "announcements": {
+      "snapshot_rows": 69,
+      "current_rows": 69,
+      "identical": true
+    },
+    "events": {
+      "snapshot_rows": 66,
+      "current_rows": 66,
+      "identical": true
+    },
+    "publisher_candidates": {
+      "snapshot_rows": 114,
+      "current_rows": 114,
+      "identical": true
+    },
+    "publisher_identity_keys": {
+      "snapshot_rows": 209,
+      "current_rows": 209,
+      "identical": true
+    },
+    "publisher_relationships": {
+      "snapshot_rows": 163,
+      "current_rows": 163,
+      "identical": true
+    },
+    "revisions": {
+      "snapshot_rows": 124,
+      "current_rows": 124,
+      "identical": true
+    },
+    "runs": {
+      "snapshot_rows": 13,
+      "current_rows": 13,
+      "identical": true
+    },
+    "source_membership": {
+      "snapshot_rows": 67,
+      "current_rows": 67,
+      "identical": true
+    },
+    "sources": {
+      "snapshot_rows": 35,
+      "current_rows": 35,
+      "identical": true
+    }
+  },
+  "limitations": [
+    "Four existing enabled Luma routes plus one native-search continuation, not an all-provider/full-profile scan.",
+    "Current bounded observation; no publication/indexing-time or complete-coverage claim.",
+    "No source or application changes, preview refresh, deployment, or schedule changes.",
+    "Preview API 5001 was not running; saved-state check used a read-only backup of the last documented snapshot."
+  ],
+  "diagnostic": {
+    "mode": "offline single-field counterfactual; hypothetical result excluded from all benchmark scores and storage",
+    "changed_field": "event.location_type",
+    "before": "zoom",
+    "after": "online",
+    "original_rejection": "No confirmed Philippine venue; calendar membership alone is insufficient",
+    "counterfactual_accepted": true,
+    "counterfactual_reason": "Verified community event from its public organizer calendar",
+    "counterfactual_facts": {
+      "name": "TD Webinars Episode 1: Agentic Labs",
+      "format": "online",
+      "geography": "international_online",
+      "start": {
+        "raw": "2026-11-27T14:00:00.000Z",
+        "value": "2026-11-27T22:00:00+08:00",
+        "precision": "datetime",
+        "timezone": "Asia/Manila"
+      },
+      "end": {
+        "raw": "2026-11-27T15:30:00.000Z",
+        "value": "2026-11-27T23:30:00+08:00",
+        "precision": "datetime",
+        "timezone": "Asia/Manila"
+      },
+      "price": {
+        "kind": "unknown"
+      },
+      "registration_state": "open",
+      "participation_needs_confirmation": true
+    }
+  },
+  "verification": {
+    "targeted_pytest_passed": 174,
+    "full_suite_run": false,
+    "frontend_checks_run": false,
+    "runtime_changed": false,
+    "evidence_directory": "data/benchmark-luma-zoeu1fg2-2026-11-27"
+  }
+}

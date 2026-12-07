@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T14:09:49.859130Z",
+  "title": "Design System: CommunIT",
+  "extensions": {
+    "colorMeta": {
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "tonalRamp": [
+          "oklch(15.0% 0.0608 263.9)",
+          "oklch(26.0% 0.1217 263.9)",
+          "oklch(38.0% 0.1724 263.9)",
+          "oklch(49.0% 0.1967 263.9)",
+          "oklch(61.0% 0.1967 263.9)",
+          "oklch(72.0% 0.1724 263.9)",
+          "oklch(84.0% 0.1217 263.9)",
+          "oklch(95.0% 0.0608 263.9)"
+        ]
+      },
+      "cobalt-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.0569 265.2)",
+          "oklch(26.0% 0.1129 265.2)",
+          "oklch(38.0% 0.1586 265.2)",
+          "oklch(49.0% 0.1810 265.2)",
+          "oklch(61.0% 0.1810 265.2)",
+          "oklch(72.0% 0.1586 265.2)",
+          "oklch(84.0% 0.1129 265.2)",
+          "oklch(95.0% 0.0569 265.2)"
+        ]
+      },
+      "evidence-surface": {
+        "role": "primary",
+        "displayName": "Evidence Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0056 269.1)",
+          "oklch(26.0% 0.0112 269.1)",
+          "oklch(38.0% 0.0157 269.1)",
+          "oklch(49.0% 0.0179 269.1)",
+          "oklch(61.0% 0.0179 269.1)",
+          "oklch(72.0% 0.0157 269.1)",
+          "oklch(84.0% 0.0112 269.1)",
+          "oklch(95.0% 0.0056 269.1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0271 259.0)",
+          "oklch(26.0% 0.0541 259.0)",
+          "oklch(38.0% 0.0766 259.0)",
+          "oklch(49.0% 0.0875 259.0)",
+          "oklch(61.0% 0.0875 259.0)",
+          "oklch(72.0% 0.0766 259.0)",
+          "oklch(84.0% 0.0541 259.0)",
+          "oklch(95.0% 0.0271 259.0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15.0% 0.0009 264.5)",
+          "oklch(26.0% 0.0017 264.5)",
+          "oklch(38.0% 0.0024 264.5)",
+          "oklch(49.0% 0.0028 264.5)",
+          "oklch(61.0% 0.0028 264.5)",
+          "oklch(72.0% 0.0024 264.5)",
+          "oklch(84.0% 0.0017 264.5)",
+          "oklch(95.0% 0.0009 264.5)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15.0% 0.0000 89.9)",
+          "oklch(26.0% 0.0000 89.9)",
+          "oklch(38.0% 0.0000 89.9)",
+          "oklch(49.0% 0.0000 89.9)",
+          "oklch(61.0% 0.0000 89.9)",
+          "oklch(72.0% 0.0000 89.9)",
+          "oklch(84.0% 0.0000 89.9)",
+          "oklch(95.0% 0.0000 89.9)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15.0% 0.0142 253.1)",
+          "oklch(26.0% 0.0284 253.1)",
+          "oklch(38.0% 0.0403 253.1)",
+          "oklch(49.0% 0.0459 253.1)",
+          "oklch(61.0% 0.0459 253.1)",
+          "oklch(72.0% 0.0403 253.1)",
+          "oklch(84.0% 0.0284 253.1)",
+          "oklch(95.0% 0.0142 253.1)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(15.0% 0.0052 256.3)",
+          "oklch(26.0% 0.0104 256.3)",
+          "oklch(38.0% 0.0147 256.3)",
+          "oklch(49.0% 0.0168 256.3)",
+          "oklch(61.0% 0.0168 256.3)",
+          "oklch(72.0% 0.0147 256.3)",
+          "oklch(84.0% 0.0104 256.3)",
+          "oklch(95.0% 0.0052 256.3)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "tonalRamp": [
+          "oklch(15.0% 0.0027 258.3)",
+          "oklch(26.0% 0.0055 258.3)",
+          "oklch(38.0% 0.0077 258.3)",
+          "oklch(49.0% 0.0088 258.3)",
+          "oklch(61.0% 0.0088 258.3)",
+          "oklch(72.0% 0.0077 258.3)",
+          "oklch(84.0% 0.0055 258.3)",
+          "oklch(95.0% 0.0027 258.3)"
+        ]
+      },
+      "row-hover": {
+        "role": "neutral",
+        "displayName": "Row Hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.0036 259.8)",
+          "oklch(26.0% 0.0072 259.8)",
+          "oklch(38.0% 0.0102 259.8)",
+          "oklch(49.0% 0.0116 259.8)",
+          "oklch(61.0% 0.0116 259.8)",
+          "oklch(72.0% 0.0102 259.8)",
+          "oklch(84.0% 0.0072 259.8)",
+          "oklch(95.0% 0.0036 259.8)"
+        ]
+      },
+      "art-lilac": {
+        "role": "secondary",
+        "displayName": "Art Lilac",
+        "tonalRamp": [
+          "oklch(15.0% 0.0075 291.0)",
+          "oklch(26.0% 0.0149 291.0)",
+          "oklch(38.0% 0.0209 291.0)",
+          "oklch(49.0% 0.0238 291.0)",
+          "oklch(61.0% 0.0238 291.0)",
+          "oklch(72.0% 0.0209 291.0)",
+          "oklch(84.0% 0.0149 291.0)",
+          "oklch(95.0% 0.0075 291.0)"
+        ]
+      },
+      "art-violet": {
+        "role": "secondary",
+        "displayName": "Art Violet",
+        "tonalRamp": [
+          "oklch(15.0% 0.0441 289.5)",
+          "oklch(26.0% 0.0874 289.5)",
+          "oklch(38.0% 0.1227 289.5)",
+          "oklch(49.0% 0.1401 289.5)",
+          "oklch(61.0% 0.1401 289.5)",
+          "oklch(72.0% 0.1227 289.5)",
+          "oklch(84.0% 0.0874 289.5)",
+          "oklch(95.0% 0.0441 289.5)"
+        ]
+      },
+      "art-ai-surface": {
+        "role": "secondary",
+        "displayName": "Art Ai Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0132 269.6)",
+          "oklch(26.0% 0.0262 269.6)",
+          "oklch(38.0% 0.0368 269.6)",
+          "oklch(49.0% 0.0420 269.6)",
+          "oklch(61.0% 0.0420 269.6)",
+          "oklch(72.0% 0.0368 269.6)",
+          "oklch(84.0% 0.0262 269.6)",
+          "oklch(95.0% 0.0132 269.6)"
+        ]
+      },
+      "art-ai-ink": {
+        "role": "secondary",
+        "displayName": "Art Ai Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0453 265.7)",
+          "oklch(26.0% 0.0899 265.7)",
+          "oklch(38.0% 0.1263 265.7)",
+          "oklch(49.0% 0.1441 265.7)",
+          "oklch(61.0% 0.1441 265.7)",
+          "oklch(72.0% 0.1263 265.7)",
+          "oklch(84.0% 0.0899 265.7)",
+          "oklch(95.0% 0.0453 265.7)"
+        ]
+      },
+      "art-software-surface": {
+        "role": "secondary",
+        "displayName": "Art Software Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0224 117.0)",
+          "oklch(26.0% 0.0445 117.0)",
+          "oklch(38.0% 0.0625 117.0)",
+          "oklch(49.0% 0.0714 117.0)",
+          "oklch(61.0% 0.0714 117.0)",
+          "oklch(72.0% 0.0625 117.0)",
+          "oklch(84.0% 0.0445 117.0)",
+          "oklch(95.0% 0.0224 117.0)"
+        ]
+      },
+      "art-software-ink": {
+        "role": "secondary",
+        "displayName": "Art Software Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0345 122.1)",
+          "oklch(26.0% 0.0683 122.1)",
+          "oklch(38.0% 0.0960 122.1)",
+          "oklch(49.0% 0.1095 122.1)",
+          "oklch(61.0% 0.1095 122.1)",
+          "oklch(72.0% 0.0960 122.1)",
+          "oklch(84.0% 0.0683 122.1)",
+          "oklch(95.0% 0.0345 122.1)"
+        ]
+      },
+      "art-community-surface": {
+        "role": "secondary",
+        "displayName": "Art Community Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0138 46.0)",
+          "oklch(26.0% 0.0274 46.0)",
+          "oklch(38.0% 0.0384 46.0)",
+          "oklch(49.0% 0.0439 46.0)",
+          "oklch(61.0% 0.0439 46.0)",
+          "oklch(72.0% 0.0384 46.0)",
+          "oklch(84.0% 0.0274 46.0)",
+          "oklch(95.0% 0.0138 46.0)"
+        ]
+      },
+      "art-community-ink": {
+        "role": "secondary",
+        "displayName": "Art Community Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0326 42.3)",
+          "oklch(26.0% 0.0648 42.3)",
+          "oklch(38.0% 0.0909 42.3)",
+          "oklch(49.0% 0.1038 42.3)",
+          "oklch(61.0% 0.1038 42.3)",
+          "oklch(72.0% 0.0909 42.3)",
+          "oklch(84.0% 0.0648 42.3)",
+          "oklch(95.0% 0.0326 42.3)"
+        ]
+      },
+      "art-security-surface": {
+        "role": "secondary",
+        "displayName": "Art Security Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0066 170.6)",
+          "oklch(26.0% 0.0131 170.6)",
+          "oklch(38.0% 0.0183 170.6)",
+          "oklch(49.0% 0.0209 170.6)",
+          "oklch(61.0% 0.0209 170.6)",
+          "oklch(72.0% 0.0183 170.6)",
+          "oklch(84.0% 0.0131 170.6)",
+          "oklch(95.0% 0.0066 170.6)"
+        ]
+      },
+      "art-security-ink": {
+        "role": "secondary",
+        "displayName": "Art Security Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0253 169.9)",
+          "oklch(26.0% 0.0502 169.9)",
+          "oklch(38.0% 0.0705 169.9)",
+          "oklch(49.0% 0.0805 169.9)",
+          "oklch(61.0% 0.0805 169.9)",
+          "oklch(72.0% 0.0705 169.9)",
+          "oklch(84.0% 0.0502 169.9)",
+          "oklch(95.0% 0.0253 169.9)"
+        ]
+      },
+      "art-cloud-surface": {
+        "role": "secondary",
+        "displayName": "Art Cloud Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0131 292.9)",
+          "oklch(26.0% 0.0260 292.9)",
+          "oklch(38.0% 0.0365 292.9)",
+          "oklch(49.0% 0.0416 292.9)",
+          "oklch(61.0% 0.0416 292.9)",
+          "oklch(72.0% 0.0365 292.9)",
+          "oklch(84.0% 0.0260 292.9)",
+          "oklch(95.0% 0.0131 292.9)"
+        ]
+      },
+      "art-cloud-ink": {
+        "role": "secondary",
+        "displayName": "Art Cloud Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0383 290.7)",
+          "oklch(26.0% 0.0759 290.7)",
+          "oklch(38.0% 0.1066 290.7)",
+          "oklch(49.0% 0.1217 290.7)",
+          "oklch(61.0% 0.1217 290.7)",
+          "oklch(72.0% 0.1066 290.7)",
+          "oklch(84.0% 0.0759 290.7)",
+          "oklch(95.0% 0.0383 290.7)"
+        ]
+      },
+      "intro-canvas": {
+        "role": "neutral",
+        "displayName": "Intro Canvas",
+        "tonalRamp": [
+          "oklch(15.0% 0.0018 128.5)",
+          "oklch(26.0% 0.0035 128.5)",
+          "oklch(38.0% 0.0050 128.5)",
+          "oklch(49.0% 0.0057 128.5)",
+          "oklch(61.0% 0.0057 128.5)",
+          "oklch(72.0% 0.0050 128.5)",
+          "oklch(84.0% 0.0035 128.5)",
+          "oklch(95.0% 0.0018 128.5)"
+        ]
+      },
+      "intro-muted": {
+        "role": "neutral",
+        "displayName": "Intro Muted",
+        "tonalRamp": [
+          "oklch(15.0% 0.0164 254.5)",
+          "oklch(26.0% 0.0328 254.5)",
+          "oklch(38.0% 0.0465 254.5)",
+          "oklch(49.0% 0.0530 254.5)",
+          "oklch(61.0% 0.0530 254.5)",
+          "oklch(72.0% 0.0465 254.5)",
+          "oklch(84.0% 0.0328 254.5)",
+          "oklch(95.0% 0.0164 254.5)"
+        ]
+      },
+      "intro-mint": {
+        "role": "neutral",
+        "displayName": "Intro Mint",
+        "tonalRamp": [
+          "oklch(15.0% 0.0049 160.6)",
+          "oklch(26.0% 0.0098 160.6)",
+          "oklch(38.0% 0.0139 160.6)",
+          "oklch(49.0% 0.0158 160.6)",
+          "oklch(61.0% 0.0158 160.6)",
+          "oklch(72.0% 0.0139 160.6)",
+          "oklch(84.0% 0.0098 160.6)",
+          "oklch(95.0% 0.0049 160.6)"
+        ]
+      },
+      "intro-blue": {
+        "role": "neutral",
+        "displayName": "Intro Blue",
+        "tonalRamp": [
+          "oklch(15.0% 0.0052 259.4)",
+          "oklch(26.0% 0.0103 259.4)",
+          "oklch(38.0% 0.0146 259.4)",
+          "oklch(49.0% 0.0166 259.4)",
+          "oklch(61.0% 0.0166 259.4)",
+          "oklch(72.0% 0.0146 259.4)",
+          "oklch(84.0% 0.0103 259.4)",
+          "oklch(95.0% 0.0052 259.4)"
+        ]
+      },
+      "international-ink": {
+        "role": "secondary",
+        "displayName": "International Ink",
+        "tonalRamp": [
+          "#201b38",
+          "#342a5a",
+          "#493a7e",
+          "#6150a8",
+          "#8171bf",
+          "#a497d2",
+          "#c6bfe5",
+          "#e8e6f8"
+        ]
+      },
+      "appearance-ink": {
+        "role": "neutral",
+        "displayName": "Appearance Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0201 256.0)",
+          "oklch(26.0% 0.0401 256.0)",
+          "oklch(38.0% 0.0566 256.0)",
+          "oklch(49.0% 0.0647 256.0)",
+          "oklch(61.0% 0.0647 256.0)",
+          "oklch(72.0% 0.0566 256.0)",
+          "oklch(84.0% 0.0401 256.0)",
+          "oklch(95.0% 0.0201 256.0)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "tonalRamp": [
+          "oklch(15.0% 0.0111 255.9)",
+          "oklch(26.0% 0.0222 255.9)",
+          "oklch(38.0% 0.0314 255.9)",
+          "oklch(49.0% 0.0358 255.9)",
+          "oklch(61.0% 0.0358 255.9)",
+          "oklch(72.0% 0.0314 255.9)",
+          "oklch(84.0% 0.0222 255.9)",
+          "oklch(95.0% 0.0111 255.9)"
+        ]
+      },
+      "night-canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "tonalRamp": [
+          "oklch(15.0% 0.0123 256.7)",
+          "oklch(26.0% 0.0245 256.7)",
+          "oklch(38.0% 0.0346 256.7)",
+          "oklch(49.0% 0.0396 256.7)",
+          "oklch(61.0% 0.0396 256.7)",
+          "oklch(72.0% 0.0346 256.7)",
+          "oklch(84.0% 0.0245 256.7)",
+          "oklch(95.0% 0.0123 256.7)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0143 256.6)",
+          "oklch(26.0% 0.0286 256.6)",
+          "oklch(38.0% 0.0404 256.6)",
+          "oklch(49.0% 0.0462 256.6)",
+          "oklch(61.0% 0.0462 256.6)",
+          "oklch(72.0% 0.0404 256.6)",
+          "oklch(84.0% 0.0286 256.6)",
+          "oklch(95.0% 0.0143 256.6)"
+        ]
+      },
+      "night-hover": {
+        "role": "neutral",
+        "displayName": "Night Hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.0155 253.7)",
+          "oklch(26.0% 0.0311 253.7)",
+          "oklch(38.0% 0.0438 253.7)",
+          "oklch(49.0% 0.0501 253.7)",
+          "oklch(61.0% 0.0501 253.7)",
+          "oklch(72.0% 0.0438 253.7)",
+          "oklch(84.0% 0.0311 253.7)",
+          "oklch(95.0% 0.0155 253.7)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0048 257.2)",
+          "oklch(26.0% 0.0096 257.2)",
+          "oklch(38.0% 0.0135 257.2)",
+          "oklch(49.0% 0.0154 257.2)",
+          "oklch(61.0% 0.0154 257.2)",
+          "oklch(72.0% 0.0135 257.2)",
+          "oklch(84.0% 0.0096 257.2)",
+          "oklch(95.0% 0.0048 257.2)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "tonalRamp": [
+          "oklch(15.0% 0.0113 254.9)",
+          "oklch(26.0% 0.0226 254.9)",
+          "oklch(38.0% 0.0319 254.9)",
+          "oklch(49.0% 0.0365 254.9)",
+          "oklch(61.0% 0.0365 254.9)",
+          "oklch(72.0% 0.0319 254.9)",
+          "oklch(84.0% 0.0226 254.9)",
+          "oklch(95.0% 0.0113 254.9)"
+        ]
+      },
+      "night-accent": {
+        "role": "primary",
+        "displayName": "Night Accent",
+        "tonalRamp": [
+          "oklch(15.0% 0.0331 266.9)",
+          "oklch(26.0% 0.0661 266.9)",
+          "oklch(38.0% 0.0933 266.9)",
+          "oklch(49.0% 0.1066 266.9)",
+          "oklch(61.0% 0.1066 266.9)",
+          "oklch(72.0% 0.0933 266.9)",
+          "oklch(84.0% 0.0661 266.9)",
+          "oklch(95.0% 0.0331 266.9)"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Line",
+        "tonalRamp": [
+          "oklch(15.0% 0.0151 255.5)",
+          "oklch(26.0% 0.0302 255.5)",
+          "oklch(38.0% 0.0426 255.5)",
+          "oklch(49.0% 0.0486 255.5)",
+          "oklch(61.0% 0.0486 255.5)",
+          "oklch(72.0% 0.0426 255.5)",
+          "oklch(84.0% 0.0302 255.5)",
+          "oklch(95.0% 0.0151 255.5)"
+        ]
+      },
+      "night-tint": {
+        "role": "primary",
+        "displayName": "Night Tint",
+        "tonalRamp": [
+          "oklch(15.0% 0.0205 261.3)",
+          "oklch(26.0% 0.0410 261.3)",
+          "oklch(38.0% 0.0578 261.3)",
+          "oklch(49.0% 0.0661 261.3)",
+          "oklch(61.0% 0.0661 261.3)",
+          "oklch(72.0% 0.0578 261.3)",
+          "oklch(84.0% 0.0410 261.3)",
+          "oklch(95.0% 0.0205 261.3)"
+        ]
+      },
+      "night-intro-mint": {
+        "role": "secondary",
+        "displayName": "Night Intro Mint",
+        "tonalRamp": [
+          "oklch(15.0% 0.0107 207.5)",
+          "oklch(26.0% 0.0215 207.5)",
+          "oklch(38.0% 0.0303 207.5)",
+          "oklch(49.0% 0.0346 207.5)",
+          "oklch(61.0% 0.0346 207.5)",
+          "oklch(72.0% 0.0303 207.5)",
+          "oklch(84.0% 0.0215 207.5)",
+          "oklch(95.0% 0.0107 207.5)"
+        ]
+      },
+      "night-intro-blue": {
+        "role": "secondary",
+        "displayName": "Night Intro Blue",
+        "tonalRamp": [
+          "oklch(15.0% 0.0209 259.6)",
+          "oklch(26.0% 0.0417 259.6)",
+          "oklch(38.0% 0.0589 259.6)",
+          "oklch(49.0% 0.0673 259.6)",
+          "oklch(61.0% 0.0673 259.6)",
+          "oklch(72.0% 0.0589 259.6)",
+          "oklch(84.0% 0.0417 259.6)",
+          "oklch(95.0% 0.0209 259.6)"
+        ]
+      },
+      "night-international-surface": {
+        "role": "secondary",
+        "displayName": "Night International Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0195 291.1)",
+          "oklch(26.0% 0.0390 291.1)",
+          "oklch(38.0% 0.0550 291.1)",
+          "oklch(49.0% 0.0628 291.1)",
+          "oklch(61.0% 0.0628 291.1)",
+          "oklch(72.0% 0.0550 291.1)",
+          "oklch(84.0% 0.0390 291.1)",
+          "oklch(95.0% 0.0195 291.1)"
+        ]
+      },
+      "night-international-ink": {
+        "role": "secondary",
+        "displayName": "Night International Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0313 293.6)",
+          "oklch(26.0% 0.0627 293.6)",
+          "oklch(38.0% 0.0885 293.6)",
+          "oklch(49.0% 0.1011 293.6)",
+          "oklch(61.0% 0.1011 293.6)",
+          "oklch(72.0% 0.0885 293.6)",
+          "oklch(84.0% 0.0627 293.6)",
+          "oklch(95.0% 0.0313 293.6)"
+        ]
+      },
+      "night-poster-mat": {
+        "role": "neutral",
+        "displayName": "Night Poster Mat",
+        "tonalRamp": [
+          "oklch(15.0% 0.0011 247.9)",
+          "oklch(26.0% 0.0021 247.9)",
+          "oklch(38.0% 0.0030 247.9)",
+          "oklch(49.0% 0.0034 247.9)",
+          "oklch(61.0% 0.0034 247.9)",
+          "oklch(72.0% 0.0030 247.9)",
+          "oklch(84.0% 0.0021 247.9)",
+          "oklch(95.0% 0.0011 247.9)"
+        ]
+      },
+      "night-art-surface": {
+        "role": "secondary",
+        "displayName": "Night Art Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0177 285.2)",
+          "oklch(26.0% 0.0354 285.2)",
+          "oklch(38.0% 0.0500 285.2)",
+          "oklch(49.0% 0.0571 285.2)",
+          "oklch(61.0% 0.0571 285.2)",
+          "oklch(72.0% 0.0500 285.2)",
+          "oklch(84.0% 0.0354 285.2)",
+          "oklch(95.0% 0.0177 285.2)"
+        ]
+      },
+      "night-art-ink": {
+        "role": "secondary",
+        "displayName": "Night Art Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0333 293.4)",
+          "oklch(26.0% 0.0666 293.4)",
+          "oklch(38.0% 0.0940 293.4)",
+          "oklch(49.0% 0.1074 293.4)",
+          "oklch(61.0% 0.1074 293.4)",
+          "oklch(72.0% 0.0940 293.4)",
+          "oklch(84.0% 0.0666 293.4)",
+          "oklch(95.0% 0.0333 293.4)"
+        ]
+      },
+      "night-art-ai-surface": {
+        "role": "secondary",
+        "displayName": "Night Art Ai Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0201 258.3)",
+          "oklch(26.0% 0.0402 258.3)",
+          "oklch(38.0% 0.0567 258.3)",
+          "oklch(49.0% 0.0648 258.3)",
+          "oklch(61.0% 0.0648 258.3)",
+          "oklch(72.0% 0.0567 258.3)",
+          "oklch(84.0% 0.0402 258.3)",
+          "oklch(95.0% 0.0201 258.3)"
+        ]
+      },
+      "night-art-software-surface": {
+        "role": "secondary",
+        "displayName": "Night Art Software Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0120 136.5)",
+          "oklch(26.0% 0.0240 136.5)",
+          "oklch(38.0% 0.0339 136.5)",
+          "oklch(49.0% 0.0388 136.5)",
+          "oklch(61.0% 0.0388 136.5)",
+          "oklch(72.0% 0.0339 136.5)",
+          "oklch(84.0% 0.0240 136.5)",
+          "oklch(95.0% 0.0120 136.5)"
+        ]
+      },
+      "night-art-software-ink": {
+        "role": "secondary",
+        "displayName": "Night Art Software Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0331 122.6)",
+          "oklch(26.0% 0.0662 122.6)",
+          "oklch(38.0% 0.0935 122.6)",
+          "oklch(49.0% 0.1069 122.6)",
+          "oklch(61.0% 0.1069 122.6)",
+          "oklch(72.0% 0.0935 122.6)",
+          "oklch(84.0% 0.0662 122.6)",
+          "oklch(95.0% 0.0331 122.6)"
+        ]
+      },
+      "night-art-community-surface": {
+        "role": "secondary",
+        "displayName": "Night Art Community Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0099 31.0)",
+          "oklch(26.0% 0.0197 31.0)",
+          "oklch(38.0% 0.0278 31.0)",
+          "oklch(49.0% 0.0318 31.0)",
+          "oklch(61.0% 0.0318 31.0)",
+          "oklch(72.0% 0.0278 31.0)",
+          "oklch(84.0% 0.0197 31.0)",
+          "oklch(95.0% 0.0099 31.0)"
+        ]
+      },
+      "night-art-community-ink": {
+        "role": "secondary",
+        "displayName": "Night Art Community Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0262 50.7)",
+          "oklch(26.0% 0.0524 50.7)",
+          "oklch(38.0% 0.0739 50.7)",
+          "oklch(49.0% 0.0844 50.7)",
+          "oklch(61.0% 0.0844 50.7)",
+          "oklch(72.0% 0.0739 50.7)",
+          "oklch(84.0% 0.0524 50.7)",
+          "oklch(95.0% 0.0262 50.7)"
+        ]
+      },
+      "night-art-security-surface": {
+        "role": "secondary",
+        "displayName": "Night Art Security Surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.0120 179.9)",
+          "oklch(26.0% 0.0240 179.9)",
+          "oklch(38.0% 0.0339 179.9)",
+          "oklch(49.0% 0.0387 179.9)",
+          "oklch(61.0% 0.0387 179.9)",
+          "oklch(72.0% 0.0339 179.9)",
+          "oklch(84.0% 0.0240 179.9)",
+          "oklch(95.0% 0.0120 179.9)"
+        ]
+      },
+      "night-art-security-ink": {
+        "role": "secondary",
+        "displayName": "Night Art Security Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0229 167.8)",
+          "oklch(26.0% 0.0458 167.8)",
+          "oklch(38.0% 0.0646 167.8)",
+          "oklch(49.0% 0.0739 167.8)",
+          "oklch(61.0% 0.0739 167.8)",
+          "oklch(72.0% 0.0646 167.8)",
+          "oklch(84.0% 0.0458 167.8)",
+          "oklch(95.0% 0.0229 167.8)"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "tonalRamp": [
+          "oklch(15.0% 0.0138 258.3)",
+          "oklch(26.0% 0.0276 258.3)",
+          "oklch(38.0% 0.0389 258.3)",
+          "oklch(49.0% 0.0444 258.3)",
+          "oklch(61.0% 0.0444 258.3)",
+          "oklch(72.0% 0.0389 258.3)",
+          "oklch(84.0% 0.0276 258.3)",
+          "oklch(95.0% 0.0138 258.3)"
+        ]
+      },
+      "night-review-ink": {
+        "role": "secondary",
+        "displayName": "Night Review Ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.0277 80.0)",
+          "oklch(26.0% 0.0554 80.0)",
+          "oklch(38.0% 0.0782 80.0)",
+          "oklch(49.0% 0.0894 80.0)",
+          "oklch(61.0% 0.0894 80.0)",
+          "oklch(72.0% 0.0782 80.0)",
+          "oklch(84.0% 0.0554 80.0)",
+          "oklch(95.0% 0.0277 80.0)"
+        ]
+      },
+      "night-action-hover": {
+        "role": "primary",
+        "displayName": "Night Action Hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.0615 264.1)",
+          "oklch(26.0% 0.1229 264.1)",
+          "oklch(38.0% 0.1735 264.1)",
+          "oklch(49.0% 0.1982 264.1)",
+          "oklch(61.0% 0.1982 264.1)",
+          "oklch(72.0% 0.1735 264.1)",
+          "oklch(84.0% 0.1229 264.1)",
+          "oklch(95.0% 0.0615 264.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Retained general display scale. The current opening uses the scoped intro-purpose and intro-community roles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Selected event reading title: clamp(32px, 3vw, 44px), up to 40ch, fully wrapping; phones retain 32px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Wrapping event names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Full saved event descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Horizontal section navigation."
+      },
+      "intro-purpose": {
+        "displayName": "Opening purpose",
+        "purpose": "Largest cobalt opening line: Find tech events. Beside the desktop showcase and above it on phones; phone sizing is documented in DESIGN.md and the opening-copy snippet."
+      },
+      "intro-community": {
+        "displayName": "Opening community line",
+        "purpose": "Smaller navy second line: Meet your community. Preserve its hierarchy below the explicit event-finding purpose."
+      },
+      "intro-scope": {
+        "displayName": "Opening scope",
+        "purpose": "Bold navy geographic/attendance scope below the headline: Across the Philippines and online. Uses 14px on phones."
+      },
+      "intro-cue": {
+        "displayName": "Opening scroll cue",
+        "purpose": "Centered noninteractive cobalt 13px/600 native-scroll invitation with an 18px decorative arrow. In-flow transparent stage row below desktop copy/previews and between them on phones; fades/slides out after 48px while preserving grid space."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "event-page-opening",
+        "value": "160ms ease-out, opacity .72 to 1, no delay",
+        "purpose": "Event navigation commits synchronously before any animation: no browser snapshots, outgoing page animation, capture delay or held navigation highlight. The incoming reading view appears immediately and settles from .72 to 1 opacity over 160ms ease-out; Back, Escape and browser Back restore the board and use a 120ms opacity arrival. There is no slide, scale, blur, clipping or animation delay. Preserve controller focus, selection, history, filters and exact scroll restoration. Back and Escape can interrupt opening; wheel/touch scrolling, resize, hidden tabs and preference changes cancel visual feedback without discarding navigation. Reduced motion and forced colors bypass animation; missing animation support leaves immediate navigation usable. Direct entry and browser Forward remain immediate. Do not restore the rejected thumbnail expansion or full-page slide/recede effect. Press feedback is a subtle tint and arrow shift only while held, with no blue border or inset outline. The programmatically focused reading title has no outline; interactive controls keep keyboard-only focus indicators, including a single ring around the event card. No added dependency, loading curtain or new data request."
+      },
+      {
+        "name": "event-page-return",
+        "value": "120ms ease-out, opacity .72 to 1, no delay",
+        "purpose": "Commit board restoration before a stationary opacity arrival on Back, Escape and browser Back. No snapshot preparation. Reduced motion and forced colors are immediate."
+      },
+      {
+        "name": "filter-entrance",
+        "value": "150ms ease-out",
+        "purpose": "Shared filter panel entrance; suppressed for reduced motion."
+      },
+      {
+        "name": "filter-tray-reveal",
+        "value": "200ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Outer filter tray reveals 16px toward the right with opacity; disabled for reduced motion."
+      },
+      {
+        "name": "directory-arrive",
+        "value": "650ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "The directory repeats its 650ms fade-and-rise (opacity .35 to 1, translateY 24px to 0, cubic-bezier(.16,1,.3,1)) whenever it enters from below after the visitor has scrolled back to the hero. Observe the stationary directory container and animate its inner content so motion cannot retrigger the observer. Rearm only when the directory is fully below the viewport; filters, list browsing and detail return do not replay it. Cancel the active entrance when leaving for the hero, opening a detail, hiding the tab or changing to reduced motion/forced colors. Quiet modes stay immediately visible."
+      },
+      {
+        "name": "showcase-pass",
+        "value": "10500ms per poster pitch, linear infinite",
+        "purpose": "Up to six distinct saved public upcoming-event posters and attached captions move continuously right to left on one straight track. No arc, tilt, scale or caption fade. Total loop duration is preview count × 10.5s; duplicate figures hide from assistive technology. No playback controls or hover/focus pause handlers. Reading, preparation, offscreen and hidden tabs pause while preserving phase. Reduced motion/forced colors show the first two statically without playback controls; one stays static, zero hides the section. The complete poster/caption window remains live through appearance changes. Pitch is the actual figure width plus the 24px gap; total loop travel is preview count multiplied by that pitch. Desktop width is min((track width - 24px) / 2, artwork-slot height + 76px), keeping height-filling square artwork at most 100px apart and allowing a partial next poster on wider strips. Phone figures remain full-width."
+      },
+      {
+        "name": "appearance-reveal",
+        "value": "620ms cubic-bezier(.4,0,.2,1)",
+        "purpose": "One native View Transition reveals the complete new palette in a circle from the pressed appearance button to the farthest viewport corner. Keep .hero-preview-window, including posters and attached captions, in the named showcase-artwork live group above the root reveal, hiding the old snapshot and disabling group crossfade/geometry animation. Captions recolor within that live group; fixed heading and in-flow scroll cue stay in the root reveal. Theme changes do not pause or reset motion and preserve reading, preparation and visibility pause states. Rapid toggles honor the final input; reduced motion, forced colors and hidden tabs switch immediately."
+      },
+      {
+        "name": "appearance-icon-fade",
+        "value": "260ms ease",
+        "purpose": "Sun/moon glyph opacity feedback during an explicit appearance switch; suppressed for reduced motion and forced colors."
+      },
+      {
+        "name": "appearance-icon-turn",
+        "value": "380ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Small sun/moon rotation and scale feedback within the fixed 18px glyph; suppressed for reduced motion and forced colors."
+      },
+      {
+        "name": "appearance-color-fallback",
+        "value": "420ms ease-in-out",
+        "purpose": "Interruptible color-only fallback where native View Transitions are unavailable; no layout animation. Reduced motion, forced colors and hidden tabs switch immediately. Restoring a stored theme does not animate."
+      },
+      {
+        "name": "filter-action-visibility",
+        "value": "140ms ease-out",
+        "purpose": "Fade the reserved Clear filters action and active count without moving the search field. Inactive Clear is disabled and hidden from assistive technology; reduced motion and forced colors switch immediately."
+      },
+      {
+        "name": "search-results-update",
+        "value": "160ms ease-out",
+        "purpose": "One opacity arrival from 0.65 to 1 when browse input changes the ordered results. Immediate matching, stable keys and interrupted opacity continuity; unchanged matches and data-only refresh remain still. Cancel for reduced motion, forced colors, hidden tabs and reading."
+      },
+      {
+        "name": "filter-panel-close",
+        "value": "140ms ease-out",
+        "purpose": "Main interest/attendance panel discrete display and opacity exit. Inert, aria-hidden and pointer-transparent immediately; native reversal on reopening, immediate close without discrete-transition support. Reduced motion and forced colors bypass it."
+      },
+      {
+        "name": "filter-selection-label",
+        "value": "140ms ease-out",
+        "purpose": "Main interest/attendance label opacity arrival from 0.65 when its selected text changes. Reduced motion and forced colors bypass it."
+      },
+      {
+        "name": "intro-scroll-cue",
+        "value": "180ms ease-out",
+        "purpose": "Past 48px native scroll, opacity moves from 1 to 0 and translateY from 0 to 6px; visibility hides after 180ms while the in-flow grid row retains its space. aria-hidden applies immediately. At 48px or less visibility returns immediately and transitions reverse from current values. A passive observer never intercepts scrolling. Reduced motion and forced colors switch immediately without translation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1250px"
+      },
+      {
+        "name": "reading-gutter",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "small-phone",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Organizer action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary destination after supported event facts. One pale-cobalt Share button (14px, at least 48px tall) sits alongside it and shares the event permalink on CommunIT. It wraps beneath organizer actions on narrow layouts; there is no organizer-share option.",
+      "html": "<button class=\"ds-primary\">View organizer’s page <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-primary{font-family:var(--ui,Manrope,Arial,sans-serif);display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:50px;padding:10px 15px;border:0;border-radius:12px;background:var(--accent,#2457d6);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.ds-primary:hover{background:#183bac}.ds-primary:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}"
+    },
+    {
+      "name": "Refresh action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action beneath the directory.",
+      "html": "<button class=\"ds-secondary\">Refresh saved listings</button>",
+      "css": ".ds-secondary{font-family:var(--ui,Manrope,Arial,sans-serif);min-height:44px;padding:10px 15px;border:1px solid #dce4ef;border-radius:12px;background:#fff;color:var(--accent,#2457d6);font-size:12px;font-weight:700;cursor:pointer}.ds-secondary:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}@media(prefers-reduced-motion:no-preference){.ds-secondary{transition:background-color 180ms ease-out,border-color 180ms ease-out}}"
+    },
+    {
+      "name": "Search events",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Search inside the Filters tray, with examples of event types in its placeholder.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" aria-label=\"Search events\" placeholder=\"Try hackathon, seminar or workshop\"/></label>",
+      "css": ".ds-search{position:relative;display:block;color:#526780}.ds-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.ds-search input{font-family:var(--ui,Manrope,Arial,sans-serif);width:100%;min-height:44px;padding:13px 16px 13px 42px;border:1px solid #dce4ef;border-radius:10px;background:#f1f5fb;color:#0e2c5a;font-size:13px}.ds-search input::placeholder{color:#526780;opacity:1}.ds-search input:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "refersTo": "section-selected",
+      "description": "Horizontal section tabs inside the Filters tray, with an ink selected segment.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Event section\"><button class=\"ds-tab\" aria-current=\"page\">Upcoming <span>26</span></button><button class=\"ds-tab\">Past <span>7</span></button></nav>",
+      "css": ".ds-nav{display:flex;align-items:stretch;gap:3px;padding:4px;border:1px solid #dce4ef;border-radius:10px;background:#fff}.ds-tab{font-family:var(--ui,Manrope,Arial,sans-serif);display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border:0;border-radius:6px;padding:9px 12px;background:transparent;color:#526780;font-size:12px;font-weight:600;cursor:pointer}.ds-tab span{font-size:10px;font-variant-numeric:tabular-nums;opacity:.8}.ds-tab:hover{background:#edf2fa;color:#0e2c5a}.ds-tab[aria-current=page]{background:#0e2c5a;color:#fff}.ds-tab:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}@media(max-width:760px){.ds-tab{flex:1;flex-wrap:wrap;min-height:44px;padding:8px 5px;font-size:10px}}"
+    },
+    {
+      "name": "Selected filter chip",
+      "kind": "chip",
+      "refersTo": "filter-chip-selected",
+      "description": "Immediate single-select filter choice.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg> AI &amp; Data</button>",
+      "css": ".ds-chip{font-family:var(--ui,Manrope,Arial,sans-serif);display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #dce4ef;border-radius:12px;background:#fff;color:#0e2c5a;font-size:13px;cursor:pointer}.ds-chip:hover{background:var(--tint,#edf2ff)}.ds-chip[aria-pressed=true]{background:var(--accent,#2457d6);color:#fff}.ds-chip:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}@media(any-pointer:coarse){.ds-chip{min-height:44px}}"
+    },
+    {
+      "name": "Visual event row",
+      "kind": "card",
+      "refersTo": "event-card",
+      "description": "One combined Manila-date timeline with stable same-day order. Each known-geography row starts with a Philippines pin or International globe badge; full titles and metadata wrap on phones. Ongoing events add a 12px semibold clock-and-text line below the organizer with the confirmed end in PHT, preserving date-only precision. Missing or invalid ends show Ongoing alone; start-date grouping remains intact.",
+      "html": "<article class=\"ds-card\"><svg class=\"ds-art\" viewBox=\"0 0 400 240\" fill=\"none\" aria-hidden=\"true\"><g stroke=\"currentColor\" stroke-width=\"16\" transform=\"rotate(-25 200 120)\"><ellipse cx=\"115\" cy=\"120\" rx=\"74\" ry=\"90\"/><ellipse cx=\"149\" cy=\"120\" rx=\"74\" ry=\"90\"/><ellipse cx=\"183\" cy=\"120\" rx=\"74\" ry=\"90\"/><ellipse cx=\"217\" cy=\"120\" rx=\"74\" ry=\"90\"/><ellipse cx=\"251\" cy=\"120\" rx=\"74\" ry=\"90\"/><ellipse cx=\"285\" cy=\"120\" rx=\"74\" ry=\"90\"/></g></svg><div><span class=\"ds-geo\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>Philippines</span><p class=\"ds-meta\">Nov 26 · AI &amp; Data</p><h3><button class=\"ds-title\">ClaudePH Community Launch</button></h3><p class=\"ds-organizer\">Claude Philippines Community</p><p class=\"ds-meta\">NCR · In person</p></div></article>",
+      "css": ".ds-card{font-family:var(--ui,Manrope,Arial,sans-serif);display:grid;grid-template-columns:156px minmax(0,1fr);align-items:center;gap:18px;padding:6px;border-radius:12px;position:relative;color:#0e2c5a}.ds-art{width:100%;height:108px;border-radius:10px;background:#d6e1ff;color:#5479d5;overflow:hidden}.ds-card h3{margin:8px 0 7px;font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.025em}.ds-title{font-family:var(--ui,Manrope,Arial,sans-serif);border:0;padding:0;background:transparent;color:inherit;text-align:left;font-size:inherit;font-weight:inherit;cursor:pointer}.ds-title::after{content:\"\";position:absolute;inset:0;border-radius:12px}.ds-card:has(.ds-title:hover),.ds-card:focus-within{background:#edf2fa}.ds-title:focus-visible{outline:none}.ds-title:focus-visible::after{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}.ds-meta,.ds-organizer{font-size:12px;color:#526780;margin:7px 0}.ds-meta:first-child{font-size:12px}.ds-geo{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 8px;border:1px solid currentColor;border-radius:6px;background:#edf2ff;color:#2457d6;font:700 12px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}.ds-geo svg{flex:none}.ds-geo-international{color:#6150a8;background:#e8e6f8}@media(forced-colors:active){.ds-geo,.ds-geo-international{color:CanvasText;background:Canvas;border-color:CanvasText}}"
+    },
+    {
+      "name": "Supported facts",
+      "kind": "custom",
+      "refersTo": "evidence-note",
+      "description": "A tinted reading note with supported facts and visible omissions. Short phone facts use two columns; long facts span both. Sentence/word-boundary excerpt; full saved text follows the organizer action.",
+      "html": "<section class=\"ds-note\"><h3>What we found</h3><dl><dt>How to attend</dt><dd>In person</dd><dt>Interests</dt><dd>AI &amp; Data</dd></dl><p><strong>Missing:</strong> exact venue, cost</p></section>",
+      "css": ".ds-note{font-family:var(--ui,Manrope,Arial,sans-serif);padding:20px;border-radius:12px;background:#edf2ff;color:#0e2c5a}.ds-note h3{font-size:19px;letter-spacing:-.03em;margin:0}.ds-note dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin:14px 0}.ds-note dt{font-size:12px;color:#526780}.ds-note dd{font-size:14px;font-weight:650;margin:0}.ds-note dt:nth-of-type(2){grid-column:2;grid-row:1}.ds-note dd:nth-of-type(1){grid-column:1;grid-row:2}.ds-note p{font-size:12px;border-top:1px solid #dce4ef;padding-top:10px}"
+    },
+    {
+      "name": "Filters toggle",
+      "kind": "button",
+      "refersTo": "filter-toggle",
+      "description": "Outer disclosure beside a count that names the selected section. Selected filter values survive closing.",
+      "html": "<button class=\"ds-filters\" aria-expanded=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M4 7h7m4 0h5M4 17h3m4 0h9\"/><circle cx=\"13\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>Filters<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-filters{font-family:var(--ui,Manrope,Arial,sans-serif);display:flex;align-items:center;gap:7px;min-height:44px;padding:10px 12px;border:1px solid #dce4ef;border-radius:8px;background:#fff;color:#0e2c5a;font-size:12px;cursor:pointer}.ds-filters[aria-expanded=true]{border-color:var(--accent,#2457d6);color:var(--accent,#2457d6)}.ds-filters[aria-expanded=true] svg:last-child{transform:rotate(180deg)}.ds-filters:focus-visible{outline:3px solid var(--accent,#2457d6);outline-offset:3px;}@media(prefers-reduced-motion:no-preference){.ds-filters svg:last-child{transition:transform 180ms ease-out}}"
+    },
+    {
+      "name": "Opening scroll invitation",
+      "kind": "custom",
+      "description": "Centered noninteractive cobalt 13px/600 text beside an 18px decorative arrow in a transparent stage grid row. Below both desktop columns; between copy and previews on phones. Runtime passive scroll state sets data-scrolled and aria-hidden after 48px; exit fades and moves down 6px over 180ms, retaining layout space. Return reverses interruptibly; reduced motion/forced colors switch immediately.",
+      "html": "<p class=\"ds-scroll\">Scroll to browse events<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 3v18m-6-6 6 6 6-6\"/></svg></p>",
+      "css": ".ds-scroll{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;grid-column:1/-1;grid-row:2;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:8px 0;color:var(--intro-accent,#2457d6);font-size:13px;font-weight:600;line-height:1.5;text-align:center;pointer-events:none;opacity:1;transform:translateY(0);transition:opacity 180ms ease-out,transform 180ms ease-out,visibility 0s}.ds-scroll svg{flex:none}.ds-scroll[data-scrolled]{opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity 180ms ease-out,transform 180ms ease-out,visibility 0s 180ms}@media(prefers-reduced-motion:reduce),(forced-colors:active){.ds-scroll,.ds-scroll[data-scrolled]{transition:none;transform:none}}",
+      "refersTo": "intro-scroll-invitation"
+    },
+    {
+      "name": "Event geography badges",
+      "kind": "chip",
+      "refersTo": "geography-ph",
+      "description": "Saved classification only. Cobalt Philippines pin and violet International globe remain distinguishable through text and icons in forced colors. Online attendance and eligibility remain independent.",
+      "html": "<div style=\"display:flex;flex-wrap:wrap;gap:8px\"><span class=\"ds-geo\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/></svg>Philippines</span><span class=\"ds-geo ds-geo-international\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9\"/><path d=\"M3 12h18\"/></svg>International</span></div>",
+      "css": ".ds-geo{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 8px;border:1px solid currentColor;border-radius:6px;background:#edf2ff;color:#2457d6;font:700 12px/1.5 Manrope,Arial,sans-serif;overflow-wrap:anywhere}.ds-geo svg{flex:none}.ds-geo-international{color:#6150a8;background:#e8e6f8}@media(forced-colors:active){.ds-geo,.ds-geo-international{color:CanvasText;background:Canvas;border-color:CanvasText}}"
+    },
+    {
+      "name": "Event-finding opening copy",
+      "kind": "custom",
+      "refersTo": "intro-purpose",
+      "description": "Adopted opening hierarchy: large cobalt purpose, smaller navy community line, explicit scope and a short description. The proportioned desktop layout and labelled straight-moving preview remain outside this snippet; responsive clamps take precedence over an exact type ratio.",
+      "html": "<div class=\"ds-intro-copy\"><h1><span class=\"ds-intro-purpose\">Find tech events.</span> <span class=\"ds-intro-community\">Meet your community.</span></h1><p class=\"ds-intro-scope\">Across the Philippines and online.</p><p class=\"ds-intro-description\">Browse meetups, workshops and competitions. Find something to learn, people to meet, and a reason to show up.</p></div>",
+      "css": ".ds-intro-copy{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--intro-ink,#0e2c5a);min-width:0}.ds-intro-copy h1{margin:0;font-size:clamp(38px,4.1vw,59px);font-weight:800;line-height:1.1;letter-spacing:-.04em}.ds-intro-purpose{display:block;color:var(--intro-accent,#2457d6)}.ds-intro-community{display:block;margin-top:12px;font-size:clamp(24px,2.53vw,36.5px);line-height:1.25;letter-spacing:-.03em;color:var(--intro-ink,#0e2c5a)}.ds-intro-scope{margin:28px 0 0;font-size:16px;font-weight:700;line-height:1.6}.ds-intro-description{max-width:40ch;font-size:16px;color:#49607d;line-height:1.75;margin:8px 0 0}@media(min-width:761px) and (max-width:1000px){.ds-intro-copy h1{font-size:clamp(32px,4.1vw,41px)}.ds-intro-community{font-size:24px}}@media(max-width:760px){.ds-intro-copy h1{font-size:clamp(32px,9.5vw,60px);line-height:1.16}.ds-intro-community{margin-top:8px;font-size:clamp(24px,5.87vw,37px)}.ds-intro-scope{margin-top:24px;font-size:14px}.ds-intro-description{font-size:14px;line-height:1.7}}"
+    },
+    {
+      "name": "Appearance control",
+      "kind": "button",
+      "refersTo": "appearance-toggle",
+      "description": "Quiet 44px sun/moon action in the intro and source-page headers; event details inherit the appearance without a toggle. Starts light; the canonical tab preference restores before rendering. Full palette reveal preserves focus, scroll and event context.",
+      "html": "<button class=\"ds-appearance\" type=\"button\" aria-label=\"Switch to dark mode\" title=\"Switch to dark mode\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 14.1A8.8 8.8 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z\"/></svg></button>",
+      "css": ".ds-appearance{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;min-height:44px;padding:12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#476184;cursor:pointer}.ds-appearance:hover{background:#e6edf8;color:#2457d6}.ds-appearance:focus-visible{outline:3px solid #2457d6;outline-offset:4px}.ds-appearance[data-theme=dark]{color:#adbed4}.ds-appearance[data-theme=dark]:hover{background:#22364e;color:#9bb8ff}.ds-appearance[data-theme=dark]:focus-visible{outline-color:#9bb8ff}@media(forced-colors:active){.ds-appearance,.ds-appearance[data-theme=dark]{color:ButtonText;background:ButtonFace;border-color:ButtonText}.ds-appearance:focus-visible,.ds-appearance[data-theme=dark]:focus-visible{outline-color:Highlight}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Conference Programme",
+    "overview": "A full-viewport invitation opens CommunIT with an off-white canvas and offset mint/pale-blue planes. Large cobalt Manrope type says “Find tech events.”; the smaller navy line “Meet your community.” gives the reason to participate. Explicit Philippine and online scope leads into native scrolling and a chronological directory of real community events. Scan a gathering, open its reading view and return to the same place.\n\nThe user adopted the finished FDE Dojo-inspired intro preview on November 26, 2026 (Asia/Manila). `frontend/src/intro-board.tsx` and `.css` remain the canonical intro and directory presentation. On November 28 the user adopted **Sources & method** into the main app: `main.tsx` mounts `AppearanceBoard`, which supplies `SourceSharingBoard` from `frontend/src/source-sharing.tsx`; that wrapper preserves the existing IntroBoard and supplies a masthead link beside Philippine Time, the same source reading page at `/?view=sources`. The masthead entry preserves the opening link and scroll on return, including scroll zero; direct visits and full reloads fall back to the masthead link at the top of the board. This same composition ships in the production frontend build without a preview flag. It reuses `ExploreBoard` for the directory and `App.tsx` for saved data, controls and event reading. The older Explore introduction and calendar are hidden in this presentation. All search, interest, attendance and section controls remain in Filters. Approved predecessor captures and bounded reference observations remain under ignored `data/intro-preview/`; `docs/intro-preview/README.md` records their provenance. Manrope and the CommunIT mark remain local; event artwork retains its saved public source URL provenance; no reference-site logos, affiliations or third-party component system are introduced.\n\nThe approved event-finding opening was adopted on November 28, 2026. Its copy and scoped hierarchy now live in the canonical IntroBoard, preserving SourceSharingBoard and the shared directory/showcase. `/prototypes/event-finder.html` is an alias to the main entry. The prototype's settled reference captures remain in `.impeccable/review/event-finder-prototype/`; current verification belongs in PROJECT_CONTEXT.md.\n\nUsing the approved project-default public inbox, with an optional build-time `VITE_CONTACT_EMAIL` override, each event reading view adds a secondary **Report a correction** email link after primary actions and before the description. **Contact us** appears in the board, event-reading and source-page footers. Correction drafts include the saved event title, same-site root event permalink and freeform correction/supporting-link prompts. An explicitly blank or invalid override hides all contact UI; no recipient is invented. Contact us also appears after Coverage & limits in the Sources & method link row, sharing the footer email destination and the row’s wrapping, 44px link style. These links open the visitor's email draft and do not send messages or remove listings automatically.\n\nThe user adopted the dark appearance on November 28, 2026. `main.tsx` now mounts `AppearanceBoard`, which supplies the same `SourceSharingBoard` and mounted IntroBoard. The main app and normal production build share the light and navy palettes in `frontend/src/appearance.tsx`/`.css`. A quiet sun/moon control switches appearance without changing the directory, reading context or poster colors. A fresh tab starts light even when the operating system is dark; the tab's `communit:theme` preference is restored before the app module loads. `/prototypes/dark-mode.html` is a Vite alias to this same entry, with no separate prototype component or stylesheet.\n\nOn November 29, 2026, the user narrowed public listings to Philippine community events, in person and online. Saved international events are excluded from the public API, event links, browser cache and showcase. Preserve historical evidence, current PH online grouping, native browsing behavior and legacy styling tokens.\n\nOn November 29, 2026, the user adopted the labelled straight-moving preview into the main app and removed the temporary spiral guide and its toggle. `frontend/src/hero-showcase.tsx`/`.css` now provide the default IntroBoard showcase; `/prototypes/still-showcase.html` loads the same main entry. The desktop stage uses 38.1966% / 61.8034% copy/artwork columns with zero column gap and 24px row gap; internal copy padding and showcase inset separate them. The headline pair is approximately proportioned, with responsive clamps taking precedence over an exact ratio. Phones stack copy, scroll cue and previews in three rows with 24px gaps. Preserve the existing Manrope, palettes, static planes, logo opening, shared data/controller and native scrolling.\n\nDesktop preview figures use the smaller of half the available track width after its 24px gap or the artwork-slot height plus 76px. This keeps height-filling square posters at most 100px apart, while preserving uncropped intrinsic image proportions; wide strips may reveal part of the next poster. Phone figures remain full-width. Each animation pitch is the actual figure width plus the 24px gap, preserving the 10.5-second pace and seamless wrap.\n\nThe intro masthead and stage share a 1440px maximum width and identical inline padding, aligning the logo with the headline: `clamp(24px, 4vw, 64px)` on desktop, 20px at 760px and below, and 16px at 360px and below. The stage uses 24px row spacing, with 24px top/20px bottom padding on desktop and 26px top/12px bottom on phones.\n\n“Scroll to browse events” is a centered, transparent row inside the intro-stage grid: beneath both copy and posters on desktop, between copy and previews on phones. Cobalt Manrope 13px/600 text with 1.5 line-height sits beside an 18px decorative down arrow, with a 10px gap and 8px block padding. It stays in normal flow, with no sticky positioning or opaque panel. After window.scrollY exceeds 48px, the passive scroll observer sets aria-hidden immediately and the cue fades from opacity 1 to 0 while moving down 6px over 180ms ease-out; visibility becomes hidden after the transition and its grid space remains reserved. Returning to 48px or less makes it visible immediately and reverses the opacity/translation from their current values. Reduced motion and forced colors switch visibility/opacity immediately with no translation. Keep it plain text, pointer-transparent and unfocusable: no link, button, bounce or scroll interception.\n\nThe directory heading is “The event board.” with “Browse by date, or filter by interest and how you’d like to attend.” underneath. This identifies the browsing surface without repeating the hero’s invitation. Preserve the generous heading row (144px minimum desktop, 104px minimum at 760px and below, growing for wrapped copy), responsive 28–46px desktop / 26px phone title, muted supporting text and Back to intro aligned right. The visible H2 remains the controller’s fallback focus target.",
+    "keyCharacteristics": [
+      "A full-viewport off-white introduction with offset color planes, CommunIT identity, explicit event-finding purpose and a wider labelled event-preview showcase with attached captions.",
+      "Static background color planes, straight continuous poster-and-caption motion without playback or hover controls, and native scrolling into the directory.",
+      "A quiet appearance control retains the default light canvas and offers an adopted navy palette without changing event context.",
+      "Date indexes and fully wrapping event titles establish the listing order.",
+      "Navy structures the interface; cobalt identifies emphasis, event selection and organizer actions.",
+      "Static geometric SVG covers and a dedicated reading canvas preserve event recognition and context.",
+      "An underlined Sources masthead link matches the muted Philippine Time color, with cobalt hover/focus feedback and a 44px target. It opens the Sources & method reading page, preserving the opening link and browsing position. The CommunIT home link fits its logo and wordmark; empty masthead space is not interactive.",
+      "Conditional contact and correction email links use an approved public inbox and keep the event's permalink attached to correction drafts."
+    ],
+    "rules": [
+      {
+        "name": "The Cobalt Signal Rule",
+        "body": "Reserve the strongest cobalt for hero emphasis, selected state and organizer actions; keep chronological rows visually quiet.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full Title Rule",
+        "body": "Let titles and supported metadata wrap; do not replace meaning with ellipses to force a fixed row height.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Canvas Rule",
+        "body": "Use color and spacing to separate surfaces; do not add floating card shadows to the browsing rows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve the full-viewport invitation, native scroll transition, navy section selection and cobalt action hierarchy.",
+      "Do keep saved event data, Manila date precision and visible uncertainty intact.",
+      "Do use static inline SVG fallback art and uncropped large organizer images.",
+      "Do let phone titles, filters and metadata wrap without losing their content.",
+      "Do preserve visible focus, reduced motion, forced colors and native page scrolling."
+    ],
+    "donts": [
+      "Don't restore the historical Compact presentation or another comparison style as the main design without a user selection.",
+      "Don't imply generated geometry is an official organizer poster or use color to invent a topic.",
+      "Don't add floating row shadows, continuous listing-cover animation or a second independent event-data path.",
+      "Don't use fabricated event counts or fill absent facts with invented values."
+    ]
+  }
+}

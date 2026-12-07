@@ -1,0 +1,180 @@
+{
+  "evaluation_kind": "Known-reference Luma-route regression; not blind or whole-platform recall",
+  "evaluated_date": "2026-11-26",
+  "timezone": "Asia/Manila",
+  "reference": {
+    "url": "https://luma.com/grok-bot-manila-build-night",
+    "title": "Grok Bot Manila: Build Night",
+    "start": {
+      "raw": "2026-11-28T06:00:00.000Z",
+      "value": "2026-11-28T14:00:00+08:00",
+      "precision": "datetime",
+      "timezone": "Asia/Manila"
+    },
+    "end": {
+      "raw": "2026-11-28T13:00:00.000Z",
+      "value": "2026-11-28T21:00:00+08:00",
+      "precision": "datetime",
+      "timezone": "Asia/Manila"
+    },
+    "location_type": "offline",
+    "geo_address_info": {
+      "mode": "obfuscated"
+    },
+    "geo_address_visibility": "guests-only",
+    "event_jsonld_has_location": false,
+    "calendar": {
+      "api_id": "cal-Rvlv3dETwQ0r2Hu",
+      "name": "SpaceXSI for Manila, Philippines",
+      "slug": "spacexai-manila"
+    },
+    "ticket_state_helper": "approval_required",
+    "ticket_price_helper": {
+      "kind": "unknown"
+    },
+    "ticket_deadline_helper": null,
+    "fetched_at": "2026-11-25T16:57:19.629682+00:00",
+    "capture": "data/benchmark-luma-2026-11-26/reference/captures/001-74060c4dc33e.bin",
+    "sha256": "372cc38894313681ab8288ac63bb8a972a0d8369adcf7b91496ecdd3cb7d23df"
+  },
+  "saved_preview": {
+    "events": 42,
+    "announcements": 45,
+    "last_run": {
+      "id": 10,
+      "started_at": "2026-11-23T11:09:39.539390+00:00",
+      "finished_at": "2026-11-23T11:14:38.788261+00:00"
+    },
+    "matches": 0
+  },
+  "unchanged_luma_discovery": {
+    "started_at": "2026-11-25T16:56:33.815051+00:00",
+    "finished_at": "2026-11-25T16:57:06.764930+00:00",
+    "finished_at_pht": "2026-11-26T00:57:06.764930+08:00",
+    "reference_discovered": 0,
+    "denominator": 1,
+    "reference_accepted": 0,
+    "sources": [
+      {
+        "id": "safeai-luma-calendar",
+        "status": "ok",
+        "accepted": 1,
+        "message": "Public Luma calendar returned 1 event links; 1 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API."
+      },
+      {
+        "id": "cyberph-luma-calendar",
+        "status": "ok",
+        "accepted": 1,
+        "message": "Public Luma calendar returned 3 event links; 1 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API."
+      },
+      {
+        "id": "luma-tech-community",
+        "status": "ok",
+        "accepted": 4,
+        "message": "Public calendars: 2 search hits; 27 public page checks; 4 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+      }
+    ],
+    "source_profile_count": 33,
+    "total_stored_events": 6,
+    "responses": 35,
+    "capture_reference_mentions": 0,
+    "roots": {
+      "https://luma.com/cerebras": {
+        "links": [
+          "https://luma.com/h6g2zx9f",
+          "https://luma.com/yneq6wv7",
+          "https://luma.com/riffiawj",
+          "https://luma.com/h243urkm",
+          "https://luma.com/h8ekrq1k",
+          "https://luma.com/ybk18uzl",
+          "https://luma.com/mjuttu7l",
+          "https://luma.com/cafeneurips",
+          "https://luma.com/x4sk06r2",
+          "https://luma.com/xgc15lrc",
+          "https://luma.com/cclondon",
+          "https://luma.com/cafe-compute-vienna-1",
+          "https://luma.com/v95owinh",
+          "https://luma.com/qciwpe4c",
+          "https://luma.com/prt93lis",
+          "https://luma.com/mfw96c0u",
+          "https://luma.com/8u60wkpu"
+        ],
+        "capture": "data/benchmark-luma-2026-11-26/discovery/captures/008-05ab3c366778.bin",
+        "sha256": "da4ad70f321512fe9b71d3c293e3cf055c960442e886377f4459cfe476321cfe",
+        "has_more": true
+      },
+      "https://luma.com/manila": {
+        "links": [
+          "https://luma.com/gr584o3s",
+          "https://luma.com/4hbe9akr",
+          "https://luma.com/2hp0ik95",
+          "https://luma.com/68naipgp"
+        ],
+        "capture": "data/benchmark-luma-2026-11-26/discovery/captures/010-fb2d07fe96f9.bin",
+        "sha256": "5431fd21b9a626c9311e2bc418ec07109f3264bfd01def4bd1396185b1184d96"
+      }
+    },
+    "api": {
+      "http_status": 200,
+      "events": 6,
+      "reference_matches": 0
+    }
+  },
+  "direct_reference_verification": {
+    "accepted": false,
+    "reason": "No confirmed Philippine venue; calendar membership alone is insufficient",
+    "discovery_credit": 0
+  },
+  "reference_assisted_publisher": {
+    "reference_discovered": 1,
+    "denominator": 1,
+    "reference_accepted": 0,
+    "decision": {
+      "url": "https://luma.com/grok-bot-manila-build-night",
+      "title": "",
+      "accepted": false,
+      "decision": "rejected",
+      "queries": [
+        "https://luma.com/spacexai-manila?k=c"
+      ],
+      "reason": "No confirmed Philippine venue; calendar membership alone is insufficient",
+      "depth": 1,
+      "path": [
+        "https://luma.com/spacexai-manila?k=c",
+        "https://luma.com/grok-bot-manila-build-night"
+      ],
+      "parsed_fields": null
+    },
+    "api": {
+      "http_status": 200,
+      "events": 0,
+      "reference_matches": 0
+    },
+    "autonomous_credit": 0
+  },
+  "verification": {
+    "targeted_pytest_passed": 218,
+    "api_status": 200,
+    "protected_files_unchanged": true,
+    "protected_sha256": {
+      "sources.json": "55bfb785ebd83823e39b28252c4ee5447e4acb3347c1646c672d01d9af884c85",
+      "sources.community.json": "0eb32c3d3eb3a687c54eddc44e495020c613ae58b4d1d0b6d34ae73f3ba576da",
+      "source-index.json": "18d8d5786d9b2c988d901d5a9676b7d40a78293591c9e2c187f14c7cb479711b",
+      "data/ctfinder.sqlite3": null,
+      "docs/benchmark-2026-11-23.md": "2b317209c48f3c5983d834fb42ff12a345b6a37ebd2322106a2a8b53ab397aa7",
+      "docs/community-benchmark-research.json": "a06acebd1c15ab45302e0fff25f22549a99acbe2e9abb40cdf326143d37ae6f4",
+      "docs/community-benchmark-results.json": "0967266ea9788c29aff483c2e5c6bddc1005521bb7d4d041700c5f6bfae489cb",
+      "docs/source-index-benchmark-results.json": "b50c08860f8d58f10fb3ed56fbdbab8bfa440288129c3f08b5ae5cc40a400bac",
+      "docs/luma-benchmark-results.json": "7702c30a6c008df118b94a4d8fa022f7dac83f8383c717b37ab58d2311d49097",
+      "docs/benchmark-2026-11-23-results.json": "37bd1e3f60c6cd28f700221bb1411c88e9abae1107811bec7947230666746622",
+      "docs/prototype-iteration-2026-11-22.md": "104970618ee081129598578cd926d76a2cbe2a66e2a49bd2f6c1610dfe06b96c"
+    }
+  },
+  "limitations": [
+    "Only enabled Luma routes were rerun; unrelated sources and disabled searches were not run.",
+    "Cerebras public calendar has_more=true; no exhaustive pagination or undocumented API claim.",
+    "Current pages do not establish publication time or visibility at the November 23 collection.",
+    "Direct and assisted diagnostics are excluded from autonomous discovery scores.",
+    "No collector, source config, UI, production database, preview database or service changes."
+  ]
+}

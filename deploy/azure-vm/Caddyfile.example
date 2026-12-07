@@ -1,0 +1,13 @@
+# INERT: replace this with the approved public BACKEND hostname before use.
+# DNS must point to the approved VM; TCP 80/443 must reach Caddy for HTTPS.
+# If Vercel serves the UI, this hostname differs from COMMUNIT_PUBLIC_ORIGIN.
+REPLACE_WITH_PUBLIC_BACKEND_HOST.invalid {
+	encode zstd gzip
+	# Proxy all paths so Flask retains saved-event social metadata when this host
+	# also serves the frontend. No access log is enabled by this template.
+	reverse_proxy 127.0.0.1:8000 {
+		# Keep a public host, including with a Vercel upstream rewrite. A loopback
+		# Host would incorrectly classify public analytics traffic as localhost.
+		header_up Host {host}
+	}
+}

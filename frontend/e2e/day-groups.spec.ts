@@ -32,7 +32,11 @@ async function setup(page: Page,width=1366) {
 }
 
 test('groups use the card Manila day, stable ties and geography after combined filters',async({page})=>{
+  await page.clock.setFixedTime(new Date('2026-11-24T18:00:00Z'));
   await setup(page);
+  await expect(page.locator('.week-summary')).toContainText('Nov 23–Nov 29 · 11 events');
+  await expect(page.getByRole('listitem',{name:'Nov 25: 9 events',exact:true})).toBeVisible();
+  await expect(page.getByRole('listitem',{name:'Nov 27: 2 events',exact:true})).toBeVisible();
   const ph=page.locator('.opportunity-group').first();
   await expect(ph.locator('.event-day-heading')).toHaveText(['Wed, Nov 25','Fri, Nov 27']);
   await expect(ph.locator('.event-day-group').first().locator('.notice-select')).toHaveText(['Community workshop one','Community workshop two','Community workshop three']);
@@ -41,6 +45,9 @@ test('groups use the card Manila day, stable ties and geography after combined f
   await page.getByRole('searchbox',{name:'Search events'}).fill('workshop');
   await chooseFilter(filterTrigger(page, 'attendance'), 'in_person');
   await chooseFilter(filterTrigger(page, 'interest'), 'cloud');
+  await expect(page.locator('.week-summary')).toContainText('Nov 23–Nov 29 · 2 events');
+  await expect(page.getByRole('listitem',{name:'Nov 25: 0 events',exact:true})).toBeVisible();
+  await expect(page.getByRole('listitem',{name:'Nov 27: 2 events',exact:true})).toBeVisible();
   await expect(page.locator('.event-day-heading')).toHaveText(['Fri, Nov 27']);
   await expect(page.locator('.event-card')).toHaveCount(2);
   await page.getByRole('searchbox').fill('no matching event');
@@ -56,46 +63,20 @@ test('groups use the card Manila day, stable ties and geography after combined f
 });
 
 for(const width of [1366,390,320]) {
-  test(`native sticky headings pin, push away and preserve selection scroll at ${width}px`,async({page},testInfo)=>{
+  test(`page-scrolling day groups preserve selection and Back at ${width}px`,async({page},testInfo)=>{
     await setup(page,width);
-    const desktop=width>760;
-    const list=page.locator('.board-list');
     const headings=page.locator('.opportunity-group').first().locator('.event-day-heading');
-    const first=headings.nth(0),second=headings.nth(1);
-    const listBox=(await list.boundingBox())!;
-    const top=desktop?listBox.y:0;
-    // Native scrolling only; no synthetic positioning or replaced headings.
-    const scrollBy=async(amount:number)=>{
-      if(desktop) await list.evaluate((el,n)=>el.scrollBy(0,n),amount);
-      else await page.evaluate(n=>window.scrollBy(0,n),amount);
-    };
-    await scrollBy((await first.boundingBox())!.y-top+80);
-    await expect.poll(async()=>(await first.boundingBox())!.y).toBeCloseTo(top,0);
-    expect((await second.boundingBox())!.y).toBeGreaterThan(top+50);
-    await page.screenshot({path:testInfo.outputPath(`pinned-${width}.png`)});
-    // Sample the actual push-away interval, not just before/after positions.
-    const height=(await first.boundingBox())!.height;
-    await scrollBy((await second.boundingBox())!.y-top-height/2);
-    await expect.poll(async()=>(await second.boundingBox())!.y).toBeCloseTo(top+height/2,0);
-    const pushed=(await first.boundingBox())!;
-    expect(pushed.y).toBeLessThan(top);
-    expect(pushed.y+pushed.height).toBeLessThanOrEqual((await second.boundingBox())!.y+1);
-    await page.screenshot({path:testInfo.outputPath(`handoff-${width}.png`)});
-    await scrollBy(height);
-    await expect.poll(async()=>(await second.boundingBox())!.y).toBeCloseTo(top,0);
-    const before=await list.evaluate(el=>({list:el.scrollTop,page:window.scrollY}));
-    // Choose a fully exposed card so Playwright does not first scroll a title
-    // that is partially hidden beneath the sticky heading into view.
-    await expect(page.locator('#notice-fri-2')).toBeInViewport({ratio:1});
-    await page.locator('#notice-fri-2').click();
+    await expect(headings).toHaveText(['Wed, Nov 25','Fri, Nov 27']);
+    await expect(headings.first()).toHaveCSS('position','static');
+    await expect(page.locator('.board-list')).toHaveCSS('overflow-y','visible');
+    const card=page.locator('#notice-fri-2');await card.scrollIntoViewIfNeeded();
+    await card.evaluate(el=>el.addEventListener('pointerdown',()=>{(el as HTMLElement).dataset.returnY=String(scrollY);},{once:true}));
+    await card.click();const y=Number(await card.getAttribute('data-return-y'));
     await expect(page.locator('#paper-title')).toHaveText('Cloud workshop two');
-    if(!desktop) {
-      await page.getByRole('button',{name:'Back to the board'}).click();
-      await expect(page.locator('#notice-fri-2')).toBeFocused();
-    }
-    expect(await list.evaluate(el=>({list:el.scrollTop,page:window.scrollY}))).toEqual(before);
+    if(width<=760){await page.getByRole('button',{name:'Back to the board'}).click();await expect(card).toBeFocused();}
+    expect(await page.evaluate(()=>scrollY)).toBe(y);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
-    await page.screenshot({path:testInfo.outputPath(`next-day-${width}.png`)});
+    await page.screenshot({path:testInfo.outputPath(`day-groups-${width}.png`)});
   });
 }
 

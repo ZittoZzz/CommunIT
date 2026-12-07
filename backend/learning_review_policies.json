@@ -1,0 +1,130 @@
+{
+  "aws_student_rewards": {
+    "watch": "aws_students",
+    "directory": "https://builder.aws.com/learn/students",
+    "candidate_url": "https://builder.aws.com/student-rewards",
+    "proofs": {
+      "benefit": {
+        "url": "https://builder.aws.com/student-rewards",
+        "heading": "Verified students earn more",
+        "selectors": [
+          "main"
+        ],
+        "sha256": "5ce2ecc3fff0e1f0a8d0eb15b79b2a09bc3dffdc669b223bf1a730a1e154bbf1"
+      },
+      "terms": {
+        "url": "https://builder.aws.com/faq",
+        "heading": "FAQs",
+        "selectors": [
+          "#student-rewards"
+        ],
+        "sha256": "1df48e9a0942189018952cb0dd1d0d71c1dc4910b7ae83d889117c078bafce2d"
+      }
+    },
+    "offer": {
+      "publisher": "AWS",
+      "url": "https://builder.aws.com/student-rewards",
+      "title": "AWS Student Rewards",
+      "kind": "certification_offer",
+      "benefit_kind": "student_benefit",
+      "benefit": "12 months of AWS Skill Builder after student verification and profile completion. A separate $100 foundational exam voucher requires 21 Builder Center badges.",
+      "eligibility": "For students aged 18+ enrolled at an eligible higher-education institution. Verify through SheerID, then add a profile photo and About section. The published country exclusions do not include the Philippines; your institution must pass verification.",
+      "cost_note": "Free participation and a one-time Skill Builder subscription. The exam voucher is not automatic: earn 21 badges, then claim it. AWS resource use beyond free tiers or credits can incur charges.",
+      "availability_note": "Redeem the subscription coupon in Skill Builder. The exam voucher is valid for up to six months after claiming; check the exam and account terms before redemption. Student status needs periodic re-verification.",
+      "access": "remote",
+      "status": "self_paced",
+      "deadline": null,
+      "deadline_label": "Ongoing program · check account eligibility"
+    },
+    "key": "aws_student_rewards",
+    "version": 1
+  },
+  "microsoft_azure_tasks": {
+    "watch": "microsoft_credentials",
+    "directory": "https://learn.microsoft.com/en-us/credentials/browse/",
+    "candidate_url": "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks",
+    "proofs": {
+      "benefit": {
+        "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks/",
+        "heading": "Microsoft Applied Skills: Get started with Azure management tasks",
+        "selectors": [
+          "main"
+        ],
+        "sha256": "b69fe389857d4a418a46f3f2565bdee694156157f2b35a0ebfec2bbd0362b9dd"
+      },
+      "cost": {
+        "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/real-skills-for-real-time-results-with-microsoft-applied-skills-credentials/4056254",
+        "heading": "Real skills for real-time results with Microsoft Applied Skills credentials",
+        "selectors": [
+          "[class*=\"lia-g-message-body-blog\"]"
+        ],
+        "sha256": "e6b5c28cafd984834c9c606b6c7b2431eefc494c20d4206ccdf0e1be228dfdac"
+      }
+    },
+    "offer": {
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks/",
+      "title": "Microsoft Applied Skills: Azure management tasks",
+      "kind": "certification_offer",
+      "benefit_kind": "free_credential",
+      "benefit": "Earn an Applied Skills credential by passing an online lab assessment covering Azure compute, networking and storage. This is not AZ-900 certification.",
+      "eligibility": "Beginner-level credential for learners familiar with Azure services. Sign in to Microsoft Learn and meet the assessment lab requirements.",
+      "cost_note": "The Applied Skills assessment is free. Separate certification exams and optional Azure resource usage are not included.",
+      "availability_note": "Take the assessment remotely through Microsoft Learn. Check account access and lab connectivity before starting. After launching a lab, wait 72 hours before launching it again.",
+      "access": "remote",
+      "status": "self_paced",
+      "deadline": null,
+      "deadline_label": "Ongoing program · check account eligibility"
+    },
+    "key": "microsoft_azure_tasks",
+    "version": 1
+  },
+  "ibm_genai": {
+    "watch": "ibm_credentials",
+    "directory": "https://skillsbuild.org/digital-credentials",
+    "candidate_url": "https://ibm.biz/Bde7Me",
+    "proofs": {
+      "benefit": {
+        "url": "https://skillsbuild.org/digital-credentials",
+        "heading": "Explore IBM SkillsBuild digital credentials",
+        "card": "Getting Started with Generative AI",
+        "target": "https://ibm.biz/Bde7Me",
+        "sha256": "c362820ce898471069c445376b850c9bb940f9203e6f486773c052323976c7db"
+      },
+      "credential": {
+        "url": "https://skillsbuild.org/digital-credentials",
+        "heading": "Explore IBM SkillsBuild digital credentials",
+        "selectors": [
+          "#sb--adult-learners__digital-credentials__tabs"
+        ],
+        "sha256": "d0899dcb072bf52487dd3422b2220df2ec947149c809328137c412a62f84b693"
+      },
+      "access": {
+        "url": "https://skillsbuild.org/",
+        "heading": "Unlock your future with the AI and tech skills the world needs now",
+        "selectors": [
+          ".rebrand-home-leadspace",
+          ".sb--cta-section-with-pictograms"
+        ],
+        "sha256": "fcc9a6e3ee13f8fa3280b912207cc64c992fe6c3c79090159a545147876d01ce"
+      }
+    },
+    "offer": {
+      "publisher": "IBM",
+      "url": "https://ibm.biz/Bde7Me",
+      "title": "IBM SkillsBuild: Getting Started with Generative AI",
+      "kind": "learning_program",
+      "benefit_kind": "free_course_badge",
+      "benefit": "A roughly three-hour introduction to generative AI with a digital credential on completion.",
+      "eligibility": "The credential catalog lists all learners and includes English. IBM describes SkillsBuild as free online learning accessible from anywhere.",
+      "cost_note": "Free course and digital credential. This is a learning badge, not a professional certification exam.",
+      "availability_note": "Create a SkillsBuild account, complete the credential-bearing learning activity and accept the badge through Credly. Enrollment and credential acceptance happen on the official services.",
+      "access": "remote",
+      "status": "self_paced",
+      "deadline": null,
+      "deadline_label": "Ongoing program · check account eligibility"
+    },
+    "key": "ibm_genai",
+    "version": 1
+  }
+}

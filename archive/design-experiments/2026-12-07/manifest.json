@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-07",
+  "reason": "User-requested removal of unused prototypes with local recovery archive",
+  "files": [
+    {
+      "path": "frontend/e2e/appearance.spec.ts",
+      "bytes": 21859,
+      "sha256": "28c3bad9099355d3ff91727dfe2cca1da8bd74a0d6d24c7e73652c311a000599"
+    },
+    {
+      "path": "frontend/e2e/community-tool-dedupe.spec.ts",
+      "bytes": 3597,
+      "sha256": "e9fc2c9a88ed93d7798c776063ab29158a54b4b649e488f38b02254749b9f82f"
+    },
+    {
+      "path": "frontend/e2e/community-tool.spec.ts",
+      "bytes": 6539,
+      "sha256": "8355aca8e5ea3ad767359212ae5b4992bf47478465e04fca04c740fa5759ac32"
+    },
+    {
+      "path": "frontend/e2e/hero-showcase.spec.ts",
+      "bytes": 7391,
+      "sha256": "72bf21ee8333bc443ec9928cd2d431daebabd63b00bddf70b5ab698bea6f8881"
+    },
+    {
+      "path": "frontend/e2e/warm-dates.spec.ts",
+      "bytes": 7486,
+      "sha256": "e348daa0f687f38508df06c41d1b26d43baf343b4004f29a1e623c0b16e74ad8"
+    },
+    {
+      "path": "frontend/e2e/warm-discovery.spec.ts",
+      "bytes": 15233,
+      "sha256": "fc6a98257e2f2f521a693bee3ae3ff624733986ca8c56c18680de691bc7661f4"
+    },
+    {
+      "path": "frontend/e2e/warm-hero-motion.spec.ts",
+      "bytes": 6307,
+      "sha256": "fb433be039d18fbc3d8628814fd5b8f56469b9007f0ab32dd5f6bce6ba49bd02"
+    },
+    {
+      "path": "frontend/e2e/warm-hero-typing.spec.ts",
+      "bytes": 5368,
+      "sha256": "4014b5fb20c70e579486802277719e02c7217ffd24ee393a131e116ec53751b2"
+    },
+    {
+      "path": "frontend/e2e/warm-listing-pairs.spec.ts",
+      "bytes": 3383,
+      "sha256": "bf2358c6a2d1a5c15554447f4242fa7c83729148ee47bfa1746a329f057304ab"
+    },
+    {
+      "path": "frontend/e2e/warm-motion.spec.ts",
+      "bytes": 8578,
+      "sha256": "16faf8d5dad6d9ddf4a94b729a24ad00ae40d229ec3daaa79350266e8a10e049"
+    },
+    {
+      "path": "frontend/prototypes/amber-slate.html",
+      "bytes": 448,
+      "sha256": "8ef814e7c8d7f678f14923128c0e38b4ae5ce66a38c9112e9cd7af65ee0ba320"
+    },
+    {
+      "path": "frontend/prototypes/city-hero.html",
+      "bytes": 489,
+      "sha256": "6975877b4459248677169eb01ba4561c2278d9340e53aeb5ba4b1c0fb217a814"
+    },
+    {
+      "path": "frontend/prototypes/community-programme.html",
+      "bytes": 444,
+      "sha256": "1b7708cd67837e9c793e8493bb3b1d99b9ca374e915b96dc2a37bfade07a6484"
+    },
+    {
+      "path": "frontend/prototypes/community-tool.html",
+      "bytes": 444,
+      "sha256": "9cdaca5eadea6395a84416a69dc4bd416476e049c1a03fdf0edf677a3771c0a7"
+    },
+    {
+      "path": "frontend/prototypes/dark-mode.html",
+      "bytes": 537,
+      "sha256": "25ccd34decb7be1818cc622168785e85820ab2afd521024b46adb9f661096960"
+    },
+    {
+      "path": "frontend/prototypes/directors-cut.html",
+      "bytes": 423,
+      "sha256": "ce1b285e251700c21e20ecf97e97832b7695f615d64447c55cb469dd33970aee"
+    },
+    {
+      "path": "frontend/prototypes/event-finder.html",
+      "bytes": 537,
+      "sha256": "25ccd34decb7be1818cc622168785e85820ab2afd521024b46adb9f661096960"
+    },
+    {
+      "path": "frontend/prototypes/event-focus.html",
+      "bytes": 438,
+      "sha256": "25beabd9f1281024c4733296a0d603527b7a7acc578c0788d857022c05d7953b"
+    },
+    {
+      "path": "frontend/prototypes/fennec-fieldnotes.html",
+      "bytes": 452,
+      "sha256": "f9480263f999d4fcc0e84e4e9e5f3e81092d1447385a646015321ed7ff2324ce"
+    },
+    {
+      "path": "frontend/prototypes/fennec-gather.html",
+      "bytes": 448,
+      "sha256": "e984f9b272629b5656903f49dfc669a46f11a44e83c5aa490c25b0ba9d633051"
+    },
+    {
+      "path": "frontend/prototypes/learning-cards.html",
+      "bytes": 592,
+      "sha256": "ae87d0d86765da792a747e07c4eca2b886b39dad26e258167c6e6d9b5007fd23"
+    },
+    {
+      "path": "frontend/prototypes/luma-communit.html",
+      "bytes": 425,
+      "sha256": "230206777ad029021a8e859ff75b30bb7b92669e284cf548e5ff311775185d2a"
+    },
+    {
+      "path": "frontend/prototypes/luma-discovery.html",
+      "bytes": 424,
+      "sha256": "caadd0c85b4cdc01c94cb70ffa252e27b68b65ac7ea997d708c90e1cf8de2271"
+    },
+    {
+      "path": "frontend/prototypes/luma-reference.html",
+      "bytes": 425,
+      "sha256": "230206777ad029021a8e859ff75b30bb7b92669e284cf548e5ff311775185d2a"
+    },
+    {
+      "path": "frontend/prototypes/no-filters.html",
+      "bytes": 560,
+      "sha256": "be4bb418b6a86b7c6a8ed5a4d570d5e389b1cb82a4ab6a2b01975b156e7ef561"
+    },
+    {
+      "path": "frontend/prototypes/ph-map-explore.html",
+      "bytes": 427,
+      "sha256": "62b326d4d498c1bb60b5edb8456f1b23f149d2e2e84b1f7e67ba45ff4de0d908"
+    },
+    {
+      "path": "frontend/prototypes/ph-map-quiet.html",
+      "bytes": 427,
+      "sha256": "62b326d4d498c1bb60b5edb8456f1b23f149d2e2e84b1f7e67ba45ff4de0d908"
+    },
+    {
+      "path": "frontend/prototypes/photo-background.html",
+      "bytes": 496,
+      "sha256": "b64e4500869f0406508e46ed6a3128cdbdef2eafb524958ac64d611665f368b9"
+    },
+    {
+      "path": "frontend/prototypes/sources.html",
+      "bytes": 537,
+      "sha256": "25ccd34decb7be1818cc622168785e85820ab2afd521024b46adb9f661096960"
+    },
+    {
+      "path": "frontend/prototypes/still-showcase.html",
+      "bytes": 434,
+      "sha256": "99510647a4490208725a0a2a666d2595f2ba5c0fda618384e15ebac20bd81c70"
+    },
+    {
+      "path": "frontend/prototypes/warm-discovery.html",
+      "bytes": 447,
+      "sha256": "1d4cbf6c3ec72c519480df1c7db871fb989de1d77ebdfff1cd33b49421ff65ac"
+    },
+    {
+      "path": "frontend/prototypes/warm-refined.html",
+      "bytes": 517,
+      "sha256": "ad33da1d9815232205c4190c9457176298802275a20d6189b4324d17ac2a749d"
+    },
+    {
+      "path": "frontend/public/appearance-init.js",
+      "bytes": 575,
+      "sha256": "903ce14d67044a9d359e74b2ca2bc539cca116619e7eb0a95f0de5d6168ab168"
+    },
+    {
+      "path": "frontend/public/prototypes/city-hero/city.png",
+      "bytes": 444270,
+      "sha256": "3ba3ed138180b0ba29bf8a541cfd9123acea52c648740b040cec5ccbe7d87055"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/fonts/OFL.txt",
+      "bytes": 4373,
+      "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/fonts/rozha-one-400-latin-ext.woff2",
+      "bytes": 6464,
+      "sha256": "992e7dfc736f00b3fff040b3462e0d97995cd728c648b2eef36fef63bdfbe275"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/fonts/rozha-one-400-latin.woff2",
+      "bytes": 10136,
+      "sha256": "34bee9547f0804454bf7ca3444aa59b99329b5bd0e297ac095f9c51f1f0d87b8"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/speaker.webp",
+      "bytes": 97836,
+      "sha256": "4ece8e7cac063fb0bfd9566f0eb10b8317a82816f06e4620b5c3c2d03c9eabb5"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/speaker.webp.json",
+      "bytes": 755,
+      "sha256": "7e1a7d87517945314cc200b209ced0515bc312e2c631ac22f5d64e9e2fc7c42c"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/workshop.webp",
+      "bytes": 170078,
+      "sha256": "eb12972bedb3ccd415cf40cafae3e21f7c2d45bd014db2527fb017767d7bffde"
+    },
+    {
+      "path": "frontend/public/prototypes/community-programme/workshop.webp.json",
+      "bytes": 875,
+      "sha256": "bce6809574f7c15ef54e4480015cc601fbdca20f79e85249ce25811c1d54ad7b"
+    },
+    {
+      "path": "frontend/public/prototypes/community-tool/fonts/barlow-condensed-700-latin.woff2",
+      "bytes": 14888,
+      "sha256": "e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6"
+    },
+    {
+      "path": "frontend/public/prototypes/community-tool/fonts/barlowcondensed-OFL.txt",
+      "bytes": 4376,
+      "sha256": "10b0e6bb43166a50fbe7cde2895bd7f703738a5da843acb5c97c95dc9ea26817"
+    },
+    {
+      "path": "frontend/public/prototypes/fennec/fonts/barlow-condensed-700-latin.woff2",
+      "bytes": 14888,
+      "sha256": "e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6"
+    },
+    {
+      "path": "frontend/public/prototypes/fennec/fonts/barlowcondensed-OFL.txt",
+      "bytes": 4377,
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "frontend/public/prototypes/fennec/fonts/dm-serif-display-400-latin.woff2",
+      "bytes": 17844,
+      "sha256": "f273cf2c9ce9bc7d6b0f4fcb8aee72f8cf5a249991308b6a144217e0760c5d3f"
+    },
+    {
+      "path": "frontend/public/prototypes/fennec/fonts/dmserifdisplay-OFL.txt",
+      "bytes": 4605,
+      "sha256": "a3e5cdd67d4571dd0a24fcc968de0efde7ae97ef752daf0906e4767619dd7231"
+    },
+    {
+      "path": "frontend/public/prototypes/warm-discovery-init.js",
+      "bytes": 252,
+      "sha256": "7fa10dca88a767478012e9b8570e8360ef7101bbe02e19e33be9fa479ab1143d"
+    },
+    {
+      "path": "frontend/src/amber-slate.css",
+      "bytes": 6146,
+      "sha256": "1af9beca9c15c1f418af51674a7435a4e9d882386d9125d6738ffc29680c93bc"
+    },
+    {
+      "path": "frontend/src/amber-slate.tsx",
+      "bytes": 1212,
+      "sha256": "f9600e7be5e70f729ea161a055083c7b15e393287a0c3fcbf0e1edbc5aeef08e"
+    },
+    {
+      "path": "frontend/src/appearance.css",
+      "bytes": 9787,
+      "sha256": "294d22791092ba60c34ff37d73dc43953d97ec669614dff7faa30f9587cd0ddb"
+    },
+    {
+      "path": "frontend/src/appearance.tsx",
+      "bytes": 5969,
+      "sha256": "db7c1fe804ac6c8dcd4c0d6b096510bd8e16131a896766496e17481c9fb42eab"
+    },
+    {
+      "path": "frontend/src/city-hero.css",
+      "bytes": 5331,
+      "sha256": "0c5f01a4d9d2ee2a567a194bd597fbb14461bbfbac11776b8e7cbc9cb4543c8b"
+    },
+    {
+      "path": "frontend/src/city-hero.tsx",
+      "bytes": 2788,
+      "sha256": "d7a2886d4925a107f57a0332be4502934e3a8541099a7db8ac347ed3bf0dfff0"
+    },
+    {
+      "path": "frontend/src/community-programme.css",
+      "bytes": 20438,
+      "sha256": "b97828098d7269a6458982d23e96ef1c7fa529320239d858c340172b757cf87b"
+    },
+    {
+      "path": "frontend/src/community-programme.tsx",
+      "bytes": 11094,
+      "sha256": "d947a902d69689dc44171eb36622275a89b7fc7ca37d975e0d7e12de0b717928"
+    },
+    {
+      "path": "frontend/src/community-tool-data.ts",
+      "bytes": 4959,
+      "sha256": "86d5e08795e6951327148055929ed46cc47bee15bf62d6da42f40857f05a9829"
+    },
+    {
+      "path": "frontend/src/community-tool.css",
+      "bytes": 16358,
+      "sha256": "d31b7ddd75efa986634e4f9d8f996696f2b4d409b75569aadf8c0cc9e7611170"
+    },
+    {
+      "path": "frontend/src/community-tool.tsx",
+      "bytes": 15589,
+      "sha256": "98cedb94b25b69b332c3555618f505a519f96a64e55dd2eb22bf42d305ac2a41"
+    },
+    {
+      "path": "frontend/src/directors-cut.css",
+      "bytes": 12615,
+      "sha256": "c4a17dcdce03d40301f05a483ff48f87a1378a4bb3290c47422955595b2a3138"
+    },
+    {
+      "path": "frontend/src/directors-cut.tsx",
+      "bytes": 2594,
+      "sha256": "5514c64fd5d069ef5fa731aa61efe64d3845e1cd051f133a0a636caed2bea5ea"
+    },
+    {
+      "path": "frontend/src/event-focus.css",
+      "bytes": 11607,
+      "sha256": "9b64b6c9f59f8323141234455831b991745aebfba5357b9211ed44a0d258ba09"
+    },
+    {
+      "path": "frontend/src/event-focus.tsx",
+      "bytes": 2153,
+      "sha256": "56c373ac51425c2d5df24dafd6049674c3e2dfa1d5e0b32cb8f09b60da606bc8"
+    },
+    {
+      "path": "frontend/src/fennec-prototypes.css",
+      "bytes": 20966,
+      "sha256": "6c9774561396f0fbae095673105cee9532e2cad37c2b06e5e212c796ffba271d"
+    },
+    {
+      "path": "frontend/src/fennec-prototypes.tsx",
+      "bytes": 5011,
+      "sha256": "4ba0082af45b72e2f8424cebb6cb48020b570b628b93615cd7153fa8bd34aa7d"
+    },
+    {
+      "path": "frontend/src/learning-cards-entry.tsx",
+      "bytes": 356,
+      "sha256": "a33abf1ba523ef36c0fe7b1d91ca2a01e3dc8eeeb8f010b536262f0fafe4c46f"
+    },
+    {
+      "path": "frontend/src/luma-discovery.css",
+      "bytes": 15028,
+      "sha256": "c2725f4484d97df70d1941d9c077326363706936604a0e9592d9452e255cdf72"
+    },
+    {
+      "path": "frontend/src/luma-discovery.tsx",
+      "bytes": 3660,
+      "sha256": "3f1567fa20c8936c01e2c99e9c341eda9f2d8b3dbaf61922813bf79911a6fcb5"
+    },
+    {
+      "path": "frontend/src/luma-prototypes.css",
+      "bytes": 10397,
+      "sha256": "aaf08858ee4c4be077b7ac42e310b4f3d6ce2636d8a3bee6fdc85b04c2d3e975"
+    },
+    {
+      "path": "frontend/src/luma-prototypes.tsx",
+      "bytes": 1117,
+      "sha256": "5b90d41cab3763b4ed490940f4047d83d2fc2394fc649ffa069f9c4a90bc8a2c"
+    },
+    {
+      "path": "frontend/src/no-filters-entry.tsx",
+      "bytes": 311,
+      "sha256": "edf26591d1cbe9e05cf049bd65ce087d862e9b980d5de8d21d2ec7f1f4790792"
+    },
+    {
+      "path": "frontend/src/ph-map-geometry.ts",
+      "bytes": 42963,
+      "sha256": "804aa9b5bd3dc57bd2e72b3374c6eda98de6bcda3df2d05973fb0aead4f28384"
+    },
+    {
+      "path": "frontend/src/ph-map-prototypes.css",
+      "bytes": 8907,
+      "sha256": "790532352695613113d570d3155b64ae5fd4c2a6d596eca545a7d1262a535334"
+    },
+    {
+      "path": "frontend/src/ph-map-prototypes.tsx",
+      "bytes": 7754,
+      "sha256": "6f249b0fa6bfa0ad0884d9358e6bbc60524be0c40ff608ae81067cfea7dd14e2"
+    },
+    {
+      "path": "frontend/src/photo-background.css",
+      "bytes": 1234,
+      "sha256": "e71ec04a4fa91df184984e72110eacc0b2eb6bc5fca809e2b801618748346eef"
+    },
+    {
+      "path": "frontend/src/photo-background.tsx",
+      "bytes": 366,
+      "sha256": "d7b37fbba1c13a005a8896b41b3cbcf36aadf17a474c5026f3ee3b20c1339197"
+    },
+    {
+      "path": "frontend/src/still-showcase-prototype.tsx",
+      "bytes": 83,
+      "sha256": "1a1b26ec2cd9ab9d8b22b77fc5438c97044b7a488290f1178cc2d6b21b2237f1"
+    },
+    {
+      "path": "frontend/src/warm-discovery-entry.tsx",
+      "bytes": 232,
+      "sha256": "938298c603539c5b2a420cdda697bd59504d70ec29e6c6291e6fe3494edd61fa"
+    },
+    {
+      "path": "frontend/src/warm-refined-entry.tsx",
+      "bytes": 274,
+      "sha256": "ff2a4e870de686516da4233d131c947c5ab535cb9307a5537087a33c2fd631ff"
+    }
+  ]
+}

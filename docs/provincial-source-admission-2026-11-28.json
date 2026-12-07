@@ -1,0 +1,265 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Asia/Manila",
+  "verified_at": "2026-11-28T00:57:08.636163+08:00",
+  "purpose": "User-authorized admission after known-lead source qualification; not a blind discovery benchmark.",
+  "qualification_report": "docs/provincial-lead-trial-2026-11-27.json",
+  "profile": "sources.community.json",
+  "profile_membership": {
+    "sources.community.json": {
+      "total": 37,
+      "enabled": 20,
+      "disabled": 17
+    },
+    "data/local-preview-sources.json": {
+      "total": 37,
+      "enabled": 20,
+      "disabled": 17
+    }
+  },
+  "admitted": [
+    {
+      "id": "ub-aws-meetup",
+      "name": "AWS Student Builder Group · University of Batangas",
+      "kind": "opportunity_calendar",
+      "url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/",
+      "window_days": 45,
+      "max_pages": 24,
+      "enabled": true,
+      "reason": "Admitted 2026-11-28 at user request after isolated qualification: recurring campus calendar yielded two new primary-page-verified Upcoming events in Batangas. Exact venues and signup remain unconfirmed. Bounded calendar traversal; no individual-event seeds.",
+      "online_scope": "public"
+    },
+    {
+      "id": "gdg-ustp",
+      "name": "GDG on Campus USTP · Cagayan de Oro",
+      "kind": "opportunity_calendar",
+      "url": "https://gdg.community.dev/gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines/",
+      "window_days": 45,
+      "max_pages": 24,
+      "enabled": true,
+      "reason": "Admitted 2026-11-28 at user request after isolated qualification: recurring campus chapter yielded one new primary-page-confirmed online Upcoming event under public online scope. Geographic eligibility remains under review, so the strict unflagged qualification count is zero. Bounded calendar traversal; no individual-event seeds.",
+      "online_scope": "public"
+    }
+  ],
+  "admission_rationale": {
+    "ub-aws-meetup": "Two new primary-page-confirmed PH in-person Upcoming events from the recurring campus calendar.",
+    "gdg-ustp": "One new primary-page-confirmed online Upcoming event accepted under public online scope. The frozen trial strict unflagged metric stays zero; geographic eligibility remains under review."
+  },
+  "not_admitted": [
+    "GDG Baguio",
+    "GDG on Campus Holy Angel University",
+    "GDG on Campus Bicol University",
+    "GDG Bacolod"
+  ],
+  "collection": {
+    "database": "data/provincial-preview.sqlite3",
+    "baseline_read_only": "data/tutorialsdojo-preview.sqlite3",
+    "started_at": "2026-11-27T16:55:03.970560+00:00",
+    "finished_at": "2026-11-27T16:55:22.539206+00:00",
+    "sources": [
+      {
+        "id": "ub-aws-meetup",
+        "status": "ok",
+        "accepted": 2,
+        "new_announcements": 2,
+        "message": "Public calendars: 1 search hits; 5 public page checks; 2 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+        "discovery_metrics": {
+          "public_page_checks": 5,
+          "resumed_deferred": 0,
+          "search_page_checks": 0,
+          "incomplete_directories": 0,
+          "deferred": 0
+        },
+        "next_retry_at": null
+      },
+      {
+        "id": "gdg-ustp",
+        "status": "ok",
+        "accepted": 1,
+        "new_announcements": 1,
+        "message": "Public calendars: 1 search hits; 8 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+        "discovery_metrics": {
+          "public_page_checks": 8,
+          "resumed_deferred": 0,
+          "search_page_checks": 0,
+          "incomplete_directories": 0,
+          "deferred": 0
+        },
+        "next_retry_at": null
+      }
+    ],
+    "stored_events": 70,
+    "stored_announcements": 73
+  },
+  "public_projection": {
+    "before_events": 65,
+    "before_upcoming": 43,
+    "after_events": 68,
+    "after_upcoming": 46,
+    "new_events": [
+      {
+        "id": "2cdba484371f85252fa3bd38",
+        "name": "Algothon: Innovate with Gen AI and Google Tech",
+        "start": {
+          "precision": "datetime",
+          "raw": "2026-12-04T13:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-12-04T13:00:00+08:00"
+        },
+        "end": {
+          "precision": "datetime",
+          "raw": "2026-12-04T17:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-12-04T17:00:00+08:00"
+        },
+        "section": "upcoming",
+        "status": "scheduled",
+        "format": "online",
+        "geography": "international_online",
+        "review": {
+          "expired": false,
+          "expires_at": null,
+          "reasons": [
+            "Online attendance is stated, but geographic eligibility is not confirmed. Check the organizer’s entry requirements."
+          ],
+          "required": true
+        }
+      },
+      {
+        "id": "ee0e675569d04fc30bfdcdf5",
+        "name": "CTRL + AI: Advancing Artificial Intelligence Through Development and Management",
+        "start": {
+          "precision": "datetime",
+          "raw": "2026-11-28T08:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-11-28T08:00:00+08:00"
+        },
+        "end": {
+          "precision": "datetime",
+          "raw": "2026-11-28T12:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-11-28T12:00:00+08:00"
+        },
+        "section": "upcoming",
+        "status": "scheduled",
+        "format": "in_person",
+        "geography": "PH",
+        "review": {
+          "expired": false,
+          "expires_at": null,
+          "reasons": [],
+          "required": false
+        }
+      },
+      {
+        "id": "e29477b08370b2d40898b971",
+        "name": "AWS re:Invent Watch & Build Party",
+        "start": {
+          "precision": "datetime",
+          "raw": "2026-12-02T08:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-12-02T08:00:00+08:00"
+        },
+        "end": {
+          "precision": "datetime",
+          "raw": "2026-12-02T13:00:00+08:00",
+          "timezone": "Asia/Manila",
+          "value": "2026-12-02T13:00:00+08:00"
+        },
+        "section": "upcoming",
+        "status": "scheduled",
+        "format": "in_person",
+        "geography": "PH",
+        "review": {
+          "expired": false,
+          "expires_at": null,
+          "reasons": [],
+          "required": false
+        }
+      }
+    ],
+    "listings_updated_at": "2026-11-27T16:55:22.516165+00:00"
+  },
+  "verification": {
+    "pytest": {
+      "passed": 200,
+      "log": "data/provincial-admission-2026-11-28/tests.log"
+    },
+    "live_browser": {
+      "checked": [
+        {
+          "id": "2cdba484371f85252fa3bd38",
+          "name": "Algothon: Innovate with Gen AI and Google Tech",
+          "cards": 1,
+          "detail": true,
+          "organizerLink": true,
+          "reviewNote": true
+        },
+        {
+          "id": "ee0e675569d04fc30bfdcdf5",
+          "name": "CTRL + AI: Advancing Artificial Intelligence Through Development and Management",
+          "cards": 1,
+          "detail": true,
+          "organizerLink": true,
+          "reviewNote": false
+        },
+        {
+          "id": "e29477b08370b2d40898b971",
+          "name": "AWS re:Invent Watch & Build Party",
+          "cards": 1,
+          "detail": true,
+          "organizerLink": true,
+          "reviewNote": false
+        }
+      ],
+      "proxyEvents": 68,
+      "errors": []
+    },
+    "sqlite_quick_check": "ok",
+    "retained_history": {
+      "events": {
+        "baseline_rows": 67,
+        "retained_identically": 67,
+        "new_rows": 3
+      },
+      "announcements": {
+        "baseline_rows": 70,
+        "retained_identically": 70,
+        "new_rows": 3
+      },
+      "revisions": {
+        "baseline_rows": 126,
+        "retained_identically": 126,
+        "new_rows": 3
+      },
+      "announcement_discovery": {
+        "baseline_rows": 106,
+        "retained_identically": 106,
+        "new_rows": 3
+      }
+    },
+    "protected_file_hashes": {
+      "checked": 70,
+      "changed": []
+    },
+    "full_backend_suite": "not rerun; configuration-only admission",
+    "frontend_build": "not rerun; no frontend changes",
+    "git_diff_check": "passed"
+  },
+  "preview": {
+    "api_port": 5001,
+    "frontend_port": 5173,
+    "backend_pid_at_verification": 36712,
+    "manual_collection": false,
+    "frontend_restarted": false
+  },
+  "limitations": [
+    "Bounded calendar-link traversal does not exhaust Meetup or GDG Load more pagination.",
+    "Exact UB venues, signup and price remain unknown where unsupported.",
+    "USTP listing remains online with unknown geographic eligibility and generic Google Developer Groups organizer projection.",
+    "Other four research leads need additional qualification or parser work; no parser gates were relaxed.",
+    "Only the community profile changed; default CTF/deployment configuration and installed schedules are unchanged.",
+    "Future community collection can revisit these calendars; source admission alone does not create a new scheduler."
+  ],
+  "evidence_directory": "data/provincial-admission-2026-11-28/"
+}

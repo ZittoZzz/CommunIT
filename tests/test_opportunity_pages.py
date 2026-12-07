@@ -231,7 +231,7 @@ def test_related_topics_cannot_supply_event_topic_or_free_price():
     assert verify(page(node, extra='<div>Artificial intelligence. Free admission.</div>'))[0] is None
 
 
-@pytest.mark.parametrize('yes,capacity,expected', [(5, 20, 'open'), (21, 20, 'unknown'), (5, 0, 'unknown')])
+@pytest.mark.parametrize('yes,capacity,expected', [(5, 20, 'open'), (21, 20, 'unknown'), (5, 0, 'open')])
 def test_meetup_action_needs_verified_yes_capacity(yes, capacity, expected):
     raw = page(control='<button data-disabled="false">Attend event</button>', metadata=meetup_state(yes, capacity))
     ann, _ = verify(raw)

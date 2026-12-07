@@ -1,0 +1,26 @@
+[
+  {
+    "file": "isc2-cc.png",
+    "source_page": "https://www.isc2.org/landing/1mcc",
+    "source_asset": "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Components/Product-Masthead/Badge-CC-black.png?h=880&iar=0&w=880",
+    "retrieved": "2026-12-04",
+    "purpose": "Publisher/program identity in the learning-card prototype; not an endorsement or new benefit evidence.",
+    "bytes": 29582
+  },
+  {
+    "file": "tesda.png",
+    "source_page": "https://www.tesda.gov.ph/",
+    "source_asset": "https://www.tesda.gov.ph/Content/images/logos/TesdaLogo.png",
+    "retrieved": "2026-12-04",
+    "purpose": "Publisher/program identity in the learning-card prototype; not an endorsement or new benefit evidence.",
+    "bytes": 6913
+  },
+  {
+    "file": "ignite.jpg",
+    "source_page": "https://ignite.microsoft.com/en-US/home",
+    "source_asset": "https://eventtools.event.microsoft.com/cdn/Ignite2026/Phase_5_Post/Open_Graph/FY27_Ignite_NewVisID_Event_OpenGraph_1_EventName.jpg",
+    "retrieved": "2026-12-04",
+    "purpose": "Publisher/program identity in the learning-card prototype; not an endorsement or new benefit evidence.",
+    "bytes": 1007567
+  }
+]

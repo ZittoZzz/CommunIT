@@ -1,0 +1,46 @@
+/* Press feedback paints only while the control is held.
+   Keep the card and its artwork stationary; only the navigation arrow moves. */
+.explore-select:active::after {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.explore-select:active { color: var(--accent); }
+.explore-app .explore-back { border-radius: 6px; padding-inline: 8px; margin-inline-start: -8px; }
+.explore-select > svg, .explore-back > svg { transition: transform 100ms ease-out; }
+.explore-select:active > svg { transform: translateX(3px); }
+.explore-back:active {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.explore-back:active > svg { transform: translateX(-3px); }
+@media (prefers-reduced-motion: reduce) {
+  .explore-select > svg, .explore-back > svg { transition: none; transform: none !important; }
+}
+@media (forced-colors: active) {
+  .explore-select:active::after { background: transparent; }
+  .explore-back:active { color: Highlight; }
+}
+
+/* Reading headings receive focus for navigation, without a control-shaped ring.
+   Interactive controls retain their keyboard-only focus indicators. */
+.intro-board #paper-title:focus { outline: none; }
+.intro-board .explore-select:focus-visible { outline: none; }
+
+/* A stationary crossfade connects reading with its original listing. Scope all
+   snapshot styles to this operation so other native transitions keep their own
+   treatment. No geometry animation or second arrival fade runs underneath. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root[data-event-transition]:not([data-theme-transition])::view-transition { pointer-events: none; }
+  :root[data-event-transition]:not([data-theme-transition])::view-transition-group(root) { animation: none; }
+  :root[data-event-transition]:not([data-theme-transition])::view-transition-old(root),
+  :root[data-event-transition]:not([data-theme-transition])::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: ease-out;
+    mix-blend-mode: normal;
+  }
+  /* Fade the incoming snapshot over a stationary opaque old view. This produces
+     the same crossfade without blending two animated full-viewport surfaces. */
+  :root[data-event-transition]:not([data-theme-transition])::view-transition-old(root) { animation: none; }
+  :root[data-event-transition]:not([data-theme-transition])::view-transition-new(root) { animation-name: event-snapshot-arrive; }
+  :root[data-event-transition="back"]:not([data-theme-transition])::view-transition-new(root) { animation-duration: 120ms; }
+}
+@keyframes event-snapshot-arrive { from { opacity: 0; } to { opacity: 1; } }

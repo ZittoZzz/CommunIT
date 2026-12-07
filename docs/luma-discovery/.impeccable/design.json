@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T16:27:30.316546+00:00",
+  "title": "Design System: CommunIT — Luma discovery prototype",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "CommunIT Cobalt",
+        "canonical": "#2457d6",
+        "tonalRamp": [
+          "oklch(15% 0.0525 264)",
+          "oklch(26% 0.09 264)",
+          "oklch(38% 0.12 264)",
+          "oklch(50% 0.15 264)",
+          "oklch(62% 0.15 264)",
+          "oklch(74% 0.12 264)",
+          "oklch(86% 0.0675 264)",
+          "oklch(95% 0.0225 264)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Warm Canvas",
+        "canonical": "#f7f7f5",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Row",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#252830",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate Metadata",
+        "canonical": "#626671",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Quiet Divider",
+        "canonical": "#dedfe3",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Cobalt Wash",
+        "canonical": "#edf2ff",
+        "tonalRamp": [
+          "oklch(15% 0.014 264)",
+          "oklch(26% 0.024 264)",
+          "oklch(38% 0.032 264)",
+          "oklch(50% 0.04 264)",
+          "oklch(62% 0.04 264)",
+          "oklch(74% 0.032 264)",
+          "oklch(86% 0.018 264)",
+          "oklch(95% 0.006 264)"
+        ]
+      },
+      "night-primary": {
+        "role": "primary",
+        "displayName": "Night Cornflower",
+        "canonical": "#9bb8ff",
+        "tonalRamp": [
+          "oklch(15% 0.0525 264)",
+          "oklch(26% 0.09 264)",
+          "oklch(38% 0.12 264)",
+          "oklch(50% 0.15 264)",
+          "oklch(62% 0.15 264)",
+          "oklch(74% 0.12 264)",
+          "oklch(86% 0.0675 264)",
+          "oklch(95% 0.0225 264)"
+        ]
+      },
+      "night-canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "canonical": "#14181f",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Row",
+        "canonical": "#1e242e",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#eef0f5",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Metadata",
+        "canonical": "#b1b7c4",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Divider",
+        "canonical": "#3a4352",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264)",
+          "oklch(26% 0.0072 264)",
+          "oklch(38% 0.0096 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.0096 264)",
+          "oklch(86% 0.0054 264)",
+          "oklch(95% 0.0018 264)"
+        ]
+      },
+      "night-tint": {
+        "role": "neutral",
+        "displayName": "Night Wash",
+        "canonical": "#243457",
+        "tonalRamp": [
+          "oklch(15% 0.014 264)",
+          "oklch(26% 0.024 264)",
+          "oklch(38% 0.032 264)",
+          "oklch(50% 0.04 264)",
+          "oklch(62% 0.04 264)",
+          "oklch(74% 0.032 264)",
+          "oklch(86% 0.018 264)",
+          "oklch(95% 0.006 264)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Prototype display role; see DESIGN.md for responsive overrides."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Prototype heading role; see DESIGN.md for responsive overrides."
+      },
+      "card-title": {
+        "displayName": "Card Title",
+        "purpose": "Prototype card title role; see DESIGN.md for responsive overrides."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prototype body role; see DESIGN.md for responsive overrides."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Prototype label role; see DESIGN.md for responsive overrides."
+      },
+      "interest": {
+        "displayName": "Interest",
+        "purpose": "Prototype interest role; see DESIGN.md for responsive overrides."
+      }
+    },
+    "motion": [
+      {
+        "name": "result-feedback",
+        "value": "160ms ease-out",
+        "purpose": "Inherited result opacity feedback."
+      },
+      {
+        "name": "reading-arrival",
+        "value": "160ms ease-out; opacity .72 to 1",
+        "purpose": "Inherited immediate navigation arrival."
+      },
+      {
+        "name": "board-return",
+        "value": "120ms ease-out; opacity .72 to 1",
+        "purpose": "Inherited Back feedback."
+      },
+      {
+        "name": "filter-reveal",
+        "value": "200ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Inherited drawer entrance."
+      },
+      {
+        "name": "filter-panel",
+        "value": "150ms ease-out",
+        "purpose": "Inherited panel opacity."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "360px"
+      }
+    ],
+    "provenance": {
+      "scope": "Fourth isolated comparison; not adopted main design.",
+      "implementation": [
+        "frontend/src/luma-discovery.tsx",
+        "frontend/src/luma-discovery.css"
+      ],
+      "inherited": [
+        "frontend/src/explore-board.tsx",
+        "frontend/src/explore-board.css",
+        "frontend/src/appearance.tsx",
+        "frontend/src/appearance.css",
+        "frontend/src/source-sharing.tsx",
+        "frontend/src/styles.css",
+        "frontend/src/use-event-opening.ts"
+      ],
+      "surfaceBrief": ".impeccable/surfaces/frontend-src-luma-discovery-tsx.md",
+      "verificationIndex": "docs/luma-discovery/README.md",
+      "rasterAssets": "No new raster assets; existing saved event artwork endpoints.",
+      "tonalRamps": "Synthesized OKLCH strips for documentation only, not runtime palette tokens.",
+      "snippets": "Self-contained light specimens with literal values because local tokens are wrapper-scoped. Static labels are not event data.",
+      "darkCascade": "Explicit [data-appearance][data-theme=dark] rules remap Explore color variables and clear masthead background/border. Shared controls can retain more specific theme styles.",
+      "sources": "Sources & method remains inherited, not redesigned.",
+      "openingTickets": "Local opening-stamp display:none removes redundant identity eyebrow; heading/status/Retry remain inherited.",
+      "quietModes": "Shared reduced-motion and forced-colors behavior retained; local system canvas/text/highlight overrides are documented in DESIGN.md."
+    }
+  },
+  "components": [
+    {
+      "name": "Filter toggle",
+      "kind": "button",
+      "refersTo": "button-filter",
+      "description": "Shared reveal control with local surface.",
+      "html": "<button class=\"ds-filter\" aria-expanded=\"false\">Filters</button>",
+      "css": ".ds-filter{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;font-size:12px;min-height:44px;padding:10px 12px;background:#fff;color:#252830;border:1px solid #dedfe3;border-radius:8px}.ds-filter:hover,.ds-filter[aria-expanded=true]{color:#2457d6;border-color:#2457d6}.ds-filter:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}"
+    },
+    {
+      "name": "Selected interest",
+      "kind": "button",
+      "refersTo": "button-interest-selected",
+      "description": "Sidebar choice writes the shared topic filter.",
+      "html": "<button class=\"ds-interest\" aria-pressed=\"true\">All interests<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg></button>",
+      "css": ".ds-interest{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#626671;font-size:13px;line-height:1.5;text-align:left}.ds-interest:hover{background:#fff;color:#252830}.ds-interest[aria-pressed=true]{background:#edf2ff;color:#2457d6;font-weight:750}.ds-interest:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Shared search geometry on local surface.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg><input aria-label=\"Search events\" placeholder=\"Try hackathon, seminar or workshop\"/></label>",
+      "css": ".ds-search{display:block;position:relative}.ds-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#626671}.ds-search input{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;box-sizing:border-box;width:100%;min-height:44px;padding:13px 16px 13px 42px;border:1px solid #dedfe3;border-radius:10px;background:#fff;color:#252830;font-size:12px}.ds-search input::placeholder{color:#626671;opacity:1}.ds-search input:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}"
+    },
+    {
+      "name": "Interest chip",
+      "kind": "chip",
+      "refersTo": "chip-interest",
+      "description": "Inherited single-select wrapping chip.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">All interests</button>",
+      "css": ".ds-chip{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;padding:7px 10px;border:1px solid #dedfe3;border-radius:8px;background:#fff;color:#252830;font-size:13px;max-width:100%;overflow-wrap:anywhere}.ds-chip:hover{background:#edf2ff}.ds-chip[aria-pressed=true]{background:#2457d6;color:white}.ds-chip:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}@media(any-pointer:coarse){.ds-chip{min-height:44px}}"
+    },
+    {
+      "name": "Event row",
+      "kind": "card",
+      "refersTo": "card-event",
+      "description": "Copy and blank saved-artwork slot; labels are not event data.",
+      "html": "<article class=\"ds-card\"><div><button class=\"ds-title\">Event title</button><p class=\"ds-organizer\">Organizer</p></div><div class=\"ds-poster\" aria-label=\"Saved artwork slot\"></div></article>",
+      "css": ".ds-card{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 144px;gap:22px;padding:20px;background:#fff;color:#252830;border:1px solid #dedfe3;border-radius:14px;align-items:start}.ds-title{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;padding:0;text-align:left;min-height:44px;border:0;background:transparent;color:inherit;font-size:20px;line-height:1.4;letter-spacing:-.025em}.ds-title:hover{color:#2457d6}.ds-title:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}.ds-card:has(.ds-title:hover),.ds-card:focus-within{border-color:#2457d6}.ds-organizer{font-size:12px;line-height:1.7;margin:6px 0 0;color:#626671}.ds-poster{height:144px;border-radius:10px;background:#f1f2f4}"
+    },
+    {
+      "name": "Masthead links",
+      "kind": "nav",
+      "refersTo": "nav-masthead",
+      "description": "Link treatment; existing brand/theme assets remain external to this specimen.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#directory\">Discover</a><a href=\"#sources\">Sources &amp; method</a></nav>",
+      "css": ".ds-nav{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;display:flex;align-items:center;gap:26px;padding:18px 24px}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:#626671;font-size:13px;font-weight:650;text-decoration:none;text-underline-offset:4px}.ds-nav a:first-child{color:#252830}.ds-nav a:hover{color:#2457d6;text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid #2457d6;outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Local Discovery Guide",
+    "overview": "A quiet local guide makes event discovery immediate. Warm neutral canvas, white rows and charcoal Manrope establish a readable baseline; the existing CommunIT two-note mark and cobalt accents supply identity. Dated entries and uncropped saved posters give each event a clear place in the stream.\n\nThis is the fourth, code-led comparison at /prototypes/luma-discovery.html, created under delegated design control. It is not the adopted main app. The short introduction, shared event controls and supporting interest index serve discovery; event reading preserves supported facts and uncertainty.",
+    "keyCharacteristics": [
+      "Neutral canvas and restrained cobalt identity.",
+      "Dated timeline with right-hand uncropped artwork.",
+      "One shared interest selection across sidebar and filter controls.",
+      "Native browsing and evidence-preserving reading."
+    ],
+    "rules": [
+      {
+        "name": "The Scoped Palette Rule",
+        "body": "These tokens belong to this prototype wrapper; shared controls may retain their explicit appearance styles.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do retain the existing CommunIT mark and self-hosted Manrope.",
+      "Do retain full wrapping titles, metadata and uncropped supported artwork.",
+      "Do synchronize sidebar interests with the existing filter state.",
+      "Do preserve native scroll, history, Back focus/position and evidence semantics.",
+      "Do check explicit dark, reduced-motion and forced-colors states when extending this prototype."
+    ],
+    "donts": [
+      "Don't promote these local tokens to the main design without an adoption decision.",
+      "Don't fabricate event facts, social proof, attendance counts or account features.",
+      "Don't describe the inherited Sources & method page as redesigned.",
+      "Don't introduce a logo opening or full-height introduction into this comparison.",
+      "Don't create new raster assets for this presentation; use existing saved event artwork paths."
+    ]
+  }
+}

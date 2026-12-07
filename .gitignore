@@ -4,9 +4,25 @@ node_modules/
 frontend/dist/
 __pycache__/
 .pytest_cache/
+# Private server credentials and local environment variants.
 .env
+.env.*
+*.env
+*.env.*
+# Keep only blank, reviewable templates in source control.
+!.env.example
+!*.env.example
 data/
 *.sqlite*
 *.log
 test-results/
+playwright-report/
 *.tsbuildinfo
+# Local deployment links, editor files and coverage output.
+.vercel/
+.DS_Store
+*.swp
+*.swo
+.coverage
+.coverage.*
+htmlcov/

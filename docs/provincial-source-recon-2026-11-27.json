@@ -1,0 +1,950 @@
+{
+  "title": "Provincial university and technology organizer source reconnaissance",
+  "checked_at": "2026-11-27T23:20:31.369154+08:00",
+  "scope": "First-pass public-source reconnaissance around provincial university audiences; candidate discovery only, not source admission, a blind benchmark, or collection.",
+  "summary": {
+    "hubs": 10,
+    "candidate_entries": 21,
+    "distinct_recurring_candidate_urls": 20,
+    "currently_enabled_exact_candidate_urls": 0,
+    "community_enabled_routes": 18,
+    "community_disabled_routes": 17
+  },
+  "coverage_gaps": {
+    "currently_rotating_luma_cities": [
+      "Manila",
+      "Cebu",
+      "Davao",
+      "Baguio",
+      "Iloilo",
+      "Bacolod",
+      "Cagayan de Oro"
+    ],
+    "additional_regional_queries_to_consider": [
+      "Batangas City",
+      "Lipa",
+      "Angeles",
+      "Legazpi",
+      "Iligan",
+      "Dumaguete"
+    ],
+    "interpretation": "Existing generic discovery may still find these organizers. Absence from direct-source configuration is not proof an event was missed. Search indexes and source pages may be stale.",
+    "audience_interpretation": "University relationships and reported historical turnout support selecting pilot areas. They do not measure CommunIT audience, conversion, accessible enrollment, future attendance, travel willingness or organizer demand."
+  },
+  "recommended_first_qualification_batch": [
+    {
+      "hub_id": "batangas-lipa",
+      "recurring_url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/",
+      "reason": "User-priority campus, actual future announcement; first resolve recurring group access and identity."
+    },
+    {
+      "hub_id": "baguio-benguet",
+      "recurring_url": "https://gdg.community.dev/gdg-baguio/",
+      "reason": "Repeated primary-page tech events at two named universities; no upcoming entries observed."
+    },
+    {
+      "hub_id": "pampanga-angeles",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-holy-angel-university-angeles-philippines/",
+      "reason": "Campus-linked AI workshops and hackathon; no upcoming entries observed."
+    },
+    {
+      "hub_id": "albay-legazpi-bicol",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-bicol-university-legazpi-city-philippines/",
+      "reason": "Bicol campus calendar with technical activity; individual event venue still requires checking."
+    },
+    {
+      "hub_id": "bacolod",
+      "recurring_url": "https://gdg.community.dev/gdg-bacolod/",
+      "reason": "Upcoming announcement and evidenced cross-campus participation; exact venue TBA."
+    },
+    {
+      "hub_id": "cagayan-de-oro",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines/",
+      "reason": "Several future campus announcements; location, attendance and eligibility still need event-level verification."
+    }
+  ],
+  "regions": [
+    {
+      "checked_date": "2026-11-27",
+      "timezone": "Asia/Manila",
+      "region": "Batangas",
+      "method": "Public web search and primary-page reading; no collector, authentication, outreach or runtime source changes.",
+      "hubs": [
+        {
+          "id": "batangas-lipa",
+          "area": "Batangas City and Lipa, Batangas",
+          "schools_with_evidence": [
+            "University of Batangas"
+          ],
+          "candidates": [
+            {
+              "organizer": "AWS Student Builder Group at University of Batangas - Batangas Campus",
+              "recurring_url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/",
+              "alternative_observed_url": "https://www.meetup.com/aws-sbg-at-university-of-batangas/",
+              "route_type": "public Meetup group",
+              "access_observed": "Event page opened successfully and links the longer group URL. Search exposed the older group URL with multiple 2026 events. Direct opens of both group URLs returned web-tool cache misses, not a proven platform access prohibition.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "AWS re:Invent Watch & Build Party",
+                  "url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/events/317269516/",
+                  "event_date": "2026-12-02",
+                  "event_date_note": "Primary page explicitly states December 2, 2026 and displays 08:00-13:00 PHT. Venue says Needs a location; do not infer a campus venue or public eligibility.",
+                  "publication_date": null,
+                  "relationship": "Event page identifies the University of Batangas AWS student group as host.",
+                  "temporal_status": "future organizer-published announcement; not collector-verified"
+                },
+                {
+                  "title": "University of Batangas AWS group recurring history",
+                  "url": "https://www.meetup.com/aws-sbg-at-university-of-batangas/",
+                  "event_date": null,
+                  "event_date_note": "Search-rendered group history lists August and September 2026 AWS sessions. Exact schedules were not independently opened.",
+                  "publication_date": null,
+                  "relationship": "Group describes itself as a student-led University of Batangas campus club.",
+                  "temporal_status": "historical search-visible source lead"
+                },
+                {
+                  "title": "re:Invent Watch and Build Party at the University of Batangas",
+                  "url": "https://builder.aws.com/connect/event/efdafa9b-a278-32db-bb5d-512a3e48eb99",
+                  "event_date": "2026-12-02",
+                  "event_date_note": "Search result gives December 2 and Lipa City; direct open rendered Loading event only. Keep as supplementary search evidence, not verified location or identity equivalence.",
+                  "publication_date": null,
+                  "relationship": "Search result attributes the event to the University of Batangas AWS group.",
+                  "temporal_status": "future search-only lead"
+                }
+              ],
+              "limitations": [
+                "Resolve current group identity and test anonymous recurring traversal before admission.",
+                "Missing venue, price and eligibility remain unknown.",
+                "Event URLs are research evidence only; never add them as runtime seeds.",
+                "Meetup and AWS Builder Center announcements have not been deduplicated or matched by the collector."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "University of Batangas ITC, CICT and CITEC; Campus DEVCON partnership",
+              "recurring_url": "https://ub.edu.ph/",
+              "route_type": "public university news archive",
+              "access_observed": "Homepage, pagination links and individual articles readable. Broad news includes many unrelated topics and completed-event recaps.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "Campus DEVCON Summit 2024: Tech Nexus",
+                  "url": "https://ub.edu.ph/campus-devcon-summit-2024-tech-nexus-concludes-successfully-at-ub-lipa-city/",
+                  "event_date": "2024-12-07",
+                  "publication_date": "2024-12-13",
+                  "relationship": "UB identifies UB Lipa and DEVCON as co-presenters and UB Lipa as venue. The university reports over 800 participants; this is an organizer-reported historical turnout, not independently audited reach or future demand.",
+                  "temporal_status": "past; retrospective article"
+                },
+                {
+                  "title": "Think IT, Prompt IT, Build IT: InnovED 2026 Student Bootcamp and Hackathon",
+                  "url": "https://ub.edu.ph/university-of-batangas-lipa-advances-ai-education-through-innoved-2026-student-bootcamp-and-hackathon/",
+                  "event_date": null,
+                  "event_date_note": "Do not substitute the March 27 article date for the unstated exact event date.",
+                  "publication_date": "2026-03-27",
+                  "relationship": "UB names ITC, CICT and CITEC as organizers; reports nearly 700 students, faculty, staff and community participants. AWS PartyRock bootcamp and mini hackathon are described.",
+                  "temporal_status": "past; retrospective article"
+                }
+              ],
+              "limitations": [
+                "Strong evidence of campus activity; advance invitation capability not demonstrated.",
+                "Reported participant totals are not CommunIT users, enrollment, unique reachable audience or forecast attendance.",
+                "UB-linked Center for Business and Innovation site https://www.ubcbi.com/ returned no readable text in this tool."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "SitesPhil / Hackin' Ka Na Lang",
+              "recurring_url": "https://hknl.sitesphil.com/",
+              "route_type": "annual event-series website with prior-edition archive",
+              "access_observed": "Readable current edition and links to 2016 and 2019-2025 editions. November 2026 page still has a Register Now action despite its past date.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "HKNL 2026: Human Firewall 2.0",
+                  "url": "https://hknl.sitesphil.com/",
+                  "event_date": "2026-11-14",
+                  "publication_date": null,
+                  "relationship": "Official series page identifies Lipa City and a cybersecurity awareness program for students, professionals and educators. No specific university partnership established.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Useful regional organizer candidate, but not necessarily a CTF competition.",
+                "Existing generic event extraction and future edition updates need qualification.",
+                "A remaining registration button does not establish an upcoming event or currently open signup."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        }
+      ],
+      "research_gaps": [
+        {
+          "lead": "Batangas State University STEER Hub / CTI",
+          "url": "https://steerhub.batstateu.edu.ph/",
+          "status": "Search exposes an institutional hub and a Host Events App; direct open timed out. No dependable public recurring event endpoint verified.",
+          "supporting_url": "https://steerhub.batstateu.edu.ph/departments/cti.html"
+        },
+        {
+          "lead": "Campus DEVCON nationwide university program",
+          "url": "https://devcon.ph/campus/",
+          "status": "Official program includes campus code camps, talks and summits; UB partnership is evidenced separately. No Batangas-specific active chapter inferred.",
+          "event_destination_url": "https://www.devcon.plus/events"
+        },
+        {
+          "lead": "University of Batangas campus audience",
+          "status": "Historic turnout supports prioritizing recon, but no survey, enrollment analysis, attendance forecast, willingness-to-travel measurement or CommunIT acquisition estimate was performed."
+        }
+      ]
+    },
+    {
+      "checked_date": "2026-11-27",
+      "timezone": "Asia/Manila",
+      "region": "Luzon excluding Batangas",
+      "method": "Bounded public web search and primary-page reading; no collector, database, authentication, contact, or runtime source changes.",
+      "hubs": [
+        {
+          "id": "baguio-benguet",
+          "area": "Baguio and Benguet",
+          "schools_with_evidence": [
+            "University of Baguio",
+            "University of the Cordilleras"
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG Baguio",
+              "recurring_url": "https://gdg.community.dev/gdg-baguio/",
+              "route_type": "public GDG chapter calendar",
+              "access_observed": "Chapter and individual event pages readable through public web tool; chapter explicitly showed no upcoming events.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DevFest Baguio 2026",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-baguio-presents-devfest-baguio-2026/",
+                  "event_date": "2026-11-07",
+                  "event_date_note": "Individual event page explicitly says Saturday November 7; chapter listing rendered November 6. Preserve discrepancy when qualifying rather than copying the listing day.",
+                  "publication_date": null,
+                  "relationship": "Individual page names University of Baguio, Gen. Luna Road, Baguio as venue. Technical agenda includes AI, cloud deployment and coding labs.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "Build with AI x IWD 2026",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-baguio-presents-build-with-ai-x-iwd-2026/",
+                  "event_date": "2026-05-09",
+                  "event_date_note": "Explicit date on individual event page.",
+                  "publication_date": null,
+                  "relationship": "Individual page names University of the Cordilleras, Gov. Pack Road, Baguio as venue and describes hands-on generative AI work.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Historic activity supports source candidacy, not current upcoming inventory.",
+                "No inference about school-wide audience size or future eligibility.",
+                "Anonymous collector compatibility and source qualification remain untested."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "pampanga-angeles",
+          "area": "Angeles and Pampanga",
+          "schools_with_evidence": [
+            "Holy Angel University",
+            "City College of Angeles",
+            "Holy Cross Academy",
+            "Systems Plus College Foundation"
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG on Campus Holy Angel University",
+              "recurring_url": "https://gdg.community.dev/gdg-on-campus-holy-angel-university-angeles-philippines/",
+              "route_type": "public GDG campus chapter calendar",
+              "access_observed": "Public chapter and individual event pages readable. Chapter explicitly showed no upcoming events; displayed recent history includes August 2026 orientation.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "From RAGs to Responses: Code Your Own AI Study Buddy",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-holy-angel-university-angeles-philippines-presents-from-rags-to-responses-code-your-own-ai-study-buddy/",
+                  "event_date": "2026-01-16",
+                  "event_date_note": "Explicit date on individual event page.",
+                  "publication_date": null,
+                  "relationship": "HAU campus chapter organized a hands-on RAG workshop; page names Holy Angel University SJH-702, Angeles as venue.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "GDG-HAU Hackathon 2025: Beyond The Limits, The AI Hacks",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-holy-angel-university-angeles-philippines-presents-gdg-hau-hackathon-2025-beyond-the-limits-the-ai-hacks/",
+                  "event_date": "2025-12-03/2025-12-05",
+                  "event_date_note": "Description and schedule identify December 3-5, 2025; no assumption that unusual displayed times are accurate.",
+                  "publication_date": null,
+                  "relationship": "Individual page explicitly names Holy Angel University as venue, describes AI solution development and links to Luma registration.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Historic activity is not current inventory.",
+                "Orientations and club assemblies need event-level relevance checks.",
+                "Campus affiliation does not establish public eligibility for each event.",
+                "Anonymous collector qualification remains untested."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "DEVCON Pampanga",
+              "recurring_url": "https://devcon.ph/locations/pampanga/",
+              "route_type": "public organizer chapter profile; schedule delegated to DEVCON+ and Facebook",
+              "event_destination_url": "https://www.devcon.plus/events",
+              "access_observed": "Official chapter profile readable. Linked DEVCON+ events URL redirected to https://devcon.plus/events and was inaccessible through web tool; this is a tool access result, not proof of universal blocking.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DEVCON Pampanga 2025 impact report on chapter profile",
+                  "url": "https://devcon.ph/locations/pampanga/",
+                  "event_date": null,
+                  "event_date_note": "Reports a 2025 series of 14 events, without individual dates. Do not create event records from the aggregate.",
+                  "publication_date": null,
+                  "relationship": "Official profile names City College of Angeles, Holy Cross Academy and Systems Plus College Foundation as school partners; it describes recurring monthly meetups and workshops.",
+                  "temporal_status": "historic aggregate"
+                }
+              ],
+              "limitations": [
+                "No HAU or Angeles University Foundation partnership established by this page.",
+                "Profile itself is not a dated upcoming-events feed.",
+                "Anonymous event discovery through DEVCON+ needs separate access and adapter qualification."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "albay-legazpi-bicol",
+          "area": "Legazpi and Albay; additional documented DEVCON reach into Sorsogon",
+          "schools_with_evidence": [
+            "Bicol University",
+            "Sorsogon State University Bulan Campus"
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG on Campus Bicol University",
+              "recurring_url": "https://gdg.community.dev/gdg-on-campus-bicol-university-legazpi-city-philippines/",
+              "route_type": "public GDG campus chapter calendar",
+              "access_observed": "Public chapter and event pages readable; chapter explicitly showed no upcoming events and past entries through November 2026.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "Build with AI 2026: GenAI Hands-On Workshop",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-bicol-university-legazpi-city-philippines-presents-build-with-ai-2026-genai-hands-on-workshop/",
+                  "event_date": "2026-04-18",
+                  "event_date_note": "Year in event title and chapter listing; individual page displays April 18.",
+                  "publication_date": null,
+                  "relationship": "Explicit Bicol University campus organizer; description covers practical Gemini, AI Studio and Vertex AI. Retrieved event text does not provide a physical venue.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Do not infer a campus venue or in-person attendance from organizer affiliation.",
+                "Historic activity is not currently upcoming inventory.",
+                "Anonymous collector qualification remains untested."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "DEVCON Legazpi",
+              "recurring_url": "https://devcon.ph/locations/legazpi/",
+              "route_type": "public organizer chapter profile; schedule delegated to DEVCON+ and Facebook",
+              "event_destination_url": "https://www.devcon.plus/events",
+              "access_observed": "Official chapter profile readable; upcoming schedule directed to DEVCON+ and Facebook. Shared DEVCON+ destination inaccessible through this web tool.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DEVCON Legazpi 2025 impact report on chapter profile",
+                  "url": "https://devcon.ph/locations/legazpi/",
+                  "event_date": null,
+                  "event_date_note": "Reports 12 events in 2025 without individual event dates; aggregate is not a listing.",
+                  "publication_date": null,
+                  "relationship": "Official profile documents an Innovatech Camp at Sorsogon State University Bulan Campus, campus roadshows and ICT webinars.",
+                  "temporal_status": "historic aggregate"
+                }
+              ],
+              "limitations": [
+                "Profile is useful for finding an organizer, not sufficient to create upcoming events.",
+                "No Ateneo de Naga partnership established by this evidence.",
+                "DEVCON+ anonymous access and event extraction need qualification."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        }
+      ],
+      "research_gaps": [
+        "No sufficiently recent primary recurring source was established within this bounded search for Angeles University Foundation, Saint Louis University, UP Baguio or Ateneo de Naga. This is an unresolved gap, not evidence of no events.",
+        "Pangasinan and Ilocos were not investigated in this bounded pass.",
+        "No source was enabled, trial-collected or evaluated against the current database. Public web readability is not a successful collector qualification.",
+        "No population, school enrollment, prospective audience size or attendance-demand estimates were inferred."
+      ]
+    },
+    {
+      "checked_date": "2026-11-27",
+      "timezone": "Asia/Manila",
+      "region": "Visayas",
+      "scope": "Bounded public-source reconnaissance; no collector qualification, runtime source admission, outreach, or audience-size measurement.",
+      "hubs": [
+        {
+          "id": "bacolod",
+          "area": "Bacolod, Negros Occidental",
+          "schools_with_evidence": [
+            "Bacolod City College: venue of GDG Bacolod Student Dev Day.",
+            "University of St. La Salle: named student speakers/panelist at Student Dev Day and an explicit GDG on Campus chapter.",
+            "University of Negros Occidental-Recoletos: named student panelist at Student Dev Day.",
+            "Carlos Hilado Memorial State University: named student panelists from Alijis and Binalbagan at Student Dev Day."
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG Bacolod",
+              "recurring_url": "https://gdg.community.dev/gdg-bacolod/",
+              "route_type": "public GDG chapter event calendar",
+              "access_observed": "Public calendar and event pages readable through web tools without login. Past-event list includes Load more.",
+              "qualification_status": "not_tested",
+              "priority": "high",
+              "evidence": [
+                {
+                  "title": "DevFest Bacolod 2026: Student Dev Day",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-bacolod-presents-devfest-bacolod-2026-student-dev-day/",
+                  "event_date": "2026-11-14",
+                  "event_date_note": "Dated event at Bacolod City College, Taculing Campus.",
+                  "publication_date": null,
+                  "relationship": "GDG Bacolod organizer; Bacolod City College venue; named USLS speakers/panelist and UNO-R and CHMSU student panelists.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "DevFest Bacolod 2026: Professional Network Day",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-bacolod-presents-devfest-bacolod-2026-professional-network-day/",
+                  "event_date": "2026-11-28",
+                  "event_date_note": "Public page gives Nov 28, 2026; city Bacolod, exact venue TO BE ANNOUNCED. Displayed timezone label PST was not normalized in this recon.",
+                  "publication_date": null,
+                  "relationship": "GDG Bacolod organizer; Bacolod City College listed among community supporters.",
+                  "temporal_status": "future_as_of_check"
+                }
+              ],
+              "limitations": [
+                "Existing collector compatibility, robots policy, bounded pagination, and incremental yield were not tested.",
+                "Future event exact venue remains unconfirmed.",
+                "School participation does not establish open eligibility, future attendance or audience size."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "GDG on Campus University of St. La Salle - Bacolod, Philippines",
+              "recurring_url": "https://gdg.community.dev/gdg-on-campus-university-of-st-la-salle-bacolod-philippines/",
+              "route_type": "public GDG campus chapter event calendar",
+              "access_observed": "Public calendar readable without login; includes past-event Load more.",
+              "qualification_status": "not_tested",
+              "priority": "high",
+              "evidence": [
+                {
+                  "title": "Gemini Prompt Maxxing Contest '26",
+                  "url": "https://gdg.community.dev/gdg-on-campus-university-of-st-la-salle-bacolod-philippines/",
+                  "event_date": "2026-10-31",
+                  "event_date_note": "Calendar lists Oct 31, 2026 and describes a two-month program. Individual detail page and end date were not verified.",
+                  "publication_date": null,
+                  "relationship": "Explicit USLS campus chapter; technical prompting program listed in its calendar.",
+                  "temporal_status": "start_past_end_unverified"
+                },
+                {
+                  "title": "Club Fair 2026",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-st-la-salle-bacolod-philippines-presents-club-fair-2026-iin-li-rh-ir-l/",
+                  "event_date": "2026-08-10/2026-08-14",
+                  "event_date_note": "Public event page gives Aug 10-14, 2026 at University of St. La Salle; community-building entry, not independently admitted as a tech event.",
+                  "publication_date": null,
+                  "relationship": "Explicit campus chapter and USLS venue establish university relationship.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Calendar includes general club activities; organizer affiliation alone must not establish technical relevance.",
+                "Contest end, schedule, eligibility, price and signup require direct-page verification.",
+                "Collector qualification not run."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "iloilo",
+          "area": "Iloilo City and province",
+          "schools_with_evidence": [
+            "Central Philippine University: CPU Philippine Society of Software Engineers partnered with DEVCON Kids Iloilo on a dated AI activity.",
+            "West Visayas State University: hosted Research Cafe on AI and Digital Disinformation and co-hosted CHED RAISE 2026.",
+            "Northern Iloilo State University: named co-host of CHED RAISE 2026."
+          ],
+          "candidates": [
+            {
+              "organizer": "DEVCON Iloilo",
+              "recurring_url": "https://devcon.ph/locations/iloilo/",
+              "event_destination_url": "https://devcon.plus/events",
+              "route_type": "chapter identity page linking recurring event directory",
+              "access_observed": "Official chapter page readable. Linked DEVCON+ events URL could not be fetched by this web tool; this is an observed tool access failure, not proof of site-wide unavailability.",
+              "qualification_status": "not_tested",
+              "priority": "high_access_followup",
+              "evidence": [
+                {
+                  "title": "Scrum Your Way to AI: From Ideas to Action",
+                  "url": "https://cpu.edu.ph/news/scrum-your-way-to-ai-cpu-psse-empowers-young-innovators/",
+                  "event_date": "2025-12-04",
+                  "event_date_note": "Held at Tiu Cho Teg-Ana Ros Foundation Integrated Farm School in Jaro, Iloilo City.",
+                  "publication_date": "2025-12-17",
+                  "relationship": "CPU Philippine Society of Software Engineers, a university-recognized academic organization, partnered with DEVCON Kids Iloilo.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "DEVCON Iloilo official chapter profile",
+                  "url": "https://devcon.ph/locations/iloilo/",
+                  "event_date": null,
+                  "event_date_note": "Identity and active-chapter evidence only; page points future announcements to DEVCON+ and Facebook.",
+                  "publication_date": null,
+                  "relationship": "Chapter describes programs at partner schools and local venues; specific CPU relationship supported separately.",
+                  "temporal_status": "organizational_identity"
+                }
+              ],
+              "limitations": [
+                "Chapter profile itself is not a complete event calendar.",
+                "DEVCON+ public access and extraction need qualification.",
+                "No logged-in Facebook scraping performed.",
+                "Historical activity does not verify any future event."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "Central Philippine University / CPU-PSSE",
+              "recurring_url": "https://cpu.edu.ph/news/",
+              "route_type": "official university news archive",
+              "access_observed": "Public news archive and specific article readable through web tools. Archive output was truncated by tool; completeness not assessed.",
+              "qualification_status": "not_tested",
+              "priority": "medium",
+              "evidence": [
+                {
+                  "title": "Scrum Your Way to AI: From Ideas to Action",
+                  "url": "https://cpu.edu.ph/news/scrum-your-way-to-ai-cpu-psse-empowers-young-innovators/",
+                  "event_date": "2025-12-04",
+                  "event_date_note": "Dated AI outreach event in Iloilo City.",
+                  "publication_date": "2025-12-17",
+                  "relationship": "Direct CPU student-organization co-organization with DEVCON Kids Iloilo.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "5 Centralians among the Top 10 finalists in Tech Awards 2025",
+                  "url": "https://cpu.edu.ph/news/5-centralians-among-the-top-10-finalists-in-tech-awards-2025/",
+                  "event_date": "2025-09-20",
+                  "event_date_note": "Announces Tech Awards finals during Tech4All Summit at Festive Mall, Iloilo City.",
+                  "publication_date": "2025-09-05",
+                  "relationship": "CPU students were finalists; this does not establish CPU as the summit organizer.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Broad news archive mixes pre-event announcements, recaps and unrelated university stories.",
+                "Need tech-relevance, venue and event-date extraction qualification.",
+                "No feed URL or current upcoming yield verified."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "West Visayas State University",
+              "recurring_url": "https://wvsu.edu.ph/category/news/",
+              "route_type": "official university news archive",
+              "access_observed": "Official articles and paginated news archive search results readable without login.",
+              "qualification_status": "not_tested",
+              "priority": "medium",
+              "evidence": [
+                {
+                  "title": "Research Cafe on AI and Digital Disinformation",
+                  "url": "https://wvsu.edu.ph/wvsu-sigla-research-center-hold-research-cafe-on-ai-and-digital-disinformation/",
+                  "event_date": "2026-10-29/2026-10-30",
+                  "event_date_note": "Two-day activity at MC 1, WVSU Main Campus.",
+                  "publication_date": "2026-10-29",
+                  "relationship": "WVSU College of Communication organized with Sigla Research Center.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "CHED RAISE 2026",
+                  "url": "https://wvsu.edu.ph/wvsu-co-hosts-ched-raise-2026-national-summit-on-responsible-ai/",
+                  "event_date": "2026-02-25/2026-02-27",
+                  "event_date_note": "Three-day responsible-AI summit at Iloilo Convention Center.",
+                  "publication_date": "2026-02-25",
+                  "relationship": "CHED organizer in partnership with WVSU and Northern Iloilo State University.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Historical same-day announcements prove activity, not advance discovery or current upcoming yield.",
+                "Broad archive requires technical relevance and announcement-versus-recap distinction.",
+                "No collector qualification run."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "dumaguete",
+          "area": "Dumaguete, Negros Oriental",
+          "schools_with_evidence": [
+            "Silliman University College of Computer Studies: local hosting with PSITE Central Visayas and Talleco JobTarget is documented.",
+            "NORSU: official public news index found, but no current recurring software/AI event calendar established in this recon."
+          ],
+          "candidates": [
+            {
+              "organizer": "Silliman University College of Computer Studies / PSITE Central Visayas",
+              "recurring_url": "https://su.edu.ph/category/news-update/",
+              "route_type": "official university news archive",
+              "access_observed": "Public current university news index and paginated history readable without login; official annual report PDF indexed.",
+              "qualification_status": "not_tested",
+              "priority": "lower_followup",
+              "evidence": [
+                {
+                  "title": "First PSITE7 Provincial Hackathon - Negros Oriental and Siquijor",
+                  "url": "https://su.edu.ph/wp-content/uploads/2026/02/Annual-Report-2024-Final.pdf",
+                  "event_date": "2024-03",
+                  "event_date_note": "Month-only evidence, annual report printed p.52; SU Uytengsu Foundation Apps and Incubation Laboratory. Do not invent a day.",
+                  "publication_date": null,
+                  "relationship": "Silliman CCS hosted in collaboration with PSITE7 and Talleco JobTarget Philippines.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "ICT Student Congress 2024 - Negros Oriental and Siquijor",
+                  "url": "https://su.edu.ph/wp-content/uploads/2026/02/Annual-Report-2024-Final.pdf",
+                  "event_date": "2024-04",
+                  "event_date_note": "Month-only evidence, annual report printed p.52; Silliman Hall.",
+                  "publication_date": null,
+                  "relationship": "Silliman CCS hosted with PSITE Central Visayas.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "Data Analytics and Visualization with Power BI Workshop",
+                  "url": "https://su.edu.ph/wp-content/uploads/2026/02/Annual-Report-2024-Final.pdf",
+                  "event_date": "2024-02/2024-03",
+                  "event_date_note": "Month-range evidence, annual report printed p.52; SU Uytengsu Foundation Computer Center.",
+                  "publication_date": null,
+                  "relationship": "Silliman CCS hosted with PSITE7 and Talleco JobTarget Philippines.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Local event evidence is historical and month-level.",
+                "No current clean local tech calendar or upcoming yield verified.",
+                "University news includes participation at events elsewhere; those must not become Dumaguete venue claims.",
+                "No audience size or access eligibility inferred."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        }
+      ],
+      "research_gaps": [
+        {
+          "area": "Bacolod",
+          "url": "https://devcon.ph/locations/bacolod/",
+          "note": "Official DEVCON page says reopening under review and no active chapter officers; do not treat as an active chapter monitor."
+        },
+        {
+          "area": "Iloilo / UP Visayas",
+          "url": "https://qa.upv.edu.ph/research-and-innovation-2/",
+          "note": "Official index lists 4th International Conference on ICT Application Research, article dated March 4, 2026. Underlying event dates not verified; this is a follow-up lead."
+        },
+        {
+          "area": "Dumaguete / NORSU",
+          "url": "https://norsu.edu.ph/posts/News",
+          "note": "Public news index found, but a current recurring software/AI event calendar was not established."
+        },
+        {
+          "area": "Dumaguete audience evidence",
+          "url": "https://su.edu.ph/news/su-teams-take-on-ai-powered-solutions-at-ibpap-challenge-2026/",
+          "note": "Silliman participation in Aug 17, 2026 AI hackathon proves student activity; actual venue was CIT-U in Cebu, so it is not a Dumaguete event."
+        },
+        {
+          "area": "All candidates",
+          "url": null,
+          "note": "Web-tool visibility is not collector qualification. No runtime profile edits, live collection, source admission, audience counts or contacts performed."
+        }
+      ]
+    },
+    {
+      "checked_date": "2026-11-27",
+      "timezone": "Asia/Manila",
+      "region": "Mindanao",
+      "hubs": [
+        {
+          "id": "cagayan-de-oro",
+          "area": "Cagayan de Oro, Misamis Oriental",
+          "schools_with_evidence": [
+            "University of Science and Technology of Southern Philippines (USTP)",
+            "Xavier University – Ateneo de Cagayan"
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG on Campus USTP",
+              "recurring_url": "https://gdg.community.dev/gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines/",
+              "route_type": "public GDG chapter calendar",
+              "access_observed": "Chapter and event pages readable anonymously in web tool; custom gdgustp.com returned JavaScript-required notice.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "Kadevs Pathway Expo: Tech Careers Unveiled",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines-presents-kadevs-pathway-expo-tech-careers-unveiled/",
+                  "event_date": "2026-11-30",
+                  "event_date_note": "Year shown on chapter calendar; direct event page shows Nov 30. No venue shown in extracted event text.",
+                  "publication_date": null,
+                  "relationship": "Direct USTP campus chapter organizer; do not infer event venue from chapter identity.",
+                  "temporal_status": "upcoming"
+                },
+                {
+                  "title": "Algothon: Innovate with Gen AI and Google Tech",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines-presents-algothon-innovate-with-gen-ai-and-google-tech/",
+                  "event_date": "2026-12-04",
+                  "event_date_note": "Year on chapter calendar; event text describes generative AI projects. Venue absent from extracted event text.",
+                  "publication_date": null,
+                  "relationship": "Direct USTP campus chapter organizer.",
+                  "temporal_status": "upcoming"
+                },
+                {
+                  "title": "Google MEET: Ignite Your Journey",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines-presents-google-meet-ignite-your-journey/",
+                  "event_date": "2026-12-11",
+                  "event_date_note": "Year on chapter calendar; direct event title does not establish online attendance.",
+                  "publication_date": null,
+                  "relationship": "Description explicitly invites USTP students.",
+                  "temporal_status": "upcoming"
+                }
+              ],
+              "limitations": [
+                "Full location, attendance and eligibility still need qualification; campus identity is not event-location evidence.",
+                "No collector/admission test run."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "GDG Cagayan de Oro",
+              "recurring_url": "https://gdg.community.dev/gdg-cagayan-de-oro/",
+              "alternative_recurring_url": "https://luma.com/gdgcdoevent",
+              "route_type": "public GDG chapter calendar; alternative Luma calendar",
+              "access_observed": "GDG chapter/event pages readable. Luma search extract exposed events; direct calendar view incompletely rendered. GDG chapter showed no upcoming events.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DevFest Cagayan de Oro 2026",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-cagayan-de-oro-presents-devfest-cagayan-de-oro-2026/",
+                  "event_date": "2026-11-21",
+                  "event_date_note": "Explicit date and Limketkai Mall, CDO venue on event page.",
+                  "publication_date": null,
+                  "relationship": "Citywide student/professional tech event; no USTP or Xavier partnership established.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "DevFest 2026 Buildathon: Iligan Stop",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-cagayan-de-oro-presents-devfest-2026-buildathon-iligan-stop/",
+                  "event_date": "2026-11-14",
+                  "event_date_note": "Explicit date and MSU-IIT venue on event page; matching Luma announcement https://luma.com/ye3sra9x.",
+                  "publication_date": null,
+                  "relationship": "MSU-IIT explicitly named as event venue.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "No upcoming events observed; historical activity supports candidate relevance, not current listing yield.",
+                "No direct USTP/Xavier affiliation established.",
+                "Alternative routes may duplicate announcements."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "Xavier University Knowledge and Technology Transfer Office / Technology Business Incubation team",
+              "recurring_url": "https://www.xu.edu.ph/schools-and-colleges/college-of-arts-and-sciences/234-news/xu-ateneo-news-ay-2025-2026",
+              "route_type": "university news index",
+              "access_observed": "Public university report and index readable.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "Xavier University’s first hackathon turns research into Filipinnovation",
+                  "url": "https://www.xu.edu.ph/xavier-news/234-xu-ateneo-news-ay-2025-2026/8159-xu-first-hackathon-turns-research-into-filipinnovation",
+                  "event_date": null,
+                  "event_date_note": "Three-day event reported retrospectively; exact event dates unstated.",
+                  "publication_date": "2026-05-15",
+                  "relationship": "University report names XU KTTO and TBI as organizers.",
+                  "temporal_status": "historical_date_unresolved"
+                }
+              ],
+              "limitations": [
+                "Retrospective, year-specific news index; needs stable cross-year discovery route.",
+                "Organizer lead rather than proven upcoming calendar."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "iligan",
+          "area": "Iligan City, Lanao del Norte",
+          "schools_with_evidence": [
+            "Mindanao State University – Iligan Institute of Technology (MSU-IIT)"
+          ],
+          "candidates": [
+            {
+              "organizer": "GDG Cagayan de Oro regional roadshow",
+              "recurring_url": "https://gdg.community.dev/gdg-cagayan-de-oro/",
+              "route_type": "regional public GDG calendar",
+              "access_observed": "Public chapter and event pages readable.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DevFest 2026 Buildathon: Iligan Stop",
+                  "url": "https://gdg.community.dev/events/details/google-gdg-cagayan-de-oro-presents-devfest-2026-buildathon-iligan-stop/",
+                  "event_date": "2026-11-14",
+                  "event_date_note": "MSU-IIT venue and date explicit.",
+                  "publication_date": null,
+                  "relationship": "Campus-hosted AI workshop/buildathon.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Same organizer/route as CDO; do not count as a separate monitor.",
+                "No upcoming event observed."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "DEVCON Iligan",
+              "recurring_url": "https://devcon.ph/locations/iligan/",
+              "alternative_recurring_url": "https://www.devcon.plus/events",
+              "route_type": "official chapter page linking central event service",
+              "access_observed": "Public chapter readable; DEVCON+ events produced inaccessible-redirect/tool error.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "Iligan pushes AI fluency among students, tech community",
+                  "url": "https://pia.gov.ph/news/iligan-pushes-ai-fluency-among-students-tech-community/",
+                  "event_date": "2026-08-19/2026-08-20",
+                  "event_date_note": "Government report explicitly dates NEXUS AI Fluency Masterclass and Hackathon Aug 19–20.",
+                  "publication_date": "2026-09-03",
+                  "relationship": "MSU-IIT venue; DEVCON Philippines and Iligan Chapter organizers. Official DEVCON chapter confirms regional AI/coding programs.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Event service access/extraction not established.",
+                "Primary chapter announces Facebook as another channel; no logged-in access attempted.",
+                "Historical event evidence is a government report rather than event-registration page."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        },
+        {
+          "id": "davao",
+          "area": "Davao City",
+          "schools_with_evidence": [
+            "Ateneo de Davao University"
+          ],
+          "candidates": [
+            {
+              "organizer": "DurianPy – Davao Python User Group",
+              "recurring_url": "https://www.meetup.com/durianpy/events/",
+              "identity_url": "https://www.durianpy.org/",
+              "route_type": "public Meetup group events linked from official organizer website",
+              "access_observed": "Organizer and conference websites readable; linked Meetup page rendered identity and zero events.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "PyCon Davao 2026",
+                  "url": "https://pycon-davao.durianpy.org/",
+                  "event_date": "2026-10-17/2026-10-18",
+                  "event_date_note": "Dates and Finster Auditorium venue explicit; tickets closed.",
+                  "publication_date": null,
+                  "relationship": "Ateneo de Davao explicitly named venue partner and co-presenter.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "Meetup returned zero events; not a verified healthy collector-empty outcome.",
+                "Organizer homepage still labels a 2025 conference Upcoming; dates must override stale labels.",
+                "Distinct Python coverage complements existing AWS UP Mindanao source."
+              ],
+              "already_enabled_exact_url": false
+            },
+            {
+              "organizer": "GDG Davao",
+              "recurring_url": "https://gdg.community.dev/gdg-davao/",
+              "route_type": "public GDG chapter calendar",
+              "access_observed": "Public chapter readable; no upcoming events currently displayed.",
+              "qualification_status": "not_tested",
+              "evidence": [
+                {
+                  "title": "DevFest Davao 2026",
+                  "url": "https://gdg.community.dev/gdg-davao/",
+                  "event_date": "2026-11-07",
+                  "event_date_note": "Date shown in chapter past-event list; event detail page not separately checked.",
+                  "publication_date": null,
+                  "relationship": "Citywide developer/student audience; no Ateneo, UM or UP Mindanao partnership established from this listing.",
+                  "temporal_status": "past"
+                },
+                {
+                  "title": "Build with AI Davao 2026",
+                  "url": "https://gdg.community.dev/gdg-davao/",
+                  "event_date": "2026-05-16",
+                  "event_date_note": "Date on chapter calendar; further recurring activity shown by June 20 Sync & Sip and March 29 women's-month event.",
+                  "publication_date": null,
+                  "relationship": "Regional tech community; geographic opportunity only for named universities.",
+                  "temporal_status": "past"
+                }
+              ],
+              "limitations": [
+                "No upcoming events observed.",
+                "No university relationship inferred from city alone."
+              ],
+              "already_enabled_exact_url": false
+            }
+          ]
+        }
+      ],
+      "research_gaps": [
+        "No collector, adapter admission trial or source configuration changes; every candidate remains unqualified.",
+        "No audience size, enrollment, attendance forecast or local demand estimates gathered.",
+        "No new University of Mindanao or UP Mindanao source relationship verified in this pass; existing AWS UP Mindanao monitor remains separate.",
+        "General Santos not investigated in this bounded pass.",
+        "USTP upcoming pages need explicit location/attendance and eligibility verification before event admission.",
+        "DEVCON+ and Luma rendering limitations need supported access/extraction checks.",
+        "Historical event evidence identifies organizers; it does not guarantee future event yield."
+      ]
+    }
+  ],
+  "next_steps": [
+    "Resolve the UB Meetup group canonical identity and anonymous public calendar traversal.",
+    "Use isolated source qualification with a read-only baseline and the normal verifiers for the six first-wave candidates. Test future event dates, format, geography, eligibility, pagination and deduplication.",
+    "Admit only useful recurring sources after qualification; keep individual event URLs and titles in research evidence only.",
+    "Qualify USLS, GDG CDO, GDG Davao and DurianPy next; inspect DEVCON+ permitted public access and university news advance-invitation coverage separately.",
+    "Consider additional generic regional city rotation alongside recurring monitors; current search configuration is unchanged.",
+    "Assess audience interest separately using voluntary, aggregate city or campus preferences and event engagement before pitching measurable reach to organizers."
+  ],
+  "verification": {
+    "method": "Read-only repository configuration resolution, bounded web research and primary-page inspection; JSON structure checks.",
+    "collector_run": false,
+    "source_admission": false,
+    "runtime_changes": false,
+    "database_changes": false,
+    "contacted_organizers": false,
+    "tests": "Application tests not run: research artifacts and handoff only.",
+    "config_hashes": {
+      "sources.community.json": "979e5f4eef3a908de5f1a6200ed90fd6f048770ea4c98dd6e8cf25dfa069e981",
+      "sources.json": "55bfb785ebd83823e39b28252c4ee5447e4acb3347c1646c672d01d9af884c85",
+      "source-index.json": "18d8d5786d9b2c988d901d5a9676b7d40a78293591c9e2c187f14c7cb479711b"
+    },
+    "limitations": [
+      "No enrollment or market-size study.",
+      "Historical event evidence is not upcoming supply.",
+      "Public web-tool readability is not proof of collector access or parser support.",
+      "No complete provincial census; unlisted schools and organizers may be active.",
+      "GDG displays can localize dates and use ambiguous PST labels; exact Manila schedules need normal primary-data verification.",
+      "Unknown event venue, public eligibility, price and signup remain unknown."
+    ]
+  }
+}

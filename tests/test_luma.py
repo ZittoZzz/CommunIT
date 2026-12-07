@@ -78,7 +78,7 @@ def test_registration_states_remain_distinct(availability, ticket_info, waitlist
     assert ann['facts']['registration_state'] == expected
 
 
-@pytest.mark.parametrize('location_type', ['online', 'virtual', 'meet'])
+@pytest.mark.parametrize('location_type', ['online', 'virtual', 'meet', 'zoom'])
 def test_publisher_subscription_without_city_page_discovers_online_competition(location_type):
     source = {**SOURCE, 'url': FEED, 'page_fallback': False}
     data = detail()

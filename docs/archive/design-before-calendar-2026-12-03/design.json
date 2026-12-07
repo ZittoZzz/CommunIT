@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T06:42:50.713216+00:00",
+  "title": "Design System: CommunIT · Cobalt event discovery",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "accent-hover": {
+        "role": "neutral",
+        "displayName": "Accent Hover",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "Tint",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "Warning",
+        "tonalRamp": [
+          "oklch(25% 0.008 95)",
+          "oklch(35% 0.008 95)",
+          "oklch(45% 0.008 95)",
+          "oklch(55% 0.008 95)",
+          "oklch(65% 0.008 95)",
+          "oklch(75% 0.008 95)",
+          "oklch(85% 0.008 95)",
+          "oklch(90% 0.008 95)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Invitation",
+        "purpose": "Compact directory introduction; 36px tablet and 32px phone."
+      },
+      "headline": {
+        "displayName": "Reading title",
+        "purpose": "40px full-page reading title; 32px tablet and 28px phone."
+      },
+      "title": {
+        "displayName": "Event title",
+        "purpose": "16px fully wrapping event titles at every width."
+      },
+      "label": {
+        "displayName": "Metadata",
+        "purpose": "Row metadata, secondary dates and counts use 13px; compact labels and footer retain 12px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "refresh-slip",
+        "value": "0 2px 6px #171c2610",
+        "purpose": "Inherited saved-board feedback only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "card-state",
+        "value": "150ms ease-out",
+        "purpose": "Background and border transitions; no card movement."
+      },
+      {
+        "name": "filter-arrival",
+        "value": "150ms ease-out; opacity .65 to 1",
+        "purpose": "Prototype dropdown entrance."
+      },
+      {
+        "name": "filter-results",
+        "value": "140ms ease-out; opacity .7 to 1",
+        "purpose": "Changed filtered IDs only; stationary targets and no motion in quiet modes."
+      },
+      {
+        "name": "shared-control-color",
+        "value": "180ms ease-out",
+        "purpose": "Inherited button and chip background/border response."
+      },
+      {
+        "name": "quiet-modes",
+        "value": "none",
+        "purpose": "Reduced motion removes animations/transitions; forced colors retains explicit state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "reading-columns-and-date-gutter",
+        "value": "900px"
+      },
+      {
+        "name": "tablet-gutters",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "360px"
+      }
+    ],
+    "warmHero": {
+      "source": "frontend/src/warm-hero.tsx",
+      "mode": "Persuade",
+      "backdrop": "Wide moving poster arc with measured clear text corridor and side dip from 1000px; overhead ribbon at smaller sizes; fixed warm-to-paper viewport gradient",
+      "headline": "Find your next communIT",
+      "typing": {
+        "sequence": "Type Find your next community, delete only ity, then type IT",
+        "durationMs": 3460,
+        "repeat": false,
+        "layout": "Reserved two-line footprint",
+        "quiet": "Final phrase immediately",
+        "pause": "Stored preference, offscreen and hidden suspension; no visible Pause/Play control",
+        "timing": "Nominal 3460ms; advance one scheduled step per callback, extending duration under load without skipping text; first render uses saved position."
+      },
+      "action": "Browse events",
+      "actionBehavior": "Scroll and focus #warm-board-title; reduced motion uses immediate scrolling",
+      "motion": {
+        "target": "Child button surface inside stationary hit target",
+        "maxTranslationPx": [
+          10,
+          6
+        ],
+        "durationMs": 260,
+        "easing": "cubic-bezier(.16,1,.3,1)",
+        "quiet": "Stationary on touch, reduced motion and forced colors"
+      },
+      "evidence": ".impeccable/review/warm-discovery/dynamic-hero/",
+      "posterMotion": {
+        "durationMs": 52000,
+        "finePointerPx": [
+          10,
+          5
+        ],
+        "pause": "Stored preference respected; no visible control; offscreen/hidden stop scheduling",
+        "quiet": "Static in reduced motion; hidden in forced colors",
+        "runtime": "One requestAnimationFrame for transform and opacity; ResizeObserver for geometry"
+      },
+      "supportingCopy": "Tech events across Philippines"
+    },
+    "canonicalAdoption": {
+      "date": "2026-12-03",
+      "entry": "frontend/src/main.tsx",
+      "presentation": "frontend/src/warm-discovery.tsx",
+      "route": "/",
+      "previousDesign": "docs/archive/design-before-cobalt-2026-12-03/",
+      "variant": "refined",
+      "stylesheet": "frontend/src/warm-refined.css"
+    },
+    "refinement": {
+      "header": "56px sticky transparent, 18px backdrop blur; solid accessibility fallback",
+      "gradient": "Fixed viewport gradient, canvas to surface by 50svh",
+      "heading": "Upcoming events",
+      "card": "Borderless; 16px title, 13px metadata, 12px padding; 80x96px poster slots, 64x80px phone and 56x72px narrow phone; full wrapping",
+      "tint": "#e7eefc",
+      "hero": "Full first viewport below header; no listing peek",
+      "clear": "Hidden until active, beside result count"
+    },
+    "brandMark": {
+      "asset": "/brand/communit-cit.svg",
+      "width": 36,
+      "height": 36,
+      "description": "Thick rounded deep-blue (#0909ae) C enclosing a shorter i and taller t with separate circular heads; transparent SVG reproduction of the supplied finished reference.",
+      "favicon": "/brand/communit-cit-32.png",
+      "provenance": "docs/brand/community-logo.md"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Organizer action.",
+      "html": "<button class=\"ds-button-primary\">View organizer’s page</button>",
+      "css": ".ds-button-primary{font:700 13px Manrope,\"Helvetica Neue\",Arial,sans-serif;border-radius:8px;padding:10px 15px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background-color 180ms ease-out;background:var(--discovery-accent,#2454d3);color:var(--discovery-on-accent,#faf9f6);border:1px solid var(--discovery-accent,#2454d3)}.ds-button-primary:hover{background:var(--discovery-accent-hover,#1b41a8)}.ds-button-primary:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary sharing action.",
+      "html": "<button class=\"ds-button-secondary\">Share</button>",
+      "css": ".ds-button-secondary{font:700 13px Manrope,\"Helvetica Neue\",Arial,sans-serif;border-radius:8px;padding:10px 15px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background-color 180ms ease-out;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b);border:1px solid var(--discovery-line,#d4d8db)}.ds-button-secondary:hover{background:var(--discovery-raised,#e9ecec)}.ds-button-secondary:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "Masthead search",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Compact search with a readable phone input size.",
+      "html": "<label class=\"ds-search\"><span>Search events</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input type=\"search\" aria-label=\"Search events\" placeholder=\"Try hackathon, seminar or workshop\"/></label>",
+      "css": ".ds-search{display:block;position:relative;max-width:540px;color:var(--discovery-muted,#626b72)}.ds-search>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.ds-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.ds-search input{font:14px Manrope,\"Helvetica Neue\",Arial,sans-serif;width:100%;min-height:46px;padding:13px 16px 13px 42px;border:1px solid var(--discovery-line,#d4d8db);border-radius:10px;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b)}.ds-search input::placeholder{color:var(--discovery-muted,#626b72);opacity:1}.ds-search input:hover{border-color:var(--discovery-accent,#2454d3)}.ds-search input:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(max-width:600px){.ds-search input{font-size:16px}}"
+    },
+    {
+      "name": "Selected interest chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Wrapping single-select interest chip; minimum 44px target.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>Cybersecurity</button>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:7px 10px;border-radius:8px;border:1px solid var(--discovery-line,#d4d8db);font:13px Manrope,\"Helvetica Neue\",Arial,sans-serif;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b);cursor:pointer}.ds-chip:hover{background:var(--discovery-tint,#e9ecec)}.ds-chip[aria-pressed=true]{background:var(--discovery-accent,#2454d3);color:var(--discovery-on-accent,#faf9f6)}.ds-chip:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}"
+    },
+    {
+      "name": "Selected event card",
+      "kind": "card",
+      "refersTo": "event-card-selected",
+      "description": "Compact borderless card with natural-ratio poster, full wrapping title and visible keyboard focus.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-poster\" aria-hidden=\"true\"></div><div><button class=\"ds-event-title\">Community event title</button><p>Organizer name</p><p>Attendance · Interest</p></div></article>",
+      "css": ".ds-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:12px;padding:12px;border:0;border-radius:12px;background:var(--discovery-tint,#e9ecec);color:var(--discovery-text,#1e252b);font:13px/1.5 Manrope,\"Helvetica Neue\",Arial,sans-serif;transition:background-color 150ms ease-out,border-color 150ms ease-out}.ds-card:hover,.ds-card:focus-within{background:var(--discovery-tint,#e9ecec)}.ds-card>div:last-child{grid-column:1;grid-row:1}.ds-poster{grid-column:2;grid-row:1;width:80px;height:96px;background:var(--discovery-raised,#e9ecec);border-radius:8px}.ds-event-title{display:block;margin:8px 0 0;padding:0;border:0;background:transparent;text-align:left;font:700 16px/1.4 Manrope,\"Helvetica Neue\",Arial,sans-serif;letter-spacing:-.02em;color:var(--discovery-accent,#2454d3);cursor:pointer}.ds-event-title::after{content:\"\";position:absolute;inset:0;border-radius:12px}.ds-event-title:focus-visible{outline:none}.ds-event-title:focus-visible::after{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:3px}.ds-card p{margin:6px 0 0;color:var(--discovery-muted,#626b72)}@media(max-width:600px){.ds-card{grid-template-columns:minmax(0,1fr) 64px;padding:12px;gap:12px}.ds-poster{width:64px;height:80px}.ds-event-title{font-size:16px}}@media(prefers-reduced-motion:reduce){.ds-card{transition:none}}"
+    },
+    {
+      "name": "Reading facts",
+      "kind": "custom",
+      "refersTo": "detail",
+      "description": "Quiet fact grid inside the selected notice; preview describes fields rather than inventing facts.",
+      "html": "<section class=\"ds-notice\"><h2>Event title</h2><div class=\"ds-facts\"><h3>What we found</h3><dl><div><dt>Attendance</dt><dd>Saved attendance</dd></div><div><dt>Interest</dt><dd>Supported topic</dd></div></dl></div></section>",
+      "css": ".ds-notice{padding:24px;border-radius:16px;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b);font:14px/1.5 Manrope,\"Helvetica Neue\",Arial,sans-serif}.ds-notice h2{font-size:26px;line-height:1.25;letter-spacing:-.03em;margin:0 0 20px}.ds-facts{padding:20px 0;border-block:1px solid var(--discovery-line,#d4d8db)}.ds-facts h3{font-size:16px;margin:0 0 16px}.ds-facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}.ds-facts dt{font-size:12px;color:var(--discovery-muted,#626b72)}.ds-facts dd{margin:4px 0 0;font-size:14px;overflow-wrap:anywhere}"
+    },
+    {
+      "name": "Date selection",
+      "kind": "chip",
+      "refersTo": "date-selection",
+      "description": "44px date presets toggle off on second activation. No selected preset means all upcoming dates. No All dates chip or custom date input.",
+      "html": "<div class=\"ds-dates\" role=\"group\" aria-label=\"Event dates\"><button aria-pressed=\"true\">Today</button><button aria-pressed=\"false\">This week</button><button aria-pressed=\"false\">In a few weeks</button></div>",
+      "css": ".ds-dates{display:flex;gap:8px;flex-wrap:wrap}.ds-dates button{min-height:44px;padding:8px 12px;border:1px solid #d4d8db;border-radius:22px;background:#faf9f6;color:#626b72;font:600 13px Manrope,sans-serif}.ds-dates button[aria-pressed=true]{background:#e9ecec;border-color:#2454d3;color:#2454d3}.ds-dates button:focus-visible{outline:2px solid #2454d3;outline-offset:4px}"
+    },
+    {
+      "name": "Opportunity filter disclosure",
+      "kind": "custom",
+      "refersTo": "opportunity-disclosure",
+      "description": "Native disclosure shared by opportunity type, audience and cost; the current selection remains visible when collapsed.",
+      "html": "<details class=\"ds-facet\"><summary><span><strong>Opportunity type</strong><span class=\"ds-facet-value\">All types</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><div class=\"ds-facet-options\" role=\"group\" aria-label=\"Opportunity type options\"><button aria-pressed=\"true\">All types</button><button aria-pressed=\"false\">Training</button><button aria-pressed=\"false\">Meetup</button></div></details>",
+      "css": ".ds-facet{min-width:0;color:var(--text,#1e252b);font:14px/1.5 Manrope,sans-serif}.ds-facet summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}.ds-facet summary::-webkit-details-marker{display:none}.ds-facet summary>span{min-width:0;overflow-wrap:anywhere}.ds-facet summary>svg{flex:none;color:var(--muted,#626b72)}.ds-facet[open] summary>svg{transform:rotate(180deg)}.ds-facet summary:hover strong{color:var(--accent,#2454d3)}.ds-facet-value{display:block;margin-top:4px;color:var(--muted,#626b72);font-size:13px}.ds-facet-options{display:flex;flex-direction:column;gap:4px;padding-top:12px}.ds-facet-options button{min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted,#626b72);text-align:left;font:13px/1.5 Manrope,sans-serif;cursor:pointer}.ds-facet-options button:hover{background:var(--soft,#e9ecec);color:var(--text,#1e252b)}.ds-facet-options button[aria-pressed=true]{background:var(--tint,#e7eefc);border-color:var(--accent,#2454d3);color:var(--accent,#2454d3);font-weight:650}.ds-facet summary:focus-visible,.ds-facet-options button:focus-visible{outline:2px solid var(--accent,#2454d3);outline-offset:4px}@media(max-width:600px){.ds-facet-options{flex-direction:row;flex-wrap:wrap;gap:6px}.ds-facet-options button{border-color:var(--border,#d4d8db)}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A quiet canvas for events",
+    "overview": "Adopted refined main: full-viewport centered hero and side poster arc, seamless sticky glass header, fixed warm-to-paper gradient, compact borderless cards. Upcoming-only browsing, independent collapsible filters, Manila dates and full reading/Back behavior retained.",
+    "keyCharacteristics": [
+      "Warm canvas; original poster colors.",
+      "No selected date means all upcoming dates.",
+      "Three date presets; no custom date input.",
+      "Visible interest/attendance choices; tap again to clear.",
+      "Current date follows Manila midnight; Back preserves filters."
+    ],
+    "rules": [
+      {
+        "name": "Original Artwork",
+        "body": "Preserve source poster colors and contain the image."
+      },
+      {
+        "name": "Full Reading",
+        "body": "Hide discovery while reading at every size; use native scrolling and restore query, filters, focus and position on Back."
+      },
+      {
+        "name": "Evidence",
+        "body": "Keep supported facts, source links and Missing terminology; never invent price, location or signup facts."
+      },
+      {
+        "name": "Card motion",
+        "body": "A stationary wrapper contains a surface tilted up to 2.5 degrees toward a fine mouse pointer. Each saved ID fades once per page visit; filtering and detail/Sources return do not replay it. Quiet modes disable tilt/reveal/smooth scrolling; native wheel/touch and immediate Back restoration remain."
+      },
+      {
+        "name": "Return focus",
+        "body": "Mouse return restores focus without a persistent selected border; keyboard navigation keeps its visible focus outline."
+      },
+      {
+        "name": "Opportunity discovery",
+        "body": "Opportunity type, Audience and Cost extend the existing native disclosure rail using the same typography, spacing and selected-state treatment. They apply to dated events and the secondary Learning & certification section; search and attendance also apply to both. Date and interest filters remain scoped to events. Unknown classifications remain available without implying eligibility. The separate program rows show their own availability or benefit deadlines, never invented event dates. A collapsed Submit an opportunity form uses native labels and controls to prepare an email draft; opening and sending it remains the visitor's action. Source credit stays a small line in event reading, with no public collection diagnostics.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Keep full text wrapping, readable metadata and visible cobalt focus.",
+      "Respect reduced motion and forced colors.",
+      "Use stable saved IDs for selection and direct links."
+    ],
+    "donts": [
+      "Do not restore a pinned notice beside the list.",
+      "Do not change main-site appearance preferences.",
+      "Do not recolor posters or introduce decorative bright colors."
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "archived_on": "2026-11-28",
+  "timezone": "Asia/Manila",
+  "reason": "User requested archiving after unfavorable feedback; includes superseded design comparisons. Retain for later deletion review.",
+  "files": [
+    {
+      "original": "frontend/src/map-hero-preview.tsx",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/map-hero-preview.tsx",
+      "sha256": "ba064a8d43d62a6917606a0c621052a1164f4bf154dd9960d947dfa6b5506427",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/map-hero-preview.css",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/map-hero-preview.css",
+      "sha256": "0710a6b03408167e074026ff15d3b5255f6f92d1a5c6ae511b0ac39900759160",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/map-background-picker.tsx",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/map-background-picker.tsx",
+      "sha256": "ef13bd3a098bb9fdd164addb7cb9c4a7253015d24dcd424414d26870dd0bdeed",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/map-backgrounds.css",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/map-backgrounds.css",
+      "sha256": "239dbac761d9c2446a6836fdefb649ec6520febf6c869263a7c1db0c7e177064",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/map-event-location.ts",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/map-event-location.ts",
+      "sha256": "ca77a1e02b4ed35a2073aedca71b43b979e13fced886631d461b1d303eecb742",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/ph-map-geometry.ts",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/ph-map-geometry.ts",
+      "sha256": "804aa9b5bd3dc57bd2e72b3374c6eda98de6bcda3df2d05973fb0aead4f28384",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/atlas-curves.svg",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/atlas-curves.svg",
+      "sha256": "20ac7bb7d2000a9ad7e96abc8c6deb42e7024da5b862422198d8881904cc8601",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/coastal-flow.svg",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/coastal-flow.svg",
+      "sha256": "db8808090980dd1e52f8c272fe50331603f626949a9f3498f82ad2a9993e1896",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/design-previews.tsx",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/design-previews.tsx",
+      "sha256": "6c118a1b05718610e15af8522b94279b54143943ed795593788194004073476b",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/design-previews.css",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/design-previews.css",
+      "sha256": "c6a476dd15e73b27bfc0b7a8b7f15f8f0e18e21bc5cfa05063bb2b9893f1dd62",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/assets/cork.jpg",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/assets/cork.jpg",
+      "sha256": "85c1c5009c43c4d88fb08d0d1bfb9b93c0bfb040acb57963b7bd73f0cd00269e",
+      "action": "move"
+    },
+    {
+      "original": "frontend/e2e/map-hero-preview.spec.ts",
+      "archived": "archive/design-experiments/2026-11-28/frontend/e2e/map-hero-preview.spec.ts",
+      "sha256": "1278fc1c08dc935b70feb856017a20f03b05a7c131c1b716e6704339a0e0944c",
+      "action": "move"
+    },
+    {
+      "original": "frontend/e2e/map-backgrounds.spec.ts",
+      "archived": "archive/design-experiments/2026-11-28/frontend/e2e/map-backgrounds.spec.ts",
+      "sha256": "97efe83695308d7eb173b530f6f18d77f17ed4a79a4d355f8fbe0fdf2a6fd12a",
+      "action": "move"
+    },
+    {
+      "original": "frontend/e2e/design-previews.spec.ts",
+      "archived": "archive/design-experiments/2026-11-28/frontend/e2e/design-previews.spec.ts",
+      "sha256": "8e407bf5e5949cc8258b6d07a3fa0563aeb71d2deca8e7a3f8fe7a21bd360bd8",
+      "action": "move"
+    },
+    {
+      "original": ".impeccable/surfaces/frontend-src-map-hero-preview-tsx.md",
+      "archived": "archive/design-experiments/2026-11-28/.impeccable/surfaces/frontend-src-map-hero-preview-tsx.md",
+      "sha256": "1b186187f887eb89a575bca7335912a711e177a7b40a7e583b94611391ab12f2",
+      "action": "move"
+    },
+    {
+      "original": "frontend/src/main.tsx",
+      "archived": "archive/design-experiments/2026-11-28/frontend/src/main.tsx",
+      "sha256": "ab302a2406a79f41b5bd8f905697b08362173670355efb57025e160236fb3707",
+      "action": "snapshot"
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "approval": "User explicitly requested adding the Ignite offer and AWS re:Invent Cebu event. These are manual reviewed entries, not runtime discovery seeds.",
+  "sources": [
+    {
+      "id": "reviewed-aws-cebu-2026",
+      "name": "AWS Cebu · Reviewed submission",
+      "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+      "kind": "reviewed_submission",
+      "enabled": true,
+      "collection_tier": "manual",
+      "reason": "Explicit user-selected event, verified on the public rendered primary page. No recurring AWS collector admitted."
+    },
+    {
+      "id": "reviewed-ignite-2026",
+      "name": "Microsoft Ignite · Reviewed submission",
+      "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135",
+      "kind": "reviewed_submission",
+      "enabled": true,
+      "collection_tier": "manual",
+      "reason": "Explicit user-selected digital learning offer, reviewed against official article and event schedule. No automatic discovery or refresh."
+    }
+  ],
+  "aws_announcement": {
+    "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+    "title": "AWS re:Invent Watch & Build Party CEBU Philippines",
+    "kind": "event",
+    "official": true,
+    "access": "full",
+    "verification_method": "event_page",
+    "publisher": "AWS Users Group Cebu (AWSUG Cebu) and AWS Student Builder Group CTU",
+    "identity": {
+      "organizer_key": "awsug-cebu-aws-student-builder-group-ctu",
+      "series": "AWS re:Invent Watch & Build Party CEBU Philippines",
+      "edition": "2026",
+      "region": "Region VII — Central Visayas",
+      "stage": "community-event"
+    },
+    "facts": {
+      "name": "AWS re:Invent Watch & Build Party CEBU Philippines",
+      "organizer": "AWS Users Group Cebu (AWSUG Cebu) and AWS Student Builder Group CTU",
+      "region": "Region VII — Central Visayas",
+      "geography": "PH",
+      "format": "in_person",
+      "start": {
+        "value": "2026-12-04T09:00:00+08:00",
+        "precision": "datetime",
+        "raw": "December 4, 2026\n·\n9:00 AM - 7:00 PM GMT+8",
+        "timezone": "UTC+08:00"
+      },
+      "end": {
+        "value": "2026-12-04T19:00:00+08:00",
+        "precision": "datetime",
+        "raw": "December 4, 2026\n·\n9:00 AM - 7:00 PM GMT+8",
+        "timezone": "UTC+08:00"
+      },
+      "price": {
+        "kind": "free"
+      },
+      "eligibility": "Open to everyone, including students and professionals. Registration is currently closed.",
+      "registration_state": "closed",
+      "organizer_event_url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+      "attendance_options": [],
+      "summary": "Local watch party and hands-on workshop for AWS re:Invent. Bring a laptop and charger for the workshop. AWS swag is available while supplies last.",
+      "description": "Local watch party and hands-on workshop for AWS re:Invent. Bring a laptop and charger for the workshop. AWS swag is available while supplies last.\n\nThe event page currently marks registration closed. Its older invitation to register does not override that status.",
+      "venue": {
+        "name": "DICT 7 Mandaue Conference Room",
+        "city": "Mandaue City"
+      }
+    },
+    "field_evidence": {
+      "name": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "AWS re:Invent Watch & Build Party CEBU Philippines"
+      },
+      "start": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "December 4, 2026\n·\n9:00 AM - 7:00 PM GMT+8"
+      },
+      "end": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "December 4, 2026\n·\n9:00 AM - 7:00 PM GMT+8"
+      },
+      "organizer": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "Organized by AWS Users Group Cebu (AWSUG Cebu) and AWS Student Builder Group CTU"
+      },
+      "price": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "The event is free and open to everyone. Students, professionals, and anyone curious about cloud technology are welcome."
+      },
+      "eligibility": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "The event is free and open to everyone. Students, professionals, and anyone curious about cloud technology are welcome."
+      },
+      "format": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "DICT Mandaue Conference Room"
+      },
+      "geography": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "AWS re:Invent Watch & Build Party CEBU Philippines\nMandaue City, Central Visayas"
+      },
+      "registration_state": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "Registration closed"
+      },
+      "organizer_event_url": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "AWS re:Invent Watch & Build Party CEBU Philippines"
+      },
+      "attendance_options": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "DICT 7 Mandaue Conference Room, Mandaue City, Central Visayas, 6014"
+      },
+      "description": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "Join us in for a local watch party and hands-on workshop for AWS re:Invent, AWS’s annual cloud conference. The event is free and open to everyone. Students, professionals, and anyone curious about cloud technology are welcome."
+      },
+      "venue": {
+        "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+        "quote": "DICT 7 Mandaue Conference Room, Mandaue City, Central Visayas, 6014"
+      }
+    },
+    "discovery_path": [
+      "https://builder.aws.com/connect/events?country=PH",
+      "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117"
+    ],
+    "curation": {
+      "mode": "explicit_user_request",
+      "reviewed_at": "2026-12-03T09:44:24.640039+00:00",
+      "automated_admission": false
+    }
+  },
+  "ignite_offer": {
+    "id": "d77d672106e51f6af3bcdb7d",
+    "publisher": "Microsoft",
+    "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135",
+    "kind": "learning_program",
+    "access": "remote",
+    "status": "limited_access",
+    "benefit_kind": "free_training",
+    "title": "Microsoft Ignite 2026 — free online labs",
+    "benefit": "Microsoft offers digital attendees 25 on-demand labs covering its Ignite announcements, at no cost.",
+    "eligibility": "Remote digital participation is offered globally. Microsoft registration is required; current account access and individual lab availability need confirmation on the official site.",
+    "cost_note": "Digital lab access is free. This offer does not establish a free certification exam or voucher.",
+    "availability_note": "Microsoft says the labs remain available for 30 days after Ignite. Its site lists the online event as November 17–19 and the overall event as November 17–20, 2026, so an exact lab cutoff has not been confirmed. Check access before planning around it.",
+    "deadline": null,
+    "deadline_label": "30 days after Ignite · Exact cutoff unconfirmed",
+    "review_before": "2026-12-19",
+    "evidence": {
+      "benefit": {
+        "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135",
+        "quote": "You can just register for Ignite as a digital attendee, at no cost, to get on-demand access to labs tied to this year's announcements."
+      },
+      "eligibility": {
+        "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135",
+        "quote": "take a digital lab if you can’t be there in person, or start a playlist built around the announcement that matters most to your role from wherever you are in the world."
+      },
+      "status": {
+        "url": "https://techcommunity.microsoft.com/blog/skills-hub-blog/heard-it-at-ignite-let%E2%80%99s-get-into-it-/4494135",
+        "quote": "There are 25 digital labs available during the event and for 30 days afterward, including:"
+      },
+      "event_schedule": {
+        "url": "https://ignite.microsoft.com/en-US/home",
+        "quote": "Microsoft Ignite takes place November 17–20, 2026, in San Francisco at Moscone Center, with a digital event experience available online."
+      }
+    },
+    "curation": {
+      "mode": "explicit_user_request",
+      "automated_admission": false,
+      "review_horizon_reason": "Hide before the earliest possible end of the relative 30-day window; this is not a confirmed organizer deadline."
+    }
+  },
+  "validation": {
+    "backend_passed": 94,
+    "browser_passed": 13,
+    "production_build": "passed",
+    "sqlite_integrity": "passed",
+    "foreign_keys": "passed",
+    "visual_check": "Desktop 1366px and mobile 390px checked; venue omission fixed and recaptured. No layout changes.",
+    "artifacts": "data/ignite-aws-additions-2026-12-03",
+    "screenshots": ".impeccable/review/ignite-aws-additions/"
+  },
+  "runtime": {
+    "pid": 114223,
+    "previous_pid": 104277,
+    "database": "/home/miguel/Documents/GitHub/CommunIT/data/ignite-aws-additions-2026-12-03/preview.sqlite3",
+    "config": "/home/miguel/Documents/GitHub/CommunIT/data/ignite-aws-additions-2026-12-03/sources.json",
+    "previous_database": "/home/miguel/Documents/GitHub/CommunIT/data/opportunity-normalization-2026-12-03/preview.sqlite3",
+    "services_changed": false
+  },
+  "listing_at_completion": {
+    "retained_events": 43,
+    "upcoming_events": 18,
+    "programs": 3,
+    "new_event_ids": [
+      "fabb495ecb3cc94acea22dae"
+    ],
+    "new_program_ids": [
+      "d77d672106e51f6af3bcdb7d"
+    ],
+    "count_note": "Counts also change with time: AIVF ended today and ClaudePH Community Launch reached seven-day retention at 17:30 Manila. Neither is a removal for these additions."
+  }
+}

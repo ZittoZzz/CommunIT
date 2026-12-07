@@ -15,6 +15,7 @@ import threading
 from urllib.parse import urlsplit
 
 from .domain import utcnow
+from .collection_health import summarize
 from .source_index import load_sources
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,9 +156,11 @@ class ManualCollection:
                             raise ValueError('Invalid collector report')
                         report = loaded
                     checked = report.get('sources', [])
-                    if code == 0 and any(source.get('status') in ('ok', 'partial') for source in checked):
+                    if code == 0 and summarize(report)['status'] == 'healthy':
                         result = 'completed'
                         message = 'Collection completed. Saved listings have been refreshed.'
+                    elif any(source.get('status') in ('ok', 'partial') for source in checked):
+                        message = 'Collection failed after saving some source updates. See source coverage and the saved local report for failures.'
                     elif checked:
                         message = 'No source check succeeded. Previous saved listings remain available; see source coverage for failures.'
                     else:

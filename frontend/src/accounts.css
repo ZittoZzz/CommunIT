@@ -1,0 +1,169 @@
+.account-main {
+  width:calc(100% - 80px);
+  max-width:1240px;
+  margin:0 auto;
+  padding:24px 0 72px;
+  color:var(--text,#1e252b);
+}
+.account-page-signed-in .account-main {max-width:720px}
+.account-introduction {display:grid;gap:24px;margin:20px 0 24px}
+.account-introduction h1 {font-size:clamp(32px,4vw,40px);line-height:1.15;letter-spacing:-.03em;max-width:20ch;margin:0 0 12px;text-wrap:balance}
+.account-page-signed-in .account-introduction h1 {font-size:34px;margin-bottom:8px}
+.account-heading>p {font-size:16px;line-height:1.7;max-width:60ch;margin:0;color:var(--muted,#596269)}
+.account-identity {display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:20px;border:1px solid #c4cac9;border-radius:12px;background:#faf9f6;overflow-wrap:anywhere}
+.account-identity>div {min-width:0;max-width:100%}
+.account-identity .account-avatar {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e7effa;color:#214aa7;font-size:15px;font-weight:750}
+.account-identity-details {flex:1 1 220px}
+.account-identity p {font-size:15px;font-weight:700;margin:0 0 2px}
+.account-identity span {display:block;font-size:13px;color:#596269}
+.account-identity .account-provider {font-size:12px;margin-top:2px}
+.account-identity-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-left:auto}
+.account-identity .account-text-button {flex-shrink:0}
+.account-identity .account-owner-button {flex-shrink:1;max-width:100%}
+.account-welcome {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}
+.account-workspace {display:grid;gap:22px}
+.account-workspace>section {min-width:0}
+.account-page h2 {font-size:22px;letter-spacing:-.025em;line-height:1.3;margin:0 0 10px}
+.account-setting h2 {font-size:18px;margin-bottom:6px}
+.account-page h3 {font-size:20px;letter-spacing:-.02em;line-height:1.4;margin:0 0 8px}
+.account-page p,.account-page dd {line-height:1.7;overflow-wrap:anywhere}
+.account-page .button {min-height:44px;white-space:normal;text-align:center;border-radius:8px;font-size:14px}
+.account-page .button:disabled {cursor:default;background:#e9ecec;border-color:#c4cac9;color:#596269;opacity:1}
+.account-page .account-primary {background:#2454d3;border:1px solid #2454d3;color:#fff}
+.account-page .account-primary:hover:not(:disabled) {background:#1d45af;border-color:#1d45af}
+.account-sign-in {background:#faf9f6;border:1px solid #b8bfbe;border-radius:12px;padding:32px;align-self:start}
+.account-sign-in>p:first-of-type {margin-bottom:24px}
+.account-google {min-height:48px;min-width:180px;display:inline-flex;align-items:center;background:transparent;padding:4px 0;border:0;cursor:pointer;border-radius:5px}
+.account-google img {width:180px;height:40px;display:block}
+.account-google>span {display:none}
+.account-google:disabled {opacity:.55;cursor:default}
+.account-google:focus-visible,.account-text-button:focus-visible,.account-page a:focus-visible,.account-checkbox input:focus-visible {outline:3px solid #2454d3;outline-offset:4px}
+.account-benefits {padding:8px 0}
+.account-benefits dl {margin:28px 0 0}
+.account-benefits dt {font-size:16px;font-weight:700;margin-bottom:6px}
+.account-benefits dl>div+div {margin-top:28px}
+.account-benefits dd {font-size:14px;color:var(--muted,#596269);margin:0;max-width:48ch}
+.account-muted,.account-small {color:#596269}
+.account-small {font-size:13px;line-height:1.7;max-width:65ch}
+.account-sign-in .account-small {margin-top:24px}
+.account-notice {background:#e7effa;border:1px solid #b7d5fc;border-radius:8px;padding:14px 16px;margin:0 0 24px;max-width:75ch}
+.account-text-button {border:0;background:transparent;color:#2454d3;text-decoration:underline;text-underline-offset:4px;padding:10px 0;min-height:44px;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.account-text-button:disabled {color:#596269;cursor:default}
+.account-text-button:hover:not(:disabled) {text-decoration-thickness:2px}
+.account-setting {display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border:1px solid #c4cac9;border-radius:12px;padding:24px;background:#faf9f6}
+.account-setting-heading p {color:#596269;font-size:13px;max-width:65ch;margin:0}
+.account-setting form,.account-data-content {min-width:0;max-width:75ch}
+.account-profile label {display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.account-profile .account-small {margin:8px 0 12px}
+.account-username-row {display:flex;flex-wrap:wrap;gap:10px}
+.account-profile input {display:block;box-sizing:border-box;flex:1 1 240px;width:100%;min-width:0;min-height:48px;border:1px solid #7d8b94;border-radius:8px;padding:10px 14px;background:#f0f2ef;color:#1e252b;caret-color:#2454d3;font:inherit;font-size:16px}
+.account-profile input:focus-visible {outline:3px solid #2454d3;outline-offset:3px}
+.account-profile input[aria-busy=true] {color:#596269}
+.account-profile input[aria-invalid=true] {border-color:#9b3030}
+.account-profile-error {color:#9b3030;font-size:14px;margin:12px 0}
+.account-credit-preview {border:1px dashed #b8bfbe;border-radius:8px;padding:12px 14px;margin-top:16px;background:#f0f2ef}
+.account-credit-preview>span {display:block;font-size:12px;color:#596269}
+.account-credit-preview p {font-size:14px;margin:2px 0 0}
+.account-profile-status {font-size:14px;color:#245e40;margin:12px 0 0}
+.account-delivery-note {display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-bottom:4px;border-radius:8px;background:#e7effa;color:#2e4f7f}
+.account-delivery-note svg {margin-top:2px}
+.account-delivery-note p {font-size:13px;margin:0}
+.account-checkbox {display:flex;align-items:flex-start;justify-content:space-between;gap:20px;min-height:44px;cursor:pointer;padding:16px 0}
+.account-checkbox+.account-checkbox {border-top:1px solid #c4cac9}
+.account-checkbox:has(input:disabled) {cursor:default}
+.account-checkbox input {appearance:none;position:relative;margin:3px 0 0;flex:0 0 42px;width:42px;height:24px;border:1px solid #79848a;border-radius:12px;background:#79848a;cursor:pointer}
+.account-checkbox input::before {content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.account-checkbox input:checked {background:#2454d3;border-color:#2454d3}
+.account-checkbox input:checked::before {transform:translateX(18px)}
+.account-checkbox input:disabled {background:#e9ecec;border-color:#889398;cursor:default}
+.account-checkbox input:disabled::before {background:#889398}
+.account-checkbox input:disabled:checked {background:#596269;border-color:#596269}
+.account-checkbox input:disabled:checked::before {background:#fff}
+.account-checkbox>span {min-width:0}
+.account-checkbox>span>span {display:block;font-size:13px;font-weight:400;color:#596269;line-height:1.6;margin-top:4px;overflow-wrap:anywhere}
+.account-checkbox strong {font-size:15px;line-height:1.5}
+.account-preferences .account-small {margin:0 0 16px}
+.account-preferences .button {margin-top:4px}
+.account-data-list {display:grid;gap:14px;margin:0 0 16px}
+.account-data-list>div {display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.account-data-list dt {flex:none;border-radius:12px;padding:2px 9px;background:#e7effa;color:#214aa7;font-size:12px;font-weight:650}
+.account-data-list dd {flex:1 1 24ch;font-size:14px;margin:0;min-width:0}
+.account-data-content>p,.account-delete-confirm>p {font-size:14px;color:#596269;margin:0 0 12px;max-width:70ch}
+.account-data-content>p:last-child {margin-bottom:0}
+.account-danger {border-color:#d4aaa6}
+.account-danger h2 {color:#9b3030}
+.account-danger>.button {justify-self:start}
+.account-page .account-delete-button {color:#9b3030;border-color:#d4aaa6}
+.account-page .account-delete-permanent {background:#9b3030;border:1px solid #9b3030;color:#fff}
+.account-page .account-delete-permanent:hover:not(:disabled) {background:#7d2525}
+.account-delete-confirm {display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px;border-radius:8px;background:#f9eae8}
+.account-delete-confirm>p {width:100%;margin:0}
+.account-email-link {border:1px solid #b8bfbe;border-radius:12px;padding:24px;max-width:70ch;margin:0 0 40px}
+.account-page .source-page-footer {width:calc(100% - 80px);max-width:1240px;margin-inline:auto;padding-inline:0}
+.account-nickname-dialog {box-sizing:border-box;width:calc(100% - 32px);max-width:480px;max-height:calc(100svh - 32px);overflow:auto;padding:32px;border:1px solid #b8bfbe;border-radius:12px;background:#faf9f6;color:#1e252b;font:inherit}
+.account-nickname-dialog::backdrop {background:rgb(30 37 43 / 45%)}
+.account-nickname-dialog h2 {margin:0 0 12px;font-size:26px;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+.account-nickname-dialog p {line-height:1.65;overflow-wrap:anywhere}
+.account-nickname-dialog>p:first-of-type {margin:0 0 28px;font-size:15px;color:#596269}
+.account-nickname-dialog label {display:block;font-size:15px;font-weight:700}
+.account-nickname-dialog .account-small {margin:8px 0 12px}
+.account-nickname-dialog input {box-sizing:border-box;width:100%;min-height:48px;border:1px solid #7d8b94;border-radius:8px;padding:10px 14px;background:#faf9f6;color:#1e252b;caret-color:#2454d3;font:inherit;font-size:16px}
+.account-nickname-dialog input[aria-invalid=true] {border-color:#9b3030}
+.account-nickname-dialog :is(input,button):focus-visible {outline:3px solid #2454d3;outline-offset:3px}
+.account-nickname-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:24px}
+.account-nickname-actions .button {min-height:48px;white-space:normal;text-align:center;background:#2454d3;color:#fff;border:1px solid #2454d3}
+.account-nickname-actions .button:hover:not(:disabled) {background:#1d45af;border-color:#1d45af}
+.account-nickname-dialog .account-nickname-later {margin:24px 0 0}
+@media(max-width:400px){.account-nickname-dialog {padding:24px}.account-nickname-dialog h2 {font-size:24px}}
+@media(max-width:1099px){
+  .account-main,.account-page .source-page-footer {width:calc(100% - 48px)}
+}
+@media(max-width:899px){
+  .account-main {padding-bottom:56px}
+}
+@media(max-width:800px){
+  .account-introduction {margin-top:20px;gap:20px}
+  .account-welcome {grid-template-columns:1fr;gap:36px}
+  .account-setting-heading p {max-width:60ch}
+  .account-benefits {max-width:60ch}
+  .account-sign-in {padding:24px}
+}
+@media(max-width:600px){
+  .account-main {padding-top:16px;padding-bottom:48px}
+  .account-main,.account-page .source-page-footer {width:calc(100% - 32px)}
+  .account-workspace {gap:16px}
+  .account-setting {padding:20px;gap:16px}
+  .account-identity {padding:16px;gap:12px}
+  .account-identity-details {flex-basis:calc(100% - 56px)}
+  .account-identity-actions {margin-left:0;gap:8px 20px}
+  .account-username-row input {flex-basis:100%}
+  .account-username-row .button {flex:1 1 auto}
+  .account-sign-in {padding:24px}
+  .account-introduction h1,.account-page-signed-in .account-introduction h1 {font-size:30px}
+}
+@media(max-width:360px){
+  .account-setting {padding:16px}
+  .account-sign-in {padding:20px}
+}
+@media(forced-colors:active){
+  .account-nickname-dialog,.account-nickname-dialog input {background:Canvas;color:CanvasText;border-color:ButtonBorder}
+  .account-nickname-dialog p {color:CanvasText}
+  .account-nickname-dialog .button {background:ButtonFace;color:ButtonText;border:1px solid ButtonBorder}
+  .account-nickname-dialog :is(input,button):focus-visible {outline-color:Highlight}
+  .account-profile input {background:Canvas;color:CanvasText;border-color:ButtonBorder}
+  .account-profile-error {color:CanvasText}
+  .account-notice,.account-sign-in,.account-email-link,.account-identity,.account-setting,.account-credit-preview,.account-delivery-note,.account-delete-confirm {background:Canvas;color:CanvasText;border-color:ButtonBorder}
+  .account-identity .account-avatar,.account-data-list dt {background:Canvas;color:CanvasText;border:1px solid ButtonBorder}
+  .account-setting h2,.account-credit-preview>span {color:CanvasText}
+  .account-setting,.account-checkbox+.account-checkbox {border-color:ButtonBorder}
+  .account-checkbox input {appearance:auto;flex-basis:20px;width:20px;height:20px;accent-color:auto}
+  .account-checkbox input::before {display:none}
+  .account-google {border:1px solid ButtonBorder;padding:8px 16px}
+  .account-google img {display:none}
+  .account-google>span {display:inline;color:ButtonText}
+  .account-page .button {border:1px solid ButtonBorder;background:ButtonFace;color:ButtonText}
+  .account-text-button {color:LinkText}
+  .account-muted,.account-small,.account-page p,.account-page dd,.account-identity span,.account-checkbox>span>span {color:CanvasText}
+  .account-google:disabled {opacity:1;color:GrayText}
+  .account-page :is(button,a,input):focus-visible {outline-color:Highlight}
+}

@@ -7,8 +7,9 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:beta": "npm run build -- --outDir ../data/beta-build --emptyOutDir && playwright test --config playwright.beta.config.ts"
   },
-  "dependencies": {"react": "^19.2.0", "react-dom": "^19.2.0"},
+  "dependencies": {"framer-motion": "14.14.0", "react": "^19.2.0", "react-dom": "^19.2.0"},
   "devDependencies": {"@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "typescript": "^5.9.3", "vite": "^7.2.2", "@vitejs/plugin-react": "^5.1.1", "@playwright/test": "^1.56.1"}
 }

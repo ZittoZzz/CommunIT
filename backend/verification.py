@@ -8,6 +8,13 @@ from .domain import parse_moment
 REVIEW_DAYS = 45
 
 
+def aws_builder_id(url):
+    """AWS's event UUID survives manual review, title and organizer changes."""
+    from .aws_builder import event_url
+    normalized = event_url(url)
+    return 'aws-builder:' + normalized.rsplit('/', 1)[-1] if normalized else None
+
+
 def meetup_id(url):
     """Meetup's numeric event ID survives title, group slug and locale changes."""
     p = urlsplit(url or '')
@@ -49,6 +56,23 @@ def review_listing(current, items, now=None):
     fetched = [(row, p) for row, p in items if p.get('access') == 'full']
     page_reads = [(row, p) for row, p in fetched if event_page_verified(p)]
     reasons = []
+    if current.get('exact_venue_unconfirmed') is True:
+        reasons.append('The event confirms its Philippine city, but the exact venue is still to be announced.')
+    if current.get('ticket_terms_unconfirmed') is True:
+        reasons.append('The event schedule was checked, but the linked ticket terms could not be verified.')
+    if current.get('payment_terms_needs_confirmation') is True:
+        reasons.append('The organizer describes a payment requirement, but the charge for each ticket option is unconfirmed.')
+    if current.get('booking_deadline_needs_confirmation') is True:
+        reasons.append('The booking instruction and ticket sales cutoff disagree. Confirm the booking deadline with the organizer.')
+    if current.get('venue_needs_confirmation') is True:
+        reasons.append('Philippine location is based on the event title. The exact venue is unconfirmed; check the organizer’s details before attending.')
+    if current.get('participation_needs_confirmation') is True:
+        from .online_scope import PARTICIPATION_NOTE
+        reasons.append(PARTICIPATION_NOTE)
+    if current.get('location_needs_confirmation') is True:
+        reasons.append('The title suggests a Philippine location, but the event hides its venue and does not confirm the country. Confirm the location with the organizer.')
+        if current.get('section') == 'upcoming':
+            current['section'] = 'unconfirmed'
     if not fetched:
         reasons.append('Source content could not be verified. Confirm the schedule and signup with the organizer.')
     if any(meetup_id(p.get('url')) for _, p in items) and not page_reads:

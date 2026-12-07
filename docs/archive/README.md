@@ -2,6 +2,22 @@
 
 These artifacts describe earlier implementations and observations, not the current UI, running services or live-source availability. Use the [current handoff](../../PROJECT_CONTEXT.md) and [RUN_LOCAL](../../RUN_LOCAL.md) for current behavior and commands.
 
+## Archived on December 7, 2026 (Asia/Manila)
+
+The [standalone prototype manifest and recovery record](../../archive/design-experiments/2026-12-07/README.md) records 79 removed source, page, asset and test files. Prototype design reports remain historical evidence; the old HTML routes are no longer supported.
+
+## Archived on November 28, 2026 (Asia/Manila)
+
+The [rejected design record](../../archive/design-experiments/2026-11-28/README.md) retains original paths/hashes for the map hero, eight backgrounds, Minimal/Expressive/Compact comparisons, unused cork asset, experiment checks and entry-point snapshot. Those 16 implementation files were removed after hash verification during the user-requested December 4 beta cleanup; a local recovery bundle is recorded there. Historical screenshots, databases and benchmarks remain. See the [cleanup scope](../design-cleanup.md).
+
+## Beta setup cleanup · December 4, 2026
+
+The [previous run guide](run-local-before-beta-2026-12-04.md) is preserved verbatim, including superseded process/database checkpoints. Relative paths in it refer to its original location at the repository root. Use the current RUN_LOCAL for commands.
+
+## Archived on November 26, 2026 (Asia/Manila)
+
+The [November 24–25 UI checkpoints](project-context-2026-11-25.md) preserve the superseded cork-layout iterations and their actual verification. Relative Markdown links were rebased; evidence and benchmark artifacts remain at their original paths. The current whole-page cobalt design is recorded in the root handoff.
+
 ## Archived on November 24, 2026 (Asia/Manila)
 
 | Previous location | Archived location | Preservation |

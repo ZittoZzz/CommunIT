@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from bs4 import BeautifulSoup
 
+from .event_images import retain_event_image
+from .online_scope import geographic_restriction
 from .domain import MANILA, canonical_url, instant, manila_day, moment, norm, parse_moment
 from .luma import community_topic, manila_moment
 from .network import FetchError
@@ -132,7 +134,7 @@ def _same_date(value, anchor):
     return value.get('value') == (anchor or {}).get('value')
 
 
-def _eligibility(soup, body):
+def _eligibility(soup, body, *, allow_unspecified=False):
     node = soup.select_one('#eligibility-list')
     if not node:
         raise FetchError('Devpost primary eligibility list is unavailable')
@@ -157,6 +159,8 @@ def _eligibility(soup, body):
             worldwide = True
         elif re.search(r'Only specific.*countries/territories included', text, re.I):
             philippines = bool(re.search(r'\bPhilippines\b', countries, re.I))
+            if not philippines:
+                return None, 'Primary country eligibility does not establish participation from the Philippines'
         items.append(text + (' (' + countries + ')' if countries else ''))
     # Organizer prose can narrow a platform's broad default country list.
     local = re.search(r'\b(?:for|open to)\s+[^.!?\n]{0,70}\bstudents?\b[^.!?\n]{0,35}\b(?:studying|residing|living|based)\s+in\s+[^.!?\n]+', body, re.I)
@@ -170,7 +174,7 @@ def _eligibility(soup, body):
     if excluded or conflicts:
         reason = (excluded or conflicts[0])[0]
         return None, 'Primary body restricts participation despite the platform country list: ' + reason
-    if not worldwide and not philippines:
+    if not worldwide and not philippines and not allow_unspecified:
         return None, 'Primary country eligibility does not establish participation from the Philippines'
     terms = [line.strip() for line in body.splitlines() if re.search(
         r'^\s*(?:the )?(?:event|hackathon|competition|participation) (?:is )?(?:open to|for|designed for)|'
@@ -231,9 +235,14 @@ def parse_event(raw, url, source, now, *, rules_raw=None):
             raise FetchError('Linked Devpost rules do not identify the matching event')
         rules_body = '\n'.join(n.get_text(' ', strip=True) for n in section.select('p,li,h2,h3,h4'))
         body += '\n' + rules_body
-    eligibility, reason = _eligibility(soup, body)
-    if not eligibility:
+    relaxed_online = source.get('online_scope') == 'public'
+    eligibility, reason = _eligibility(soup, body, allow_unspecified=relaxed_online)
+    if reason or (not eligibility and not relaxed_online):
         return None, reason
+    if relaxed_online and geographic_restriction(body):
+        return None, 'Explicit geographic participation restriction: ' + geographic_restriction(body)
+    eligibility_node = soup.select_one('#eligibility-list')
+    participation_pending = bool(relaxed_online and not re.search(r'countries/territories', eligibility_node.get_text(' ', strip=True), re.I))
     topic, topic_quote = community_topic(title, body)
     if not topic:
         return None, 'Primary Devpost text does not establish an AI, cybersecurity or general IT topic'
@@ -349,6 +358,7 @@ def parse_event(raw, url, source, now, *, rules_raw=None):
     if account and re.search(r'\b(?:not|no|unless|if)\b', account[0], re.I):
         account = None
     facts = {'name': title, 'organizer': name, 'geography': 'international_online', 'region': 'International online',
+             'participation_needs_confirmation': participation_pending,
              'topic': topic, 'format': 'online', 'attendance_options': ['Online'],
              'start': start, 'end': end, 'competition_date': None, 'deadline': None,
              'submission_deadline': None, 'registration_opens': None, **dates,
@@ -363,9 +373,9 @@ def parse_event(raw, url, source, now, *, rules_raw=None):
     cite('edition', 'Event register_for_challenge challenge_id=' + identifier)
     cite('organizer', 'Primary Event organizer.name=' + name)
     cite('organizer_event_url', 'Primary Event url=' + url)
-    cite('geography', eligibility)
+    cite('geography', 'Primary Event declares online attendance; geographic eligibility not stated' if participation_pending else eligibility)
     cite('eligibility', eligibility)
-    cite('region', eligibility)
+    cite('region', 'Primary Event declares online attendance' if participation_pending else eligibility)
     cite('format', 'Primary Event eventAttendanceMode=' + mode)
     cite('attendance_options', 'Primary Event eventAttendanceMode=' + mode)
     cite('topic', topic_quote)
@@ -395,6 +405,7 @@ def parse_event(raw, url, source, now, *, rules_raw=None):
     if lifecycle in ('EventCancelled', 'EventPostponed'):
         facts['lifecycle'] = 'cancelled' if lifecycle == 'EventCancelled' else 'postponed'
         cite('lifecycle', 'Primary Event eventStatus=' + lifecycle)
+    retain_event_image(raw, url, facts, proof, event_node=data)
     return {'url': url, 'external_id': 'devpost:' + identifier, 'title': title, 'posted_at': None,
             'access': 'full', 'official': True, 'kind': 'registration' if state in ('open', 'approval_required', 'waitlisted') else 'announcement',
             'identity': {'organizer_key': 'devpost:' + norm(name), 'series': 'Devpost hackathon',

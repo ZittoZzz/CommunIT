@@ -1,0 +1,26 @@
+# INERT. Install and enable only on the approved Azure VM after delivery review.
+[Unit]
+Description=Process opted-in CommunIT account email
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=communit
+Group=communit
+WorkingDirectory=/srv/communit/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/communit/communit.env
+EnvironmentFile=/etc/communit/accounts.env
+ExecStartPre=/srv/communit/app/.venv/bin/python /srv/communit/app/deploy/azure-vm/account-preflight.py --mail
+ExecStart=/srv/communit/app/.venv/bin/python -m backend.account_mail_worker --send --limit 25
+TimeoutStartSec=25min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+# Current public API projections run normal listing retention on access.
+ReadWritePaths=/var/lib/communit/accounts /var/lib/communit/listings
+InaccessiblePaths=/var/lib/communit/owner

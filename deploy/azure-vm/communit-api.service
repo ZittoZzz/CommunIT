@@ -1,0 +1,32 @@
+[Unit]
+Description=CommunIT production API and static frontend
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=communit
+Group=communit
+WorkingDirectory=/srv/communit/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/communit/communit.env
+EnvironmentFile=-/etc/communit/accounts.env
+ExecStartPre=/srv/communit/app/.venv/bin/python /srv/communit/app/deploy/azure-vm/preflight.py
+ExecStartPre=/srv/communit/app/.venv/bin/python /srv/communit/app/deploy/azure-vm/account-preflight.py
+ExecStart=/srv/communit/app/.venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 --worker-class gthread --threads 4 --timeout 60 --graceful-timeout 30 --forwarded-allow-ips 127.0.0.1 --error-logfile - "backend.app:create_app()"
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/communit/listings /var/lib/communit/owner -/var/lib/communit/accounts
+
+[Install]
+WantedBy=multi-user.target

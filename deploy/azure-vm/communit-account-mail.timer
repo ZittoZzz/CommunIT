@@ -1,0 +1,13 @@
+# INERT. Processes confirmation mail promptly and at most one current-week digest
+# per opted-in, confirmed account. The worker enforces a daily submission cap.
+[Unit]
+Description=Check the CommunIT account email outbox
+
+[Timer]
+OnCalendar=*:0/5
+Persistent=false
+RandomizedDelaySec=20
+Unit=communit-account-mail.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,166 @@
+{
+  "baseline": "data/timezone-preview.sqlite3",
+  "mode": "read-only; no application startup or collection",
+  "database_bytes": 6365184,
+  "counts": {
+    "events": 70,
+    "announcements": 73,
+    "revisions": 130,
+    "sources": 38,
+    "runs": 16,
+    "publisher_candidates": 117,
+    "publisher_identity_keys": 215,
+    "publisher_relationships": 173,
+    "source_membership": 107,
+    "announcement_discovery": 109
+  },
+  "indexes": [
+    {
+      "name": "sqlite_autoindex_events_1",
+      "tbl_name": "events",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_announcements_1",
+      "tbl_name": "announcements",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_sources_1",
+      "tbl_name": "sources",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_publisher_candidates_1",
+      "tbl_name": "publisher_candidates",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_publisher_identity_keys_1",
+      "tbl_name": "publisher_identity_keys",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_publisher_relationships_1",
+      "tbl_name": "publisher_relationships",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_source_membership_1",
+      "tbl_name": "source_membership",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_announcement_discovery_1",
+      "tbl_name": "announcement_discovery",
+      "sql": null
+    }
+  ],
+  "text_sizes": {
+    "announcements": {
+      "rows": 73,
+      "text_bytes": 687186
+    },
+    "revisions": {
+      "rows": 130,
+      "text_bytes": 977582
+    },
+    "runs": {
+      "rows": 16,
+      "text_bytes": 4123393
+    }
+  },
+  "integrity_check": "ok",
+  "public_listings": 68,
+  "sections": {
+    "upcoming": 44,
+    "finished": 15,
+    "watchlist": 7,
+    "unconfirmed": 1,
+    "past": 1
+  },
+  "public_events_json_bytes": 1018645,
+  "projection_plus_serialization_ms": [
+    872.97,
+    1036.8,
+    582.29
+  ],
+  "selects_per_projection": [
+    71,
+    71,
+    71
+  ],
+  "limitations": "Three local serial projections at current small data volume, not endpoint latency or load/capacity testing.",
+  "checked_on": "2026-11-28",
+  "timezone": "Asia/Manila",
+  "verdict": "Cloud deployment is feasible; current repository deployment is not production-ready. SQLite can remain for an initial single-host deployment after hardening and workload tests.",
+  "retention": {
+    "age_based_event_deletion": false,
+    "ended": "Lifecycle recalculates on read; confirmed finished or passed calendar dates appear in Past.",
+    "undated": "Unresolved records with no confirmed schedule/cutoff archive after 45 days from first discovery; they are retained.",
+    "listing_window": "45-day future listing window is not a deletion/retention TTL.",
+    "exception": "API-confirmed source deletion clears cached announcement facts/evidence and revision copies through withdraw(); failed reads do not.",
+    "diagnostics": "Run reports, revision history and discovery records have no age-based pruning found; operational reports dominate this snapshot."
+  },
+  "strengths": [
+    "WAL and 30-second SQLite connection timeout; foreign keys enabled.",
+    "Network fetches precede atomic per-source ingestion.",
+    "Collector CLI uses exclusive nonblocking file lock on resolved DB path.",
+    "Fetch/page bounds, robots rules, rate limits and saved-evidence preservation.",
+    "Manual collection disabled unless explicitly enabled; public source inventory hidden."
+  ],
+  "production_gaps": [
+    {
+      "priority": 1,
+      "finding": "Repository service script starts Flask development server; requirements have no production WSGI server.",
+      "paths": [
+        "scripts/install-services.sh",
+        "backend/app.py",
+        "requirements.txt"
+      ],
+      "next": "Production WSGI process behind HTTPS/reverse proxy; explicit database/source configuration and manual fetch disabled."
+    },
+    {
+      "priority": 1,
+      "finding": "No scheduled production backup/restore, cloud persistence, readiness or monitoring setup found. Local preview backup helper is not an operational backup service.",
+      "paths": [
+        "backend/prepare_preview.py",
+        "backend/app.py"
+      ],
+      "next": "Persistent local disk, off-host SQLite-consistent backups and restoration drill. Separate liveness/readiness; monitor errors, disk, backup age and collector freshness."
+    },
+    {
+      "priority": 1,
+      "finding": "Every listing request reconstructs all saved events and sends all public history; one announcement query per event, no pagination or server cache. Schema setup/migration checks run on each database connection.",
+      "paths": [
+        "backend/app.py",
+        "backend/db.py",
+        "backend/public_directory.py"
+      ],
+      "next": "Separate migrations, batch queries and measured indexes; reusable public projection with freshness-aware invalidation, bounded delivery preserving section counts and Past/Archive permalinks. Measure load before choosing worker count."
+    },
+    {
+      "priority": 2,
+      "finding": "No automatic data retention limits; 16 run reports hold approximately 4.1 MB of text in this 6.4 MB file.",
+      "paths": [
+        "backend/collect.py",
+        "backend/db.py"
+      ],
+      "next": "Define diagnostic export/retention independently of event/evidence history and frozen qualification artifacts; no deletion implemented."
+    }
+  ],
+  "recommended_initial_topology": "One cloud VM or single-instance service with persistent local disk; production web process and separate scheduled collector sharing the database locally; off-host backups. Static assets may use CDN; event permalink metadata remains supported.",
+  "postgresql_trigger": "Multiple independent app/worker hosts sharing writes, sustained write contention, or managed database availability/failover requirements. A local file lock is not distributed coordination; avoid arbitrary shared/network SQLite storage or separate mutable replica files.",
+  "external_references": [
+    "https://www.sqlite.org/whentouse.html",
+    "https://www.sqlite.org/backup.html",
+    "https://flask.palletsprojects.com/en/stable/deploying/"
+  ],
+  "not_done": [
+    "No cloud deployment or host selection",
+    "No load test or capacity/availability guarantee",
+    "No production backup or restore drill",
+    "No schema/performance/retention change",
+    "No main DB or service modification"
+  ]
+}
