@@ -1,0 +1,408 @@
+{
+  "checked_on": "2026-12-03",
+  "timezone": "Asia/Manila",
+  "purpose": "User-requested tests of AWS Builder Center and Philippine Google developer calendars.",
+  "decision": "No new source admission: AWS needs directory extraction support; selected new GDG chapters show no upcoming events and demonstrated no current contribution.",
+  "scope": {
+    "listing_scope": "philippines",
+    "online_scope": "public",
+    "window_days": 45,
+    "max_pages_per_route": 12,
+    "routes": 6,
+    "inputs": "Recurring directories only; no individual-event URLs or known-reference answers seeded."
+  },
+  "baseline": "/home/miguel/Documents/GitHub/CommunIT/data/backend-recovery-2026-12-03/preview.sqlite3",
+  "baseline_comparison_identities": 72,
+  "metrics": [
+    {
+      "source_id": "aws-builder-home",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 3,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "aws-builder-events",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 2,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "gdg-manila-trial",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "gdg-cloud-manila-trial",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "gdg-davao-trial",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "gdg-ustp",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 7,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    }
+  ],
+  "total_route_page_checks": 27,
+  "route_findings": [
+    {
+      "source_id": "aws-builder-home",
+      "url": "https://builder.aws.com/",
+      "result": "unsupported_dynamic_directory",
+      "detail": "Readable homepage links to events/hackathons navigation; collected response exposes no event cards. The prior search-index Cebu event appearance was not reproduced in the normal anonymous response."
+    },
+    {
+      "source_id": "aws-builder-events",
+      "url": "https://builder.aws.com/connect/events",
+      "result": "unsupported_dynamic_directory",
+      "detail": "Fetched page has Events and Loading headings, no event detail links. Normal traversal only follows general navigation between events and hackathons. Aggregate collector status ok is not evidence of a healthy empty calendar; qualification remains not_established. No undocumented API, authentication or bypass used."
+    },
+    {
+      "source_id": "gdg-manila-trial",
+      "url": "https://gdg.community.dev/v0/gdg-manila/",
+      "result": "explicit_no_upcoming",
+      "detail": "Public chapter explicitly reports no upcoming events; traversed four visible past-event links. Two parsed dated PH events are outside the listing window; another lacks supported organizer identity and another lacks supported scope. This is not a claim of complete detail-parser support."
+    },
+    {
+      "source_id": "gdg-cloud-manila-trial",
+      "url": "https://gdg.community.dev/v0/gdg-cloud-manila/",
+      "result": "explicit_no_upcoming",
+      "detail": "Public chapter explicitly reports no upcoming events; traversed four visible past-event links. Three parsed PH schedules are outside the window; the online entry is excluded by Philippine-only scope."
+    },
+    {
+      "source_id": "gdg-davao-trial",
+      "url": "https://gdg.community.dev/gdg-davao/",
+      "result": "explicit_no_upcoming",
+      "detail": "Public chapter explicitly reports no upcoming events; traversed four visible past-event links. Two parsed PH schedules are outside the window and two lack supported event-topic evidence."
+    },
+    {
+      "source_id": "gdg-ustp",
+      "result": "existing_source_control_no_eligible_additions",
+      "detail": "Already-admitted chapter used as a comparison, not proposed as new. Seven page checks: one linked event excluded by international scope, four lack supported event-topic evidence and one lacks supported scope. No schedule, topic, or eligibility was inferred from the chapter affiliation. Existing source remains enabled; no admission decision reversed."
+    }
+  ],
+  "directory_observations": [
+    {
+      "url": "https://builder.aws.com/",
+      "raw_evidence": "data/aws-google-source-test-2026-12-03/public-responses/87195061faa2f82f7479.response",
+      "observed_at": "2026-12-02T18:03:31.009492+00:00",
+      "sha256": "555514faf67ef6937951c08ca00350cd2a096f57445bb9a25e05ff40b33843c0",
+      "headings": [
+        [
+          "h1",
+          "if building: start_here()"
+        ],
+        [
+          "h2",
+          "Spotlight"
+        ],
+        [
+          "h3",
+          "Level Up With /builder/quest at AWS re:Invent 2026"
+        ],
+        [
+          "h3",
+          "What Builders Need to Know About AWS re:Invent 2026"
+        ],
+        [
+          "h3",
+          "How to Measure AI's Impact on Software Delivery"
+        ],
+        [
+          "h3",
+          "4D Geospatial Search With Amazon DynamoDB Vectors"
+        ],
+        [
+          "h3",
+          "Scale a Viral Dating App With Amazon RDS"
+        ],
+        [
+          "h3",
+          "Meet Gizmo, a Robot That Loads Skills Over MCP"
+        ],
+        [
+          "h3",
+          "Test AWS Locally With AWS Emulator, No Account Needed"
+        ],
+        [
+          "h2",
+          "Explore"
+        ],
+        [
+          "h3",
+          "Spaces"
+        ],
+        [
+          "h3",
+          "Hackathons"
+        ],
+        [
+          "h3",
+          "AWS Workshops with free sandbox environments"
+        ],
+        [
+          "h3",
+          "Trending topics"
+        ],
+        [
+          "h3",
+          "Wishlist"
+        ]
+      ],
+      "explicit_no_upcoming_message": false,
+      "gdg_event_links": 0
+    },
+    {
+      "url": "https://builder.aws.com/connect/events",
+      "raw_evidence": "data/aws-google-source-test-2026-12-03/public-responses/48e3a61a907479c424ea.response",
+      "observed_at": "2026-12-02T18:03:33.179999+00:00",
+      "sha256": "928d7ae3228df138b5687608dd3d7c196d2ec38be50684efdf5d9c624d62dda2",
+      "headings": [
+        [
+          "h1",
+          "Events"
+        ],
+        [
+          "h2",
+          "Loading"
+        ]
+      ],
+      "explicit_no_upcoming_message": false,
+      "gdg_event_links": 0
+    },
+    {
+      "url": "https://gdg.community.dev/v0/gdg-manila/",
+      "raw_evidence": "data/aws-google-source-test-2026-12-03/public-responses/93ae5ce9d328ce2e6598.response",
+      "observed_at": "2026-12-02T18:03:36.992837+00:00",
+      "sha256": "99e7ba09d73ad006ab40191ad2c72eb63928fd7ea939bced8f74b83a05525ed2",
+      "headings": [
+        [
+          "h1",
+          "GDG Manila"
+        ],
+        [
+          "h1",
+          "About"
+        ],
+        [
+          "h1",
+          "Upcoming events"
+        ],
+        [
+          "h1",
+          "Past events"
+        ],
+        [
+          "h1",
+          "Organizers"
+        ],
+        [
+          "h1",
+          "Local sponsors"
+        ],
+        [
+          "h1",
+          "Partners"
+        ],
+        [
+          "h1",
+          "Chapter video"
+        ]
+      ],
+      "explicit_no_upcoming_message": true,
+      "gdg_event_links": 4
+    },
+    {
+      "url": "https://gdg.community.dev/v0/gdg-cloud-manila/",
+      "raw_evidence": "data/aws-google-source-test-2026-12-03/public-responses/0730f48011dcce115c80.response",
+      "observed_at": "2026-12-02T18:03:46.812682+00:00",
+      "sha256": "818d165059bf6f7abb5a3430d37704fcf844f2b3d6f404c399375a272ce94159",
+      "headings": [
+        [
+          "h1",
+          "GDG Cloud Manila"
+        ],
+        [
+          "h1",
+          "About"
+        ],
+        [
+          "h1",
+          "Upcoming events"
+        ],
+        [
+          "h1",
+          "Past events"
+        ],
+        [
+          "h1",
+          "Organizers"
+        ],
+        [
+          "h1",
+          "Partners"
+        ],
+        [
+          "h1",
+          "Chapter video"
+        ]
+      ],
+      "explicit_no_upcoming_message": true,
+      "gdg_event_links": 4
+    },
+    {
+      "url": "https://gdg.community.dev/gdg-davao/",
+      "raw_evidence": "data/aws-google-source-test-2026-12-03/public-responses/a27c3023e765c369c642.response",
+      "observed_at": "2026-12-02T18:03:56.974103+00:00",
+      "sha256": "609c0d402c08bc2f9c20c718cbc8474ad6d130b3366b912fae5717206bef3aef",
+      "headings": [
+        [
+          "h1",
+          "GDG Davao"
+        ],
+        [
+          "h1",
+          "About"
+        ],
+        [
+          "h1",
+          "Upcoming events"
+        ],
+        [
+          "h1",
+          "Past events"
+        ],
+        [
+          "h1",
+          "Organizers"
+        ],
+        [
+          "h1",
+          "Chapter video"
+        ]
+      ],
+      "explicit_no_upcoming_message": true,
+      "gdg_event_links": 4
+    }
+  ],
+  "decision_counts": {
+    "aws-builder-home": {
+      "Public directory checked; event links queued for verification": 3
+    },
+    "aws-builder-events": {
+      "Public directory checked; event links queued for verification": 2
+    },
+    "gdg-manila-trial": {
+      "Public directory checked; event links queued for verification": 1,
+      "Primary event organizer identity is unavailable": 1,
+      "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 2,
+      "No Philippine physical venue or explicitly worldwide online participation": 1
+    },
+    "gdg-cloud-manila-trial": {
+      "Public directory checked; event links queued for verification": 1,
+      "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 3,
+      "International event outside the Philippine community listing scope": 1
+    },
+    "gdg-davao-trial": {
+      "Public directory checked; event links queued for verification": 1,
+      "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 2,
+      "No supported AI, cybersecurity or general IT topic in the primary event text": 2
+    },
+    "gdg-ustp": {
+      "Public directory checked; event links queued for verification": 1,
+      "International event outside the Philippine community listing scope": 1,
+      "No supported AI, cybersecurity or general IT topic in the primary event text": 4,
+      "No Philippine physical venue or explicitly worldwide online participation": 1
+    }
+  },
+  "next_steps": [
+    "AWS: implement and qualify permitted public directory extraction, distinguish loading/malformed from healthy-empty outcomes, then verify discovered primary event pages normally.",
+    "Google: the selected chapter routes are readable candidates. Requalify when they publish advance invitations; one quiet observation does not prove long-term uselessness. Preserve existing GDG Cebu/USTP and AWS campus sources.",
+    "Keep Google chapter community affiliation distinct from Google corporate organization and keep unknown facts unknown."
+  ],
+  "evidence_paths": [
+    "data/aws-google-source-test-2026-12-03/candidates.json",
+    "data/aws-google-source-test-2026-12-03/trial-01/report.json",
+    "data/aws-google-source-test-2026-12-03/trial-01/qualification.json",
+    "data/aws-google-source-test-2026-12-03/public-responses",
+    "data/aws-google-source-test-2026-12-03/validation.json"
+  ],
+  "validation": {
+    "trial_integrity": "ok",
+    "trial_event_count": 0,
+    "runtime_configs_unchanged": {
+      "sources.community.json": true,
+      "sources.json": true,
+      "source-index.json": true,
+      "data/local-preview-sources.json": true
+    }
+  },
+  "limitations": [
+    "Source qualification, not a blind benchmark, alert guarantee or exhaustive Philippine chapter survey.",
+    "HTTP success and collector aggregate ok are not sufficient for source admission. AWS shell limitation is documented separately from the immutable trial result.",
+    "New candidates remain disabled in the isolated input; enabled flags in trial sources reflect trial execution only.",
+    "No runtime collector/parser/profile changes, live-board database writes, UI changes, installed-service or schedule changes, deployment, commit or push."
+  ]
+}

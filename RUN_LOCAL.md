@@ -1,29 +1,57 @@
-# CommunIT: run and stop locally
+# Run CommunIT locally
 
-Run these commands from the **repository root** (the directory containing `backend/`, `frontend/` and this file), regardless of its folder name. Start each terminal there. The preview uses a separate saved database; it does not run discovery or change installed services.
+Run commands from the repository root. Use Python 3.12+ and Node.js 22.12+ with npm. Routine checks use fixtures or an isolated saved-data copy. They do not require live collection or installed services.
 
-| Process | Default address | Stop |
-| --- | --- | --- |
-| Flask preview API | http://127.0.0.1:5001/api/events | Ctrl+C in its terminal |
-| Vite frontend | http://127.0.0.1:5173 | Ctrl+C in its terminal |
-
-## 1. Install dependencies
-
-Use Python 3.12+ and Node 22.12+ with npm available on your PATH.
+## Install dependencies
 
 ```bash
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 npm --prefix frontend ci
+npm --prefix frontend exec -- playwright install chromium
 ```
 
-Existing environments can reuse installed dependencies when they match the requirements and lockfile. `.venv/`, `.tools/`, `node_modules/`, SQLite files and `data/` are ignored; their presence in another developer's workspace is not part of a fresh clone.
+On Linux, install Playwright’s browser system dependencies if required. This workspace may have a compatible Node runtime under `.tools/node`; fresh clones need their own runtime. Local environments, dependencies, databases and `data/` are ignored by Git.
 
-## 2. Prepare an isolated preview
+## Checks
 
-A fresh clone has **no saved event database**. Obtain a populated SQLite snapshot from a previous CommunIT collection or a maintainer. It must contain this application's `events`, `announcements` and `sources` tables; an empty or unrelated SQLite file will not work. If you do not have a snapshot, stop here: dependency installation alone cannot populate the board. Collection is separate from this quickstart.
+The maintained frontend gate needs no database or backend:
 
-Replace the example source path with your saved snapshot. Keep source and destination different:
+```bash
+npm --prefix frontend run test:beta
+```
+
+It builds into disposable `data/beta-build/`, starts a production preview on `127.0.0.1:5180`, runs Chromium checks with API fixtures and stops that preview. An occupied port fails the command. It does not overwrite `frontend/dist/` or use an existing API. The disabled-contact test is skipped when the normal inbox is enabled.
+
+Backend checks use temporary fixtures. An explicit fallback path protects against accidental default connections:
+
+```bash
+mkdir -p data/local-checks
+CTF_DATABASE="$PWD/data/local-checks/test-default.sqlite3" \
+CTF_LEARNING_REVIEW_DATABASE= CTF_ENABLE_MANUAL_FETCH=0 \
+.venv/bin/python -m pytest -q
+```
+
+For an isolated frontend build:
+
+```bash
+npm --prefix frontend run build -- --outDir ../data/local-checks/build
+```
+
+A build without `--outDir` writes `frontend/dist/`. Keep installed output intact when testing. Production assets are listed explicitly in `frontend/vite.config.ts`.
+
+`test:e2e` exposes a broader inventory, including historical UI checks and integration suites requiring separate configuration. It is not a current-main release gate. To run a specific supported suite against your own preview:
+
+```bash
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 \
+npm --prefix frontend run test:e2e -- e2e/listing-calendar.spec.ts
+```
+
+Standalone prototype routes and their exclusive tests have been retired. Historical design reports remain; see [cleanup and recovery](docs/design-cleanup.md).
+
+## Prepare saved data for browsing
+
+A fresh clone has no populated event database. Obtain an appropriate saved listing snapshot from the maintainer; account, owner and submission databases are separate private stores and are not needed for a public preview.
 
 ```bash
 .venv/bin/python -m backend.prepare_preview \
@@ -31,94 +59,78 @@ Replace the example source path with your saved snapshot. Keep source and destin
   --destination "$PWD/data/local-preview.sqlite3"
 ```
 
-The helper reads the source in read-only mode, copies committed records with SQLite's backup API and prints the resulting counts. It repairs a missing/empty preview, reuses an already populated preview, and rejects a missing/empty/invalid source when a copy is needed. For an intentional replacement, stop the preview backend first and repeat the command with `--replace`; the existing destination is backed up under `data/preview-backups/` before replacement.
+Always supply `--source`; its omitted default is the protected main database. Keep source and destination different. Do not use served, scheduled, production or benchmark originals as the destination. The helper reads its source in SQLite read-only mode and reuses a populated preview. For intentional replacement, stop your own preview backend first and use `--replace`; the helper backs up the destination.
 
-Always supply `--source` here. Its omitted default is `data/ctfinder.sqlite3`, the main database, which this setup does not use. Never use that main path or an original benchmark snapshot as the preview destination.
-
-Create the local configuration below. Its relative `extends` resolves from the file in `data/`, so it also works if the checkout is moved or renamed. It retains the community profile and a 45-day listing window; loading source metadata does not collect events.
+For a new preview, create a profile without overwriting an existing one:
 
 ```bash
-.venv/bin/python - <<'PY'
+.venv/bin/python - <<'PYCONFIG'
 import json
 from pathlib import Path
 path = Path('data/local-preview-sources.json')
-path.parent.mkdir(parents=True, exist_ok=True)
-path.write_text(json.dumps({
-    'extends': '../sources.community.json',
-    'sources': [],
-    'listing_window_days': 45,
-}, indent=2) + '\n')
-PY
+if path.exists():
+    print(f'Keeping existing {path}')
+else:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({
+        'extends': '../sources.community.json',
+        'sources': [],
+        'listing_window_days': 45,
+    }, indent=2) + '\n')
+PYCONFIG
 ```
 
-## 3. Start the backend — terminal 1
+Relative `extends` paths resolve from the profile file. The generic profile does not add preview-only reviewed submissions; use a matching supplied profile when needed. Source registration does not collect.
+
+## Start the API
+
+In one terminal, choose a free port and an isolated database:
 
 ```bash
 CTF_DATABASE="$PWD/data/local-preview.sqlite3" \
 CTF_SOURCES="$PWD/data/local-preview-sources.json" \
+CTF_LEARNING_REVIEW_DATABASE= \
 CTF_ENABLE_MANUAL_FETCH=0 PORT=5001 \
 .venv/bin/python -m backend.app
 ```
 
-Check **http://127.0.0.1:5001/api/health**. Set `CTF_DATABASE` explicitly before every backend launch: startup initializes schema and reconciles source metadata in the selected database. Keep the snapshot original untouched and serve only the preview copy. Restart this process after backend or configuration changes.
+Check `http://127.0.0.1:5001/api/health`. Startup initializes schema, registers sources and prunes expired collected events in that database, so serve a copy. An empty learning-overlay variable isolates the preview from scheduled review results.
 
-## 4. Start the frontend — terminal 2
+## Start the frontend
+
+In another terminal:
 
 ```bash
 VITE_API_TARGET=http://127.0.0.1:5001 \
 npm --prefix frontend run dev -- --port 5173 --strictPort
 ```
 
-Open **http://127.0.0.1:5173**. Vite proxies `/api` to the preview backend and updates frontend edits without a build. The public **Refresh saved listings** button reloads saved records; there is no public collection button or source-health panel.
+Open `http://127.0.0.1:5173/`. If a port is occupied, choose another and keep the API target and browser URL consistent. Vite updates frontend edits automatically; backend changes require restarting your own backend process.
 
-**Shutdown:** press Ctrl+C in each preview terminal. Stop only processes you started. Do not rely on historical PID files or stop an installed service to free a development port. If ports are occupied, choose unused ports and keep `PORT`, `VITE_API_TARGET`, the Vite `--port` and the browser-test URL consistent.
+Stop each server with Ctrl+C in its terminal. Inspect processes before changing an existing workspace; recorded process IDs and ports in historical reports are not live state. Do not stop installed services to free a development port.
 
-## Checks
+## Optional account and owner features
 
-Backend tests do not require running preview servers or a saved snapshot: they use temporary fixtures and fake source transports, not live discovery. An explicit fallback database keeps accidental default connections away from the main database:
+The basic public preview needs no Google credentials. [Google accounts](docs/google-accounts.md), [owner tools](docs/owner-analytics.md) and [event submissions](docs/event-submissions.md) describe their separate configuration and private storage boundaries.
 
-```bash
-mkdir -p data/local-checks
-CTF_DATABASE="$PWD/data/local-checks/test-default.sqlite3" \
-CTF_ENABLE_MANUAL_FETCH=0 \
-.venv/bin/python -m pytest -q
-```
-
-Build into ignored verification output, leaving any installed `frontend/dist` alone:
+`python -m backend.app` reads its environment; it does not automatically load `.env`. Keep populated settings in an ignored private file, preserve existing secrets and never source a template over a configured instance. Load a trusted private file only in the backend terminal:
 
 ```bash
-npm --prefix frontend run build -- --outDir ../data/local-checks/build
+set -a
+source ./.env
+set +a
 ```
 
-With the preview servers above running and a compatible Playwright Chromium browser installed:
+Set `COMMUNIT_PUBLIC_ORIGIN` to the exact frontend origin when enabling account/submission features. The Google callback is that origin plus `/api/account/google/callback`. Email transports are separate from sign-in. Ordinary Google signup grants no owner access. Do not load backend secrets into frontend builds or collection jobs.
 
-```bash
-PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 \
-npm --prefix frontend run test:e2e
-```
+The isolated integration configurations under `frontend/playwright.*.config.ts` use disposable storage and provider mocks. See their feature guides for commands; do not point them at real private stores.
 
-Set `PLAYWRIGHT_BASE_URL` to the **frontend actually running**. For example, use `http://127.0.0.1:5174` if Vite was started on 5174. The repository's Playwright default is 5000; omitting the override can hit an unrelated service. Some browser checks use the normal API and need populated saved listings; route fixtures alone do not cover the entire suite. If Chromium is missing, install the version expected by the locked Playwright dependency with `npm --prefix frontend exec -- playwright install chromium`.
+## Contact, sharing and deployment
 
-## Separate maintenance and historical evidence
+Contact/correction links default to **communit.philippines@gmail.com**. `VITE_CONTACT_EMAIL` overrides this public build-time address; blank/invalid values hide contact UI. Set `CONTACT_TEST_EMAIL` to match for contact tests. These links open a visitor’s email draft and do not send mail automatically.
 
-Collection is not required to start or verify the frontend. When explicitly collecting community events, follow [source-admission rules](docs/source-index.md) and use the community profile with a separate database:
+Share links use the current site’s `/?event=<saved-id>` URL. Localhost links remain local. Flask can inject event metadata into its production frontend response; Vite development HTML is generic. The separate [static snapshot build](docs/vercel-static-preview.md) generates homepage and per-event metadata from existing public JSON.
 
-```bash
-CTF_DATABASE="$PWD/data/community-check.sqlite3" \
-.venv/bin/python -m backend.collect \
-  --config sources.community.json \
-  --report data/community-check-report.json
-```
+Sources reads the public catalogue on demand without collection. Collection, learning review and deployment are separate operations: consult [source admission](docs/source-index.md), [learning review](docs/learning-auto-review.md), [deployment preparation](deploy/README.md) and [readiness limits](docs/readiness-qualification.md).
 
-This command makes public network requests. Use a new path for a fresh evaluation; reuse retains discoveries, first-seen timestamps and cooldowns. Inspect the saved report for blocked sources, rate limits and partial results. It does not modify deployment defaults or schedules.
-
-Frozen benchmark reports and inputs remain at their original paths; see the [November 23 report](docs/benchmark-2026-11-23.md). Its ignored database and saved input files are not included in a fresh clone. This guide does not provide a benchmark replay recipe: a saved report/`inputs.json` is not automatically a valid `CTF_SOURCES` configuration. Inspect its actual structure and resolve referenced config paths before any separate reproduction task. For display inspection, copy a populated saved snapshot with the helper above and use the preview configuration; this is not a benchmark rerun. Never launch the backend or collector against original benchmark artifacts.
-
-## Troubleshooting
-
-- **No snapshot:** obtain a populated saved database before startup; do not silently create an empty preview or use the main database as a shortcut.
-- **Empty board:** check the helper's counts, selected section and filters. Old saved dates may be past or outside the preview window; an empty Upcoming section does not prove the database is empty.
-- **API error:** confirm the backend health URL and the Vite proxy target; restart Vite after changing `VITE_API_TARGET`.
-- **Old interface:** use the Vite address. Flask's `/` serves an existing `frontend/dist` build, which may be stale or absent.
-- **Saved board on reload:** the current tab stores the last successful public response in `sessionStorage` under `communit:board:v1`, including an empty event list. Reload shows it immediately while checking the API; a failed check keeps it visible with Retry. To test a clean first visit, run `sessionStorage.removeItem('communit:board:v1')` in that preview tab's browser console, then reload. Storage is specific to the origin and tab; it does not replace the isolated backend snapshot or verify stale listings. Blocked/unavailable storage falls back to the opening ticket on the next reload.
-- **Port occupied:** select another port or stop your own earlier preview in its terminal; leave unrelated services and schedules alone.
+Saved history, benchmarks, scheduled stores and private databases are outside routine setup or cleanup. The [project handoff](PROJECT_CONTEXT.md) contains dated workspace checkpoints; this guide describes fresh setup rather than assuming their local state.

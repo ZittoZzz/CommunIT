@@ -106,8 +106,10 @@ def test_configured_pilot_is_used_by_normal_api(tmp_path,monkeypatch):
     config=tmp_path/'sources.json';config.write_text(json.dumps({'sources':[],'listing_window_days':45}))
     monkeypatch.setenv('CTF_SOURCES',str(config))
     path=tmp_path/'events.db';conn=db.connect(path);sample(conn);conn.close()
-    event=create_app(path).test_client().get('/api/events').json['events'][0]
-    assert event['section']=='watchlist'
+    assert create_app(path).test_client().get('/api/events').json['events'] == []
+    conn=db.connect(path)
+    assert db.events(conn,NOW,window_days=45)[0]['section']=='watchlist'
+    conn.close()
 
 def test_ctftime_primary_proof_is_labeled_official_but_legacy_directory_is_not():
     conn=db.connect(':memory:')

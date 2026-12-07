@@ -273,7 +273,9 @@ def test_missing_date_year_is_not_borrowed_from_post_or_event_title():
     assert parse_date_range('February 30–31, 2031') is None
 
 
-def test_api_provenance_tracks_selected_fact_and_clears_superseded_evidence(tmp_path):
+def test_api_provenance_tracks_selected_fact_and_clears_superseded_evidence(tmp_path, monkeypatch):
+    config = tmp_path / 'sources.json'; config.write_text(json.dumps({'sources': []}))
+    monkeypatch.setenv('CTF_SOURCES', str(config))
     path = str(tmp_path / 'fictional.sqlite3')
     db = connect(path)
     register_sources(db, [SOURCE])
@@ -304,7 +306,8 @@ def test_api_provenance_tracks_selected_fact_and_clears_superseded_evidence(tmp_
     newer['field_evidence']['lifecycle'] = {'url': newer['url'], 'quote': 'The competition is postponed.'}
     ingest(db, SOURCE['id'], newer, '2031-02-12T04:00:00Z')
     db.commit()
-    postponed = app.get('/api/events').json['events'][0]
+    assert app.get('/api/events').json['events'] == []
+    postponed, = events(db)
     assert postponed['start'] is postponed['end'] is None
     assert 'end' not in postponed['field_evidence']
     assert postponed['field_evidence']['lifecycle']['url'] == newer['url']

@@ -1,0 +1,449 @@
+{
+  "date": "2026-11-29",
+  "mode": "Known-reference diagnostic and regression; reference URL used only in separate direct diagnosis and post-run scoring.",
+  "reference_url": "https://luma.com/nj609xeu",
+  "before": {
+    "discovered": 1,
+    "accepted": 0,
+    "public": 0,
+    "requests": [
+      {
+        "run": 1,
+        "url": "https://luma.com/nj609xeu",
+        "params": null,
+        "at": "2026-11-29T09:54:52.594301+00:00",
+        "status": "ok",
+        "bytes": 201390,
+        "sha256": "18b783bbeec1362732afccfb94cc2d682743dc240220c8b7ac057f8d2b512591",
+        "capture": "captures/0103-904b9fa8c842.bin"
+      },
+      {
+        "run": 1,
+        "url": "https://luma.com/nj609xeu",
+        "params": null,
+        "at": "2026-11-29T09:56:13.693318+00:00",
+        "status": "ok",
+        "bytes": 201389,
+        "sha256": "93765fd8e1c2d67a009262cfc4bc36fc5758efc3f6dadcc67f0e1b2602ca469a",
+        "capture": "captures/0170-904b9fa8c842.bin"
+      },
+      {
+        "run": 2,
+        "url": "https://luma.com/nj609xeu",
+        "params": null,
+        "at": "2026-11-29T09:57:04.861063+00:00",
+        "status": "ok",
+        "bytes": 201389,
+        "sha256": "34ce24f9e838e829dd0ab0ad6684fd27d286183913e8619e818d66618e1a05ca",
+        "capture": "captures/0006-904b9fa8c842.bin"
+      }
+    ],
+    "decisions": [
+      {
+        "run": 1,
+        "source": "luma-tech-community",
+        "field": "decisions",
+        "item": {
+          "url": "https://luma.com/nj609xeu",
+          "title": "",
+          "accepted": false,
+          "decision": "rejected",
+          "queries": [
+            "https://luma.com/discover/manila/tech"
+          ],
+          "reason": "No public presenting calendar URL is linked from the Luma event",
+          "depth": 1,
+          "path": [
+            "https://luma.com/discover/manila/tech",
+            "https://luma.com/nj609xeu"
+          ],
+          "parsed_fields": null
+        }
+      },
+      {
+        "run": 1,
+        "source": "luma-public-search",
+        "field": "decisions",
+        "item": {
+          "url": "https://luma.com/nj609xeu",
+          "title": "AWSUG e:Novators PH: Nova’s Launchpad 2026",
+          "accepted": false,
+          "decision": "rejected",
+          "queries": [
+            "Manila",
+            "Philippines"
+          ],
+          "reason": "No public presenting calendar URL is linked from the Luma event",
+          "depth": 0,
+          "path": [
+            "https://luma.com/nj609xeu"
+          ],
+          "parsed_fields": null
+        }
+      },
+      {
+        "run": 2,
+        "source": "luma-public-search",
+        "field": "decisions",
+        "item": {
+          "url": "https://luma.com/nj609xeu",
+          "title": "AWSUG e:Novators PH: Nova’s Launchpad 2026",
+          "accepted": false,
+          "decision": "rejected",
+          "queries": [
+            "Manila",
+            "Philippines"
+          ],
+          "reason": "No public presenting calendar URL is linked from the Luma event",
+          "depth": 0,
+          "path": [
+            "https://luma.com/nj609xeu"
+          ],
+          "parsed_fields": null
+        }
+      }
+    ]
+  },
+  "after": {
+    "discovered": 1,
+    "accepted": 1,
+    "public": 1,
+    "event": {
+      "id": "c1402cf48ca3ad6281d4ea20",
+      "name": "AWSUG e:Novators PH: Nova’s Launchpad 2026",
+      "start": {
+        "precision": "datetime",
+        "raw": "2026-11-29T05:00:00.000Z",
+        "timezone": "Asia/Manila",
+        "value": "2026-11-29T13:00:00+08:00"
+      },
+      "end": {
+        "precision": "datetime",
+        "raw": "2026-11-29T10:00:00.000Z",
+        "timezone": "Asia/Manila",
+        "value": "2026-11-29T18:00:00+08:00"
+      },
+      "status": "finished",
+      "section": "finished",
+      "registration_state": "closed",
+      "registration_status": "closed",
+      "geography": "PH",
+      "format": "in_person",
+      "price": {
+        "amount": 0,
+        "kind": "free"
+      },
+      "organizer": "AWS User Group e:Novators Philippines",
+      "review": {
+        "expired": false,
+        "expires_at": null,
+        "reasons": [],
+        "required": false
+      },
+      "retention_expires_at": "2026-12-06T10:00:00+00:00"
+    },
+    "requests": [
+      {
+        "run": 1,
+        "url": "https://luma.com/nj609xeu",
+        "params": null,
+        "at": "2026-11-29T09:59:52.507601+00:00",
+        "status": "ok",
+        "bytes": 201390,
+        "sha256": "040689d9533f528912fa44478f19f4b1d64add9210c9bbf3b19dfa97cbe9012f",
+        "capture": "captures/0103-904b9fa8c842.bin"
+      }
+    ],
+    "decisions": [
+      {
+        "run": 1,
+        "source": "luma-tech-community",
+        "field": "decisions",
+        "item": {
+          "url": "https://luma.com/nj609xeu",
+          "title": "",
+          "accepted": true,
+          "decision": "accepted",
+          "queries": [
+            "https://luma.com/discover/manila/tech"
+          ],
+          "reason": "Verified community event from its public organizer calendar",
+          "depth": 1,
+          "path": [
+            "https://luma.com/discover/manila/tech",
+            "https://luma.com/nj609xeu"
+          ],
+          "parsed_fields": {
+            "name": "AWSUG e:Novators PH: Nova’s Launchpad 2026",
+            "organizer": "AWS User Group e:Novators Philippines",
+            "geography": "PH",
+            "topic": "general_it",
+            "region": "NCR",
+            "location_needs_confirmation": false,
+            "venue_needs_confirmation": false,
+            "participation_needs_confirmation": false,
+            "format": "in_person",
+            "attendance_options": [],
+            "ticket_options": [
+              {
+                "name": "Standard",
+                "access": "public",
+                "attendance": null,
+                "eligibility": null,
+                "registration_state": "closed",
+                "price": {
+                  "kind": "free",
+                  "amount": 0
+                },
+                "deadline": null
+              },
+              {
+                "name": "e:Novassador",
+                "access": "unknown",
+                "attendance": null,
+                "eligibility": "AWSUG e:Novators PH's QA Tester",
+                "registration_state": "closed",
+                "price": {
+                  "kind": "unknown"
+                },
+                "deadline": null
+              },
+              {
+                "name": "Startup Founder",
+                "access": "unknown",
+                "attendance": null,
+                "eligibility": "Exclusive for startup founders showcasing their product or venture.",
+                "registration_state": "closed",
+                "price": {
+                  "kind": "unknown"
+                },
+                "deadline": null
+              }
+            ],
+            "start": {
+              "raw": "2026-11-29T05:00:00.000Z",
+              "value": "2026-11-29T13:00:00+08:00",
+              "precision": "datetime",
+              "timezone": "Asia/Manila"
+            },
+            "end": {
+              "raw": "2026-11-29T10:00:00.000Z",
+              "value": "2026-11-29T18:00:00+08:00",
+              "precision": "datetime",
+              "timezone": "Asia/Manila"
+            },
+            "competition_date": null,
+            "deadline": null,
+            "submission_deadline": null,
+            "registration_opens": null,
+            "registration_state": "closed",
+            "registration_url": "https://luma.com/nj609xeu",
+            "organizer_event_url": "https://luma.com/nj609xeu",
+            "eligibility": "Public ticket options are listed; check their current availability.",
+            "price": {
+              "kind": "free",
+              "amount": 0
+            },
+            "account_required": null,
+            "summary": null,
+            "lifecycle": null,
+            "payment_terms_needs_confirmation": false,
+            "booking_deadline_needs_confirmation": false,
+            "image_url": "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=1920,height=1920/uploads/bm/364991b2-39d2-4f6d-862f-a92761d33de1.png",
+            "image_source_url": "https://luma.com/nj609xeu",
+            "description": "Launching the Next Wave of e:Novators!\nJoin AWSUG e:Novators Philippines for Nova's Launchpad 2026, a community-powered startup showcase bringing together innovators, aspiring technopreneurs, startup founders, students, professionals, and technology enthusiasts.\nDiscover startups built and supported by our community, experience live product demonstrations, explore how AWS powers emerging solutions, and connect with the people building the future of technology and entrepreneurship.\n✨ What to Expect\n1. Startup Showcase\nDiscover homegrown and community-backed startups, including ventures developed through AWSUG e:Novators PH initiatives.\n2. Live Product Demonstrations & QA Testing\nExperience featured products firsthand, interact with their founders and developers, and help provide valuable feedback to improve their solutions.\n3. Technical Talks & Ecosystem Insights\nGain insights from industry professionals, startup builders, and ecosystem partners on technology, entrepreneurship, and innovation.\n4. Community Networking\nConnect with fellow students, working professionals, startup founders, innovators, mentors, and members of the tech community.\n🎟️ Be Part of the Launchpad!\nWhether you're a builder, an aspiring founder, a tech enthusiast, or simply curious about the startup ecosystem, there's a place for you at Nova's Launchpad.\nCome curious, connect with fellow innovators, discover exciting ideas, experience emerging solutions, and be part of a community that turns sparks of inspiration into meaningful innovation.\nWe'd love to have you join us! Secure your spot by registering below, and get ready to discover, connect, and help launch the next wave of e:Novators. 🚀"
+          }
+        }
+      }
+    ]
+  },
+  "runtime_inputs_unchanged": true,
+  "tests": {
+    "targeted": 126,
+    "full": 1204
+  },
+  "validation": {
+    "before": {
+      "at": "2026-11-29T09:58:11.349551+00:00",
+      "api_counts": {
+        "fresh": {
+          "total": 23,
+          "sections": {
+            "upcoming": 23
+          }
+        },
+        "baseline": {
+          "total": 47,
+          "sections": {
+            "upcoming": 24,
+            "finished": 23
+          }
+        }
+      },
+      "databases": {
+        "fresh": {
+          "counts": {
+            "events": 27,
+            "announcements": 28,
+            "revisions": 32,
+            "runs": 2,
+            "sources": 40,
+            "source_membership": 40
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        },
+        "baseline": {
+          "counts": {
+            "events": 72,
+            "announcements": 75,
+            "revisions": 169,
+            "runs": 17,
+            "sources": 41,
+            "source_membership": 110
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        }
+      },
+      "profile_matches": true,
+      "references_absent_from_profile": true,
+      "protected_count": 62,
+      "protected_changes": []
+    },
+    "after": {
+      "at": "2026-11-29T10:02:53.075632+00:00",
+      "api_counts": {
+        "fresh": {
+          "total": 24,
+          "sections": {
+            "upcoming": 22,
+            "finished": 2
+          }
+        },
+        "baseline": {
+          "total": 47,
+          "sections": {
+            "upcoming": 23,
+            "finished": 24
+          }
+        }
+      },
+      "databases": {
+        "fresh": {
+          "counts": {
+            "events": 28,
+            "announcements": 29,
+            "revisions": 32,
+            "runs": 2,
+            "sources": 40,
+            "source_membership": 40
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        },
+        "baseline": {
+          "counts": {
+            "events": 72,
+            "announcements": 75,
+            "revisions": 169,
+            "runs": 17,
+            "sources": 41,
+            "source_membership": 110
+          },
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        }
+      },
+      "profile_matches": true,
+      "references_absent_from_profile": true,
+      "protected_count": 62,
+      "protected_changes": []
+    },
+    "activation": {
+      "old_pid": 27374,
+      "new_pid": 28897,
+      "health": {
+        "status": "ok"
+      },
+      "events_equal": true,
+      "public_events": 47,
+      "operational_tables_unchanged": true,
+      "units_unchanged": true,
+      "main_absent": true
+    }
+  },
+  "runs": {
+    "before": [
+      {
+        "run": 1,
+        "started_at": "2026-11-29T09:53:52.428600+00:00",
+        "finished_at": "2026-11-29T09:57:02.455610+00:00",
+        "statuses": {
+          "ok": 16,
+          "disabled": 21,
+          "partial": 3
+        },
+        "events": 27,
+        "announcements": 28,
+        "read_count": 220,
+        "successful_reads": 215
+      },
+      {
+        "run": 2,
+        "started_at": "2026-11-29T09:57:02.692968+00:00",
+        "finished_at": "2026-11-29T09:57:48.979765+00:00",
+        "statuses": {
+          "partial": 1
+        },
+        "events": 27,
+        "announcements": 28,
+        "read_count": 56,
+        "successful_reads": 56
+      }
+    ],
+    "after": [
+      {
+        "run": 1,
+        "started_at": "2026-11-29T09:58:50.156455+00:00",
+        "finished_at": "2026-11-29T10:01:51.122231+00:00",
+        "statuses": {
+          "ok": 16,
+          "disabled": 21,
+          "partial": 3
+        },
+        "events": 28,
+        "announcements": 29,
+        "read_count": 222,
+        "successful_reads": 217
+      },
+      {
+        "run": 2,
+        "started_at": "2026-11-29T10:01:51.344680+00:00",
+        "finished_at": "2026-11-29T10:02:37.089974+00:00",
+        "statuses": {
+          "partial": 1
+        },
+        "events": 28,
+        "announcements": 29,
+        "read_count": 57,
+        "successful_reads": 57
+      }
+    ]
+  },
+  "evidence": "data/benchmark-nj609xeu-2026-11-29",
+  "limits": [
+    "Existing directories/search remain bounded; no guarantee of exhaustive or timely discovery.",
+    "Closed signup is preserved; event end determines ongoing versus Past.",
+    "Working board not collected; only isolated databases received this event.",
+    "Publisher remains a candidate, not an automatically admitted monitor."
+  ]
+}

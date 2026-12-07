@@ -1,0 +1,681 @@
+{
+  "benchmark": "Five user-supplied event references",
+  "evaluated_at_manila": "2026-12-04T00:42:19.477326+08:00",
+  "conclusion": "Saved served coverage 2/5 raw, fresh automated publication 1/5 raw. Among 3 current eligible references, saved coverage is 2/3 and fresh publication is 1/3; fresh discovery reached 2/3 but rejected Drupal.",
+  "scores": {
+    "raw_references": {
+      "denominator": 5,
+      "served": 2,
+      "scheduled": 1,
+      "fresh_published": 1,
+      "fresh_reached": 2
+    },
+    "current_eligible": {
+      "denominator": 3,
+      "references": [
+        "aws-cebu",
+        "buildathon",
+        "drupal"
+      ],
+      "served": 2,
+      "scheduled": 1,
+      "fresh_published": 1,
+      "fresh_reached": 2
+    },
+    "excluded_from_current_denominator": {
+      "aws-lipa": "December 2 event already past at evaluation; absent historical record, not a historical discovery pass.",
+      "ai-build-day": "Paid workshop, no confirmed subsidy; ineligible by product policy. Absence is not a demonstrated policy-filter pass."
+    }
+  },
+  "rows": [
+    {
+      "reference": "aws-lipa",
+      "url": "https://builder.aws.com/connect/event/efdafa9b-a278-32db-bb5d-512a3e48eb99",
+      "current_eligible": false,
+      "public_presence": {
+        "served": false,
+        "scheduled": false,
+        "fresh": false
+      },
+      "event_ids": {
+        "served": [],
+        "scheduled": [],
+        "fresh": []
+      },
+      "fresh_routes": [],
+      "fresh_requested": false,
+      "fresh_decisions": [],
+      "reference_findings": {
+        "current_title": "re:Invent Watch and Build Party at the University of Batangas",
+        "schedule_manila": [
+          "2026-12-02T08:00:00+08:00",
+          "2026-12-02T13:00:00+08:00"
+        ],
+        "location": "Lipa City; exact address is attendee-only. University of Batangas appears in event title, not a publicly disclosed street address.",
+        "price": "Free according to the official directory linking this exact event ID.",
+        "signup": "Registration closed; control explains event ended or was canceled. Confirmed schedule is already past; no separate cancellation claim.",
+        "score_scope": "Past; excluded from current upcoming denominator; no historical discovery success inferred.",
+        "automated_verifier": "Unsupported primary URL; external fallback lacks structured metadata.",
+        "evidence": [
+          "references/aws-lipa/rendered-complete.txt",
+          "references/aws-lipa/identity-complete.json",
+          "references/aws-directory/page.html"
+        ]
+      }
+    },
+    {
+      "reference": "aws-cebu",
+      "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+      "current_eligible": true,
+      "public_presence": {
+        "served": true,
+        "scheduled": false,
+        "fresh": false
+      },
+      "event_ids": {
+        "served": [
+          "fabb495ecb3cc94acea22dae"
+        ],
+        "scheduled": [],
+        "fresh": []
+      },
+      "fresh_routes": [],
+      "fresh_requested": false,
+      "fresh_decisions": [],
+      "reference_findings": {
+        "schedule_manila": [
+          "2026-12-04T09:00:00+08:00",
+          "2026-12-04T19:00:00+08:00"
+        ],
+        "location": "DICT 7 Mandaue Conference Room, Mandaue City",
+        "price": "Free",
+        "signup": "Registration closed; public page shows 60/60 attendees and control explicitly states event at capacity.",
+        "automated_verifier": "Unsupported primary URL; external fallback lacks structured metadata.",
+        "saved_provenance": "Explicit manually reviewed submission, not automatic discovery.",
+        "evidence": [
+          "references/aws-cebu/rendered.txt",
+          "references/aws-cebu/rendered-identity.json"
+        ]
+      }
+    },
+    {
+      "reference": "buildathon",
+      "url": "https://luma.com/99873b8q",
+      "current_eligible": true,
+      "public_presence": {
+        "served": true,
+        "scheduled": true,
+        "fresh": true
+      },
+      "event_ids": {
+        "served": [
+          "f0bb035676488e242e496b0e"
+        ],
+        "scheduled": [
+          "f0bb035676488e242e496b0e"
+        ],
+        "fresh": [
+          "fbe7b3c3b8bc79e7f03fcade"
+        ]
+      },
+      "fresh_routes": [
+        "luma-public-search",
+        "luma-tech-community"
+      ],
+      "fresh_requested": true,
+      "fresh_decisions": [
+        {
+          "source": "luma-tech-community",
+          "decision": "accepted",
+          "reason": "Verified community event from its public organizer calendar"
+        },
+        {
+          "source": "luma-public-search",
+          "decision": "accepted",
+          "reason": "Verified community event from its public organizer calendar"
+        },
+        {
+          "source": "luma-public-search",
+          "decision": "accepted",
+          "reason": "Verified community event from its public organizer calendar"
+        }
+      ],
+      "reference_findings": {
+        "current_title": "Grok Build Manila: AI apps and agents for Philippine use cases",
+        "former_title": "Year-End Buildathon and Hangout",
+        "same_reference_identity": "https://luma.com/99873b8q",
+        "schedule_manila": [
+          "2026-12-05T13:00:00+08:00",
+          "2026-12-05T19:00:00+08:00"
+        ],
+        "location": "Quezon City; registration needed for exact address. Eastwood is not reaffirmed by current public content.",
+        "signup": "Host approval required; Request to Join.",
+        "price": "Parser finds free platform ticket metadata.",
+        "saved_defect": "Served preview retains old name and older description; last checked December 2. Scheduled snapshot is separately last checked December 3 and also retains old name.",
+        "evidence": [
+          "references/buildathon/rendered.txt",
+          "references/buildathon/verification.json"
+        ]
+      }
+    },
+    {
+      "reference": "ai-build-day",
+      "url": "https://aibuildday.live/qc",
+      "current_eligible": false,
+      "public_presence": {
+        "served": false,
+        "scheduled": false,
+        "fresh": false
+      },
+      "event_ids": {
+        "served": [],
+        "scheduled": [],
+        "fresh": []
+      },
+      "fresh_routes": [],
+      "fresh_requested": false,
+      "fresh_decisions": [],
+      "reference_findings": {
+        "schedule_manila": [
+          "2026-12-06T12:00:00+08:00",
+          "2026-12-06T17:00:00+08:00"
+        ],
+        "location": "Highgrounds Cafe, Sct. Rallos, Quezon City",
+        "price": "Public page advertises PHP 999 through December 4, then PHP 2499; no checkout or inventory verification.",
+        "score_scope": "Paid workshop with no verified subsidy: excluded under current product policy, not counted as a desired listing.",
+        "diagnostic": "External-page parser accepts schedule but keeps price unknown. paid_training returns false on its extracted facts. Therefore current absence is not evidence of working policy exclusion.",
+        "evidence": [
+          "references/ai-build-day/page.html",
+          "references/ai-build-day/verification.json"
+        ]
+      }
+    },
+    {
+      "reference": "drupal",
+      "url": "https://www.meetup.com/drupal-ph/events/317623835/",
+      "current_eligible": true,
+      "public_presence": {
+        "served": false,
+        "scheduled": false,
+        "fresh": false
+      },
+      "event_ids": {
+        "served": [],
+        "scheduled": [],
+        "fresh": []
+      },
+      "fresh_routes": [
+        "meetup-tech-ph"
+      ],
+      "fresh_requested": true,
+      "fresh_decisions": [
+        {
+          "source": "meetup-tech-ph",
+          "decision": "rejected",
+          "reason": "No supported AI, cybersecurity or general IT topic in the primary event text"
+        }
+      ],
+      "reference_findings": {
+        "schedule_manila": [
+          "2026-12-07T18:00:00+08:00",
+          "2026-12-07T19:30:00+08:00"
+        ],
+        "location": "Tap Station Makati Riverside, Circuit Lane at Ayala Malls Circuit, Makati",
+        "price": "Unstated; do not claim free.",
+        "signup": "Community welcome is explicit, but seat availability and actual registration workflow were not tested.",
+        "diagnostic": "Primary parser rejects with No supported AI, cybersecurity or general IT topic in the primary event text. Drupal is absent from community_topic IT pattern; event-owned narrative lacks a matched alternative.",
+        "evidence": [
+          "references/drupal/page.html",
+          "references/drupal/verification.json"
+        ]
+      }
+    }
+  ],
+  "priorities": [
+    "Fix technical-community false negatives in evidence-based topic verification; Drupal was independently reached and wrongly rejected.",
+    "Extract event-owned positive fees and reconcile them with training classification before claiming paid-training exclusions work; direct AI Build Day diagnostic returns unknown price and passes the current paid_training guard.",
+    "Qualify a recurring anonymous AWS discovery/detail parser before granting automated coverage; manual Cebu is not an automated success.",
+    "Keep served and scheduled snapshots distinction visible in maintenance decisions; served buildathon details are stale, and scheduled database has no manual Cebu record. No synchronization performed."
+  ],
+  "method": {
+    "at": "2026-12-03T16:37:18.216176+00:00",
+    "type": "known-reference benchmark, not blind recall",
+    "baseline": "Read-only backups of reverified served and scheduled databases",
+    "discovery": "Unchanged sources.community.json, fresh empty DB, full profile reconciliation; transfer cooldowns only; one full run plus one predefined luma-public-search continuation",
+    "references": "Five user references used only for separate direct checks and post-run matching, never passed to discovery",
+    "metrics": "Raw reference presence and in-scope current coverage separately; manual AWS Cebu gets saved coverage only; Lipa past, paid unsubsidized AI training ineligible",
+    "runtime_mutation": false
+  },
+  "runs": [
+    {
+      "run": 1,
+      "started_at": "2026-12-03T16:37:18.942858+00:00",
+      "finished_at": "2026-12-03T16:41:09.586455+00:00",
+      "statuses": {
+        "ok": 16,
+        "disabled": 23,
+        "partial": 3,
+        "error": 3
+      },
+      "reads": 204,
+      "successful_reads": 198,
+      "sources": [
+        {
+          "id": "rootcon-bluesky",
+          "status": "ok",
+          "accepted": 3,
+          "discovered": 146,
+          "message": "Public author feed and full post text read through the documented Bluesky API; only extracted facts and brief excerpts retained, no media."
+        },
+        {
+          "id": "hackthenorth",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 12,
+          "message": "Organizer index scanned for new announcements; known announcement pages rechecked. Generic conferences and evergreen CTF descriptions are excluded."
+        },
+        {
+          "id": "up-acm",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Organizer index scanned for new announcements; known announcement pages rechecked. Generic conferences and evergreen CTF descriptions are excluded."
+        },
+        {
+          "id": "pup-announcements",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 10,
+          "message": "Public RSS/Atom feed scanned; 10 new or retained article URLs rechecked."
+        },
+        {
+          "id": "pup-news",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Six saved checks of the same ten-item news feed produced no accepted events/leads. Keep university announcements separately; revisit news on invitation evidence."
+        },
+        {
+          "id": "ncert",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Qualification 2026-11-23: robots verification still returns HTTP 403; paused under existing access rules."
+        },
+        {
+          "id": "dict",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Qualification 2026-11-23: robots verification still returns HTTP 403; paused under existing access rules."
+        },
+        {
+          "id": "rootcon-website",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Website extraction is policy restricted. Retain the permitted independent Bluesky route."
+        },
+        {
+          "id": "ctftime",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 174,
+          "message": "Supplementary event metadata only. Included Philippine venues or explicitly configured Philippine organizers; global events open to everyone are excluded."
+        },
+        {
+          "id": "safeai-luma-calendar",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Public Luma calendar returned 0 event links; 0 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API."
+        },
+        {
+          "id": "mlh-global-hack-week",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User scope decision 2026-11-29: international Global Hack Week removed from the community profile; retain integration and saved history."
+        },
+        {
+          "id": "up-manila",
+          "status": "ok",
+          "accepted": 1,
+          "discovered": 1,
+          "message": "Public RSS/Atom feed scanned; 1 new or retained article URLs rechecked."
+        },
+        {
+          "id": "htb-meetup-ph",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Public RSS/Atom feed scanned; 0 new or retained article URLs rechecked."
+        },
+        {
+          "id": "feu-eventually",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Calendar is readable, but the documented CTF invitation needs structured date/venue extraction outside its article body. Advance publication timing is also unverified. Not counted as a working CTF monitor."
+        },
+        {
+          "id": "crest-asia",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Partner evidence retained; current route follows ROOTCON only and duplicates its permitted primary Bluesky announcements. Requalify broader recurring coverage."
+        },
+        {
+          "id": "um-sdc",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Historical CTF invitation exists, but a reliable recurring calendar returning event links has not been verified. No event URL seeded."
+        },
+        {
+          "id": "owasp-cebu",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "CTF index redirects to login; public feed access not verified. No credentials or cookies used."
+        },
+        {
+          "id": "pia",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Advance competition invitations documented, but robots.txt verification returns HTTP 403. Candidate only."
+        },
+        {
+          "id": "vektr-community",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Website readable but no recurring announcement feed or archive links found. Indexed social reshares are not a working publisher integration."
+        },
+        {
+          "id": "luma-manila",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Same recurring city root is already covered by luma-tech-community; no demonstrated unique contribution from the CTF-only route."
+        },
+        {
+          "id": "kakacomputer-ctf",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Research/partner-lead candidate only: observed recap duplicates CyberPH event evidence; no advance invitation demonstrated."
+        },
+        {
+          "id": "cyber404-news",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Publisher research only: two partner leads, no event invitations in saved runs. Requalify before routine event collection."
+        },
+        {
+          "id": "cyberph-luma-calendar",
+          "status": "ok",
+          "accepted": 1,
+          "discovered": 3,
+          "message": "Public Luma calendar returned 3 event links; 1 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API."
+        },
+        {
+          "id": "cisco-netconnect-luma-calendar",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Readable recurring calendar, but nine observed training/community entries did not qualify through the CTF adapter. Candidate until scope/parser contribution is qualified."
+        },
+        {
+          "id": "agora-events",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User scope decision 2026-11-29: broad international discovery removed from CommunIT. Keep integration and history for possible future requalification."
+        },
+        {
+          "id": "ub-aws-meetup",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 5 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "gdg-ustp",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 7 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "tutorialsdojo-luma-calendar",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 1 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "meetup-tech-ph",
+          "status": "ok",
+          "accepted": 4,
+          "discovered": 3,
+          "message": "Public calendars: 3 search hits; 22 public page checks; 4 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "luma-tech-community",
+          "status": "ok",
+          "accepted": 5,
+          "discovered": 3,
+          "message": "Public calendars: 3 search hits; 21 public page checks; 5 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "online-tech-conferences",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User scope decision 2026-11-29: broad international discovery removed from CommunIT. Keep integration and history for possible future requalification."
+        },
+        {
+          "id": "devpost-public-hackathons",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User scope decision 2026-11-29: broad international discovery removed from CommunIT. Keep integration and history for possible future requalification."
+        },
+        {
+          "id": "cebby-events",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 13 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "gdg-cebu",
+          "status": "ok",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 5 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "ict-davao-public",
+          "status": "partial",
+          "accepted": 0,
+          "discovered": 2,
+          "message": "Public calendars: 2 search hits; 5 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: Cannot verify robots.txt: HTTP 403; Public opportunity verification failed: HTTP 303 after redirect"
+        },
+        {
+          "id": "aicd-public",
+          "status": "partial",
+          "accepted": 0,
+          "discovered": 1,
+          "message": "Public calendars: 1 search hits; 27 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed; Public opportunity verification failed: Public target DNS lookup failed"
+        },
+        {
+          "id": "isaca-manila",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User requested removal of ISACA and all paid training on 2026-12-03. Pause this monitor and hide its saved events without erasing history."
+        },
+        {
+          "id": "isc2-global-program",
+          "status": "error",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Public target DNS lookup failed"
+        },
+        {
+          "id": "microsoft-skills-watch",
+          "status": "error",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Public target DNS lookup failed"
+        },
+        {
+          "id": "tesda-online-program",
+          "status": "error",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Public target DNS lookup failed"
+        },
+        {
+          "id": "dict-training-review",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "User-requested government training coverage. Public main-page read cannot verify robots.txt (HTTP 403); ILCDB subdomain DNS lookup failed. Use official announcements or submitted primary links for manual confirmation. No captcha bypass, Facebook scraping, or inferred upcoming events."
+        },
+        {
+          "id": "community-opportunity-search",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Requalification 2026-11-26: six free keyless queries completed, but 48 hits and 40 primary checks yielded zero accepted events. Broader rotating regions/current-date templates are ready; keep this provider disabled pending useful verified contribution. Qualified native Luma search runs separately."
+        },
+        {
+          "id": "luma-public-search",
+          "status": "partial",
+          "accepted": 13,
+          "discovered": 36,
+          "message": "Luma public search: 36 search hits; 48 public page checks; 13 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. ConnectionError; Philippines: Luma public search returned a bounded result slice; more events may exist"
+        },
+        {
+          "id": "tavily-keyless",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Research-only search leads and temporary quota failures; no newly verified future pages demonstrated. Retain saved leads/history and keyless adapter; requalify for advance verified coverage."
+        },
+        {
+          "id": "facebook-search",
+          "status": "disabled",
+          "accepted": 0,
+          "discovered": 0,
+          "message": "Disabled in the zero-API-fee configuration; Tavily keyless is the secondary search provider. No credentials are read for this source."
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "started_at": "2026-12-03T16:41:09.826829+00:00",
+      "finished_at": "2026-12-03T16:41:59.837344+00:00",
+      "statuses": {
+        "partial": 1
+      },
+      "reads": 56,
+      "successful_reads": 56,
+      "sources": [
+        {
+          "id": "luma-public-search",
+          "status": "partial",
+          "accepted": 13,
+          "discovered": 38,
+          "message": "Luma public search: 38 search hits; 50 public page checks; 13 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. Philippines: Luma public search returned a bounded result slice; more events may exist"
+        }
+      ]
+    }
+  ],
+  "api_counts": {
+    "served": {
+      "total": 41,
+      "sections": {
+        "upcoming": 15,
+        "finished": 26
+      }
+    },
+    "scheduled": {
+      "total": 41,
+      "sections": {
+        "upcoming": 15,
+        "finished": 26
+      }
+    },
+    "fresh": {
+      "total": 15,
+      "sections": {
+        "upcoming": 15
+      }
+    }
+  },
+  "checks": {
+    "profile_count": 45,
+    "enabled": 22,
+    "profile_unchanged": true,
+    "references_absent_from_profile": true,
+    "protected_count": 65,
+    "protected_changes": [],
+    "databases": {
+      "served": {
+        "counts": {
+          "events": 73,
+          "announcements": 76,
+          "revisions": 236,
+          "runs": 24,
+          "sources": 48
+        },
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      },
+      "scheduled": {
+        "counts": {
+          "events": 74,
+          "announcements": 77,
+          "revisions": 265,
+          "runs": 22,
+          "sources": 41
+        },
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      },
+      "fresh": {
+        "counts": {
+          "events": 20,
+          "announcements": 21,
+          "revisions": 26,
+          "runs": 2,
+          "sources": 45
+        },
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      }
+    }
+  },
+  "limitations": [
+    "Known-reference regression benchmark, not blind evaluation or general recall estimate.",
+    "Current reference pages may differ from the supplied table; matching uses exact reference URLs/platform IDs, not titles.",
+    "Direct reference reads and optional external-parser diagnostics get zero discovery credit.",
+    "First full-profile run included three partial sources and three DNS errors; bounded Luma continuation was partial. No completeness claim.",
+    "Normal API exercised on disposable database copies because startup and reads can prune retained events.",
+    "No runtime code edits, source admission, served or scheduled database writes by this task, service changes, registration, checkout, deployment or push.",
+    "No new unit tests or full-suite run; validation consists of captured normal collection, primary reference checks, API projection, SQLite integrity/foreign-key checks and protected-file hashes."
+  ],
+  "evidence_directory": "data/benchmark-five-events-2026-12-04"
+}

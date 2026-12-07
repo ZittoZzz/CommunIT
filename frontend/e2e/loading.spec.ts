@@ -104,8 +104,8 @@ test('real reload paints saved listings first and preserves selection, filters a
   await expectFilter(filterTrigger(page, 'interest'), 'community');
   await expectFilter(filterTrigger(page, 'attendance'), 'in_person');
   await expect(slip.locator('.refresh-seal')).toHaveText('✓');await expect(slip).toBeHidden({timeout:4000});
-  // Filtering adds Clear filters; compare the panel's top rather than its height.
-  expect((await page.locator('.board-split').boundingBox())!.y).toBe(boardBox!.y);
+  // The list now uses page scrolling; compare its document position, not viewport position.
+  expect((await page.locator('.board-split').boundingBox())!.y + await page.evaluate(()=>scrollY)).toBe(boardBox!.y);
   expect(await position()).toEqual(before);
 });
 

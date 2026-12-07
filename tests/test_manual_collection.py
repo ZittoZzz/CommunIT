@@ -110,7 +110,8 @@ def test_cli_arguments_overlap_and_completed_report_are_preserved(preview, monke
     assert client.get('/api/collection').json['completed_sources'] == 1
     hold.set(); finish(app)
     status = client.get('/api/collection').json
-    assert status['state'] == 'completed'
+    assert status['state'] == 'failed'
+    assert 'saving some source updates' in status['message']
     assert status['warning_count'] == 1
     assert status['finished_at']
     assert status['events'] == status['announcements'] == 0

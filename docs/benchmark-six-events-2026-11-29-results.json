@@ -1,0 +1,778 @@
+{
+  "benchmark": "six supplied events, November 29 2026",
+  "mode": "Known-reference diagnostic; not blind evaluation or general recall",
+  "evaluated_at": "2026-11-29T09:07:34.231884+00:00",
+  "scores": {
+    "baseline_public": {
+      "found": 3,
+      "total": 6
+    },
+    "fresh_discovery": {
+      "found": 3,
+      "total": 6
+    },
+    "fresh_accepted": {
+      "found": 3,
+      "total": 6
+    },
+    "fresh_public": {
+      "found": 3,
+      "total": 6
+    },
+    "fresh_public_among_in_window_references": {
+      "found": 3,
+      "total": 5,
+      "note": "AICD excluded from this denominator only; its discovery miss remains in 3/6. Not a claim that unsupported references currently pass scope/parser gates."
+    }
+  },
+  "protocol": {
+    "profile": "sources.community.json",
+    "source_count": 38,
+    "enabled": 17,
+    "disabled": 21,
+    "window_days": 45,
+    "listing_scope": "philippines",
+    "runs": "Fresh full-profile run, then one predeclared native Luma continuation",
+    "seeded_events": 0,
+    "reference_inputs_in_discovery": false,
+    "imported_cooldowns": 0
+  },
+  "rows": [
+    {
+      "key": "aivf",
+      "name": "AIVF Manila Intellectual Salon",
+      "window": "in_window",
+      "finding": "Schedule, PH in-person format, organizer and approval match. Price remains unknown despite platform free metadata and the supplied cross-check. Audience is retained in description, not a mandatory eligibility rule.",
+      "reference_url": "https://luma.com/o2uts6mi",
+      "baseline_public": true,
+      "fresh_discovered": true,
+      "fresh_accepted": true,
+      "fresh_public": true,
+      "saved_ids": [
+        "0293a0d1aed9cef8ffce59bd"
+      ],
+      "discovery_decisions": [
+        {
+          "run": 1,
+          "source": "luma-tech-community",
+          "url": "https://luma.com/o2uts6mi",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/discover/manila/ai",
+            "https://luma.com/o2uts6mi"
+          ],
+          "queries": [
+            "https://luma.com/discover/manila/ai"
+          ]
+        },
+        {
+          "run": 1,
+          "source": "luma-public-search",
+          "url": "https://luma.com/o2uts6mi",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/o2uts6mi"
+          ],
+          "queries": [
+            "Manila",
+            "Philippines"
+          ]
+        },
+        {
+          "run": 2,
+          "source": "luma-public-search",
+          "url": "https://luma.com/o2uts6mi",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/o2uts6mi"
+          ],
+          "queries": [
+            "Manila",
+            "Philippines"
+          ]
+        }
+      ],
+      "reference_diagnostic": {
+        "url": "https://luma.com/o2uts6mi",
+        "at": "2026-11-29T09:04:28.730357+00:00",
+        "page_title": "AIVF Manila Intellectual Salon · Luma",
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://luma.com/o2uts6mi",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": true,
+            "reason": "Verified personal Luma event from its named and visibly linked public host",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://luma.com/o2uts6mi",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": true,
+            "reason": "Verified personal Luma event from its named and visibly linked public host",
+            "error": null
+          }
+        ],
+        "parsed_facts": {
+          "name": "AIVF Manila Intellectual Salon",
+          "organizer": "AI Vision Global Alliance Limited",
+          "geography": "PH",
+          "region": "NCR",
+          "format": "in_person",
+          "start": {
+            "raw": "2026-12-03T06:00:00.000Z",
+            "value": "2026-12-03T14:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "end": {
+            "raw": "2026-12-03T09:00:00.000Z",
+            "value": "2026-12-03T17:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "approval_required",
+          "price": {
+            "kind": "unknown"
+          },
+          "account_required": null,
+          "eligibility": "Standard public tickets are available; organizer approval required.",
+          "ticket_options": [
+            {
+              "name": "Standard",
+              "access": "public",
+              "attendance": null,
+              "eligibility": null,
+              "registration_state": "approval_required",
+              "price": {
+                "kind": "unknown"
+              },
+              "deadline": null
+            }
+          ]
+        },
+        "platform_price_metadata": {
+          "is_free": true,
+          "ticket_types": [
+            {
+              "type": "free",
+              "cents": null,
+              "currency": null,
+              "require_approval": true,
+              "start_at": null,
+              "end_at": null
+            }
+          ]
+        },
+        "event_location": {
+          "city": "Makati City",
+          "address": "The Picasso Boutique Serviced Residences",
+          "country": "Philippines",
+          "description": ""
+        }
+      },
+      "public_fields": [
+        {
+          "id": "0293a0d1aed9cef8ffce59bd",
+          "name": "AIVF Manila Intellectual Salon",
+          "organizer": "AI Vision Global Alliance Limited",
+          "section": "upcoming",
+          "geography": "PH",
+          "region": "NCR",
+          "format": "in_person",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-03T06:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-03T14:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-03T09:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-03T17:00:00+08:00"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "approval_required",
+          "price": {
+            "kind": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "key": "digital-frontiers",
+      "name": "Digital Frontiers 2026",
+      "window": "in_window",
+      "finding": "No scored discovery. Both official pages are readable in the separate check but unsupported by the current primary verifier, including its external-page fallback. Ticket page now advertises PHP 1800; no checkout or verified backend signup.",
+      "reference_url": "https://www.ictdavao.ph/digital-frontiers-2026",
+      "baseline_public": false,
+      "fresh_discovered": false,
+      "fresh_accepted": false,
+      "fresh_public": false,
+      "saved_ids": [],
+      "discovery_decisions": [],
+      "reference_diagnostic": {
+        "url": "https://www.ictdavao.ph/digital-frontiers-2026",
+        "at": "2026-11-29T09:04:28.730828+00:00",
+        "page_title": "Digital Frontiers 2026 | ictdavaoph",
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://www.ictdavao.ph/digital-frontiers-2026",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": false,
+            "reason": "Not a supported primary event URL",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://www.ictdavao.ph/digital-frontiers-2026",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": null,
+            "reason": null,
+            "error": "FetchError: Primary Event structured metadata unavailable; page may require JavaScript"
+          }
+        ]
+      },
+      "public_fields": []
+    },
+    {
+      "key": "copilot",
+      "name": "From Copilot to Coding Agent: The New Developer Workflow",
+      "window": "in_window",
+      "finding": "Schedule, organizer and hybrid format match. Fee remains unknown. Page shows Attend event, but structured registration_state is unknown; exact venue and attendee-only link remain unavailable.",
+      "reference_url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+      "baseline_public": true,
+      "fresh_discovered": true,
+      "fresh_accepted": true,
+      "fresh_public": true,
+      "saved_ids": [
+        "412479fb706bf8ceeb6e0348"
+      ],
+      "discovery_decisions": [
+        {
+          "run": 1,
+          "source": "meetup-tech-ph",
+          "url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+          "decision": "accepted",
+          "reason": "Verified primary structured event and event body",
+          "path": [
+            "https://www.meetup.com/find/ph--manila/technology/",
+            "https://www.meetup.com/cloud-experts-group/events/316869618/"
+          ],
+          "queries": [
+            "https://www.meetup.com/find/ph--manila/technology/"
+          ]
+        }
+      ],
+      "reference_diagnostic": {
+        "url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+        "at": "2026-11-29T09:04:28.731568+00:00",
+        "page_title": "From Copilot to Coding Agent: The New Developer Workflow, Sat, Dec 12, 2026, 8:00 PM   | Meetup",
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": true,
+            "reason": "Verified primary structured event and event body",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://www.meetup.com/cloud-experts-group/events/316869618/",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": true,
+            "reason": "Verified primary structured event and event body",
+            "error": null
+          }
+        ],
+        "parsed_facts": {
+          "name": "From Copilot to Coding Agent: The New Developer Workflow",
+          "organizer": "Cloud Experts Group",
+          "geography": "PH",
+          "region": "Philippines",
+          "format": "hybrid",
+          "start": {
+            "raw": "2026-12-12T20:00:00+08:00",
+            "value": "2026-12-12T20:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "end": {
+            "raw": "2026-12-12T23:00:00+08:00",
+            "value": "2026-12-12T23:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "unknown",
+          "price": {
+            "kind": "unknown"
+          },
+          "account_required": null,
+          "eligibility": null,
+          "ticket_options": []
+        }
+      },
+      "public_fields": [
+        {
+          "id": "412479fb706bf8ceeb6e0348",
+          "name": "From Copilot to Coding Agent: The New Developer Workflow",
+          "organizer": "Cloud Experts Group",
+          "section": "upcoming",
+          "geography": "PH",
+          "region": "Philippines",
+          "format": "hybrid",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-12T20:00:00+08:00",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-12T20:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-12T23:00:00+08:00",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-12T23:00:00+08:00"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "unknown",
+          "price": {
+            "kind": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "key": "writeathon",
+      "name": "WRITEATHON Season 2: Build a Website With Claude Code",
+      "window": "in_window",
+      "finding": "Correct Dec 13 workshop, approval and PH in-person format. Structured price unknown and deadline null despite paid fees and Dec 7 booking cutoff in retained description. Platform free metadata conflicts with manual payment requirements; do not blindly treat free metadata as the workshop price.",
+      "reference_url": "https://luma.com/w1awqjpe",
+      "baseline_public": true,
+      "fresh_discovered": true,
+      "fresh_accepted": true,
+      "fresh_public": true,
+      "saved_ids": [
+        "e582b200366bd7c82d42a4a4"
+      ],
+      "discovery_decisions": [
+        {
+          "run": 1,
+          "source": "luma-tech-community",
+          "url": "https://luma.com/w1awqjpe",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/discover/manila/ai",
+            "https://luma.com/w1awqjpe"
+          ],
+          "queries": [
+            "https://luma.com/discover/manila/ai"
+          ]
+        },
+        {
+          "run": 1,
+          "source": "luma-public-search",
+          "url": "https://luma.com/w1awqjpe",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/w1awqjpe"
+          ],
+          "queries": [
+            "Manila",
+            "Philippines"
+          ]
+        },
+        {
+          "run": 2,
+          "source": "luma-public-search",
+          "url": "https://luma.com/w1awqjpe",
+          "decision": "accepted",
+          "reason": "Verified personal Luma event from its named and visibly linked public host",
+          "path": [
+            "https://luma.com/w1awqjpe"
+          ],
+          "queries": [
+            "Manila",
+            "Philippines"
+          ]
+        }
+      ],
+      "reference_diagnostic": {
+        "url": "https://luma.com/w1awqjpe",
+        "at": "2026-11-29T09:04:30.156448+00:00",
+        "page_title": "WRITEATHON Season 2: Build a Website With Claude Code · Luma",
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://luma.com/w1awqjpe",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": true,
+            "reason": "Verified personal Luma event from its named and visibly linked public host",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://luma.com/w1awqjpe",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": true,
+            "reason": "Verified personal Luma event from its named and visibly linked public host",
+            "error": null
+          }
+        ],
+        "parsed_facts": {
+          "name": "WRITEATHON Season 2: Build a Website With Claude Code",
+          "organizer": "Krisette Lim",
+          "geography": "PH",
+          "region": "NCR",
+          "format": "in_person",
+          "start": {
+            "raw": "2026-12-13T01:00:00.000Z",
+            "value": "2026-12-13T09:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "end": {
+            "raw": "2026-12-13T10:00:00.000Z",
+            "value": "2026-12-13T18:00:00+08:00",
+            "precision": "datetime",
+            "timezone": "Asia/Manila"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "approval_required",
+          "price": {
+            "kind": "unknown"
+          },
+          "account_required": null,
+          "eligibility": "Standard public tickets are available; organizer approval required.",
+          "ticket_options": [
+            {
+              "name": "Standard",
+              "access": "public",
+              "attendance": null,
+              "eligibility": null,
+              "registration_state": "approval_required",
+              "price": {
+                "kind": "unknown"
+              },
+              "deadline": null
+            }
+          ]
+        },
+        "platform_price_metadata": {
+          "is_free": true,
+          "ticket_types": [
+            {
+              "type": "free",
+              "cents": null,
+              "currency": null,
+              "require_approval": true,
+              "start_at": null,
+              "end_at": null
+            }
+          ]
+        },
+        "event_location": {
+          "city": "Quezon City",
+          "address": "The Hangout: Coworking Space Kamuning Branch",
+          "country": "Philippines",
+          "description": "Payments are processed manually via GCash, bank transfer or PayPal. After registering, you will receive payment instructions via email. Your seat is only confirmed once payment is received. Full details: https://beyondcontentmarketing.com/workshops/headless-website/"
+        }
+      },
+      "public_fields": [
+        {
+          "id": "e582b200366bd7c82d42a4a4",
+          "name": "WRITEATHON Season 2: Build a Website With Claude Code",
+          "organizer": "Krisette Lim",
+          "section": "upcoming",
+          "geography": "PH",
+          "region": "NCR",
+          "format": "in_person",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-13T01:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-13T09:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-13T10:00:00.000Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-13T18:00:00+08:00"
+          },
+          "deadline": null,
+          "registration_opens": null,
+          "registration_state": "approval_required",
+          "price": {
+            "kind": "unknown"
+          }
+        }
+      ]
+    },
+    {
+      "key": "evolve",
+      "name": "Evolve Online AI Hackathon",
+      "window": "in_window",
+      "finding": "No scored discovery; readable reference unsupported by normal/external verifier. Jan 4 online build, Dec 1 signup opening and Jan 28 Manila finalist stage must remain distinct; submission close unspecified.",
+      "reference_url": "https://evolveaisummit.com/hackathon",
+      "baseline_public": false,
+      "fresh_discovered": false,
+      "fresh_accepted": false,
+      "fresh_public": false,
+      "saved_ids": [],
+      "discovery_decisions": [],
+      "reference_diagnostic": {
+        "url": "https://evolveaisummit.com/hackathon",
+        "at": "2026-11-29T09:04:30.477663+00:00",
+        "page_title": null,
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://evolveaisummit.com/hackathon",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": false,
+            "reason": "Not a supported primary event URL",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://evolveaisummit.com/hackathon",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": null,
+            "reason": null,
+            "error": "FetchError: Primary Event structured metadata unavailable; page may require JavaScript"
+          }
+        ]
+      },
+      "public_fields": []
+    },
+    {
+      "key": "aicd",
+      "name": "AICD App + Agent: Philippines",
+      "window": "outside_window_and_exact_country_day_unresolved",
+      "finding": "No scored discovery; readable reference unsupported by normal/external verifier. Jan 5 is the date-only application cutoff, not start. Country demo is between Feb 8 and Feb 21; no exact Philippine day is selected. Absence is not proof that date parsing passed.",
+      "reference_url": "https://aicommunitydays.ai/hackathon/philippines",
+      "baseline_public": false,
+      "fresh_discovered": false,
+      "fresh_accepted": false,
+      "fresh_public": false,
+      "saved_ids": [],
+      "discovery_decisions": [],
+      "reference_diagnostic": {
+        "url": "https://aicommunitydays.ai/hackathon/philippines",
+        "at": "2026-11-29T09:04:30.960684+00:00",
+        "page_title": "Philippines · AICD Global Hackathon 2027: App + Agent | AI Community Days",
+        "error": null,
+        "checks": [
+          {
+            "source": {
+              "url": "https://aicommunitydays.ai/hackathon/philippines",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": false
+            },
+            "accepted": false,
+            "reason": "Not a supported primary event URL",
+            "error": null
+          },
+          {
+            "source": {
+              "url": "https://aicommunitydays.ai/hackathon/philippines",
+              "online_scope": "public",
+              "listing_scope": "philippines",
+              "window_days": 45,
+              "allow_external_pages": true
+            },
+            "accepted": null,
+            "reason": null,
+            "error": "FetchError: Primary Event structured metadata unavailable; page may require JavaScript"
+          }
+        ]
+      },
+      "public_fields": []
+    }
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "started_at": "2026-11-29T09:04:00.111889+00:00",
+      "finished_at": "2026-11-29T09:06:26.293077+00:00",
+      "statuses": {
+        "ok": 15,
+        "disabled": 21,
+        "partial": 2
+      },
+      "events": 25,
+      "announcements": 26,
+      "read_count": 181,
+      "successful_reads": 177
+    },
+    {
+      "run": 2,
+      "started_at": "2026-11-29T09:06:26.556349+00:00",
+      "finished_at": "2026-11-29T09:07:13.647425+00:00",
+      "statuses": {
+        "partial": 1
+      },
+      "events": 25,
+      "announcements": 26,
+      "read_count": 56,
+      "successful_reads": 56
+    }
+  ],
+  "partial_sources": [
+    {
+      "run": 1,
+      "id": "meetup-tech-ph",
+      "status": "partial",
+      "message": "Public calendars: 3 search hits; 20 public page checks; 6 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: HTTP 308 after redirect",
+      "discovery_metrics": {
+        "public_page_checks": 20,
+        "resumed_deferred": 0,
+        "search_page_checks": 0,
+        "incomplete_directories": 0,
+        "deferred": 0
+      }
+    },
+    {
+      "run": 1,
+      "id": "luma-public-search",
+      "status": "partial",
+      "message": "Luma public search: 60 search hits; 50 public page checks; 15 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. Philippines: Luma public search returned a bounded result slice; more events may exist",
+      "discovery_metrics": {
+        "public_page_checks": 50,
+        "resumed_deferred": 0,
+        "search_page_checks": 4,
+        "incomplete_directories": 0,
+        "deferred": 0
+      }
+    },
+    {
+      "run": 2,
+      "id": "luma-public-search",
+      "status": "partial",
+      "message": "Luma public search: 60 search hits; 50 public page checks; 15 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. Philippines: Luma public search returned a bounded result slice; more events may exist",
+      "discovery_metrics": {
+        "public_page_checks": 50,
+        "resumed_deferred": 0,
+        "search_page_checks": 4,
+        "incomplete_directories": 0,
+        "deferred": 0
+      }
+    }
+  ],
+  "api_counts": {
+    "fresh": {
+      "total": 22,
+      "sections": {
+        "upcoming": 22
+      }
+    },
+    "baseline": {
+      "total": 47,
+      "sections": {
+        "upcoming": 24,
+        "finished": 23
+      }
+    }
+  },
+  "storage": {
+    "fresh": {
+      "counts": {
+        "events": 25,
+        "announcements": 26,
+        "revisions": 30,
+        "runs": 2,
+        "sources": 38,
+        "source_membership": 38
+      },
+      "integrity": [
+        "ok"
+      ],
+      "foreign_keys": []
+    },
+    "baseline": {
+      "counts": {
+        "events": 72,
+        "announcements": 75,
+        "revisions": 169,
+        "runs": 17,
+        "sources": 39,
+        "source_membership": 108
+      },
+      "integrity": [
+        "ok"
+      ],
+      "foreign_keys": []
+    }
+  },
+  "validation": {
+    "targeted_tests_passed": 149,
+    "protected_paths": 58,
+    "protected_changes": [],
+    "runtime_profile_matches": true,
+    "references_absent_from_profile": true
+  },
+  "artifacts": "data/benchmark-six-events-2026-11-29/",
+  "changes": "Report and handoff only. Runtime, source profiles, working board, main database and schedules unchanged."
+}

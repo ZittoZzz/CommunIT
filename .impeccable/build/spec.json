@@ -1,0 +1,2100 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-02T11:38:52.904Z",
+  "comp": "/home/miguel/.codex/generated_images/01a23681-3418-7952-afb6-90cae647e78b/exec-c6728e57-d6e2-4a41-8e1e-9d61c6d18a97.png",
+  "warnings": [
+    "region workshop: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region speaker: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region poster-1: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region poster-2: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region poster-3: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [
+    "A0",
+    "B0",
+    "C0",
+    "D0",
+    "E0",
+    "H0",
+    "B9"
+  ],
+  "compSize": {
+    "width": 946,
+    "height": 1663
+  },
+  "aspect": 0.5689,
+  "orientation": "portrait",
+  "palette": [
+    {
+      "hex": "#f7eee8",
+      "coverage": 0.6962
+    },
+    {
+      "hex": "#26271b",
+      "coverage": 0.1356
+    },
+    {
+      "hex": "#100f0f",
+      "coverage": 0.0722
+    },
+    {
+      "hex": "#d9f767",
+      "coverage": 0.0585
+    },
+    {
+      "hex": "#bfb5a7",
+      "coverage": 0.0375
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0178,
+      "strength": 0.3595
+    },
+    {
+      "y": 0.04,
+      "strength": 0.4959
+    },
+    {
+      "y": 0.0711,
+      "strength": 1
+    },
+    {
+      "y": 0.1022,
+      "strength": 1
+    },
+    {
+      "y": 0.1289,
+      "strength": 0.7358
+    },
+    {
+      "y": 0.16,
+      "strength": 1
+    },
+    {
+      "y": 0.1867,
+      "strength": 0.8091
+    },
+    {
+      "y": 0.2089,
+      "strength": 0.2925
+    },
+    {
+      "y": 0.2622,
+      "strength": 0.2118
+    },
+    {
+      "y": 0.2978,
+      "strength": 0.2453
+    },
+    {
+      "y": 0.32,
+      "strength": 0.2746
+    },
+    {
+      "y": 0.3733,
+      "strength": 1
+    },
+    {
+      "y": 0.3956,
+      "strength": 0.4385
+    },
+    {
+      "y": 0.4222,
+      "strength": 0.8539
+    },
+    {
+      "y": 0.4489,
+      "strength": 0.8176
+    },
+    {
+      "y": 0.4711,
+      "strength": 0.267
+    },
+    {
+      "y": 0.4978,
+      "strength": 0.3889
+    },
+    {
+      "y": 0.5422,
+      "strength": 0.4446
+    },
+    {
+      "y": 0.5689,
+      "strength": 0.4279
+    },
+    {
+      "y": 0.6133,
+      "strength": 0.401
+    },
+    {
+      "y": 0.6533,
+      "strength": 0.3219
+    },
+    {
+      "y": 0.7067,
+      "strength": 0.5286
+    },
+    {
+      "y": 0.7289,
+      "strength": 0.2347
+    },
+    {
+      "y": 0.7911,
+      "strength": 0.4292
+    },
+    {
+      "y": 0.8533,
+      "strength": 0.4502
+    },
+    {
+      "y": 0.9156,
+      "strength": 0.3736
+    },
+    {
+      "y": 0.9644,
+      "strength": 1
+    },
+    {
+      "y": 0.9867,
+      "strength": 0.3676
+    }
+  ],
+  "regions": [
+    {
+      "id": "brand",
+      "kind": "text",
+      "note": "CommunIT serif wordmark",
+      "grid": null,
+      "box": {
+        "x": 0.0317,
+        "y": 0.0072,
+        "w": 0.2484,
+        "h": 0.0265
+      },
+      "px": {
+        "x": 30,
+        "y": 12,
+        "w": 235,
+        "h": 44
+      },
+      "aspect": 5.3409,
+      "palette": [
+        {
+          "hex": "#f5eee5",
+          "coverage": 0.6019
+        },
+        {
+          "hex": "#161616",
+          "coverage": 0.1995
+        },
+        {
+          "hex": "#1d2313",
+          "coverage": 0.0897
+        },
+        {
+          "hex": "#b0afa3",
+          "coverage": 0.0784
+        },
+        {
+          "hex": "#414039",
+          "coverage": 0.0305
+        }
+      ],
+      "detail": {
+        "energy": 58.7797
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 3,
+          "capHeightPx": 33.8,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8871,
+          "advTall": 0.8871,
+          "advX": null,
+          "gap": 0.1035,
+          "xRatio": 0.7422,
+          "stemW": 0.2363,
+          "contrast": 2.9779,
+          "serif": null,
+          "densTall": 0.4931,
+          "densX": null,
+          "weight": 0.4931
+        },
+        "widthClass": "wide",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "tagline",
+      "kind": "text",
+      "note": "Philippine tech, together.",
+      "grid": null,
+      "box": {
+        "x": 0.3108,
+        "y": 0.0144,
+        "w": 0.1691,
+        "h": 0.012
+      },
+      "px": {
+        "x": 294,
+        "y": 24,
+        "w": 160,
+        "h": 20
+      },
+      "aspect": 8,
+      "palette": [
+        {
+          "hex": "#f6efe7",
+          "coverage": 0.7278
+        },
+        {
+          "hex": "#3f3e36",
+          "coverage": 0.1078
+        },
+        {
+          "hex": "#97938b",
+          "coverage": 0.0566
+        },
+        {
+          "hex": "#cacac0",
+          "coverage": 0.0566
+        },
+        {
+          "hex": "#6f6b65",
+          "coverage": 0.0512
+        }
+      ],
+      "detail": {
+        "energy": 51.1355
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 17,
+          "capHeightPx": 10.4,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6388,
+          "advTall": 0.6388,
+          "advX": 0.6388,
+          "gap": 0.0639,
+          "xRatio": 0.7563,
+          "stemW": 0.19,
+          "contrast": 1.0267,
+          "serif": 0.2732,
+          "densTall": 0.5807,
+          "densX": 0.5512,
+          "weight": 0.5807
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "navigation",
+      "kind": "control",
+      "note": "Explore About and appearance controls",
+      "grid": null,
+      "box": {
+        "x": 0.7442,
+        "y": 0.009,
+        "w": 0.2273,
+        "h": 0.0241
+      },
+      "px": {
+        "x": 704,
+        "y": 15,
+        "w": 215,
+        "h": 40
+      },
+      "aspect": 5.375,
+      "palette": [
+        {
+          "hex": "#f7eee8",
+          "coverage": 0.8839
+        },
+        {
+          "hex": "#151414",
+          "coverage": 0.0521
+        },
+        {
+          "hex": "#b8b7ac",
+          "coverage": 0.032
+        },
+        {
+          "hex": "#515150",
+          "coverage": 0.019
+        },
+        {
+          "hex": "#89887c",
+          "coverage": 0.013
+        }
+      ],
+      "detail": {
+        "energy": 33.139
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "masthead-rule",
+      "kind": "chrome",
+      "note": "thin horizontal rule",
+      "grid": null,
+      "box": {
+        "x": 0.0317,
+        "y": 0.0397,
+        "w": 0.9376,
+        "h": 0.0018
+      },
+      "px": {
+        "x": 30,
+        "y": 66,
+        "w": 887,
+        "h": 3
+      },
+      "aspect": 295.6667,
+      "palette": [
+        {
+          "hex": "#f3ece8",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 35.9098
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "headline",
+      "kind": "text",
+      "note": "Good things happen when we show up. Two-line black high contrast serif headline",
+      "grid": null,
+      "box": {
+        "x": 0.0285,
+        "y": 0.0529,
+        "w": 0.8467,
+        "h": 0.1124
+      },
+      "px": {
+        "x": 27,
+        "y": 88,
+        "w": 801,
+        "h": 187
+      },
+      "aspect": 4.2834,
+      "palette": [
+        {
+          "hex": "#f7eee8",
+          "coverage": 0.6849
+        },
+        {
+          "hex": "#131309",
+          "coverage": 0.2629
+        },
+        {
+          "hex": "#848177",
+          "coverage": 0.019
+        },
+        {
+          "hex": "#48473e",
+          "coverage": 0.0169
+        },
+        {
+          "hex": "#bcbaaf",
+          "coverage": 0.0163
+        }
+      ],
+      "detail": {
+        "energy": 88.9374
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 16,
+          "capHeightPx": 70.4,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6602,
+          "advTall": 0.9329,
+          "advX": 0.6602,
+          "gap": 0.0287,
+          "xRatio": 0.7029,
+          "stemW": 0.2091,
+          "contrast": 3.441,
+          "serif": 1.3825,
+          "densTall": 0.394,
+          "densX": 0.5514,
+          "weight": 0.394
+        },
+        "widthClass": "normal",
+        "weightClass": "regular",
+        "chosen": {
+          "family": "Rozha One",
+          "weight": 400,
+          "fontSizePx": 101,
+          "source": "catalog",
+          "estimatedSize": true,
+          "stamp": "da0697cea8d2"
+        }
+      }
+    },
+    {
+      "id": "intro-description",
+      "kind": "text",
+      "note": "Meetups, workshops and competitions across the Philippines and online.",
+      "grid": null,
+      "box": {
+        "x": 0.8034,
+        "y": 0.1191,
+        "w": 0.1723,
+        "h": 0.0463
+      },
+      "px": {
+        "x": 760,
+        "y": 198,
+        "w": 163,
+        "h": 77
+      },
+      "aspect": 2.1169,
+      "palette": [
+        {
+          "hex": "#f6efe7",
+          "coverage": 0.7899
+        },
+        {
+          "hex": "#151413",
+          "coverage": 0.0899
+        },
+        {
+          "hex": "#524e4b",
+          "coverage": 0.054
+        },
+        {
+          "hex": "#9f9d96",
+          "coverage": 0.0504
+        },
+        {
+          "hex": "#747269",
+          "coverage": 0.0158
+        }
+      ],
+      "detail": {
+        "energy": 58.3246
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 4,
+          "glyphs": 57,
+          "capHeightPx": 12.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6183,
+          "advTall": 0.3926,
+          "advX": 0.6281,
+          "gap": 0.0793,
+          "xRatio": 0.7197,
+          "stemW": 0.1713,
+          "contrast": 1.0558,
+          "serif": 0.5249,
+          "densTall": 0.5578,
+          "densX": 0.5602,
+          "weight": 0.5578
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "workshop",
+      "kind": "image",
+      "note": "Candid sunlit photograph of Filipino adults collaborating around a laptop at a workshop",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.0053,
+        "y": 0.187,
+        "w": 0.555,
+        "h": 0.1852
+      },
+      "px": {
+        "x": 5,
+        "y": 311,
+        "w": 525,
+        "h": 308
+      },
+      "aspect": 1.7045,
+      "palette": [
+        {
+          "hex": "#25221c",
+          "coverage": 0.453
+        },
+        {
+          "hex": "#bba998",
+          "coverage": 0.1821
+        },
+        {
+          "hex": "#4b433a",
+          "coverage": 0.1408
+        },
+        {
+          "hex": "#b97e59",
+          "coverage": 0.114
+        },
+        {
+          "hex": "#83563a",
+          "coverage": 0.1101
+        }
+      ],
+      "detail": {
+        "energy": 38.1991
+      },
+      "medium": "raster",
+      "plate": "assets/plates/workshop.png",
+      "text": null
+    },
+    {
+      "id": "speaker",
+      "kind": "image",
+      "note": "Portrait photograph of young Filipino speaker with microphone at community meetup",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.5666,
+        "y": 0.187,
+        "w": 0.185,
+        "h": 0.1852
+      },
+      "px": {
+        "x": 536,
+        "y": 311,
+        "w": 175,
+        "h": 308
+      },
+      "aspect": 0.5682,
+      "palette": [
+        {
+          "hex": "#1f1d1a",
+          "coverage": 0.4108
+        },
+        {
+          "hex": "#47433a",
+          "coverage": 0.2079
+        },
+        {
+          "hex": "#bfb4a4",
+          "coverage": 0.1914
+        },
+        {
+          "hex": "#a7957d",
+          "coverage": 0.1138
+        },
+        {
+          "hex": "#756a59",
+          "coverage": 0.076
+        }
+      ],
+      "detail": {
+        "energy": 12.8407
+      },
+      "medium": "raster",
+      "plate": "assets/plates/speaker.png",
+      "text": null
+    },
+    {
+      "id": "callout-ground",
+      "kind": "chrome",
+      "note": "solid chartreuse panel",
+      "grid": null,
+      "box": {
+        "x": 0.7569,
+        "y": 0.187,
+        "w": 0.24,
+        "h": 0.1852
+      },
+      "px": {
+        "x": 716,
+        "y": 311,
+        "w": 227,
+        "h": 308
+      },
+      "aspect": 0.737,
+      "palette": [
+        {
+          "hex": "#d9f867",
+          "coverage": 0.8141
+        },
+        {
+          "hex": "#0b0d08",
+          "coverage": 0.1478
+        },
+        {
+          "hex": "#2b330f",
+          "coverage": 0.0145
+        },
+        {
+          "hex": "#eaf7c8",
+          "coverage": 0.0132
+        },
+        {
+          "hex": "#a2b048",
+          "coverage": 0.0104
+        }
+      ],
+      "detail": {
+        "energy": 20.1215
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "callout",
+      "kind": "text",
+      "note": "Find your people. Three line black serif text",
+      "grid": null,
+      "box": {
+        "x": 0.778,
+        "y": 0.2099,
+        "w": 0.2114,
+        "h": 0.1173
+      },
+      "px": {
+        "x": 736,
+        "y": 349,
+        "w": 200,
+        "h": 195
+      },
+      "aspect": 1.0256,
+      "palette": [
+        {
+          "hex": "#d9f767",
+          "coverage": 0.6847
+        },
+        {
+          "hex": "#0b0d08",
+          "coverage": 0.2426
+        },
+        {
+          "hex": "#a9bb50",
+          "coverage": 0.0272
+        },
+        {
+          "hex": "#47521c",
+          "coverage": 0.0255
+        },
+        {
+          "hex": "#768630",
+          "coverage": 0.0201
+        }
+      ],
+      "detail": {
+        "energy": 31.2562
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 5,
+          "capHeightPx": 54.2,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.5626,
+          "advTall": 1.1888,
+          "advX": 0.5433,
+          "gap": 0.0375,
+          "xRatio": 0.7007,
+          "stemW": 0.2081,
+          "contrast": 2.745,
+          "serif": 1.3084,
+          "densTall": 0.4883,
+          "densX": 0.5435,
+          "weight": 0.4883
+        },
+        "widthClass": "condensed",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "caption",
+      "kind": "text",
+      "note": "A place to learn. A reason to get together.",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.3776,
+        "w": 0.296,
+        "h": 0.0102
+      },
+      "px": {
+        "x": 31,
+        "y": 628,
+        "w": 280,
+        "h": 17
+      },
+      "aspect": 16.4706,
+      "palette": [
+        {
+          "hex": "#f6efe6",
+          "coverage": 0.7002
+        },
+        {
+          "hex": "#3d3a37",
+          "coverage": 0.1185
+        },
+        {
+          "hex": "#a3a198",
+          "coverage": 0.0682
+        },
+        {
+          "hex": "#1b1914",
+          "coverage": 0.0575
+        },
+        {
+          "hex": "#67655d",
+          "coverage": 0.0557
+        }
+      ],
+      "detail": {
+        "energy": 108.3951
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 23,
+          "capHeightPx": 11,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.7397,
+          "advTall": 0.6189,
+          "advX": 0.7397,
+          "gap": 0.0604,
+          "xRatio": 0.7402,
+          "stemW": 0.1882,
+          "contrast": 1.12,
+          "serif": null,
+          "densTall": 0.5261,
+          "densX": 0.5802,
+          "weight": 0.5261
+        },
+        "widthClass": "wide",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "intro-rule",
+      "kind": "chrome",
+      "note": "thin horizontal rule",
+      "grid": null,
+      "box": {
+        "x": 0.0317,
+        "y": 0.3921,
+        "w": 0.9387,
+        "h": 0.0012
+      },
+      "px": {
+        "x": 30,
+        "y": 652,
+        "w": 888,
+        "h": 2
+      },
+      "aspect": 444,
+      "palette": [
+        {
+          "hex": "#f0eee5",
+          "coverage": 1
+        }
+      ],
+      "detail": {
+        "energy": 53.6437
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "directory-title",
+      "kind": "text",
+      "note": "What’s happening. Large black serif heading",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.4059,
+        "w": 0.686,
+        "h": 0.0475
+      },
+      "px": {
+        "x": 31,
+        "y": 675,
+        "w": 649,
+        "h": 79
+      },
+      "aspect": 8.2152,
+      "palette": [
+        {
+          "hex": "#f7eee8",
+          "coverage": 0.6658
+        },
+        {
+          "hex": "#16160c",
+          "coverage": 0.2735
+        },
+        {
+          "hex": "#97958c",
+          "coverage": 0.0209
+        },
+        {
+          "hex": "#69665c",
+          "coverage": 0.0201
+        },
+        {
+          "hex": "#c8c7bc",
+          "coverage": 0.0197
+        }
+      ],
+      "detail": {
+        "energy": 90.4357
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 9,
+          "capHeightPx": 58.5,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.7864,
+          "advTall": 0.9829,
+          "advX": 0.7864,
+          "gap": 0.0256,
+          "xRatio": 0.7223,
+          "stemW": 0.2199,
+          "contrast": 2.5923,
+          "serif": 1.353,
+          "densTall": 0.4425,
+          "densX": 0.6131,
+          "weight": 0.4425
+        },
+        "widthClass": "wide",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "search",
+      "kind": "control",
+      "note": "Search events outline search field",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.466,
+        "w": 0.7632,
+        "h": 0.0301
+      },
+      "px": {
+        "x": 31,
+        "y": 775,
+        "w": 722,
+        "h": 50
+      },
+      "aspect": 14.44,
+      "palette": [
+        {
+          "hex": "#f7ede7",
+          "coverage": 0.8501
+        },
+        {
+          "hex": "#7a7a76",
+          "coverage": 0.0779
+        },
+        {
+          "hex": "#b9b8ad",
+          "coverage": 0.0668
+        },
+        {
+          "hex": "#484840",
+          "coverage": 0.0039
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.0012
+        }
+      ],
+      "detail": {
+        "energy": 22.1721
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "filters",
+      "kind": "control",
+      "note": "Filters + rectangular outline button",
+      "grid": null,
+      "box": {
+        "x": 0.8203,
+        "y": 0.466,
+        "w": 0.1501,
+        "h": 0.0301
+      },
+      "px": {
+        "x": 776,
+        "y": 775,
+        "w": 142,
+        "h": 50
+      },
+      "aspect": 2.84,
+      "palette": [
+        {
+          "hex": "#f6ebe5",
+          "coverage": 0.762
+        },
+        {
+          "hex": "#88877c",
+          "coverage": 0.135
+        },
+        {
+          "hex": "#52524c",
+          "coverage": 0.0454
+        },
+        {
+          "hex": "#bcbab6",
+          "coverage": 0.0331
+        },
+        {
+          "hex": "#12110f",
+          "coverage": 0.0245
+        }
+      ],
+      "detail": {
+        "energy": 25.5305
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "tabs",
+      "kind": "control",
+      "note": "Upcoming and Past tabs with underline",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.5045,
+        "w": 0.2537,
+        "h": 0.0289
+      },
+      "px": {
+        "x": 31,
+        "y": 839,
+        "w": 240,
+        "h": 48
+      },
+      "aspect": 5,
+      "palette": [
+        {
+          "hex": "#f7efe7",
+          "coverage": 0.8356
+        },
+        {
+          "hex": "#12120f",
+          "coverage": 0.0732
+        },
+        {
+          "hex": "#373834",
+          "coverage": 0.0582
+        },
+        {
+          "hex": "#c1c0b6",
+          "coverage": 0.0189
+        },
+        {
+          "hex": "#8b8782",
+          "coverage": 0.0142
+        }
+      ],
+      "detail": {
+        "energy": 40.0343
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "scope",
+      "kind": "text",
+      "note": "Philippines + Online scope label",
+      "grid": null,
+      "box": {
+        "x": 0.7822,
+        "y": 0.5075,
+        "w": 0.1882,
+        "h": 0.021
+      },
+      "px": {
+        "x": 740,
+        "y": 844,
+        "w": 178,
+        "h": 35
+      },
+      "aspect": 5.0857,
+      "palette": [
+        {
+          "hex": "#737658",
+          "coverage": 0.6667
+        },
+        {
+          "hex": "#f0f0e6",
+          "coverage": 0.2042
+        },
+        {
+          "hex": "#cdc8b5",
+          "coverage": 0.0903
+        },
+        {
+          "hex": "#9c9b87",
+          "coverage": 0.0375
+        },
+        {
+          "hex": "#685848",
+          "coverage": 0.0014
+        }
+      ],
+      "detail": {
+        "energy": 34.2175
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 18,
+          "capHeightPx": 12.6,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6344,
+          "advTall": 0.1983,
+          "advX": 0.6344,
+          "gap": 0.119,
+          "xRatio": 0.7046,
+          "stemW": 0.1879,
+          "contrast": 1.0689,
+          "serif": 0.7365,
+          "densTall": 0.7581,
+          "densX": 0.6597,
+          "weight": 0.7581
+        },
+        "widthClass": "normal",
+        "weightClass": "black"
+      }
+    },
+    {
+      "id": "sample-note",
+      "kind": "text",
+      "note": "Sample events · Design concept note; runtime replaces examples with real saved event data",
+      "grid": null,
+      "box": {
+        "x": 0.0317,
+        "y": 0.5454,
+        "w": 0.2537,
+        "h": 0.0108
+      },
+      "px": {
+        "x": 30,
+        "y": 907,
+        "w": 240,
+        "h": 18
+      },
+      "aspect": 13.3333,
+      "palette": [
+        {
+          "hex": "#f7f0e9",
+          "coverage": 0.7747
+        },
+        {
+          "hex": "#151514",
+          "coverage": 0.0815
+        },
+        {
+          "hex": "#d0cec8",
+          "coverage": 0.0687
+        },
+        {
+          "hex": "#62605b",
+          "coverage": 0.0536
+        },
+        {
+          "hex": "#9a958e",
+          "coverage": 0.0215
+        }
+      ],
+      "detail": {
+        "energy": 76.372
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 21,
+          "capHeightPx": 11.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.6908,
+          "advTall": 0.9912,
+          "advX": 0.6908,
+          "gap": 0.0601,
+          "xRatio": 0.7373,
+          "stemW": 0.1944,
+          "contrast": 1.118,
+          "serif": null,
+          "densTall": 0.5295,
+          "densX": 0.6078,
+          "weight": 0.5295
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "date-1",
+      "kind": "text",
+      "note": "Large month and day date marker",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.5737,
+        "w": 0.1321,
+        "h": 0.0962
+      },
+      "px": {
+        "x": 31,
+        "y": 954,
+        "w": 125,
+        "h": 160
+      },
+      "aspect": 0.7813,
+      "palette": [
+        {
+          "hex": "#f7efe7",
+          "coverage": 0.6662
+        },
+        {
+          "hex": "#212319",
+          "coverage": 0.2986
+        },
+        {
+          "hex": "#51514c",
+          "coverage": 0.0143
+        },
+        {
+          "hex": "#c4c1b7",
+          "coverage": 0.0116
+        },
+        {
+          "hex": "#a1a096",
+          "coverage": 0.0094
+        }
+      ],
+      "detail": {
+        "energy": 17.5518
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-02T11:39:59.867Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "event-1",
+      "kind": "text",
+      "note": "Build something together; organizer and location lines. Example content replaced by real saved events in prototype.",
+      "grid": null,
+      "box": {
+        "x": 0.2114,
+        "y": 0.5719,
+        "w": 0.4112,
+        "h": 0.1112
+      },
+      "px": {
+        "x": 200,
+        "y": 951,
+        "w": 389,
+        "h": 185
+      },
+      "aspect": 2.1027,
+      "palette": [
+        {
+          "hex": "#f7efe8",
+          "coverage": 0.7787
+        },
+        {
+          "hex": "#0b0b0a",
+          "coverage": 0.1579
+        },
+        {
+          "hex": "#bfbdb1",
+          "coverage": 0.0272
+        },
+        {
+          "hex": "#7f7f6c",
+          "coverage": 0.0223
+        },
+        {
+          "hex": "#595855",
+          "coverage": 0.0138
+        }
+      ],
+      "detail": {
+        "energy": 58.7819
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 15,
+          "capHeightPx": 37.2,
+          "inkIsDark": true,
+          "allCaps": true,
+          "advance": 0.8633,
+          "advTall": 1.0203,
+          "advX": null,
+          "gap": 0.0464,
+          "xRatio": null,
+          "stemW": 0.2133,
+          "contrast": 2.523,
+          "serif": 1.1957,
+          "densTall": 0.5649,
+          "densX": null,
+          "weight": 0.5649
+        },
+        "widthClass": "wide",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "poster-1",
+      "kind": "image",
+      "note": "Illustrative event poster; the functional prototype uses the actual saved organizer image for the actual event",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.6395,
+        "y": 0.5676,
+        "w": 0.2748,
+        "h": 0.1227
+      },
+      "px": {
+        "x": 605,
+        "y": 944,
+        "w": 260,
+        "h": 204
+      },
+      "aspect": 1.2745,
+      "palette": [
+        {
+          "hex": "#e94826",
+          "coverage": 0.6026
+        },
+        {
+          "hex": "#f6e9c3",
+          "coverage": 0.1919
+        },
+        {
+          "hex": "#e1623d",
+          "coverage": 0.1152
+        },
+        {
+          "hex": "#ccc3b1",
+          "coverage": 0.0466
+        },
+        {
+          "hex": "#514f43",
+          "coverage": 0.0437
+        }
+      ],
+      "detail": {
+        "energy": 50.4651
+      },
+      "medium": "raster",
+      "plate": "assets/plates/poster-1.png",
+      "text": null
+    },
+    {
+      "id": "arrow-1",
+      "kind": "control",
+      "note": "Thin right pointing event link arrow",
+      "grid": null,
+      "box": {
+        "x": 0.9408,
+        "y": 0.6158,
+        "w": 0.0307,
+        "h": 0.0271
+      },
+      "px": {
+        "x": 890,
+        "y": 1024,
+        "w": 29,
+        "h": 45
+      },
+      "aspect": 0.6444,
+      "palette": [
+        {
+          "hex": "#f8eee8",
+          "coverage": 0.9
+        },
+        {
+          "hex": "#cacac4",
+          "coverage": 0.06
+        },
+        {
+          "hex": "#9b9892",
+          "coverage": 0.0333
+        },
+        {
+          "hex": "#686868",
+          "coverage": 0.0067
+        }
+      ],
+      "detail": {
+        "energy": 3.7564
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "date-2",
+      "kind": "text",
+      "note": "Large month and day date marker",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.7126,
+        "w": 0.1321,
+        "h": 0.0962
+      },
+      "px": {
+        "x": 31,
+        "y": 1185,
+        "w": 125,
+        "h": 160
+      },
+      "aspect": 0.7813,
+      "palette": [
+        {
+          "hex": "#f8eee8",
+          "coverage": 0.6965
+        },
+        {
+          "hex": "#232518",
+          "coverage": 0.2541
+        },
+        {
+          "hex": "#bebdb1",
+          "coverage": 0.0205
+        },
+        {
+          "hex": "#818174",
+          "coverage": 0.0174
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.0116
+        }
+      ],
+      "detail": {
+        "energy": 15.3327
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-02T11:40:00.033Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "event-2",
+      "kind": "text",
+      "note": "Small teams. Big ideas.; organizer and location lines. Example content replaced by real saved events in prototype.",
+      "grid": null,
+      "box": {
+        "x": 0.2114,
+        "y": 0.7108,
+        "w": 0.4112,
+        "h": 0.1112
+      },
+      "px": {
+        "x": 200,
+        "y": 1182,
+        "w": 389,
+        "h": 185
+      },
+      "aspect": 2.1027,
+      "palette": [
+        {
+          "hex": "#f7efe7",
+          "coverage": 0.7962
+        },
+        {
+          "hex": "#0c0c09",
+          "coverage": 0.1309
+        },
+        {
+          "hex": "#717062",
+          "coverage": 0.0259
+        },
+        {
+          "hex": "#3a3a33",
+          "coverage": 0.0246
+        },
+        {
+          "hex": "#c4c2b6",
+          "coverage": 0.0224
+        }
+      ],
+      "detail": {
+        "energy": 53.8422
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 13,
+          "capHeightPx": 44.1,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 0.8387,
+          "advTall": 0.9528,
+          "advX": 0.6574,
+          "gap": 0.0227,
+          "xRatio": 0.6972,
+          "stemW": 0.2168,
+          "contrast": 2.6873,
+          "serif": 1.4715,
+          "densTall": 0.5072,
+          "densX": 0.5966,
+          "weight": 0.5072
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "poster-2",
+      "kind": "image",
+      "note": "Illustrative event poster; the functional prototype uses the actual saved organizer image for the actual event",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.6395,
+        "y": 0.7066,
+        "w": 0.2748,
+        "h": 0.1185
+      },
+      "px": {
+        "x": 605,
+        "y": 1175,
+        "w": 260,
+        "h": 197
+      },
+      "aspect": 1.3198,
+      "palette": [
+        {
+          "hex": "#34362c",
+          "coverage": 0.5224
+        },
+        {
+          "hex": "#6e6b60",
+          "coverage": 0.1637
+        },
+        {
+          "hex": "#d0c9b8",
+          "coverage": 0.1102
+        },
+        {
+          "hex": "#a3a757",
+          "coverage": 0.1031
+        },
+        {
+          "hex": "#f2efe0",
+          "coverage": 0.1006
+        }
+      ],
+      "detail": {
+        "energy": 41.9665
+      },
+      "medium": "raster",
+      "plate": "assets/plates/poster-2.png",
+      "text": null
+    },
+    {
+      "id": "arrow-2",
+      "kind": "control",
+      "note": "Thin right pointing event link arrow",
+      "grid": null,
+      "box": {
+        "x": 0.9408,
+        "y": 0.7547,
+        "w": 0.0307,
+        "h": 0.0271
+      },
+      "px": {
+        "x": 890,
+        "y": 1255,
+        "w": 29,
+        "h": 45
+      },
+      "aspect": 0.6444,
+      "palette": [
+        {
+          "hex": "#f7eee8",
+          "coverage": 0.92
+        },
+        {
+          "hex": "#aeaea4",
+          "coverage": 0.0533
+        },
+        {
+          "hex": "#101010",
+          "coverage": 0.0133
+        },
+        {
+          "hex": "#707068",
+          "coverage": 0.0133
+        }
+      ],
+      "detail": {
+        "energy": 3.946
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "date-3",
+      "kind": "text",
+      "note": "Large month and day date marker",
+      "grid": null,
+      "box": {
+        "x": 0.0328,
+        "y": 0.8467,
+        "w": 0.1321,
+        "h": 0.0962
+      },
+      "px": {
+        "x": 31,
+        "y": 1408,
+        "w": 125,
+        "h": 160
+      },
+      "aspect": 0.7813,
+      "palette": [
+        {
+          "hex": "#f7eee7",
+          "coverage": 0.6991
+        },
+        {
+          "hex": "#25261b",
+          "coverage": 0.2485
+        },
+        {
+          "hex": "#bcbbb3",
+          "coverage": 0.0228
+        },
+        {
+          "hex": "#53534c",
+          "coverage": 0.0157
+        },
+        {
+          "hex": "#080808",
+          "coverage": 0.0139
+        }
+      ],
+      "detail": {
+        "energy": 14.5895
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": null,
+        "measuredAt": "2026-12-02T11:40:00.213Z",
+        "note": "no separable lettering in the crop; size by the region box"
+      }
+    },
+    {
+      "id": "event-3",
+      "kind": "text",
+      "note": "An evening with AI; organizer and location lines. Example content replaced by real saved events in prototype.",
+      "grid": null,
+      "box": {
+        "x": 0.2114,
+        "y": 0.8449,
+        "w": 0.4112,
+        "h": 0.1112
+      },
+      "px": {
+        "x": 200,
+        "y": 1405,
+        "w": 389,
+        "h": 185
+      },
+      "aspect": 2.1027,
+      "palette": [
+        {
+          "hex": "#f7efe8",
+          "coverage": 0.8282
+        },
+        {
+          "hex": "#0b0b0b",
+          "coverage": 0.1204
+        },
+        {
+          "hex": "#cccac0",
+          "coverage": 0.0219
+        },
+        {
+          "hex": "#6f6e69",
+          "coverage": 0.0177
+        },
+        {
+          "hex": "#3d3b37",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 45.1801
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 6,
+          "capHeightPx": 43.7,
+          "inkIsDark": true,
+          "allCaps": false,
+          "advance": 1.5455,
+          "advTall": 1.7061,
+          "advX": 1.099,
+          "gap": 0.1374,
+          "xRatio": 0.7215,
+          "stemW": 0.2241,
+          "contrast": 2.9835,
+          "serif": 1.4562,
+          "densTall": 0.4136,
+          "densX": 0.4489,
+          "weight": 0.4136
+        },
+        "widthClass": "wide",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "poster-3",
+      "kind": "image",
+      "note": "Illustrative event poster; the functional prototype uses the actual saved organizer image for the actual event",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.6395,
+        "y": 0.8406,
+        "w": 0.2748,
+        "h": 0.1137
+      },
+      "px": {
+        "x": 605,
+        "y": 1398,
+        "w": 260,
+        "h": 189
+      },
+      "aspect": 1.3757,
+      "palette": [
+        {
+          "hex": "#dcf665",
+          "coverage": 0.6404
+        },
+        {
+          "hex": "#222c17",
+          "coverage": 0.1361
+        },
+        {
+          "hex": "#0e0f0d",
+          "coverage": 0.1055
+        },
+        {
+          "hex": "#899a3e",
+          "coverage": 0.0628
+        },
+        {
+          "hex": "#616f2e",
+          "coverage": 0.0553
+        }
+      ],
+      "detail": {
+        "energy": 81.8238
+      },
+      "medium": "raster",
+      "plate": "assets/plates/poster-3.png",
+      "text": null
+    },
+    {
+      "id": "arrow-3",
+      "kind": "control",
+      "note": "Thin right pointing event link arrow",
+      "grid": null,
+      "box": {
+        "x": 0.9408,
+        "y": 0.8888,
+        "w": 0.0307,
+        "h": 0.0271
+      },
+      "px": {
+        "x": 890,
+        "y": 1478,
+        "w": 29,
+        "h": 45
+      },
+      "aspect": 0.6444,
+      "palette": [
+        {
+          "hex": "#f6ede6",
+          "coverage": 0.94
+        },
+        {
+          "hex": "#b2aea5",
+          "coverage": 0.0333
+        },
+        {
+          "hex": "#707070",
+          "coverage": 0.0267
+        }
+      ],
+      "detail": {
+        "energy": 3.751
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "footer",
+      "kind": "chrome",
+      "note": "Charcoal footer ground",
+      "grid": null,
+      "box": {
+        "x": 0,
+        "y": 0.9651,
+        "w": 1,
+        "h": 0.0349
+      },
+      "px": {
+        "x": 0,
+        "y": 1605,
+        "w": 946,
+        "h": 58
+      },
+      "aspect": 16.3103,
+      "palette": [
+        {
+          "hex": "#27281c",
+          "coverage": 0.8905
+        },
+        {
+          "hex": "#9a9a8d",
+          "coverage": 0.0607
+        },
+        {
+          "hex": "#f2efe5",
+          "coverage": 0.0316
+        },
+        {
+          "hex": "#52534a",
+          "coverage": 0.0104
+        },
+        {
+          "hex": "#cdcbc7",
+          "coverage": 0.0067
+        }
+      ],
+      "detail": {
+        "energy": 27.8764
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": true
+      }
+    },
+    {
+      "id": "footer-brand",
+      "kind": "text",
+      "note": "CommunIT ivory serif wordmark",
+      "grid": null,
+      "box": {
+        "x": 0.0317,
+        "y": 0.9681,
+        "w": 0.1934,
+        "h": 0.0241
+      },
+      "px": {
+        "x": 30,
+        "y": 1610,
+        "w": 183,
+        "h": 40
+      },
+      "aspect": 4.575,
+      "palette": [
+        {
+          "hex": "#272822",
+          "coverage": 0.6738
+        },
+        {
+          "hex": "#f2ede2",
+          "coverage": 0.1804
+        },
+        {
+          "hex": "#89897e",
+          "coverage": 0.0741
+        },
+        {
+          "hex": "#b7b6a9",
+          "coverage": 0.0573
+        },
+        {
+          "hex": "#080b08",
+          "coverage": 0.0143
+        }
+      ],
+      "detail": {
+        "energy": 45.7789
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 4,
+          "capHeightPx": 25.8,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 1.3781,
+          "advTall": 0.8929,
+          "advX": 1.8633,
+          "gap": 0.0388,
+          "xRatio": 0.715,
+          "stemW": 0.2157,
+          "contrast": 2.4359,
+          "serif": 0.7454,
+          "densTall": 0.4635,
+          "densX": 0.6078,
+          "weight": 0.4635
+        },
+        "widthClass": "wide",
+        "weightClass": "regular"
+      }
+    },
+    {
+      "id": "footer-links",
+      "kind": "control",
+      "note": "About the directory Contact Philippines PHT links",
+      "grid": null,
+      "box": {
+        "x": 0.5571,
+        "y": 0.9711,
+        "w": 0.4186,
+        "h": 0.0222
+      },
+      "px": {
+        "x": 527,
+        "y": 1615,
+        "w": 396,
+        "h": 37
+      },
+      "aspect": 10.7027,
+      "palette": [
+        {
+          "hex": "#27281e",
+          "coverage": 0.9035
+        },
+        {
+          "hex": "#c7c7be",
+          "coverage": 0.0339
+        },
+        {
+          "hex": "#9c9a96",
+          "coverage": 0.0262
+        },
+        {
+          "hex": "#585652",
+          "coverage": 0.0191
+        },
+        {
+          "hex": "#78776c",
+          "coverage": 0.0173
+        }
+      ],
+      "detail": {
+        "energy": 34.4382
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    }
+  ],
+  "compSha256": "60912601d0a34711386ee93aaac8aaae6da5eea6cc6f6451e2dc6cc5bd7179f5",
+  "regionsSource": {
+    "path": "data/community-programme/regions.json",
+    "sha256": "755064dc366a490ef47cc9aafa62a88272262324ec441a57a82a07398620b4c0"
+  }
+}

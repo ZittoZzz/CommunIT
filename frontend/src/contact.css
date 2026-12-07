@@ -1,0 +1,19 @@
+.contact-link { display: inline-flex; align-items: center; min-height: 44px; color: #2457d6; font-size: 13px; font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.contact-link:hover { color: #183bac; text-decoration-thickness: 2px; }
+.contact-link:focus-visible { outline: 3px solid #2457d6; outline-offset: 4px; }
+.event-correction { margin: 18px 0 26px; }
+.event-correction p { max-width: 48ch; margin: 0; font-size: 12px; line-height: 1.7; color: #526780; }
+@media (forced-colors: active) {
+  .contact-link, .contact-link:hover { color: LinkText; }
+  .contact-link:focus-visible { outline-color: Highlight; }
+  .event-correction p { color: CanvasText; }
+}
+.opportunity-submission { max-width: 680px; margin: 32px 0 48px; color: var(--text); }
+.opportunity-submission summary { min-height: 44px; align-content: center; cursor: pointer; font-size: 16px; font-weight: 650; color: var(--accent); }
+.opportunity-submission p { font-size: 14px; line-height: 1.7; margin: 12px 0; }
+.opportunity-submission form { display: grid; gap: 16px; margin-top: 20px; }
+.opportunity-submission label { display: grid; gap: 8px; font-size: 14px; }
+.opportunity-submission input, .opportunity-submission select, .opportunity-submission textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--control-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.opportunity-submission textarea { resize: vertical; }
+.opportunity-submission button { justify-self: start; }
+.opportunity-submission[hidden] { display: none; }

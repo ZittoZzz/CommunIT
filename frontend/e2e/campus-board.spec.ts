@@ -87,7 +87,7 @@ for (const width of [390, 760]) {
 test('filtering replaces a hidden selection, clears stale details and retains both geography groups', async ({ page }) => {
   await setup(page, 1366);
   await page.locator('.notice-select').nth(15).click();
-  await expect(page.locator('.paper .eyebrow')).toContainText('International online');
+  await expect(page.locator('.paper .notice-context')).toContainText('International online');
   await page.getByRole('searchbox').fill('notice 02');
   await expect(page.locator('.event-card')).toHaveCount(1);
   await expect(page.locator('#paper-title')).toHaveText(events[1].name);

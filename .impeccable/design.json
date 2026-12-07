@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T17:50:03.617678+00:00",
+  "title": "Design System: CommunIT · Compact event discovery",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "color-mix(in oklch, #dfe1df 25%, black)",
+          "color-mix(in oklch, #dfe1df 50%, black)",
+          "color-mix(in oklch, #dfe1df 75%, black)",
+          "#dfe1df",
+          "color-mix(in oklch, #dfe1df 75%, white)",
+          "color-mix(in oklch, #dfe1df 50%, white)",
+          "color-mix(in oklch, #dfe1df 25%, white)",
+          "color-mix(in oklch, #dfe1df 10%, white)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "color-mix(in oklch, #faf9f6 25%, black)",
+          "color-mix(in oklch, #faf9f6 50%, black)",
+          "color-mix(in oklch, #faf9f6 75%, black)",
+          "#faf9f6",
+          "color-mix(in oklch, #faf9f6 75%, white)",
+          "color-mix(in oklch, #faf9f6 50%, white)",
+          "color-mix(in oklch, #faf9f6 25%, white)",
+          "color-mix(in oklch, #faf9f6 10%, white)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "tonalRamp": [
+          "color-mix(in oklch, #e9ecec 25%, black)",
+          "color-mix(in oklch, #e9ecec 50%, black)",
+          "color-mix(in oklch, #e9ecec 75%, black)",
+          "#e9ecec",
+          "color-mix(in oklch, #e9ecec 75%, white)",
+          "color-mix(in oklch, #e9ecec 50%, white)",
+          "color-mix(in oklch, #e9ecec 25%, white)",
+          "color-mix(in oklch, #e9ecec 10%, white)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "tonalRamp": [
+          "color-mix(in oklch, #1e252b 25%, black)",
+          "color-mix(in oklch, #1e252b 50%, black)",
+          "color-mix(in oklch, #1e252b 75%, black)",
+          "#1e252b",
+          "color-mix(in oklch, #1e252b 75%, white)",
+          "color-mix(in oklch, #1e252b 50%, white)",
+          "color-mix(in oklch, #1e252b 25%, white)",
+          "color-mix(in oklch, #1e252b 10%, white)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "color-mix(in oklch, #596269 25%, black)",
+          "color-mix(in oklch, #596269 50%, black)",
+          "color-mix(in oklch, #596269 75%, black)",
+          "#596269",
+          "color-mix(in oklch, #596269 75%, white)",
+          "color-mix(in oklch, #596269 50%, white)",
+          "color-mix(in oklch, #596269 25%, white)",
+          "color-mix(in oklch, #596269 10%, white)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "color-mix(in oklch, #d4d8db 25%, black)",
+          "color-mix(in oklch, #d4d8db 50%, black)",
+          "color-mix(in oklch, #d4d8db 75%, black)",
+          "#d4d8db",
+          "color-mix(in oklch, #d4d8db 75%, white)",
+          "color-mix(in oklch, #d4d8db 50%, white)",
+          "color-mix(in oklch, #d4d8db 25%, white)",
+          "color-mix(in oklch, #d4d8db 10%, white)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "tonalRamp": [
+          "color-mix(in oklch, #7d8b94 25%, black)",
+          "color-mix(in oklch, #7d8b94 50%, black)",
+          "color-mix(in oklch, #7d8b94 75%, black)",
+          "#7d8b94",
+          "color-mix(in oklch, #7d8b94 75%, white)",
+          "color-mix(in oklch, #7d8b94 50%, white)",
+          "color-mix(in oklch, #7d8b94 25%, white)",
+          "color-mix(in oklch, #7d8b94 10%, white)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "color-mix(in oklch, #2454d3 25%, black)",
+          "color-mix(in oklch, #2454d3 50%, black)",
+          "color-mix(in oklch, #2454d3 75%, black)",
+          "#2454d3",
+          "color-mix(in oklch, #2454d3 75%, white)",
+          "color-mix(in oklch, #2454d3 50%, white)",
+          "color-mix(in oklch, #2454d3 25%, white)",
+          "color-mix(in oklch, #2454d3 10%, white)"
+        ]
+      },
+      "action-label": {
+        "role": "neutral",
+        "displayName": "Action Label",
+        "tonalRamp": [
+          "color-mix(in oklch, #faf9f6 25%, black)",
+          "color-mix(in oklch, #faf9f6 50%, black)",
+          "color-mix(in oklch, #faf9f6 75%, black)",
+          "#faf9f6",
+          "color-mix(in oklch, #faf9f6 75%, white)",
+          "color-mix(in oklch, #faf9f6 50%, white)",
+          "color-mix(in oklch, #faf9f6 25%, white)",
+          "color-mix(in oklch, #faf9f6 10%, white)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover",
+        "tonalRamp": [
+          "color-mix(in oklch, #1b41a8 25%, black)",
+          "color-mix(in oklch, #1b41a8 50%, black)",
+          "color-mix(in oklch, #1b41a8 75%, black)",
+          "#1b41a8",
+          "color-mix(in oklch, #1b41a8 75%, white)",
+          "color-mix(in oklch, #1b41a8 50%, white)",
+          "color-mix(in oklch, #1b41a8 25%, white)",
+          "color-mix(in oklch, #1b41a8 10%, white)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Invitation",
+        "purpose": "Compact directory introduction; 36px tablet and 32px phone."
+      },
+      "headline": {
+        "displayName": "Event and course reading title",
+        "purpose": "44px desktop, 36px at 800px and 30px at 360px, from shared event-reading.css; supersedes the older generic reading paragraph in DESIGN.md."
+      },
+      "title": {
+        "displayName": "Event title",
+        "purpose": "20px fully wrapping event titles; 18px at 600px and below."
+      },
+      "label": {
+        "displayName": "Metadata",
+        "purpose": "Event row time, organizer, location and interest use 14px; compact labels and footer retain their existing sizes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "refresh-slip",
+        "value": "0 2px 6px #171c2610",
+        "purpose": "Inherited saved-board feedback only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "event-opening",
+        "value": "160ms ease-out",
+        "purpose": "Stationary native snapshot crossfade with opacity fallback and quiet-mode instant navigation."
+      },
+      {
+        "name": "event-back",
+        "value": "120ms",
+        "purpose": "Shared stationary native 120ms return crossfade for event and course details, with immediate opacity fallback, quiet-mode instant navigation, and exact scroll and focus restoration."
+      },
+      {
+        "name": "event-row-arrival",
+        "value": "220ms",
+        "purpose": "8px right shift and up to 4 degrees mouse tilt inside a stationary wrapper."
+      },
+      {
+        "name": "event-row-return",
+        "value": "180ms",
+        "purpose": "Restore row position after leave or cancellation."
+      },
+      {
+        "name": "learning-reveal",
+        "value": "600ms",
+        "purpose": "Once per saved program; static in quiet modes."
+      },
+      {
+        "name": "navigation-background-pop",
+        "value": "280ms",
+        "purpose": "Events, Courses and Sources labels remain stationary."
+      },
+      {
+        "name": "quiet-modes",
+        "value": "none",
+        "purpose": "Respect reduced motion and forced colors with visible keyboard focus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "learning-two-columns",
+        "value": "1212px"
+      },
+      {
+        "name": "calendar-collapse-and-gutters",
+        "value": "1100px"
+      },
+      {
+        "name": "learning-tablet-columns",
+        "value": "820px"
+      },
+      {
+        "name": "reading-stack",
+        "value": "800px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "narrow-phone",
+        "value": "360px"
+      }
+    ],
+    "warmHero": {
+      "source": "frontend/src/warm-hero.tsx",
+      "mode": "Persuade",
+      "backdrop": "Wide moving poster arc with measured clear text corridor and side dip from 1000px; overhead ribbon at smaller sizes; fixed warm-to-paper viewport gradient",
+      "headline": "Find your next communIT",
+      "typing": {
+        "sequence": "Type Find your next community, delete only ity, then type IT",
+        "durationMs": 3460,
+        "repeat": false,
+        "layout": "Reserved two-line footprint",
+        "quiet": "Final phrase immediately",
+        "pause": "Stored preference, offscreen and hidden suspension; no visible Pause/Play control",
+        "timing": "Nominal 3460ms; advance one scheduled step per callback, extending duration under load without skipping text; first render uses saved position."
+      },
+      "action": "Browse events",
+      "actionBehavior": "Scroll and focus #warm-board-title; reduced motion uses immediate scrolling",
+      "motion": {
+        "target": "Child button surface inside stationary hit target",
+        "maxTranslationPx": [
+          10,
+          6
+        ],
+        "durationMs": 260,
+        "easing": "cubic-bezier(.16,1,.3,1)",
+        "quiet": "Stationary on touch, reduced motion and forced colors"
+      },
+      "evidence": ".impeccable/review/warm-discovery/dynamic-hero/",
+      "posterMotion": {
+        "durationMs": 52000,
+        "finePointerPx": [
+          22,
+          11
+        ],
+        "pause": "Stored preference respected; no visible control; offscreen/hidden stop scheduling",
+        "quiet": "Static in reduced motion; hidden in forced colors",
+        "runtime": "One requestAnimationFrame for transform and opacity; ResizeObserver for geometry"
+      },
+      "supportingCopy": "Tech meetups, workshops and competitions across the Philippines.",
+      "posterHover": {
+        "restingOpacity": 0.46,
+        "liftPx": 8,
+        "tiltDegrees": 4,
+        "scale": 1.18,
+        "arrivalMs": 280,
+        "returnMs": 180,
+        "source": "docs/warm-discovery/hero-hover-2026-12-04.md"
+      }
+    },
+    "canonicalAdoption": {
+      "date": "2026-12-03",
+      "entry": "frontend/src/main.tsx",
+      "presentation": "frontend/src/warm-discovery.tsx",
+      "route": "/",
+      "previousDesign": "docs/archive/design-before-calendar-2026-12-03/",
+      "variant": "refined noFilters learningCards",
+      "stylesheet": "frontend/src/no-filters.css",
+      "baseStylesheet": "frontend/src/warm-refined.css",
+      "learningCardsAdopted": "2026-12-04",
+      "learningCardsStylesheet": "frontend/src/learning-cards.css"
+    },
+    "refinement": {
+      "header": "56px sticky with 18px backdrop blur; transparent on discovery. Event and course reading uses a stable 96% paper backing, fully opaque with reduced transparency and Canvas in forced colors.",
+      "gradient": "Fixed viewport gradient: stronger grey #dfe1df holds through 50svh (half the visible screen), then fades to paper #faf9f6 at 85svh",
+      "secondaryText": "#596269; 4.73:1 minimum contrast against the darker grey canvas",
+      "heading": "Upcoming events",
+      "eventRows": "One full-width event per row within each date group at every viewport size; adopted December 4, 2026",
+      "eventRowMotion": "Main/no-filters event rows shift 8px right on fine-mouse hover, including the center, and tilt up to 4 degrees per axis (1.6 times the shared tilt). Keep the 220ms arrival, 180ms return and stationary wrapper. Only normal motion, no forced colors and a fine pointer with hover enable it; existing resets and first-view reveals remain. Learning cards retain 2.5-degree tilt without horizontal shift.",
+      "dateHeadings": "Today and Tomorrow for matching Manila dates, updating at midnight/focus/visibility; otherwise normal date labels. Exact dates remain accessible and group anchors stay stable.",
+      "eventRowContent": "Image, supported Manila start time, event name, organizer, location and interest only. Online is the location for virtual events. Other facts remain in event reading.",
+      "card": "Borderless with paper fill, 12px corners, no shadow; visible keyboard focus outline; 20px title (18px phone), 14px metadata, 8px vertical/10px horizontal padding; left image 160x160px desktop, 112x140px at <=600px, 96x120px at <=360px; details beside image with 24/16/12px gaps; full wrapping",
+      "imageFallback": "Text-free painting with gouache and oil-pastel-like texture for missing, unsafe or failed event images in main/no-filters listings and event details: loose blue, sage, ochre and terracotta marks on cream. Local brand/event-placeholder-painting.webp fills the existing responsive slots with object-fit: cover. Decorative image is hidden in forced-colors mode. Valid original artwork and other prototype presentations remain unchanged. Provenance and prompt: docs/brand/event-placeholder-painting.md.",
+      "tint": "#e7eefc",
+      "hero": "Content-safe minimum of 100svh - 304px; below 1100px, 100svh - 368px. Upcoming heading/date/first row peek into the opening viewport; compact poster stage at height <=820px and width >=601px.",
+      "navigation": "Shared navigation.ts destinations: logo /, Events /#events, Courses /#courses, Sources /?view=sources, Sign in /?owner=sign-in (Analytics /?owner=analytics when authenticated). Adopted comparison navbars also go to main. Legacy fragments remain valid. Below 600px use the logo alone, preserving the CommunIT accessible name.",
+      "calendar": {
+        "width": 252,
+        "gap": 108,
+        "desktopTarget": 36,
+        "phoneTarget": 44,
+        "today": "Solid cobalt with white text and clear 2px gutters, including no-event days",
+        "dateStyle": "Pale cobalt event-date fill and dot with no white outlines; clear 2px gutters around each date separate highlights while retaining target sizes. Preserve keyboard focus. Forced colors uses 1px LinkText borders, with Highlight/HighlightText and a 1px Highlight border for today.",
+        "surface": "Frosted glass with translucent paper gradient, 18px backdrop blur, 1.1 saturation, 16px corners and soft shadow. Decorative layer extends 16px beyond content on desktop, 8px vertically and 12px horizontally below 1100px; grid and target sizes remain unchanged. Reduced transparency or unavailable backdrop filtering uses opaque paper; forced colors uses Canvas without blur or shadow.",
+        "behavior": "Jump to displayed Manila date group; no filtering; collapsed below 1100px",
+        "helperText": "Only loading and empty-month status"
+      },
+      "learningCards": {
+        "adopted": "2026-12-04",
+        "scope": "Learning & certification on main and its comparison; event cards remain borderless",
+        "component": "frontend/src/learning-program-card.tsx",
+        "stylesheet": "frontend/src/learning-cards.css",
+        "attribute": "data-learning-cards",
+        "alignment": "Event-list column; reserve 360px at desktop, full width below 1100px",
+        "columns": "Two at >=1212px and 820–1099px, otherwise one; third card retains width",
+        "card": "Paper surface, 1px solid var(--discovery-control-line), 12px corners, 16px body padding",
+        "gridGap": "20px vertical / 16px horizontal",
+        "title": "16px / 1.4, weight 650",
+        "copy": "13px / 1.65",
+        "artwork": {
+          "height": 128,
+          "assets": "frontend/public/prototypes/learning-cards/",
+          "provenance": "frontend/public/prototypes/learning-cards/provenance.json",
+          "treatments": "Official ISC2 CC badge on pale green; TESDA logo on white; Ignite artwork"
+        },
+        "content": "Full-card native link with 128px artwork, title, publisher/benefit label and introduction. Full benefit, eligibility, availability and checked date appear in course reading.",
+        "targets": {
+          "preview": "Full-card link with visible cobalt focus"
+        },
+        "motion": "600ms once-per-program fade, mouse-only tilt bounded to 2.5 degrees with 220ms ease-out return; stationary wrapper and immediate reveal on focus. No event-row horizontal hover shift.",
+        "quietModes": "Reduced motion and forced colors disable reveal and tilt; touch has no tilt. Forced colors hides decorative artwork and retains system-colored outlines/content/actions",
+        "boundaries": "Existing validation and expiry unchanged; no collection, verification refresh or data selection changes",
+        "evidence": ".impeccable/review/learning-cards-main/"
+      },
+      "courseReading": {
+        "source": "frontend/src/learning-program-detail.tsx",
+        "contract": "Course details now share the main event-details format: title and publisher/benefit\nbyline, fixed artwork-derived dark-to-paper backdrop, a 380px uncropped artwork\ncolumn beside the 80% paper/18px-blur facts panel, and the full benefit below beside\na warm availability/verification note. Use the shared 44/36/30px title scale,\n32px grid gaps, 18px artwork/panel corners and cobalt official action. The facts\nremain course-specific: availability/deadline, eligibility, and costs/conditions.\nThe full TESDA catalogue stays in the description. At 800px the grids stack;\nlong content grows naturally and forced colors hides artwork and uses system\nsurfaces. Keep the 1240px alignment, 40/24/16px gutters and existing glass masthead.\n\nThis supersedes the old split course reading layout and placement of the action\nand checked date below the image. Course previews remain full-card links with\n128px artwork, title, publisher/benefit label and introduction. The course\ncontroller, official URLs, expiry, Back/history/Escape and focus/scroll restoration\nare unchanged. See `docs/course-details.md` for implementation and verification."
+      },
+      "eventReading": {
+        "source": "frontend/src/event-reading.css",
+        "artworkColumn": "minmax(260px,380px)",
+        "gap": "32px",
+        "titleScale": [
+          "44px",
+          "36px",
+          "30px"
+        ],
+        "corners": "18px",
+        "stackAt": "800px",
+        "surface": "80% paper with 18px blur; opaque and system-color fallbacks",
+        "opening": "Opening event reading now uses a native same-document 160ms ease-out crossfade\nwhen supported. Snapshots precede the DOM commit; history, scroll and title focus\ncommit before the animation finishes. Keep the immediate 160ms opacity fallback,\na shared native 120ms return crossfade for event and course details, with the\nexisting immediate opacity fallback, quiet-mode instant navigation and cancellation on scroll,\nresize or superseding navigation. No spatial movement or extra loading waits.\nSee `docs/event-details.md` for pending-callback and theme-transition guards.",
+        "contributorCredit": "Event reading places current public contributor nicknames directly after the organizer\nand before category pills in the wrapping header. Omit missing names and keep one\ncredit with bidi isolation; source/verification metadata stays in the evidence note."
+      },
+      "footer": "Main footers follow the supplied December 6 reference: compact logo/wordmark and\ntwo-line community statement at left; **Last listing check**, the original Manila\ntimestamp, **Each listing shows its own check date.**, and inline Contact us/Privacy\ncontrols at right. A full-width divider separates the current Manila-year copyright.\nThe two columns stack at 600px; links retain 44px targets and native privacy behavior.\nMissing dates stay omitted; existing reading/static privacy visibility stays intact."
+    },
+    "brandMark": {
+      "asset": "/brand/communit-cit.svg",
+      "width": 36,
+      "height": 36,
+      "description": "Thick rounded deep-blue (#0909ae) C enclosing a shorter i and taller t with separate circular heads; transparent SVG reproduction of the supplied finished reference.",
+      "favicon": "/brand/communit-cit-32.png",
+      "provenance": "docs/brand/community-logo.md"
+    },
+    "sourceSync": {
+      "designPath": "DESIGN.md",
+      "designSha256": "71aed85a75b569dcaf6d669c560171f7e4c15e507cd84481c2a38b2b1c03818c",
+      "sourceFiles": [
+        "frontend/src/event-reading.css",
+        "frontend/src/learning-cards.css",
+        "frontend/src/event-submissions.css",
+        "frontend/src/navigation.ts"
+      ],
+      "note": "Sidecar-only refresh. DESIGN.md and application files preserved. The newer shared reading implementation supersedes the older generic 40/32/28px paragraph."
+    },
+    "historicalComponents": [
+      {
+        "name": "Masthead search",
+        "kind": "input",
+        "refersTo": "search",
+        "description": "Historical comparison only; omitted from adopted main. Compact search with a readable phone input size.",
+        "html": "<label class=\"ds-search\"><span>Search events</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input type=\"search\" aria-label=\"Search events\" placeholder=\"Try hackathon, seminar or workshop\"/></label>",
+        "css": ".ds-search{display:block;position:relative;max-width:540px;color:var(--discovery-muted,#626b72)}.ds-search>span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.ds-search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%)}.ds-search input{font:14px Manrope,\"Helvetica Neue\",Arial,sans-serif;width:100%;min-height:46px;padding:13px 16px 13px 42px;border:1px solid var(--discovery-line,#d4d8db);border-radius:10px;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b)}.ds-search input::placeholder{color:var(--discovery-muted,#626b72);opacity:1}.ds-search input:hover{border-color:var(--discovery-accent,#2454d3)}.ds-search input:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(max-width:600px){.ds-search input{font-size:16px}}"
+      },
+      {
+        "name": "Selected interest chip",
+        "kind": "chip",
+        "refersTo": "chip-selected",
+        "description": "Historical comparison only; omitted from adopted main. Wrapping single-select interest chip; minimum 44px target.",
+        "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m5 12 4 4L19 6\"/></svg>Cybersecurity</button>",
+        "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:7px 10px;border-radius:8px;border:1px solid var(--discovery-line,#d4d8db);font:13px Manrope,\"Helvetica Neue\",Arial,sans-serif;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b);cursor:pointer}.ds-chip:hover{background:var(--discovery-tint,#e9ecec)}.ds-chip[aria-pressed=true]{background:var(--discovery-accent,#2454d3);color:var(--discovery-on-accent,#faf9f6)}.ds-chip:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}"
+      },
+      {
+        "name": "Date selection",
+        "kind": "chip",
+        "refersTo": "date-selection",
+        "description": "Historical comparison only; omitted from adopted main. 44px date presets toggle off on second activation. No selected preset means all upcoming dates. No All dates chip or custom date input.",
+        "html": "<div class=\"ds-dates\" role=\"group\" aria-label=\"Event dates\"><button aria-pressed=\"true\">Today</button><button aria-pressed=\"false\">This week</button><button aria-pressed=\"false\">In a few weeks</button></div>",
+        "css": ".ds-dates{display:flex;gap:8px;flex-wrap:wrap}.ds-dates button{min-height:44px;padding:8px 12px;border:1px solid #d4d8db;border-radius:22px;background:#faf9f6;color:#626b72;font:600 13px Manrope,sans-serif}.ds-dates button[aria-pressed=true]{background:#e9ecec;border-color:#2454d3;color:#2454d3}.ds-dates button:focus-visible{outline:2px solid #2454d3;outline-offset:4px}"
+      },
+      {
+        "name": "Opportunity filter disclosure",
+        "kind": "custom",
+        "refersTo": "opportunity-disclosure",
+        "description": "Historical comparison only; omitted from adopted main. Native disclosure shared by opportunity type, audience and cost; the current selection remains visible when collapsed.",
+        "html": "<details class=\"ds-facet\"><summary><span><strong>Opportunity type</strong><span class=\"ds-facet-value\">All types</span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><div class=\"ds-facet-options\" role=\"group\" aria-label=\"Opportunity type options\"><button aria-pressed=\"true\">All types</button><button aria-pressed=\"false\">Training</button><button aria-pressed=\"false\">Meetup</button></div></details>",
+        "css": ".ds-facet{min-width:0;color:var(--text,#1e252b);font:14px/1.5 Manrope,sans-serif}.ds-facet summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}.ds-facet summary::-webkit-details-marker{display:none}.ds-facet summary>span{min-width:0;overflow-wrap:anywhere}.ds-facet summary>svg{flex:none;color:var(--muted,#626b72)}.ds-facet[open] summary>svg{transform:rotate(180deg)}.ds-facet summary:hover strong{color:var(--accent,#2454d3)}.ds-facet-value{display:block;margin-top:4px;color:var(--muted,#626b72);font-size:13px}.ds-facet-options{display:flex;flex-direction:column;gap:4px;padding-top:12px}.ds-facet-options button{min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted,#626b72);text-align:left;font:13px/1.5 Manrope,sans-serif;cursor:pointer}.ds-facet-options button:hover{background:var(--soft,#e9ecec);color:var(--text,#1e252b)}.ds-facet-options button[aria-pressed=true]{background:var(--tint,#e7eefc);border-color:var(--accent,#2454d3);color:var(--accent,#2454d3);font-weight:650}.ds-facet summary:focus-visible,.ds-facet-options button:focus-visible{outline:2px solid var(--accent,#2454d3);outline-offset:4px}@media(max-width:600px){.ds-facet-options{flex-direction:row;flex-wrap:wrap;gap:6px}.ds-facet-options button{border-color:var(--border,#d4d8db)}}"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Organizer action.",
+      "html": "<button class=\"ds-button-primary\">View organizer’s page</button>",
+      "css": ".ds-button-primary{font:700 13px Manrope,\"Helvetica Neue\",Arial,sans-serif;border-radius:8px;padding:10px 15px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background-color 180ms ease-out;background:var(--discovery-accent,#2454d3);color:var(--discovery-on-accent,#faf9f6);border:1px solid var(--discovery-accent,#2454d3)}.ds-button-primary:hover{background:var(--discovery-accent-hover,#1b41a8)}.ds-button-primary:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary sharing action.",
+      "html": "<button class=\"ds-button-secondary\">Share</button>",
+      "css": ".ds-button-secondary{font:700 13px Manrope,\"Helvetica Neue\",Arial,sans-serif;border-radius:8px;padding:10px 15px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:background-color 180ms ease-out;background:var(--discovery-surface,#faf9f6);color:var(--discovery-text,#1e252b);border:1px solid var(--discovery-line,#d4d8db)}.ds-button-secondary:hover{background:var(--discovery-raised,#e9ecec)}.ds-button-secondary:focus-visible{outline:2px solid var(--discovery-accent,#2454d3);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-button-secondary{transition:none}}"
+    },
+    {
+      "name": "Event row",
+      "kind": "card",
+      "refersTo": "event-card",
+      "description": "Borderless paper row with large left artwork and fully wrapping text. The empty artwork well is a documentation placeholder.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-poster\" aria-hidden=\"true\"></div><div><a class=\"ds-event-title\" href=\"#event\">Community event title</a><p>Organizer name</p><p>Confirmed location</p></div></article>",
+      "css": ".ds-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:8px 10px;border:0;border-radius:12px;background:var(--discovery-surface,#faf9f6);color:var(--text,#1e252b);font:14px/1.5 Manrope,Arial,sans-serif}.ds-poster{width:160px;height:160px}.ds-event-title{font-size:20px;line-height:1.4;font-weight:700;color:inherit;text-decoration:none;overflow-wrap:anywhere}.ds-event-title:hover{color:var(--accent,#2454d3)}.ds-event-title:focus-visible{outline:2px solid var(--accent,#2454d3);outline-offset:4px}.ds-card p{margin:8px 0 0;color:var(--muted,#596269);overflow-wrap:anywhere}@media(max-width:600px){.ds-card{grid-template-columns:112px minmax(0,1fr);gap:16px}.ds-poster{width:112px;height:140px}.ds-event-title{font-size:18px}}@media(max-width:360px){.ds-card{grid-template-columns:96px minmax(0,1fr);gap:12px}.ds-poster{width:96px;height:120px}}"
+    },
+    {
+      "name": "Reading facts",
+      "kind": "custom",
+      "refersTo": "detail",
+      "description": "Shared warm glass facts panel for event and course reading; content grows naturally.",
+      "html": "<section class=\"ds-facts\" aria-label=\"Event facts\"><dl><div><dt>When</dt><dd>Confirmed event schedule</dd></div><div><dt>Where</dt><dd>Confirmed venue or online details</dd></div></dl></section>",
+      "css": ".ds-facts{padding:24px;border:1px solid rgb(255 255 255 / .52);border-radius:18px;background:rgb(250 249 246 / .8);backdrop-filter:blur(18px);color:#17181c;font:14px/1.6 Manrope,Arial,sans-serif}.ds-facts dl{margin:0}.ds-facts dl>div{display:grid;grid-template-columns:minmax(64px,max-content) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgb(23 24 28 / .1)}.ds-facts dl>div:last-child{border:0}.ds-facts dt{color:#4a4f5e}.ds-facts dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}@media(prefers-reduced-transparency:reduce){.ds-facts{background:#faf9f6;backdrop-filter:none}}@media(forced-colors:active){.ds-facts{background:Canvas;color:CanvasText;border-color:CanvasText;backdrop-filter:none}.ds-facts dt{color:CanvasText}}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "main-navigation",
+      "description": "Stationary 44px links to Events, Courses and Sources.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"/#events\">Events</a><a href=\"/#courses\">Courses</a><a href=\"/?view=sources\">Sources</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:8px;font:14px Manrope,Arial,sans-serif}.ds-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;color:var(--text,#1e252b);text-decoration:none}.ds-nav a:hover{background:#e7eefc}.ds-nav a:focus-visible{outline:2px solid var(--accent,#2454d3);outline-offset:4px}"
+    },
+    {
+      "name": "Submission field",
+      "kind": "input",
+      "refersTo": "submission-field",
+      "description": "Labeled 48px field with full-width input and cobalt keyboard focus.",
+      "html": "<label class=\"ds-field\">Event name<input name=\"event-name\" type=\"text\"/></label>",
+      "css": ".ds-field{display:block;color:var(--text,#1e252b);font:14px Manrope,Arial,sans-serif}.ds-field input{box-sizing:border-box;display:block;width:100%;min-width:0;min-height:48px;margin-top:8px;padding:11px 12px;border:1px solid var(--discovery-control-line,#7d8b94);border-radius:8px;background:var(--discovery-surface,#faf9f6);color:var(--text,#1e252b);caret-color:var(--accent,#2454d3);font:16px/1.5 Manrope,Arial,sans-serif}.ds-field input:disabled{opacity:.7;cursor:wait}.ds-field input:focus-visible{outline:3px solid var(--accent,#2454d3);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "CommunIT · Compact event discovery",
+    "overview": "Adopted on December 3, 2026 from the completed no-filters prototype. Main `/` mounts `WarmApp refined noFilters learningCards`, imports `warm-refined.css`, `no-filters.css` and `learning-cards.css` in that order, and uses `data-warm-discovery data-warm-refined data-no-filters data-learning-cards`. The user adopted the completed illustrated learning cards on December 4, 2026; their comparison remains at `/prototypes/learning-cards.html`. The comparison remains at `/prototypes/no-filters.html`; main never shows its prototype footer and its home/section links stay on `/`. This supersedes the previous search, filter rail, date chips and visible result-count presentation. Previous design records: `docs/archive/design-before-calendar-2026-12-03/`.\n\nDiscovery is Operate, event reading and Sources are Read; the hero is Persuade. Put the short chronological list first, with a compact calendar as navigation. Preserve verified saved facts and explicit uncertainty. The fixed background holds a stronger neutral grey `#dfe1df` through 50svh (half the visible screen), then fades to paper `#faf9f6` by 85svh. This December 4 refinement follows the user’s explicit visible-screen clarification. No blue background wash. Text `#1e252b`, secondary `#596269`, cobalt action/focus `#2454d3`, hover `#1b41a8`, pale date tint `#e7eefc`, border `#d4d8db`. Original poster colors remain.\n\nThe fixed neutral appearance preserves previous appearance preferences. Forced colors removes the gradient and decorative artwork and uses system colors. Main logo is the supplied deep-blue C/i/t vector `/brand/communit-cit.svg`, with matching 32px/64px PNG favicons; preserve exact accessible home-link name CommunIT and browser title Tech Board | CommunIT. See `docs/brand/community-logo.md`.",
+    "keyCharacteristics": [],
+    "rules": [
+      {
+        "name": "Course reading",
+        "body": "Course details now share the main event-details format: title and publisher/benefit\nbyline, fixed artwork-derived dark-to-paper backdrop, a 380px uncropped artwork\ncolumn beside the 80% paper/18px-blur facts panel, and the full benefit below beside\na warm availability/verification note. Use the shared 44/36/30px title scale,\n32px grid gaps, 18px artwork/panel corners and cobalt official action. The facts\nremain course-specific: availability/deadline, eligibility, and costs/conditions.\nThe full TESDA catalogue stays in the description. At 800px the grids stack;\nlong content grows naturally and forced colors hides artwork and uses system\nsurfaces. Keep the 1240px alignment, 40/24/16px gutters and existing glass masthead.\n\nThis supersedes the old split course reading layout and placement of the action\nand checked date below the image. Course previews remain full-card links with\n128px artwork, title, publisher/benefit label and introduction. The course\ncontroller, official URLs, expiry, Back/history/Escape and focus/scroll restoration\nare unchanged. See `docs/course-details.md` for implementation and verification.",
+        "section": "components"
+      },
+      {
+        "name": "Event opening",
+        "body": "Opening event reading now uses a native same-document 160ms ease-out crossfade\nwhen supported. Snapshots precede the DOM commit; history, scroll and title focus\ncommit before the animation finishes. Keep the immediate 160ms opacity fallback,\na shared native 120ms return crossfade for event and course details, with the\nexisting immediate opacity fallback, quiet-mode instant navigation and cancellation on scroll,\nresize or superseding navigation. No spatial movement or extra loading waits.\nSee `docs/event-details.md` for pending-callback and theme-transition guards.",
+        "section": "components"
+      },
+      {
+        "name": "Contributor credit",
+        "body": "Event reading places current public contributor nicknames directly after the organizer\nand before category pills in the wrapping header. Omit missing names and keep one\ncredit with bidi isolation; source/verification metadata stays in the evidence note.",
+        "section": "components"
+      },
+      {
+        "name": "Readiness refinements",
+        "body": "The reading masthead uses a stable 96% paper backing over the poster palette,\nfully opaque with reduced transparency and Canvas in forced colors. This replaces\nits former transparent backing without changing navbar geometry or motion.\nThe Submit Event invitation uses `#1768c8` for readable small text, preserving its\nexisting hover/pressed color and shape. Main event headings in the list are native\npermalink anchors with the same card typography and focus treatment.\n\nMain footers follow the supplied December 6 reference: compact logo/wordmark and\ntwo-line community statement at left; **Last listing check**, the original Manila\ntimestamp, **Each listing shows its own check date.**, and inline Contact us/Privacy\ncontrols at right. A full-width divider separates the current Manila-year copyright.\nThe two columns stack at 600px; links retain 44px targets and native privacy behavior.\nMissing dates stay omitted; existing reading/static privacy visibility stays intact. Supporting\nparagraphs use `text-wrap: pretty`; factual copy is preserved. Static invitations\nexplain unavailability without an active submission action. Date fields show the\ninclusive Manila range; account benefits follow actual email availability.",
+        "section": "components"
+      }
+    ],
+    "dos": [],
+    "donts": []
+  },
+  "brandOpening": {
+    "source": "frontend/src/brand-loading.tsx",
+    "scope": "main, once per tab session",
+    "logo": "/brand/communit-cit.svg",
+    "minimumMs": 2200,
+    "maximumWaitMs": 5000,
+    "exitMs": 600,
+    "bypass": [
+      "direct event",
+      "auxiliary reading link"
+    ],
+    "reducedMotion": "static complete identity; no minimum delay or traveling handoff",
+    "skip": false,
+    "heroCopy": "Tech meetups, workshops and competitions across the Philippines.",
+    "motion": "C stroke draws, two figures assemble, masked wordmark rises; identity travels into measured navbar position",
+    "sessionKey": "communit:brand-opening-seen:v2",
+    "readiness": "Saved event response, document fonts, navbar logo and visible decoded hero images; recheck failed-image replacements and allow layout to settle.",
+    "posterHandoff": "Initial motion positions are prepared under the opening; movement and typing begin only after dismissal.",
+    "sectionLinks": "Fresh Events/Courses fragments finish the opening and hero typing, hold the completed phrase for 300ms, then focus and scroll; quiet modes are immediate."
+  }
+}

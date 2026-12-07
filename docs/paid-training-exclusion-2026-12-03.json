@@ -1,0 +1,42 @@
+{
+  "removed": [
+    {
+      "id": "cb1920ad7fdbc2f54dea68a5",
+      "name": "ISO/IEC 42001:2023 Artificial Intelligence - Lead Auditor Course"
+    },
+    {
+      "id": "79e40899679e27aac3e14b93",
+      "name": "AI Essentials for Today's Professional"
+    },
+    {
+      "id": "6f47ec6917ebd31333d21c95",
+      "name": "Duckverse 1-Day Beginner Course"
+    },
+    {
+      "id": "e582b200366bd7c82d42a4a4",
+      "name": "WRITEATHON Season 2: Build a Website With Claude Code"
+    },
+    {
+      "id": "dec8396dfbf6de4aeb3a2f4e",
+      "name": "AI-Driven Cabadbaran: Upskilling Local Businesses and Aspiring VAs for the Digital Economy"
+    }
+  ],
+  "public_count": 43,
+  "upcoming_count": 18,
+  "history_unchanged": true,
+  "permalinks_hidden": true,
+  "opportunities": 1,
+  "date": "2026-12-03",
+  "policy": "Exclude paid training; supersedes equal inclusion",
+  "tests_passed": 76,
+  "profile": {
+    "enabled": 21,
+    "disabled": 22
+  },
+  "activation": {
+    "pid": 101058,
+    "database": "/home/miguel/Documents/GitHub/CommunIT/data/paid-training-exclusion-2026-12-03/preview.sqlite3",
+    "previous_pid": 100309,
+    "previous_database": "/home/miguel/Documents/GitHub/CommunIT/data/global-opportunities-2026-12-03/final-preview.sqlite3"
+  }
+}

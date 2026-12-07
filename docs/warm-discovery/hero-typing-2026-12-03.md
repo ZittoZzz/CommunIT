@@ -1,0 +1,11 @@
+# Hero typewriter · December 3, 2026
+
+The user clarified the precise transformation: type the full “Find your next community”, remove only its final “ity”, then type uppercase “IT”. The final visible headline is “Find your next communIT”, without a period. It types once per page visit rather than looping.
+
+`warm-hero-typing.ts` schedules individual character boundaries with one timeout at a time. A 300ms start delay, 70ms typing cadence, 1000ms hold, 110ms deletion cadence and 150ms final-letter cadence complete at about 3.46 seconds of active time. A ref in the parent retains elapsed progress across event reading. Hidden tabs, offscreen headings and Pause stop the clock. The existing preference key remains compatible; the control now names hero motion because it controls both posters and typing. Quiet modes immediately commit the final phrase. A static reserved headline keeps layout fixed, and the animated visual text is hidden from assistive technology behind one stable heading label.
+
+Production TypeScript/Vite build passes in the reused `data/listing-pairs/build-dropdowns/` output. Six typing checks pass, covering the exact rendered suffix sequence at 1366/390/320px, unchanged Browse geometry, Pause/Play, hidden/offscreen suspension and reduced/forced modes. Four existing poster-motion checks and the completed-headline reading/Back regression pass (11 browser checks total). Exact short-lived text states are recorded with a MutationObserver rather than polling, which can skip a 110ms phase.
+
+Both required motion-capture passes are in `data/hero-typing/normal/` and `reduced/`. Their duration field is zero because the tool does not measure timeout-driven text changes. Supplemental controlled-clock screenshots and `timeline.json` show eight normal phases per width and quiet endpoints; the hero-copy bounds are identical through the sequence. Independent motion review returned **ship** with no material fixes at this sampled visual scope. Captures establish sequence, legibility and geometry, not FPS or continuous smoothness. Pause and lifecycle claims come from browser checks, not screenshots.
+
+No collection, database editing, backend/service changes or deployment. Existing poster motion, Browse behavior and event discovery remain shared by main and the retained prototype.

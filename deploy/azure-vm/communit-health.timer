@@ -1,0 +1,12 @@
+# Disabled template; this file does not install monitoring or alert delivery.
+[Unit]
+Description=Check CommunIT collector health every half hour
+
+[Timer]
+OnCalendar=*-*-* *:00,30:00
+RandomizedDelaySec=2min
+Persistent=true
+Unit=communit-health.service
+
+[Install]
+WantedBy=timers.target

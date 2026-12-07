@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T19:53:18+08:00",
+  "title": "Design System: CommunIT — Community programme prototype",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0045 88.7)",
+          "oklch(25% 0.0099 88.7)",
+          "oklch(35% 0.0144 88.7)",
+          "oklch(45% 0.0180 88.7)",
+          "oklch(60% 0.0180 88.7)",
+          "oklch(75% 0.0144 88.7)",
+          "oklch(88% 0.0081 88.7)",
+          "oklch(95% 0.0036 88.7)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0045 95.2)",
+          "oklch(25% 0.0099 95.2)",
+          "oklch(35% 0.0144 95.2)",
+          "oklch(45% 0.0180 95.2)",
+          "oklch(60% 0.0180 95.2)",
+          "oklch(75% 0.0144 95.2)",
+          "oklch(88% 0.0081 95.2)",
+          "oklch(95% 0.0036 95.2)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0045 122.6)",
+          "oklch(25% 0.0099 122.6)",
+          "oklch(35% 0.0144 122.6)",
+          "oklch(45% 0.0180 122.6)",
+          "oklch(60% 0.0180 122.6)",
+          "oklch(75% 0.0144 122.6)",
+          "oklch(88% 0.0081 122.6)",
+          "oklch(95% 0.0036 122.6)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0111 117.5)",
+          "oklch(25% 0.0244 117.5)",
+          "oklch(35% 0.0355 117.5)",
+          "oklch(45% 0.0444 117.5)",
+          "oklch(60% 0.0444 117.5)",
+          "oklch(75% 0.0355 117.5)",
+          "oklch(88% 0.0200 117.5)",
+          "oklch(95% 0.0089 117.5)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0068 114.9)",
+          "oklch(25% 0.0149 114.9)",
+          "oklch(35% 0.0216 114.9)",
+          "oklch(45% 0.0270 114.9)",
+          "oklch(60% 0.0270 114.9)",
+          "oklch(75% 0.0216 114.9)",
+          "oklch(88% 0.0122 114.9)",
+          "oklch(95% 0.0054 114.9)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "soft-rule": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0051 109.9)",
+          "oklch(25% 0.0113 109.9)",
+          "oklch(35% 0.0164 109.9)",
+          "oklch(45% 0.0205 109.9)",
+          "oklch(60% 0.0205 109.9)",
+          "oklch(75% 0.0164 109.9)",
+          "oklch(88% 0.0092 109.9)",
+          "oklch(95% 0.0041 109.9)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Lime",
+        "tonalRamp": [
+          "oklch(15% 0.0375 119.0)",
+          "oklch(25% 0.0825 119.0)",
+          "oklch(35% 0.1200 119.0)",
+          "oklch(45% 0.1500 119.0)",
+          "oklch(60% 0.1500 119.0)",
+          "oklch(75% 0.1200 119.0)",
+          "oklch(88% 0.0675 119.0)",
+          "oklch(95% 0.0300 119.0)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "tonalRamp": [
+          "oklch(15% 0.0285 121.0)",
+          "oklch(25% 0.0627 121.0)",
+          "oklch(35% 0.0911 121.0)",
+          "oklch(45% 0.1139 121.0)",
+          "oklch(60% 0.1139 121.0)",
+          "oklch(75% 0.0911 121.0)",
+          "oklch(88% 0.0513 121.0)",
+          "oklch(95% 0.0228 121.0)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0045 126.3)",
+          "oklch(25% 0.0099 126.3)",
+          "oklch(35% 0.0144 126.3)",
+          "oklch(45% 0.0180 126.3)",
+          "oklch(60% 0.0180 126.3)",
+          "oklch(75% 0.0144 126.3)",
+          "oklch(88% 0.0081 126.3)",
+          "oklch(95% 0.0036 126.3)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0056 129.3)",
+          "oklch(25% 0.0122 129.3)",
+          "oklch(35% 0.0178 129.3)",
+          "oklch(45% 0.0222 129.3)",
+          "oklch(60% 0.0222 129.3)",
+          "oklch(75% 0.0178 129.3)",
+          "oklch(88% 0.0100 129.3)",
+          "oklch(95% 0.0044 129.3)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0097 117.1)",
+          "oklch(25% 0.0213 117.1)",
+          "oklch(35% 0.0310 117.1)",
+          "oklch(45% 0.0387 117.1)",
+          "oklch(60% 0.0387 117.1)",
+          "oklch(75% 0.0310 117.1)",
+          "oklch(88% 0.0174 117.1)",
+          "oklch(95% 0.0077 117.1)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0093 120.2)",
+          "oklch(25% 0.0204 120.2)",
+          "oklch(35% 0.0296 120.2)",
+          "oklch(45% 0.0370 120.2)",
+          "oklch(60% 0.0370 120.2)",
+          "oklch(75% 0.0296 120.2)",
+          "oklch(88% 0.0167 120.2)",
+          "oklch(95% 0.0074 120.2)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "night-soft-rule": {
+        "role": "neutral",
+        "displayName": "Night Soft Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0072 125.8)",
+          "oklch(25% 0.0158 125.8)",
+          "oklch(35% 0.0230 125.8)",
+          "oklch(45% 0.0287 125.8)",
+          "oklch(60% 0.0287 125.8)",
+          "oklch(75% 0.0230 125.8)",
+          "oklch(88% 0.0129 125.8)",
+          "oklch(95% 0.0057 125.8)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      },
+      "footer": {
+        "role": "neutral",
+        "displayName": "Footer",
+        "tonalRamp": [
+          "oklch(15% 0.0045 124.1)",
+          "oklch(25% 0.0099 124.1)",
+          "oklch(35% 0.0144 124.1)",
+          "oklch(45% 0.0180 124.1)",
+          "oklch(60% 0.0180 124.1)",
+          "oklch(75% 0.0144 124.1)",
+          "oklch(88% 0.0081 124.1)",
+          "oklch(95% 0.0036 124.1)"
+        ],
+        "rampPurpose": "Synthesized panel preview only; these steps are not runtime tokens."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Editorial display",
+        "purpose": "Opening invitation headline."
+      },
+      "headline": {
+        "displayName": "Directory headline",
+        "purpose": "Directory heading."
+      },
+      "title": {
+        "displayName": "Event title",
+        "purpose": "Full wrapping saved event names."
+      },
+      "body": {
+        "displayName": "Organizer",
+        "purpose": "Organizer text in event rows."
+      },
+      "label": {
+        "displayName": "Utility label",
+        "purpose": "Compact dates, badges and freshness; mobile tab counts, scope badge, prototype footer and illustrative-image credit use 12px."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "filter-disclosure",
+        "value": "150ms ease-out",
+        "purpose": "Inherited shared dropdown entrance; disabled in reduced motion."
+      },
+      {
+        "name": "filter-state",
+        "value": "180ms ease-out",
+        "purpose": "Inherited background and border transitions; disabled in reduced motion."
+      },
+      {
+        "name": "prototype-navigation",
+        "value": "instant",
+        "purpose": "Native Explore jump and focus; no new decorative animation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "small-phone",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filters button",
+      "kind": "button",
+      "refersTo": "filter-toggle",
+      "description": "Square outlined reveal control; open and hover states invert ink and paper.",
+      "html": "<button class=\"ds-filter\" aria-expanded=\"false\">Filters <svg width=\"17\" height=\"17\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" aria-hidden=\"true\"><path d=\"M3 10h14M10 3v14\"/></svg></button>",
+      "css": ".ds-filter{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);background:transparent;border:1px solid var(--programme-ink,#20231a);border-radius:0;min-height:64px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:21px;font-weight:650;width:215px}.ds-filter:hover,.ds-filter[aria-expanded=\"true\"]{background:var(--programme-ink,#20231a);color:var(--programme-paper,#f3efe5)}.ds-filter:focus-visible{outline:3px solid var(--programme-focus,#536500);outline-offset:5px;}"
+    },
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Outlined field with a focus ring around the whole control.",
+      "html": "<label class=\"ds-search\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" aria-label=\"Search events\" placeholder=\"Search events\"/></label>",
+      "css": ".ds-search{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);display:flex;align-items:center;border:1px solid var(--programme-ink,#20231a);min-height:64px;gap:20px;padding:0 22px}.ds-search input{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);width:100%;min-width:0;border:0;background:transparent;font-size:22px;padding:14px 0;outline:none}.ds-search input::placeholder{color:var(--programme-muted,#62684b);opacity:1}.ds-search:focus-within{outline:3px solid var(--programme-focus,#536500);outline-offset:5px;outline-offset:3px}"
+    },
+    {
+      "name": "Filter chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Shared single-select filter chip restyled to square paper and ink.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">All interests</button> <button class=\"ds-chip\" aria-pressed=\"true\">Community <svg width=\"14\" height=\"14\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m4 10 4 4 8-8\"/></svg></button>",
+      "css": ".ds-chip{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);background:var(--programme-paper,#f3efe5);border:1px solid var(--programme-rule,#777a68);border-radius:0;padding:7px 10px;font-size:13px;max-width:100%;overflow-wrap:anywhere}.ds-chip:hover{background:var(--programme-surface,#eae7db)}.ds-chip[aria-pressed=\"true\"]{background:var(--programme-ink,#20231a);color:var(--programme-paper,#f3efe5)}.ds-chip:focus-visible{outline:3px solid var(--programme-focus,#536500);outline-offset:5px;}@media(any-pointer:coarse){.ds-chip{min-height:44px}}"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "description": "Persistent section labels and counts with a strong selected underline.",
+      "html": "<nav class=\"ds-tabs\" role=\"tablist\" aria-label=\"Event section\"><button role=\"tab\" aria-selected=\"true\">Upcoming <span>12</span></button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Past <span>4</span></button></nav>",
+      "css": ".ds-tabs{display:flex;gap:38px;border-bottom:1px solid var(--programme-rule,#777a68)}.ds-tabs button{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);display:flex;align-items:center;gap:10px;min-height:70px;background:transparent;border:0;border-bottom:5px solid transparent;padding:12px 8px 18px;font-size:22px}.ds-tabs button[aria-selected=\"true\"]{border-bottom-color:var(--programme-ink,#20231a);font-weight:800}.ds-tabs span{font-size:13px;color:var(--programme-muted,#62684b)}.ds-tabs button:focus-visible{outline:3px solid var(--programme-focus,#536500);outline-offset:5px;}@media(max-width:760px){.ds-tabs{gap:16px}.ds-tabs button{min-height:58px;font-size:15px;gap:6px;padding-inline:0}.ds-tabs span{font-size:12px}}"
+    },
+    {
+      "name": "Event title row",
+      "kind": "card",
+      "refersTo": "event-title",
+      "description": "Wrapping serif event button and factual utility text; illustrative specimen copy only.",
+      "html": "<article class=\"ds-event\"><h4><button>Community workshop</button></h4><p>Organizer name</p><div>Philippines · Workshop</div></article>",
+      "css": "@font-face{font-family:\"Rozha One\";font-weight:400;src:url(\"/prototypes/community-programme/fonts/rozha-one-400-latin.woff2\") format(\"woff2\");}.ds-event{font-family:Manrope,\"Helvetica Neue\",Arial,sans-serif;color:var(--programme-ink,#20231a);border-bottom:1px solid var(--programme-rule,#777a68);padding:20px 0 28px}.ds-event h4{margin:0;font:400 clamp(30px,4.8vw,68px)/.99 \"Rozha One\",Georgia,serif;letter-spacing:-.035em}.ds-event button{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;padding:0;text-align:left;min-height:44px}.ds-event button:hover{color:var(--programme-muted,#62684b);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.ds-event button:focus-visible{outline:3px solid var(--programme-focus,#536500);outline-offset:5px;}.ds-event p{font-size:clamp(14px,1.7vw,23px);line-height:1.45;margin:12px 0}.ds-event div{font-size:15px;font-weight:650;color:var(--programme-muted,#62684b)}"
+    },
+    {
+      "name": "Chartreuse invitation",
+      "kind": "custom",
+      "refersTo": "invitation",
+      "description": "Semantic oversized serif invitation beside illustrative photography.",
+      "html": "<div class=\"ds-invitation\"><p>Find<br>your<br>people.</p></div>",
+      "css": "@font-face{font-family:\"Rozha One\";font-weight:400;src:url(\"/prototypes/community-programme/fonts/rozha-one-400-latin.woff2\") format(\"woff2\");}.ds-invitation{background:var(--programme-lime,#d9f46a);color:#111509;padding:24px;display:flex;align-items:center}.ds-invitation p{margin:0;font:400 clamp(48px,8.1vw,116px)/.87 \"Rozha One\",Georgia,serif;letter-spacing:-.04em}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Community programme",
+    "overview": "This isolated prototype translates the user-approved editorial reference into warm paper, dark ink, generous serif headlines and a chartreuse invitation. The composition feels like a printed programme brought into a working event directory: photography introduces the community, while rules and dates organize real listings.\n\nThis record applies only to `/prototypes/community-programme.html` and its scoped stylesheet and presentation. It does not replace the main app’s DESIGN.md, logo system or adopted visual direction. The shared App controller, saved event evidence and reading view remain authoritative for behavior and facts.",
+    "keyCharacteristics": [
+      "Oversized Rozha One headings paired with Manrope utility text.",
+      "Ivory and charcoal surfaces, olive supporting text and chartreuse emphasis.",
+      "Square controls, thin dividers and spacious chronological rows.",
+      "Clearly illustrative hero photography alongside authentic saved event artwork."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Contrast Rule",
+        "body": "Theme changes swap surface and text roles together; chartreuse keeps dark lettering. Forced colors uses system colors and visible borders rather than preserving decorative fills.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep this study scoped to the prototype entry and its documentation.",
+      "Do pair expressive serif titles with legible Manrope facts and controls.",
+      "Do let real titles and metadata wrap and grow rows.",
+      "Do preserve authentic event artwork uncropped and label generated hero imagery as illustrative.",
+      "Do preserve shared evidence, unknown facts, native scrolling and keyboard behavior."
+    ],
+    "donts": [
+      "Don't treat this prototype’s wordmark or palette as an adopted replacement for the main brand system.",
+      "Don't turn generated hero photographs into official event artwork or factual evidence.",
+      "Don't add decorative motion, raised card styling or truncated titles to these editorial rows."
+    ]
+  }
+}

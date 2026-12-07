@@ -1,0 +1,4 @@
+# Optional VM serving dependencies; development requirements stay unchanged.
+-r ../requirements.txt
+# Verified against PyPI and https://gunicorn.org/news/ on 2026-12-04.
+gunicorn==27.0.1

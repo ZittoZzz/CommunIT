@@ -1,5 +1,6 @@
 """Offline search provenance regressions; all event names and IDs are fictional."""
 from copy import deepcopy
+import json
 from datetime import datetime, timezone
 
 import pytest
@@ -120,7 +121,9 @@ def test_full_fetch_upgrades_search_attribution_and_keeps_query_trace(db):
     assert event['announcements'][0]['discovery_queries'] == [QUERY]
 
 
-def test_api_keeps_search_queries_internal(tmp_path):
+def test_api_keeps_search_queries_internal(tmp_path, monkeypatch):
+    config = tmp_path / 'sources.json'; config.write_text(json.dumps({'sources': []}))
+    monkeypatch.setenv('CTF_SOURCES', str(config))
     path = str(tmp_path / 'search.sqlite3')
     db = connect(path)
     register_sources(db, SOURCES)
@@ -129,6 +132,9 @@ def test_api_keeps_search_queries_internal(tmp_path):
     ann['discovery_queries'] = [QUERY, 'site:facebook.com Philippines CTF registration']
     ann['discovery_path'] = ['https://search.example/', ann['url']]
     ingest(db, 'search', ann, '2031-02-03T04:00:00Z')
+    db.commit()
+    assert create_app(path).test_client().get('/api/events').json['events'] == []
+    ingest(db, 'official', announcement(), '2031-02-04T04:00:00Z')
     db.commit()
     db.close()
     result = create_app(path).test_client().get('/api/events').json['events'][0]['announcements'][0]

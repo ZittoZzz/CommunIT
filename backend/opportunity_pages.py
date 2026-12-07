@@ -11,12 +11,15 @@ import re
 from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup, NavigableString, Tag
+from soupsieve import SelectorSyntaxError
 
+from .event_images import retain_event_image
 from .domain import canonical_url, instant, manila_day, norm, parse_moment, region_from
 from .event_text import audience_statements, retain_description
 from .luma import (LUMA_HOSTS, community_topic, event_url, manila_moment,
                    page_data, parse_community_event, public_host, worldwide_participation)
 from .network import FetchError
+from .online_scope import geographic_restriction
 
 
 def primary_event_url(url):
@@ -32,6 +35,12 @@ def primary_event_url(url):
     if not url:
         return None
     p = urlsplit(url)
+    if p.hostname == 'builder.aws.com':
+        from .aws_builder import event_url as aws_event_url
+        return aws_event_url(url)
+    if p.hostname == 'engage.isaca.org':
+        from .isaca import event_url as isaca_event_url
+        return isaca_event_url(url)
     if p.hostname in LUMA_HOSTS:
         return event_url(url)
     if p.hostname in ('meetup.com', 'www.meetup.com'):
@@ -49,46 +58,67 @@ def primary_event_url(url):
     return None
 
 
-def page_event_links(raw, url, *, external_pages=False):
+def configured_directory_links(raw, url, selectors):
+    """Read a reviewed HTML calendar section; these links are discovery only.
+
+    An absent section/card/link is ambiguous, not proof of a healthy empty
+    calendar. Detail pages still use the normal verifier and access policy.
+    """
+    if not isinstance(selectors, dict) or any(
+            not isinstance(selectors.get(key), str) or not selectors[key].strip()
+            for key in ('container', 'card', 'link')):
+        raise FetchError('Configured directory requires container, card and link selectors')
+    soup = BeautifulSoup(raw, 'html.parser')
+    try:
+        containers = soup.select(selectors['container'])
+        if len(containers) != 1:
+            raise FetchError('Configured directory section missing or ambiguous')
+        cards = containers[0].select(selectors['card'])
+        if not cards:
+            raise FetchError('Configured directory has no readable cards; empty state or markup change is unconfirmed')
+        links = []
+        for card in cards:
+            anchors = card.select(selectors['link'])
+            if len(anchors) != 1 or not anchors[0].get('href'):
+                raise FetchError('Configured directory card has no unique event link')
+            target = canonical_url(urljoin(url, anchors[0]['href']))
+            if not target or urlsplit(target).scheme not in ('http', 'https') or target == canonical_url(url):
+                raise FetchError('Configured directory card has an invalid event link')
+            links.append(target)
+    except SelectorSyntaxError as exc:
+        raise FetchError('Invalid configured directory selector') from exc
+    return list(dict.fromkeys(links))
+
+
+def page_event_links(raw, url, *, external_pages=False, listing_scope='all'):
     """Only actual hub links; event detail recommendations are not discovery."""
     soup = BeautifulSoup(raw, 'html.parser')
     host = urlsplit(url).hostname
     embedded = []
     if host in LUMA_HOSTS:
-        try:
-            page_data(raw, 'event')
-            return []
-        except FetchError:
-            pass
-        # Current category/city pages have a separate public Next.js shape.
-        script = soup.select_one('script#__NEXT_DATA__')
-        try:
-            props = json.loads(script.string or script.get_text())['props']['pageProps']
-            if props.get('place') and props.get('categoryPage') and isinstance(props.get('initialEvents'), dict):
-                entries = props['initialEvents'].get('entries', [])
-                return list(dict.fromkeys(event_url(e.get('event', {}).get('url')) for e in entries
-                                          if event_url(e.get('event', {}).get('url'))))
-        except (TypeError, ValueError, KeyError, AttributeError):
-            pass
-        for kind in ('calendar', 'discover-place'):
-            try:
-                data = page_data(raw, kind)
-            except FetchError:
-                continue
-            upcoming = data.get('upcoming') or {}
-            if kind == 'calendar' and not isinstance(upcoming, dict):
-                raise FetchError('Public Luma calendar upcoming links have an unreadable schema')
-            entries = upcoming.get('entries', []) if kind == 'calendar' else data.get('events', [])
-            if not isinstance(entries, list) or any(not isinstance(item, dict) or not isinstance(item.get('event'), dict) for item in entries):
-                raise FetchError('Public Luma calendar event links have an unreadable schema')
-            embedded = [event_url(item['event'].get('url')) for item in entries]
-            break
-        return list(dict.fromkeys(item for item in embedded if item))
+        from .luma_discovery import inspect_directory
+        directory = inspect_directory(raw, url)
+        return directory.event_urls if directory else []
     elif primary_event_url(url):
         return []
     # A primary standalone event may link to tickets or speakers. Those are
     # not a calendar and must not suppress verification of the event itself.
     elif external_pages:
+        # A publisher root may redirect to its featured event. Follow only the
+        # same-host canonical link actually supplied by a readable event page;
+        # fetch it normally before accepting any facts under that identity.
+        from datetime import datetime, timezone
+        from .semantic_event import parse_event as semantic
+        canonical = soup.select_one('link[rel="canonical"]')
+        target = canonical_url(urljoin(url, canonical.get('href', ''))) if canonical else None
+        if target and urlsplit(target).hostname == host:
+            announcement, _ = semantic(raw, target, {}, datetime.now(timezone.utc))
+            if announcement:
+                return [target] if target != canonical_url(url) else []
+        countries = soup.select('main a[href]:has([data-country])')
+        if countries and listing_scope == 'philippines':
+            return list(dict.fromkeys(canonical_url(urljoin(url, a['href'])) for a in countries
+                                     if a.select_one('[data-country="PH"]')))
         nodes = list(_events(soup))
         own = [n for n in nodes if canonical_url(n.get('url', '')) == canonical_url(url)]
         if own and any(urlsplit((n.get('organizer') or {}).get('url', '')).hostname == host
@@ -96,6 +126,13 @@ def page_event_links(raw, url, *, external_pages=False):
             return []
     linked = []
     for node in soup.select('a[href]'):
+        label = node.get_text(' ', strip=True)
+        navigation = canonical_url(urljoin(url, node['href']))
+        if (external_pages and navigation and urlsplit(navigation).hostname == host
+                and re.fullmatch(r'(?:See all )?(?:Events|Hackathons?|Calendar)', label, re.I)):
+            if navigation != canonical_url(url):
+                linked.append(navigation)
+            continue
         if node.find_parent(['nav', 'header', 'footer', 'aside']):
             continue
         try:
@@ -209,12 +246,19 @@ def _scope(node, description):
     return None, mode, None
 
 
-def _controls(soup, url):
+def _controls(soup, url, event_title=None):
     controls = []
     pattern = re.compile(r'^(?:Attend(?: event)?|RSVP(?: now)?|Register(?: now| for (?:this )?event)?|Request to (?:join|register)|Join (?:the )?waitlist|Buy tickets?|Get tickets?)$', re.I)
     for item in soup.select('button,input[type="submit"],a[href],[role="button"]'):
         ancestry = [item, *item.parents]
-        if any(parent.name in ('footer', 'aside', 'nav', 'header') or parent.has_attr('hidden')
+        aside = item.find_parent('aside')
+        event_sidebar = bool(aside and event_title and urlsplit(url).hostname == 'www.meetup.com'
+                             and aside.find_parent('main')
+                             and aside.find_parent(attrs={'data-event-category': 'eventHome'})
+                             and any(h.get_text(' ', strip=True) == event_title for h in aside.select('h1'))
+                             and any((canonical_url(urljoin(url, a['href'])) or '').rstrip('/') == url.rstrip('/') + '/attendees'
+                                     for a in aside.select('a[href]')))
+        if any(parent.name in ('footer', 'nav', 'header') or (parent.name == 'aside' and not event_sidebar) or parent.has_attr('hidden')
                or parent.get('aria-hidden') == 'true' or parent.has_attr('inert')
                or re.search(r'(?:display\s*:\s*none|visibility\s*:\s*hidden)', parent.get('style', ''), re.I)
                for parent in ancestry if isinstance(parent, Tag)):
@@ -300,11 +344,13 @@ def _meetup_state(soup, url, now, controls):
                 continue
             if args.get('filter', {}).get('rsvpStatus') == ['YES']:
                 yes = value.get('totalCount')
-    if not isinstance(maximum, int) or isinstance(maximum, bool) or maximum <= 0 or not isinstance(yes, int) or yes < 0:
+    if not isinstance(maximum, int) or isinstance(maximum, bool) or maximum < 0 or not isinstance(yes, int) or isinstance(yes, bool) or yes < 0:
         return 'unknown', None, dates
     quote = f'Meetup event {event_id}: status={event.get("status")}; maxTickets={maximum}; YES RSVP totalCount={yes}; waitlistMode={event.get("waitlistMode")}'
     active = [(item, label) for item, label, enabled in controls if enabled]
-    if maximum <= yes:
+    # Zero is not evidence of a full event. An ACTIVE event's own enabled
+    # Attend action can establish signup without inventing a capacity.
+    if maximum > 0 and maximum <= yes:
         if any('waitlist' in label.lower() for _, label in active):
             return 'waitlisted', quote + '; enabled waitlist action', dates
         return 'unknown', quote + '; capacity does not establish a current registration route', dates
@@ -379,6 +425,14 @@ def _structured_event(raw, url, source, now):
         group_scope = _meetup_group_scope(soup, url, node)
         if group_scope:
             geography, scope_quote = 'PH', group_scope
+    participation_pending = False
+    if source.get('online_scope') == 'public' and mode == 'online' and geography != 'PH':
+        restriction = geographic_restriction(description)
+        if restriction:
+            return None, 'Explicit geographic participation restriction: ' + restriction
+        if not geography:
+            geography, scope_quote = 'international_online', 'Primary Event declares online attendance; geographic eligibility not stated'
+            participation_pending = True
     if not geography:
         return None, 'No Philippine physical venue or explicitly worldwide online participation'
     if geography == 'PH' and topic == 'cybersecurity' and urlsplit(url).hostname != 'www.meetup.com':
@@ -399,7 +453,7 @@ def _structured_event(raw, url, source, now):
     if ((instant(start) and instant(end) and instant(end) < instant(start))
             or (manila_day(start) and manila_day(end) and manila_day(end) < manila_day(start))):
         raise FetchError('Conflicting primary event schedule; end precedes start')
-    controls = _controls(soup, url)
+    controls = _controls(soup, url, event_title=title)
     state, state_quote, dates = 'unknown', None, _typed_deadlines(description)
     host = urlsplit(url).hostname
     if host == 'www.meetup.com':
@@ -430,9 +484,15 @@ def _structured_event(raw, url, source, now):
         if value and (value <= now if field == 'deadline' else value > now):
             state, state_quote = expected, dates[field][1]
     price, price_quote = _price(description)
+    if external:
+        from .event_seat_price import labelled_seat_price
+        seat_price = labelled_seat_price(soup, url, title)
+        if seat_price:
+            price, price_quote = seat_price
     region = region_from(scope_quote, 'Philippines') if geography == 'PH' else 'International online'
     attendance = ['Online'] if mode == 'online' else ['Onsite', 'Online'] if mode == 'hybrid' else ['Onsite']
     facts = {'name': title, 'organizer': name, 'geography': geography, 'topic': topic,
+             'participation_needs_confirmation': participation_pending,
              'region': region, 'format': mode, 'attendance_options': attendance, 'ticket_options': [],
              'start': start, 'end': end if end.get('value') else None, 'competition_date': None,
              'deadline': None, 'submission_deadline': None, 'registration_opens': None,
@@ -445,6 +505,7 @@ def _structured_event(raw, url, source, now):
     proof = {}
     def cite(field, quote):
         proof[field] = {'url': url, 'quote': quote[:600]}
+    retain_event_image(raw, url, facts, proof, event_node=node)
     cite('name', 'Schema.org Event name=' + title)
     cite('organizer', 'Schema.org Event organizer=' + json.dumps(organizer, ensure_ascii=False))
     cite('organizer_event_url', 'Primary Event page: ' + url)
@@ -511,7 +572,9 @@ def _luma_event(raw, url, source, client, now):
     data = page_data(raw, 'event')
     event, calendar = data.get('event') or {}, data.get('calendar') or {}
     calendar_id = calendar.get('api_id')
-    if not calendar_id or calendar_id != event.get('calendar_api_id') or not re.fullmatch(r'cal-[A-Za-z0-9_-]+', calendar_id):
+    if (not calendar_id or calendar_id != event.get('calendar_api_id')
+            or not re.fullmatch(r'cal-[A-Za-z0-9_-]+', calendar_id)
+            or not re.fullmatch(r'evt-[A-Za-z0-9_-]+', event.get('api_id') or '')):
         return None, 'Luma event presenting calendar identity is unavailable'
     soup = BeautifulSoup(raw, 'html.parser')
     candidates = []
@@ -529,7 +592,8 @@ def _luma_event(raw, url, source, client, now):
             continue
         parsed = urlsplit(target)
         matches_slug = calendar.get('slug') and parsed.path.strip('/') == calendar['slug']
-        if parse_qs(parsed.query).get('k') == ['c'] or matches_slug:
+        matches_calendar_id = parsed.path.rstrip('/') == '/calendar/' + calendar_id
+        if parse_qs(parsed.query).get('k') == ['c'] or matches_slug or matches_calendar_id:
             candidates.append(target)
     if not candidates:
         # A personal-calendar event has no public presenting calendar. In this
@@ -562,9 +626,15 @@ def _luma_event(raw, url, source, client, now):
             continue
         if public.get('api_id') != calendar_id or not public.get('name'):
             continue
+        from .luma_discovery import calendar_lead
+        leads = getattr(client, 'publisher_leads', None)
+        lead = calendar_lead(public, calendar_url, url, event_id=event['api_id'])
+        if isinstance(leads, list):
+            leads.append(lead)
         verified_source = {**source, 'url': calendar_url, '_calendar_id': calendar_id,
                            'event_scope': 'community', 'topic': 'community'}
         ann, reason = parse_community_event(raw, data, url, verified_source, now)
+        lead['evidence'].update(event_accepted_by_parser=bool(ann), event_verification_reason=reason)
         if ann:
             ann['field_evidence']['organizer']['calendar_url'] = calendar_url
             ann['field_evidence']['organizer']['quote'] += '; public linked calendar api_id=' + public['api_id']
@@ -577,7 +647,11 @@ def _luma_event(raw, url, source, client, now):
 def verify_page(raw, url, source, client, now):
     """Return the normal announcement contract or a factual rejection reason."""
     try:
-        return _verify_page(raw, url, source, client, now)
+        from .listing_scope import in_listing_scope
+        announcement, reason = _verify_page(raw, url, source, client, now)
+        if announcement and not in_listing_scope(announcement.get('facts', {}), source.get('listing_scope', 'all')):
+            return None, 'International event outside the Philippine community listing scope'
+        return announcement, reason
     except (AttributeError, TypeError, KeyError) as exc:
         raise FetchError('Primary event structured metadata has unreadable field types') from exc
 
@@ -585,6 +659,10 @@ def verify_page(raw, url, source, client, now):
 def _verify_page(raw, url, source, client, now):
     normalized = primary_event_url(url)
     if not normalized and source.get('allow_external_pages'):
+        from .semantic_event import parse_event as semantic
+        announcement, reason = semantic(raw, canonical_url(url), source, now, client=client)
+        if announcement:
+            return announcement, reason
         from .standalone_event import parse_event as standalone
         announcement, reason = standalone(raw, canonical_url(url), source, now)
         if announcement:
@@ -593,6 +671,12 @@ def _verify_page(raw, url, source, client, now):
     if not normalized:
         return None, 'Not a supported primary event URL'
     host = urlsplit(normalized).hostname
+    if host == 'builder.aws.com':
+        from .aws_builder import parse_event
+        return parse_event(raw, normalized, source, now)
+    if host == 'engage.isaca.org':
+        from .isaca import parse_event
+        return parse_event(raw, normalized, source, now)
     if host in LUMA_HOSTS:
         try:
             page_data(raw, 'event')

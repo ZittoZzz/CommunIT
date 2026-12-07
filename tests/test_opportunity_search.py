@@ -204,7 +204,7 @@ def test_normal_collect_replay_preserves_one_record_and_first_seen(tmp_path, mon
     db.close()
 
 
-def test_retained_event_refreshes_after_search_disappearance_and_window_expiry(tmp_path, monkeypatch):
+def test_expired_event_is_not_refreshed_after_search_disappearance(tmp_path, monkeypatch):
     source = manifest(tmp_path)
     verify(monkeypatch)
     db = connect(':memory:')
@@ -212,10 +212,10 @@ def test_retained_event_refreshes_after_search_disappearance_and_window_expiry(t
     source = manifest(tmp_path, [{'query': QUERY, 'status': 'ok', 'results': []}])
     client = Client()
     report = collect(db, [source], client=client, now=NOW + timedelta(days=100))
-    assert report['sources'][0]['discovered'] == 0 and report['sources'][0]['accepted'] == 1
-    assert client.requests[0][0] == URL
-    event, = events(db, NOW)
-    assert event['announcements'][0]['discovery_queries'] == sorted([QUERY, SECOND_QUERY])
+    assert report['sources'][0]['discovered'] == report['sources'][0]['accepted'] == 0
+    assert report['retention']['deleted_events'] == 1
+    assert client.requests == []
+    assert events(db, NOW) == []
     db.close()
 
 

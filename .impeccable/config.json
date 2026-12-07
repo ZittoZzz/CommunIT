@@ -1,0 +1,854 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "frontend/src/styles.css"
+        ],
+        "createdAt": "2026-11-25T16:55:45.616Z",
+        "reason": "User confirmed CommunIT-prototype.html as the approved whole-page design; its .found-note explicitly uses border-left:3px solid var(--accent) with matching corner radii. Preserve this intentional What we found accent; the requested mobile fixes do not redesign the notice."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "data/full-prototype/reference.css",
+          "data/loading-experience/before/styles.css",
+          "data/scroll-tabs/before.css",
+          "data/theme-polish/before.css"
+        ],
+        "createdAt": "2026-11-25T17:02:27.947Z",
+        "reason": "Agent: these exact ignored data files are the supplied prototype CSS extraction and preserved before-change verification snapshots documented in PROJECT_CONTEXT.md and docs/archive/project-context-2026-11-25.md; they are not imported by the frontend and must retain historical styling."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "data/loading-experience/before/styles.css",
+          "data/scroll-tabs/before.css",
+          "data/theme-polish/before.css"
+        ],
+        "createdAt": "2026-11-25T17:02:28.097Z",
+        "reason": "Agent: these exact ignored data files are preserved before-change CSS snapshots, not runtime styles; historical verification evidence must not be redesigned."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "data/redesign/source-before/styles.css"
+        ],
+        "createdAt": "2026-11-25T17:15:24.968Z",
+        "reason": "Agent: this exact ignored source-before CSS is a preserved redesign baseline alongside source-before/App.tsx and before screenshots; frontend imports do not reference it. Keep historical styling unchanged and suppress only this rule for this snapshot."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "files": [
+          "data/intro-preview/reference/0bmaq4y_u0fym.js"
+        ],
+        "createdAt": "2026-11-25T18:47:31.971Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:32.226Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:32.343Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plus jakarta sans",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:32.529Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plus jakarta sans fallback",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:32.569Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "open sans",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:32.629Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "open sans fallback",
+        "files": [
+          "data/intro-preview/reference/0obu5g479piz4.css"
+        ],
+        "createdAt": "2026-11-25T18:47:33.093Z",
+        "reason": "Agent: captured external FDE Dojo assets, with source URLs recorded in data/intro-preview/reference/observations.json; historical reference evidence, not CommunIT runtime typography."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/showcase-hero/reference.html"
+        ],
+        "createdAt": "2026-11-26T14:35:37.723Z",
+        "reason": "Codex triage: ignored external prototype capture retained as reference evidence; not imported by the app. Its linked CSS was saved under reference-prefixed filenames, so standalone HTML analysis does not represent its rendered type hierarchy."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/share-event-2026-11-27/final-build/index.html"
+        ],
+        "createdAt": "2026-11-27T15:27:54.211Z",
+        "reason": "Agent review: this ignored verification bundle includes the preserved legacy selected-date underline, also present in data/redesign/source-before/styles.css and data/compact-adoption/styles-before.css. Canonical ExploreBoard renders no .event-card selector, confirmed by hook-runtime-check.json. Preserve the optional legacy design; source-level detection remains enabled."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "neusans",
+        "files": [
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/003-4eea734d0253.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/004-0e39ce69cfe0.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/005-466043257435.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/006-95b3ae0a6b8d.html"
+        ],
+        "createdAt": "2026-11-27T15:31:30.948Z",
+        "reason": "Agent review: these four files are original public Meetup HTML captures, identified by canonical URLs and requests.jsonl. NeuSans belongs to the source site, not CommunIT typography. Preserve source evidence unchanged; no frontend imports."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/003-4eea734d0253.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/004-0e39ce69cfe0.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/005-466043257435.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/006-95b3ae0a6b8d.html"
+        ],
+        "createdAt": "2026-11-27T15:31:30.963Z",
+        "reason": "Agent review: these exact four public Meetup captures omit the source site linked /_next CSS, so standalone detection defaults all heading/body sizes to 16px. Preserve original research evidence; this is not CommunIT rendered UI."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/003-4eea734d0253.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/004-0e39ce69cfe0.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/005-466043257435.html",
+          "data/provincial-lead-trial-2026-11-27/trial-01-captures/006-95b3ae0a6b8d.html"
+        ],
+        "createdAt": "2026-11-27T15:31:30.982Z",
+        "reason": "Agent review: these exact four public Meetup captures retain the source platform h1-to-h3 markup. Their canonical URLs and requests.jsonl establish external provenance. Preserve original research evidence rather than rewriting its headings; no frontend imports."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/two-share-2026-11-27/final-build/index.html"
+        ],
+        "createdAt": "2026-11-27T16:03:31.976Z",
+        "reason": "Agent review: this exact verification build bundles the preserved .event-card.is-selected .date-day::after 13-vertex legacy underline, identical to data/redesign/source-before/styles.css. Canonical IntroBoard/ExploreBoard renders .explore-card, never .event-card. Preserve the optional historical design; suppress only this generated HTML finding and keep source checks active."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/map-hero-preview/production-build/index.html"
+        ],
+        "createdAt": "2026-11-27T17:12:30.423Z",
+        "reason": "Agent review: this exact generated preview build bundles the preserved .event-card.is-selected .date-day::after 13-vertex legacy underline, identical to frontend/src/styles.css and data/redesign/source-before/styles.css. Canonical IntroBoard/ExploreBoard renders .explore-card rather than this legacy selector. Preserve the historical comparison styling and generated evidence; scope this exception to the reported HTML while keeping source-level detection active."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/agora-admission-2026-11-28/trial-public-pages/006c9f5e9217ee35.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/158d7fa3f867f5ab.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/188bcf279ad2afa5.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/42cd5538af5d5ee5.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/524faca851f623c8.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/54bd0448e1c35319.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/5f4f9fdc664b0b69.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/624be0885162fe75.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/9b8a6cdac154569b.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/a0e1c24b139ad875.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/a142b547025aee70.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/a504d83d8f29e142.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/c111af88ed8d0234.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/d2792b0bfd4f64f8.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/d7b8dc50cb17d83d.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/e5c46b8cba03e3a6.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/42cd5538af5d5ee5.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/4d76935340a0db62.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/e3cfb7e08a633bb4.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/e5c46b8cba03e3a6.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/f205668d70bdab4b.html"
+        ],
+        "createdAt": "2026-11-28T04:13:51.845Z",
+        "reason": "Agent review: these exact files are unmodified public Agora/Luma HTML captures; canonical URLs match urls.jsonl in each capture directory. Standalone scanning lacks the external linked CSS and reports all roles as 16px. Not imported by CommunIT; preserve capture bytes and keep checks active on application source and future captures."
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "data/agora-admission-2026-11-28/trial-public-pages/006c9f5e9217ee35.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/188bcf279ad2afa5.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/524faca851f623c8.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/a142b547025aee70.html",
+          "data/agora-admission-2026-11-28/trial-public-pages/d2792b0bfd4f64f8.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/1671831992611301.html",
+          "data/agora-admission-2026-11-28/trial-selected-pages/4d76935340a0db62.html"
+        ],
+        "createdAt": "2026-11-28T04:13:51.885Z",
+        "reason": "Agent review: these exact files are unmodified public Agora/Luma HTML captures; canonical URLs match urls.jsonl in each capture directory. Flagged marketing wording belongs to the external publisher and must remain verbatim in research evidence. Not imported by CommunIT; preserve capture bytes and keep checks active on application source and future captures."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.078Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.100Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "orbitron",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.125Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inter",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.153Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html",
+          "data/backend-upgrade-2026-11-29/recon-1/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.178Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.206Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "data/backend-upgrade-2026-11-29/ict-calendar/page.html",
+          "data/backend-upgrade-2026-11-29/ict-index/page.html"
+        ],
+        "createdAt": "2026-11-29T09:52:21.241Z",
+        "reason": "Agent verified these exact ignored data files match SHA-256 hashes of captured ICT Davao or StartupJobs HTTP responses in adjacent requests.json. They are backend qualification evidence, not CommunIT UI; preserve source HTML unchanged."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/luma-discovery/main-build/index.html",
+          "data/luma-discovery/prototype-build/prototypes/luma-discovery.html"
+        ],
+        "createdAt": "2026-11-29T16:28:25.445Z",
+        "reason": "Agent: both generated validation HTML files resolve bundled shared CSS containing the pre-existing .event-card.is-selected .date-day underline polygon. These entries explicitly mount AppearanceBoard/ExploreBoard, which render .explore-card rather than that legacy component. The polygon is unused on both reviewed surfaces; preserve unrelated legacy source and keep this rule active elsewhere."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/city-hero/prototype-build/prototypes/city-hero.html"
+        ],
+        "createdAt": "2026-12-02T06:03:31.611Z",
+        "reason": "Agent verified this generated prototype validation bundle includes the pre-existing .event-card.is-selected .date-day underline polygon from frontend/src/styles.css:116. The city hero mounts AppearanceBoard/IntroBoard/ExploreBoard, which renders .explore-card, not .event-card. Unused legacy styling is outside this hero task; preserve source and suppress only this finding in this generated artifact."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/city-hero/main-build/index.html"
+        ],
+        "createdAt": "2026-12-02T06:03:31.632Z",
+        "reason": "Agent verified this generated main validation bundle includes the pre-existing .event-card.is-selected .date-day underline polygon from frontend/src/styles.css:116. Main mounts AppearanceBoard/IntroBoard/ExploreBoard, which renders .explore-card, not .event-card. Unused legacy styling is outside this hero task; preserve source and suppress only this finding in this generated artifact."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow condensed",
+        "files": [
+          "frontend/src/fennec-prototypes.css"
+        ],
+        "createdAt": "2026-12-02T06:27:37.302Z",
+        "reason": "Agent: user granted full UI control for bold isolated inspiration prototypes. Gather deliberately uses a self-hosted condensed display face, documented in docs/fennec/DESIGN.md; canonical main typography is unchanged."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "dm serif display",
+        "files": [
+          "frontend/src/fennec-prototypes.css"
+        ],
+        "createdAt": "2026-12-02T06:27:55.011Z",
+        "reason": "Agent: user granted full UI control for bold isolated inspiration prototypes. Fieldnotes deliberately uses a self-hosted serif display face, documented in docs/fennec/DESIGN.md; canonical main typography is unchanged."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-focus/main-build/index.html",
+          "data/event-focus/prototype-build/prototypes/event-focus.html"
+        ],
+        "createdAt": "2026-12-02T06:52:11.447Z",
+        "reason": "Agent verified both generated validation bundles include the pre-existing 13-vertex .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Both entries mount AppearanceBoard/ExploreBoard, whose event rows use .explore-card, so this legacy selector is unused on the reviewed surfaces. Preserve unrelated legacy source; suppress only this rule in these two generated artifacts."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rozha one",
+        "files": [
+          "frontend/src/community-programme.css"
+        ],
+        "createdAt": "2026-12-02T11:44:24.613Z",
+        "reason": "User approved the attached new editorial concept as an isolated prototype. Rozha One was selected by font-match for its heavy serif lettering; main DESIGN.md and main entry remain unchanged. Scoped system: docs/community-programme/DESIGN.md."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/photo-background/build/prototypes/photo-background.html"
+        ],
+        "createdAt": "2026-12-02T16:03:56.726Z",
+        "reason": "Agent: this background-only prototype imports unchanged App/AppearanceBoard/ExploreBoard. Its generated validation bundle contains the pre-existing .event-card.is-selected .date-day underline polygon from frontend/src/styles.css:116, unused by ExploreBoard, which renders .explore-card. Same verified legacy-only finding as city-hero validation builds; preserve unrelated source and suppress only this rule on this generated artifact."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-CIYXJeNz.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.479Z",
+        "reason": "Agent verified the flagged border-bottom:5px belongs to .programme-tabs button with explicit border-radius:0 in this exact bundle and frontend/src/community-programme.css:78. It is a square tab selection indicator, not a rounded card accent."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rozha one",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-CIYXJeNz.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.499Z",
+        "reason": "Agent verified Rozha One is the intentional prototype display face documented in docs/community-programme/DESIGN.md typography and frontend/src/community-programme.css. This isolated prototype has its own documented system; root DESIGN.md remains the main app system."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-CqE4c29x.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.519Z",
+        "reason": "Agent verified the flagged border-bottom:5px belongs to .programme-tabs button with explicit border-radius:0 in this exact bundle and frontend/src/community-programme.css:78. It is a square tab selection indicator, not a rounded card accent."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rozha one",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-CqE4c29x.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.543Z",
+        "reason": "Agent verified Rozha One is the intentional prototype display face documented in docs/community-programme/DESIGN.md typography and frontend/src/community-programme.css. This isolated prototype has its own documented system; root DESIGN.md remains the main app system."
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-loe8V8Pm.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.568Z",
+        "reason": "Agent verified the flagged border-bottom:5px belongs to .programme-tabs button with explicit border-radius:0 in this exact bundle and frontend/src/community-programme.css:78. It is a square tab selection indicator, not a rounded card accent."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "rozha one",
+        "files": [
+          "data/community-programme/prototype-build/assets/community-programme-loe8V8Pm.css"
+        ],
+        "createdAt": "2026-12-02T16:04:47.589Z",
+        "reason": "Agent verified Rozha One is the intentional prototype display face documented in docs/community-programme/DESIGN.md typography and frontend/src/community-programme.css. This isolated prototype has its own documented system; root DESIGN.md remains the main app system."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/community-programme/prototype-build/prototypes/community-programme.html"
+        ],
+        "createdAt": "2026-12-02T16:04:47.612Z",
+        "reason": "Agent verified this validation bundle contains the legacy .event-card.is-selected .date-day 13-vertex underline from frontend/src/styles.css:116. Main uses ExploreBoard and community-programme uses its separate programme cards/shared ExploreBoard reading, neither rendering this legacy event-card. Preserve unrelated source; suppress only this generated artifact finding."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/community-programme/main-build/index.html"
+        ],
+        "createdAt": "2026-12-02T16:04:47.633Z",
+        "reason": "Agent verified this validation bundle contains the legacy .event-card.is-selected .date-day 13-vertex underline from frontend/src/styles.css:116. Main uses ExploreBoard and community-programme uses its separate programme cards/shared ExploreBoard reading, neither rendering this legacy event-card. Preserve unrelated source; suppress only this generated artifact finding."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/ph-map-prototypes/main-build/index.html",
+          "data/ph-map-prototypes/prototype-build/prototypes/ph-map-explore.html",
+          "data/ph-map-prototypes/prototype-build/prototypes/ph-map-quiet.html"
+        ],
+        "createdAt": "2026-12-02T16:34:24.290Z",
+        "reason": "Agent: these generated validation entries bundle the pre-existing styles.css .event-card.is-selected .date-day::after 13-vertex underline. Their shared ExploreBoard renders .explore-card, so this legacy selector is unused on all three surfaces. The new Philippine map uses geographic SVG paths, not clip-path silhouettes. Keep the source rule and all other detector targets unsuppressed."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "neusans",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/e98417cf24b98c2b8fdb.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.330Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/e98417cf24b98c2b8fdb.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.351Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/e98417cf24b98c2b8fdb.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.373Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "neusans",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/17a2119ed46fca83d5de.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.396Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/17a2119ed46fca83d5de.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.423Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/17a2119ed46fca83d5de.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.450Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "neusans",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/2ba47ed21d12eaf502f3.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.480Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/2ba47ed21d12eaf502f3.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.504Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/microsoft-source-test-2026-12-03/public-pages/2ba47ed21d12eaf502f3.html"
+        ],
+        "createdAt": "2026-12-02T17:25:10.529Z",
+        "reason": "Agent: unchanged third-party Meetup HTML captured by the robots-aware source qualification client; retained as evidence, not CommunIT UI."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/warm-discovery/main-build/index.html"
+        ],
+        "createdAt": "2026-12-02T17:35:13.147Z",
+        "reason": "Agent verified the generated validation bundle contains the pre-existing 13-vertex .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. This main entry mounts AppearanceBoard and ExploreBoard, which render .explore-card rather than the legacy .event-card. The flagged selector is unused on the reviewed surface. Preserve unrelated legacy source; suppress only this rule in this generated artifact."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "data/listing-pairs/build-dropdowns/index.html",
+          "data/listing-pairs/build-final/index.html"
+        ],
+        "createdAt": "2026-12-02T20:09:13.771Z",
+        "reason": "User confirmed the neutral warm-discovery design as canonical on December 3, 2026, recorded in AGENTS.md and DESIGN.md. These two generated verification builds preserve that approved #f1f0eb canvas; the current task changes listings and filters, not the palette."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/listing-pairs/build-dropdowns/index.html",
+          "data/listing-pairs/build-final/index.html"
+        ],
+        "createdAt": "2026-12-02T20:09:14.024Z",
+        "reason": "Agent verified both generated CSS bundles contain only the legacy styles.css:116 .event-card.is-selected .date-day underline polygon and the accessible inset clipping helper. WarmApp renders .explore-card, so the flagged legacy underline is unused on this surface. Preserve unrelated legacy source; scope this exception to these two verification builds."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/opportunity-normalization-2026-12-03/tesda-about.html",
+          "data/opportunity-normalization-2026-12-03/tesda-courses.html",
+          "data/opportunity-normalization-2026-12-03/tesda-faq.html",
+          "data/opportunity-normalization-2026-12-03/tesda-ict.html",
+          "data/opportunity-normalization-2026-12-03/tesda.html"
+        ],
+        "createdAt": "2026-12-03T06:42:17.931Z",
+        "reason": "Codex triage: downloaded public TESDA HTML retained as source-verification evidence by probe.py and tesda-details.py; not a CommunIT UI surface. Preserve original markup and wording."
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "data/opportunity-normalization-2026-12-03/tesda-courses.html",
+          "data/opportunity-normalization-2026-12-03/tesda-ict.html",
+          "data/opportunity-normalization-2026-12-03/tesda.html"
+        ],
+        "createdAt": "2026-12-03T06:42:18.019Z",
+        "reason": "Codex triage: downloaded public TESDA HTML retained as source-verification evidence by probe.py and tesda-details.py; not a CommunIT UI surface. Preserve original markup and wording."
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "data/opportunity-normalization-2026-12-03/tesda-ict.html"
+        ],
+        "createdAt": "2026-12-03T06:42:18.102Z",
+        "reason": "Codex triage: downloaded public TESDA HTML retained as source-verification evidence by probe.py and tesda-details.py; not a CommunIT UI surface. Preserve original markup and wording."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "data/opportunity-normalization-2026-12-03/tesda-about.html",
+          "data/opportunity-normalization-2026-12-03/tesda.html"
+        ],
+        "createdAt": "2026-12-03T06:42:18.200Z",
+        "reason": "Codex triage: downloaded public TESDA HTML retained as source-verification evidence by probe.py and tesda-details.py; not a CommunIT UI surface. Preserve original markup and wording."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "data/learning-discovery-2026-12-04/cisco.html",
+          "data/learning-discovery-2026-12-04/pages/d2481e1f037fecde0878.html"
+        ],
+        "createdAt": "2026-12-03T17:25:09.226Z",
+        "reason": "Codex triage: these exact files are captured Cisco catalog responses, recorded in pages/index.jsonl and probe.json as discovery evidence. They are not CommunIT UI; preserve the original publisher HTML."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "data/learning-discovery-2026-12-04/pages/68500e88b9ea326c5eeb.html",
+          "data/learning-discovery-2026-12-04/pages/71337a77adc354b967f6.html",
+          "data/learning-discovery-2026-12-04/pages/cbb77094e2b4d5cc6709.html"
+        ],
+        "createdAt": "2026-12-03T17:25:09.307Z",
+        "reason": "Codex triage: these exact GitHub and AWS HTML files are third-party discovery evidence, with official source URLs recorded in pages/index.jsonl. Their typography is not part of CommunIT and the captured evidence must remain intact."
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "data/learning-discovery-2026-12-04/pages/cbb77094e2b4d5cc6709.html"
+        ],
+        "createdAt": "2026-12-03T17:25:09.388Z",
+        "reason": "Codex triage: literal GitHub Data Science and Machine Learning offer copy captured as source evidence, not authored CommunIT marketing. Rewriting it would falsify the evidence."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "data/beta-prep-2026-12-04/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-03T18:09:04.062Z",
+        "reason": "User confirmed the neutral #f1f0eb to #faf9f6 canvas in the December 3 adoption recorded in AGENTS.md and DESIGN.md. This pre-cleanup baseline preserves that approved palette; beta cleanup changed packaging, not design."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/beta-prep-2026-12-04/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-03T18:09:04.148Z",
+        "reason": "Agent verified the only 13-vertex polygon is the pre-existing styles.css:116 .event-card.is-selected .date-day::after legacy underline. WarmApp renders ExploreDays .explore-card instead; this selector is inactive on the reviewed main surface. Preserve shared legacy styling and baseline evidence; exception applies only to this generated baseline HTML."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "data/vercel-static-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T19:42:08.644Z",
+        "reason": "User confirmed the neutral grey-to-paper canvas in the December 3 main adoption; DESIGN.md and PROJECT_CONTEXT.md retain that palette. This exact static deployment preserves the approved colors. Agent review: scope the exception to this generated HTML; source checks stay enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/vercel-static-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T19:42:08.747Z",
+        "reason": "Agent review: this build includes the retained legacy .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116, already reviewed in PROJECT_CONTEXT.md. Main renders .explore-card and does not use this legacy selector. Preserve historical styling; exempt only this generated HTML."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "data/vercel-update-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T20:11:01.331Z",
+        "reason": "User confirmed the neutral grey-to-paper canvas in the December 3 main adoption recorded in AGENTS.md and DESIGN.md. Agent verified this deployment preserves the adopted colors; scope the exception to this exact generated HTML."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/vercel-update-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T20:11:01.355Z",
+        "reason": "Agent verified the bundled styles.css:116 polygon belongs to the unchanged legacy .event-card.is-selected .date-day underline. The main ExploreBoard renders .explore-card and does not use this selector. Preserve unrelated legacy source; suppress only this generated deployment finding."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "data/brand-loading-assets-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T20:21:27.121Z",
+        "reason": "User confirmed the neutral grey-to-paper canvas in the December 3 adoption recorded in DESIGN.md and AGENTS.md. This loader-only release preserves that palette; agent scopes the exception to this exact generated HTML."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/brand-loading-assets-2026-12-04/deploy/index.html"
+        ],
+        "createdAt": "2026-12-03T20:21:27.165Z",
+        "reason": "Agent verified this bundle preserves the unused legacy .event-card.is-selected .date-day polygon from styles.css:116. Main renders .explore-card; the loading fix does not activate or modify the legacy component. Exception only for this generated artifact."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/glass-navbar-2026-12-04/final-build/index.html"
+        ],
+        "createdAt": "2026-12-04T10:41:53.022Z",
+        "reason": "Agent verified the generated bundle retains the pre-existing 13-vertex .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Main WarmApp renders ExploreDays .explore-card elements, so this legacy selector is unused on the reviewed surface. Navbar changes contain no polygon. Preserve unrelated legacy styling; suppress only this rule for this generated verification artifact."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/jelly-navbar-2026-12-04/build/index.html"
+        ],
+        "createdAt": "2026-12-04T10:56:28.491Z",
+        "reason": "Agent verified: bundled styles.css:116 is an unused legacy .event-card selected-date underline; current Warm main renders .explore-card. This artifact has no rendered organic contour and this exception is limited to its build HTML."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/learning-details-2026-12-04/static-check/index.html"
+        ],
+        "createdAt": "2026-12-04T12:36:19.908Z",
+        "reason": "Agent review: detector resolves this generated test HTML to the bundled 13-vertex legacy .event-card.is-selected .date-day::after underline in frontend/src/styles.css:116. Main mounts WarmApp and ExploreDays .explore-card; learning previews use .learning-program-card, so this legacy selector is inactive on the reviewed surfaces. Preserve unrelated legacy styling and verification evidence; suppress only this rule for this exact generated test artifact, with source checks still enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-gradient-2026-12-05/build-final/index.html",
+          "data/event-gradient-2026-12-05/byline-build/index.html",
+          "data/event-gradient-2026-12-05/final-build/index.html",
+          "data/event-gradient-2026-12-05/glass-build/index.html",
+          "data/event-gradient-2026-12-05/rounded-build/index.html"
+        ],
+        "createdAt": "2026-12-04T18:10:00.675Z",
+        "reason": "Agent review: these five generated main-page artifacts bundle the unchanged legacy .event-card.is-selected .date-day underline from styles.css:116. The identical rule exists in the earlier event-details-reference and event-top-spacing builds. Current Warm listings use .explore-card and event details use .event-reading-date, so the selector cannot match either surface. Preserve retained legacy layouts; suppress only this rule on these five artifacts."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-frosted-facts-2026-12-05/build/index.html"
+        ],
+        "createdAt": "2026-12-04T18:15:52.932Z",
+        "reason": "Agent review: generated build carries unchanged legacy .event-card.is-selected .date-day::after polygon from frontend/src/styles.css:116. Current main event reading uses .event-reading-date and cannot match that selector; preserve unrelated legacy presentation. Same finding previously reviewed in event-gradient builds."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/submission-gradient-2026-12-05/final-build/index.html"
+        ],
+        "createdAt": "2026-12-05T03:00:10.658Z",
+        "reason": "Agent verified: this generated bundle includes the unchanged 13-vertex legacy .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116, also present in data/redesign/source-before/styles.css:88. The Submit event route has zero matching elements; main listings use ExploreDays .explore-card. Preserve unrelated legacy presentation and suppress only this finding in this exact verification artifact."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/submission-rules-build/index.html"
+        ],
+        "createdAt": "2026-12-05T03:45:13.242Z",
+        "reason": "Agent: generated submission verification build includes the retained legacy selected-date underline from frontend/src/styles.css:116; the submission UI does not render that selector. DESIGN.md preserves legacy prototype systems."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-opening-performance-2026-12-05/after-build/index.html",
+          "data/event-opening-performance-2026-12-05/before-build/index.html"
+        ],
+        "createdAt": "2026-12-05T13:19:52.902Z",
+        "reason": "Agent review: both generated performance-comparison builds bundle the identical pre-existing 13-vertex .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Current main listings render .explore-card and event reading uses .event-reading-date, so this legacy selector is inactive on the measured surfaces. Preserve the baseline evidence and unrelated legacy layout; suppress only this rule on these two generated HTML artifacts, retaining source and project-wide checks."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/vercel-update-2026-12-05/deploy/index.html"
+        ],
+        "createdAt": "2026-12-05T15:10:53.184Z",
+        "reason": "Agent review: this deployment bundles the unchanged 13-vertex legacy .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Main WarmApp renders ExploreDays .explore-card and current details use .event-reading-date; this legacy selector is unused. Preserve historical styling and suppress only this rule on this exact generated artifact; source checks remain enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-card-opening-optimization-2026-12-05/after-build/index.html",
+          "data/event-card-opening-optimization-2026-12-05/before-build/index.html"
+        ],
+        "createdAt": "2026-12-05T15:57:03.703Z",
+        "reason": "Agent review: these are archived A/B performance fixtures. Both contain the identical pre-existing selected-date underline from frontend/src/styles.css:116; changing comparison artifacts would invalidate baseline evidence. Exception is limited to this rule in these two generated files."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/readiness-improvements-2026-12-06/static-artifact/index.html"
+        ],
+        "createdAt": "2026-12-05T17:13:19.971Z",
+        "reason": "Agent review: this generated artifact bundles the pre-existing 13-vertex .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Main mounts WarmApp with noFilters, whose listings use ExploreDays .explore-card and whose reading dates use .event-reading-date; this legacy selector is inactive. The same retained selector was reviewed in the prior Vercel artifact. Preserve unrelated legacy styling and verified artifact bytes; suppress only this rule on this exact generated HTML file."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/detail-back-animation-2026-12-06/after-build/index.html",
+          "data/detail-back-animation-2026-12-06/before-build/index.html",
+          "data/detail-back-animation-2026-12-06/capture-build/index.html"
+        ],
+        "createdAt": "2026-12-05T17:49:52.027Z",
+        "reason": "Agent: these generated local verification fixtures retain the existing selected-date underline from frontend/src/styles.css unchanged; the identical polygon is present in the December 5 event-card-opening baseline. The detail Back animation does not introduce or alter this shape. Preserve the evidence artifacts and limit this exception to their three index files."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/performance-recheck-2026-12-06/current-normal/index.html"
+        ],
+        "createdAt": "2026-12-05T17:57:26.329Z",
+        "reason": "Agent: this generated performance-comparison fixture is served by data/performance-recheck-2026-12-06/harness.cjs; preserve its captured CSS, including the inherited selected-card underline, for comparable measurements. Exception applies only to this artifact and this rule."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/performance-recheck-2026-12-06/current-static/index.html"
+        ],
+        "createdAt": "2026-12-05T18:04:08.827Z",
+        "reason": "Agent review: archived static performance fixture contains the unchanged pre-existing selected-date underline from frontend/src/styles.css:116. Preserve the measured build; exception applies only to this rule in this generated evidence file, not application source."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-render-optimization-2026-12-06/after-build/index.html"
+        ],
+        "createdAt": "2026-12-05T18:23:26.612Z",
+        "reason": "Agent review: this exact generated performance fixture bundles the unchanged legacy 13-vertex selected-date underline from frontend/src/styles.css:116. The current shared reading layout does not use that selector; preserve the A/B evidence and keep source-level detection active."
+      }
+    ]
+  },
+  "buildPath": "code"
+}

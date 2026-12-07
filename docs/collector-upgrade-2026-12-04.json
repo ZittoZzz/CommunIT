@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Manila",
+  "request": "Drop Drupal from this enhancement and automatically detect the other four benchmark references.",
+  "result": "Recurring AWS and AI Build Day routes enabled. Live directory collection reproduced Cebu, the renamed Luma buildathon and AI Build Day QC. QC is detected but excluded as paid training. Lipa detail parsing is supported; its ended event is no longer exposed by the current AWS directory, so this is not four-of-four automatic rediscovery.",
+  "admitted_sources": [
+    {
+      "id": "aws-builder-ph",
+      "name": "AWS Builder Center · Philippine events",
+      "kind": "opportunity_calendar",
+      "url": "https://builder.aws.com/connect/events?country=PH",
+      "allow_external_pages": true,
+      "browser_transport": "aws_builder",
+      "window_days": 45,
+      "max_pages": 8,
+      "enabled": true,
+      "reason": "Admitted 2026-12-04 for the user-requested collector enhancement. Fresh recurring Philippine directory collection verified an upcoming event; visible primary-page identity, schedule, own Philippine location and closed registration are required. Bounded anonymous browser transport follows normal robots/access checks; no individual event seeds. Current directory omits ended events, so historical coverage is not promised.",
+      "collection_tier": "automated",
+      "public_listing": {
+        "name": "AWS Builder Center",
+        "context": "Public community events, with Philippine locations verified on event pages.",
+        "url": "https://builder.aws.com/connect/events",
+        "destination": "Event directory",
+        "category": "platform"
+      }
+    },
+    {
+      "id": "ai-build-day-calendar",
+      "name": "AI Build Day · City editions",
+      "kind": "opportunity_calendar",
+      "url": "https://aibuildday.live/",
+      "allow_external_pages": true,
+      "directory_links": {
+        "container": "main #editions",
+        "card": ".reveal:has(> a[href])",
+        "link": ":scope > a[href]"
+      },
+      "window_days": 45,
+      "max_pages": 6,
+      "enabled": true,
+      "reason": "Admitted 2026-12-04 at explicit user request for automatic detection and policy screening from the recurring city-edition calendar. Fresh qualification found a paid Philippine workshop; it remains stored but excluded publicly by exclude_paid_training. No public eligible contribution claimed. Undated/foreign editions and unreadable pages are rejected or reported partial; no individual event seeds.",
+      "collection_tier": "automated"
+    }
+  ],
+  "reference_results": [
+    {
+      "reference": "AWS Lipa",
+      "automatic_current_discovery": false,
+      "detail_parser": "passed against separately fetched public page",
+      "reason": "December 2 event is past; both the current PH directory and inspected Recently added view omit it. No event URL seed, archive crawl or past-to-upcoming insertion.",
+      "primary_url": "https://builder.aws.com/connect/event/efdafa9b-a278-32db-bb5d-512a3e48eb99",
+      "price": "unknown to automatic primary parser; official reference article free claim was not turned into a runtime seed",
+      "venue": "exact address remains attendee-only"
+    },
+    {
+      "reference": "AWS Cebu",
+      "automatic_current_discovery": true,
+      "public": true,
+      "route": [
+        "https://builder.aws.com/connect/events?country=PH",
+        "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117"
+      ],
+      "fields": "December 4, 09:00–19:00 Asia/Manila; DICT 7 Mandaue Conference Room, Mandaue City; free; closed registration. Final parser excludes supporters from organizer attribution.",
+      "existing_public_id_preserved": "fabb495ecb3cc94acea22dae",
+      "previous_manual_record_counted_as_novel": false
+    },
+    {
+      "reference": "Year-End Buildathon and Hangout",
+      "automatic_current_discovery": true,
+      "current_title": "Grok Build Manila: AI apps and agents for Philippine use cases",
+      "primary_url": "https://luma.com/99873b8q",
+      "route": "Existing recurring Manila Luma directories; no new event-specific source",
+      "existing_public_id_preserved": "f0bb035676488e242e496b0e",
+      "fields": "December 5, 13:00–19:00 Asia/Manila; Quezon City; host approval required; exact address remains gated."
+    },
+    {
+      "reference": "AI Build Day QC",
+      "automatic_current_discovery": true,
+      "route": [
+        "https://aibuildday.live/",
+        "https://aibuildday.live/qc"
+      ],
+      "stored": true,
+      "public": false,
+      "reason": "Event-owned positive seat price plus evidence-backed training classification; no verified subsidy. Promotional prices/cutoffs remain evidence, not selected checkout amount or registration deadline.",
+      "strict_public_contribution": "not_established; source expressly admitted for detection and policy screening",
+      "partial_reason": "Linked Tokyo edition lacks supported primary Event metadata; its failure remains explicit."
+    }
+  ],
+  "implementation": {
+    "aws": [
+      "backend/aws_builder.py",
+      "backend/browser_pages.py",
+      "scripts/read-aws-public.cjs"
+    ],
+    "fees": [
+      "backend/event_seat_price.py",
+      "backend/listing_policy.py",
+      "backend/opportunity_pages.py"
+    ],
+    "pipeline": [
+      "backend/opportunity_search.py",
+      "backend/source_index.py"
+    ],
+    "identity_and_retention": [
+      "backend/db.py",
+      "backend/verification.py",
+      "backend/event_retention.py"
+    ],
+    "qualification": "backend/discovery_trial.py now applies public policy and stable AWS UUID comparison",
+    "drupal": "No classifier change and no permanent exclusion; outside this task."
+  },
+  "bounds": {
+    "source_pages": {
+      "aws": 8,
+      "ai_build_day": 6
+    },
+    "aws_source_budget_seconds": 150,
+    "aws_page_timeout_seconds": 60,
+    "anonymous_only": true,
+    "public_access_checks_before_rendering": true,
+    "individual_event_seeds": false,
+    "browser_dependency": "Existing frontend Playwright and Chromium; missing dependency fails explicitly. Public site may return login_required during its own anonymous check; one return to the requested public route is permitted, without credentials or login submission. Login walls/challenges still fail."
+  },
+  "live_validation": {
+    "qualification": {
+      "started_at": "2026-12-03T17:00:19.654177+00:00",
+      "finished_at": "2026-12-03T17:01:18.160154+00:00",
+      "metrics": [
+        {
+          "source_id": "aws-builder-ph",
+          "status": "ok",
+          "accepted_events": 1,
+          "verified_upcoming": 1,
+          "needs_confirmation": 0,
+          "new_verified_upcoming_vs_baseline": 0,
+          "public_page_checks": 2,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "useful_observed",
+          "reason": "Verified current events through this recurring/search route; coverage is bounded."
+        },
+        {
+          "source_id": "ai-build-day-calendar",
+          "status": "partial",
+          "accepted_events": 1,
+          "verified_upcoming": 0,
+          "needs_confirmation": 0,
+          "new_verified_upcoming_vs_baseline": 0,
+          "public_page_checks": 3,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "not_established",
+          "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+        },
+        {
+          "source_id": "luma-tech-community",
+          "status": "ok",
+          "accepted_events": 5,
+          "verified_upcoming": 4,
+          "needs_confirmation": 0,
+          "new_verified_upcoming_vs_baseline": 1,
+          "public_page_checks": 21,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "useful_observed",
+          "reason": "Verified current events through this recurring/search route; coverage is bounded."
+        }
+      ]
+    },
+    "normal_copy": {
+      "started_at": "2026-12-03T17:03:17.026648+00:00",
+      "finished_at": "2026-12-03T17:04:22.613880+00:00",
+      "source_results": [
+        {
+          "id": "luma-tech-community",
+          "status": "ok",
+          "accepted": 10,
+          "message": "Public calendars: 3 search hits; 29 public page checks; 10 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "aws-builder-ph",
+          "status": "ok",
+          "accepted": 1,
+          "message": "Public calendars: 1 search hits; 2 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called."
+        },
+        {
+          "id": "ai-build-day-calendar",
+          "status": "partial",
+          "accepted": 1,
+          "message": "Public calendars: 1 search hits; 3 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: Primary Event structured metadata unavailable; page may require JavaScript"
+        }
+      ],
+      "api_counts": {
+        "baseline": 41,
+        "normal": 42
+      },
+      "all_previous_public_ids_preserved": true
+    },
+    "initial_failure": "Initial AWS renderer failure is retained under qualification/; successful final qualification is separate. Initial qualification raw metrics preceded the public-policy metric fix; qualification-public-metrics.json and this report are authoritative for public contribution, including zero novel AWS events and zero public paid-training additions."
+  },
+  "validation": {
+    "full_backend_suite": 1298,
+    "final_targeted_checks": 187,
+    "counts_overlap": true,
+    "diff_check": "passed",
+    "sqlite": {
+      "baseline": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": [],
+        "counts": {
+          "events": 73,
+          "announcements": 76,
+          "revisions": 236
+        }
+      },
+      "normal": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": [],
+        "counts": {
+          "events": 75,
+          "announcements": 78,
+          "revisions": 245
+        }
+      }
+    },
+    "unchanged_protected_paths": 15,
+    "unchanged_existing_source_definitions": 45,
+    "source_count": 47,
+    "enabled_sources": 24,
+    "final_organizer_refinement": "Passed synthetic test and replay of newly captured primary HTML; no additional live fetch claimed for this text-only refinement."
+  },
+  "runtime": {
+    "next_existing_collection": "2026-12-04T06:00:00+08:00",
+    "scheduled_database": "data/search-motion/local-preview.sqlite3",
+    "scheduled_config": "data/local-preview-sources.json",
+    "served_database": "data/ignite-aws-additions-2026-12-03/preview.sqlite3",
+    "served_pid_reverified": 114223,
+    "service_or_schedule_changes": false,
+    "original_database_writes_by_this_task": false,
+    "preview_activated": false,
+    "automatic_synchronization": false,
+    "deployment_or_push": false
+  },
+  "evidence_directory": "data/collector-upgrade-2026-12-04",
+  "limitations": [
+    "Known-reference-assisted enhancement and qualification, not a blind benchmark or general recall estimate.",
+    "Current AWS directory cannot rediscover its omitted ended Lipa event; parser capability is recorded separately.",
+    "AWS parser currently accepts explicit same-day zoned physical Philippine schedules; ambiguous/multi-day/unsupported formats fail for review.",
+    "AI catalogue detection does not establish eligible public contribution or free training.",
+    "No preview refresh or served/scheduled database coordination was performed."
+  ]
+}

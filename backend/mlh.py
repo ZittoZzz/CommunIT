@@ -12,6 +12,8 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from .event_images import retain_event_image
+from .online_scope import geographic_restriction
 from .domain import MANILA, canonical_url, in_window, instant, manila_day, moment, parse_moment
 from .network import FetchError, RateLimited
 from .event_text import retain_description
@@ -91,12 +93,15 @@ def parse_registration(raw, url, edition_raw, edition_url, source):
     text, edition_text = page_text(soup), page_text(edition)
     online = soup.select_one('[itemprop="location"][itemtype="https://schema.org/VirtualLocation"]')
     worldwide = re.search(r'\b(?:for )?anyone, anywhere\b', edition_text, re.I)
-    if not online or not worldwide:
+    relaxed_online = source.get('online_scope') == 'public'
+    if relaxed_online and geographic_restriction(edition_text + '\n' + text):
+        return None, 'Explicit geographic participation restriction on the public event page'
+    if not online or (not worldwide and not relaxed_online):
         return None, 'International online access is unverified'
     eligibility_heading = soup.find(lambda n: n.name in ('h3', 'h4') and n.get_text(strip=True) == 'Who can attend?')
     audiences = [n.get_text(' ', strip=True) for n in eligibility_heading.parent.select('button.option')] if eligibility_heading else []
     permission = re.search(r"I am either over 18 years of age or have a parent's permission to participate in this event\.?", text)
-    eligibility = 'Worldwide, including the Philippines. ' + ('; '.join(audiences) + '.' if audiences else 'Audience restrictions not confirmed.')
+    eligibility = ('Worldwide, including the Philippines. ' if worldwide else '') + ('; '.join(audiences) + '.' if audiences else 'Audience restrictions not confirmed.')
     if permission:
         eligibility += ' Under 18s need a parent’s permission.'
     free = re.search(r'Global Hack Week is a 100% free event for anyone, anywhere!?', edition_text, re.I)
@@ -126,7 +131,8 @@ def parse_registration(raw, url, edition_raw, edition_url, source):
                     and re.fullmatch(r'(?:Log In & )?Register', label, re.I)):
                 state, account, signup_quote = 'open', True if re.search(r'Log In', label, re.I) else None, label
                 break
-    facts = {'name': title, 'organizer': organizer_name, 'region': 'Worldwide',
+    facts = {'name': title, 'organizer': organizer_name, 'region': 'Worldwide' if worldwide else 'International online',
+             'participation_needs_confirmation': not bool(worldwide),
              'geography': 'international_online', 'topic': 'general_it', 'format': 'online',
              'start': start, 'end': end, 'competition_date': None,
              'deadline': None, 'submission_deadline': None, 'registration_opens': None,
@@ -141,7 +147,7 @@ def parse_registration(raw, url, edition_raw, edition_url, source):
     cite('organizer_event_url', 'Organizer edition page: ' + edition_url, edition_url)
     cite('registration_url', 'Register link designates ' + url, edition_url)
     cite('format', online.get_text(' ', strip=True))
-    cite('geography', worldwide[0], edition_url)
+    cite('geography', worldwide[0] if worldwide else online.get_text(' ', strip=True), edition_url if worldwide else url)
     cite('eligibility', '; '.join(audiences) + (' | ' + permission[0] if permission else ''))
     description = soup.select_one('[itemprop="description"]')
     if description:
@@ -159,6 +165,7 @@ def parse_registration(raw, url, edition_raw, edition_url, source):
         if state == 'open':
             proof['registration_state']['basis'] = 'live_registration_widget'
             cite('account_required', signup_quote)
+    retain_event_image(raw, url, facts, proof)
     return {'url': url, 'title': title, 'posted_at': None, 'access': 'full', 'official': True,
             'external_id': identifier[1], 'kind': 'registration' if state == 'open' else 'announcement',
             'identity': {'organizer_key': 'mlh', 'series': 'Global Hack Week',

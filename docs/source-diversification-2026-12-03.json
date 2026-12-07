@@ -1,0 +1,332 @@
+{
+  "observed_on": "2026-12-03",
+  "purpose": "Identify independent recurring sources that add coverage beyond the Luma-heavy current board.",
+  "baseline": {
+    "upcoming_listings": 21,
+    "luma": 15,
+    "meetup": 5,
+    "ict_davao": 1,
+    "luma_share_percent": 71.4,
+    "basis": "data/listing-platform-share-2026-12-03/percentages.json",
+    "caveat": "Listing IDs, not fully deduplicated real-world events; BuildHers remains separate cross-platform listings."
+  },
+  "new_trials": {
+    "public_page_checks": 17,
+    "accepted_events": 0,
+    "metrics": [
+      {
+        "source_id": "isaca-manila-trial",
+        "status": "partial",
+        "accepted_events": 0,
+        "verified_upcoming": 0,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 0,
+        "public_page_checks": 1,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "not_established",
+        "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+      },
+      {
+        "source_id": "pcc-trial",
+        "status": "partial",
+        "accepted_events": 0,
+        "verified_upcoming": 0,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 0,
+        "public_page_checks": 1,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "not_established",
+        "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+      },
+      {
+        "source_id": "startup-network-trial",
+        "status": "partial",
+        "accepted_events": 0,
+        "verified_upcoming": 0,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 0,
+        "public_page_checks": 1,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "not_established",
+        "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+      },
+      {
+        "source_id": "devcon-direct-trial",
+        "status": "partial",
+        "accepted_events": 0,
+        "verified_upcoming": 0,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 0,
+        "public_page_checks": 1,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "not_established",
+        "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+      },
+      {
+        "source_id": "isaca-manila-trial",
+        "status": "partial",
+        "accepted_events": 0,
+        "verified_upcoming": 0,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 0,
+        "public_page_checks": 13,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "not_established",
+        "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+      }
+    ],
+    "reports": [
+      "data/source-diversification-2026-12-03/trial-01/report.json",
+      "data/source-diversification-2026-12-03/trial-02-isaca/report.json"
+    ],
+    "phase": "Initial unsupported-parser diagnostics; superseded for ISACA by outcome.qualification."
+  },
+  "findings": [
+    {
+      "source": "ISACA Manila",
+      "root": "https://engage.isaca.org/manilachapter/events/calendar",
+      "discovery": "Official chapter homepage links to recurring chapter calendar. Reviewed HTML selectors find 13 cards. Normal isolated traversal checks root plus 12 detail pages.",
+      "outcome": "After adding a scoped public-HTML detail verifier, a fresh recurring-directory trial verified two new Upcoming AI courses in 13 public checks. A second normal collection reproduced both into a copy of the saved board.",
+      "primary_examples": [
+        {
+          "name": "ISO/IEC 27035 Information Security Incident Management Fundamentals (ISIM)",
+          "event_key": "46ef0909-11f9-43ae-958c-01979d6281a7",
+          "dates": "2026-12-05",
+          "venue": "ISACA Professional Development Center, Makati City",
+          "fee_note": "PHP 5,250 members / PHP 7,350 non-members, plus 12% VAT"
+        },
+        {
+          "name": "AI Essentials for Today's Professional",
+          "event_key": "a3a523fd-8ae4-4bfc-a7fa-01a039018617",
+          "dates": "2026-12-07 through 2026-12-08",
+          "venue": "ISACA Professional Development Center, Makati City",
+          "fee_note": "PHP 9,975 members / PHP 14,175 non-members, plus 12% VAT"
+        }
+      ],
+      "limits": "Only the reviewed self-identifying Manila detail template, corroborated visible/embedded timed schedules, and event-owned Makati physical venue are currently supported. Online geography, unknown signup, supported-topic and separate cybersecurity competition gates are unchanged. Manual examples below are research observations, not necessarily admitted records; the exact added records are in outcome.board.new_events."
+    },
+    {
+      "source": "DEVCON Plus",
+      "root": "https://devcon.plus/events",
+      "outcome": "Readable JavaScript shell; current collector cannot traverse or verify. Prior independent browser research establishes public recurring directory and details. ConnectHER overlaps Luma and has an unresolved cross-source end-time discrepancy. Adding another source link alone would not demonstrate new coverage.",
+      "prior_evidence": "docs/benchmark-devcon-connecther-2026-11-29.md"
+    },
+    {
+      "source": "Philippine Coding Camp",
+      "root": "https://www.philippinecoding.com/events",
+      "outcome": "Public response fetched, but no event detail extracted by current collector; unsupported structure, not no-events conclusion."
+    },
+    {
+      "source": "Startup Network PH",
+      "root": "https://startupnetwork.ph/events",
+      "outcome": "Public response fetched; no usable event anchors in saved HTML. External page verification cannot establish an event from the directory. Treat as secondary discovery lead, never primary facts."
+    }
+  ],
+  "priority_order": [
+    {
+      "priority": 1,
+      "source": "ISACA Manila",
+      "status": "Admitted with two newly verified Upcoming listings; paid professional training included equally at user direction."
+    },
+    {
+      "priority": 2,
+      "source": "AWS Builder Center Philippines",
+      "reason": "Already demonstrated a previously missing future Philippine event through recurring directory. Needs JavaScript reader plus primary detail verifier. Registration was closed, so this is coverage evidence rather than proven timely notification.",
+      "evidence": "docs/aws-google-deeper-qualification-2026-12-03.json"
+    },
+    {
+      "priority": 3,
+      "source": "Direct community organizers, beginning with DEVCON",
+      "reason": "Aligns with community remit. Count genuinely additional editions, earlier discovery or stronger verified facts; deduplicate cross-posts and retain schedule conflicts."
+    },
+    {
+      "priority": 4,
+      "source": "Regional campus and organizer calendars",
+      "reason": "Broaden regions and topics as well as platform hosts. Admit only demonstrated recurring contributions; previous empty GDG observations are not permanent rejection."
+    }
+  ],
+  "success_metrics": [
+    "New verified Upcoming event identities absent from the saved baseline",
+    "Independent organizer and region coverage",
+    "Discovery before the event, with signup status reported separately",
+    "Cross-platform duplicate and conflicting-date rates",
+    "Platform shares reported alongside total useful listing count"
+  ],
+  "policy": "Preserve useful Luma listings. Diversify by adding coverage, not hiding one platform, relabelling cross-posts, weakening topic/geography gates or seeding individual events.",
+  "illustrative_target": {
+    "additional_non_luma_listings": 10,
+    "resulting_luma_share_percent": 48.4,
+    "assumptions": "All 21 baseline listings remain eligible; ten genuinely additional non-Luma listings added; no other changes. Planning arithmetic only, not achieved or forecast."
+  },
+  "validation": {
+    "targeted_tests": 148,
+    "integration_tests": 211,
+    "total_tests_passed": 359,
+    "logs": [
+      "data/source-diversification-2026-12-03/tests.log",
+      "data/source-diversification-2026-12-03/integration-tests.log"
+    ],
+    "fresh_recurring_source_trial": "trial-03-isaca-supported",
+    "normal_collection": "data/source-diversification-2026-12-03/collection.json",
+    "isolated_snapshot_integrity": "ok; foreign_key_check empty",
+    "existing_public_listing_ids_preserved": 46,
+    "local_browser": "Main board and both direct reading pages checked with no runtime errors; paid label and VAT text visible.",
+    "runtime_source_admissions": 1,
+    "operational_event_insertions": "Two new records collected normally into an isolated copy, then served by the local API. Previous API database, scheduled working database and main database were not written.",
+    "source_files_unchanged": {
+      "sources.json": true,
+      "source-index.json": true,
+      "data/local-preview-sources.json": true
+    },
+    "intentional_runtime_changes": [
+      "backend/isaca.py",
+      "backend/opportunity_pages.py",
+      "sources.community.json"
+    ],
+    "installed_services_or_schedules_changed": false,
+    "local_preview_api_restarted": true,
+    "ui_changed": false,
+    "report_write_recovery": {
+      "file": "backend/opportunity_search.py",
+      "restored_from": "data/benchmark-nj609xeu-2026-11-29/before/backend/opportunity_search.py.saved",
+      "sha256": "26e91c367b47efdd60cc402ad60460259db2a9f2e775dca907b20de80cb410d9",
+      "matches_pre_task_hash": true
+    },
+    "final_post_recovery_tests": "data/source-diversification-2026-12-03/final-tests.log"
+  },
+  "user_preference": "User explicitly chose to include paid professional training equally with community events.",
+  "outcome": {
+    "source_admitted": "isaca-manila",
+    "enabled_community_routes": 20,
+    "disabled_community_routes": 21,
+    "qualification": [
+      {
+        "source_id": "isaca-manila-trial",
+        "status": "ok",
+        "accepted_events": 2,
+        "verified_upcoming": 2,
+        "needs_confirmation": 0,
+        "new_verified_upcoming_vs_baseline": 2,
+        "public_page_checks": 13,
+        "deferred": 0,
+        "incomplete_directories": 0,
+        "searches_ok": 0,
+        "next_retry_at": null,
+        "qualification": "useful_observed",
+        "reason": "Verified current events through this recurring/search route; coverage is bounded."
+      }
+    ],
+    "board": {
+      "upcoming_total": 23,
+      "platforms": [
+        {
+          "host": "luma.com",
+          "count": 15,
+          "percentage": 65.2
+        },
+        {
+          "host": "meetup.com",
+          "count": 5,
+          "percentage": 21.7
+        },
+        {
+          "host": "engage.isaca.org",
+          "count": 2,
+          "percentage": 8.7
+        },
+        {
+          "host": "ictdavao.ph",
+          "count": 1,
+          "percentage": 4.3
+        }
+      ],
+      "new_events": [
+        {
+          "id": "cb1920ad7fdbc2f54dea68a5",
+          "name": "ISO/IEC 42001:2023 Artificial Intelligence - Lead Auditor Course",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-07T00:00:00Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-07T08:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-10T09:00:00Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-10T17:00:00+08:00"
+          },
+          "organizer_event_url": "https://engage.isaca.org/manilachapter/events/eventdescription?CalendarEventKey=3715957c-1f2a-43bc-9351-01a066e57b76",
+          "price": {
+            "currency": "PHP",
+            "kind": "paid"
+          },
+          "registration_status": "unknown",
+          "review": {
+            "expired": false,
+            "expires_at": null,
+            "reasons": [],
+            "required": false
+          }
+        },
+        {
+          "id": "79e40899679e27aac3e14b93",
+          "name": "AI Essentials for Today's Professional",
+          "start": {
+            "precision": "datetime",
+            "raw": "2026-12-07T00:00:00Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-07T08:00:00+08:00"
+          },
+          "end": {
+            "precision": "datetime",
+            "raw": "2026-12-08T09:00:00Z",
+            "timezone": "Asia/Manila",
+            "value": "2026-12-08T17:00:00+08:00"
+          },
+          "organizer_event_url": "https://engage.isaca.org/manilachapter/events/eventdescription?CalendarEventKey=a3a523fd-8ae4-4bfc-a7fa-01a039018617",
+          "price": {
+            "currency": "PHP",
+            "kind": "paid"
+          },
+          "registration_status": "unknown",
+          "review": {
+            "expired": false,
+            "expires_at": null,
+            "reasons": [],
+            "required": false
+          }
+        }
+      ],
+      "old_public_listings_preserved": 46,
+      "public_total": 48
+    },
+    "activation": {
+      "previous_pid": 18882,
+      "pid": 90063,
+      "database": "/home/miguel/Documents/GitHub/CommunIT/data/source-diversification-2026-12-03/preview.sqlite3",
+      "sources": "/home/miguel/Documents/GitHub/CommunIT/data/local-preview-sources.json",
+      "port": 5002,
+      "upcoming": 23,
+      "public_total": 48,
+      "installed_service_or_timer_changed": false,
+      "previous_database_preserved": "/home/miguel/Documents/GitHub/CommunIT/data/backend-recovery-2026-12-03/preview.sqlite3"
+    }
+  },
+  "operational_limit": "The existing daily collector still targets data/search-motion/local-preview.sqlite3 at 06:00 Asia/Manila; its inherited profile now includes ISACA. The local API serves the new isolated data/source-diversification-2026-12-03/preview.sqlite3. These databases were already separate before this change; no timer redirection or automatic synchronization was introduced."
+}

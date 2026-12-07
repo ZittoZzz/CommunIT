@@ -1,0 +1,108 @@
+import {test, expect} from '@playwright/test';
+
+const base = {organizer:'Community builders',region:'NCR',status:'scheduled',section:'upcoming',start:{value:'2035-12-01T02:00:00Z',precision:'datetime',timezone:'UTC'},end:null,deadline:null,registration_status:'open',notices:[],announcements:[],announcement_url:'https://example.org/event',summary:'A saved community announcement.',topics:['software_development'],format:'online'};
+const events = Array.from({length:12}, (_,index) => ({...base,id:`search-${index}`,name:`Workshop ${index}`}));
+const payload = {events,generated_at:'2035-11-01T00:00:00Z'};
+
+for (const width of [1365,390]) test(`search ${width}px: rapid typing and refreshed cards retain focus, results and Back`,async({page}) => {
+  await page.setViewportSize({width,height:900});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.addInitScript(data => sessionStorage.setItem('communit:board:v2',JSON.stringify({version:2,data})),payload);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release=resolve; });
+  await page.route('**/api/events',async route => {
+    await pending;
+    await route.fulfill({json:{...payload,events:events.map(event => event.id==='search-2' ? {...event,name:'Workshop 2 revised',organizer:'Updated community',start:{value:'2035-12-02',precision:'date'}} : event)}});
+  });
+  await page.goto('/',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  await page.getByRole('button',{name:'Filters',exact:true}).click();
+  const search=page.getByRole('searchbox',{name:'Search events'});
+  await search.pressSequentially('  WoRkShOp 2  ');
+  await expect(search).toHaveValue('  WoRkShOp 2  ');
+  await expect(search).toBeFocused();
+  await expect(page.locator('.explore-select')).toHaveText(['Workshop 2']);
+  release();
+  await expect(page.locator('.explore-select')).toHaveText(['Workshop 2 revised']);
+  await expect(page.locator('.explore-organizer')).toHaveText(['Updated community']);
+  await expect(page.locator('.explore-day-heading time')).toHaveAttribute('datetime','2035-12-02');
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue('  WoRkShOp 2  ');
+  const card=page.locator('.explore-select');
+  await card.click();
+  await expect(page.locator('#paper-title')).toHaveText('Workshop 2 revised');
+  await page.getByRole('button',{name:'Back to the board',exact:true}).click();
+  await expect(card).toBeFocused();
+  await expect(search).toHaveValue('  WoRkShOp 2  ');
+  await page.getByRole('button',{name:'Clear filters',exact:true}).first().click();
+  await expect(search).toHaveValue('');
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  await search.pressSequentially('no match');
+  await expect(page.locator('.explore-select')).toHaveCount(0);
+  await expect(search).toBeFocused();
+});
+
+for (const width of [1440,390,320]) test(`search motion ${width}px: steady toolbar, interrupted results and Clear focus`,async({page}) => {
+  await page.setViewportSize({width,height:900});
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.route('**/api/events',route=>route.fulfill({json:payload}));
+  await page.goto('/');
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  await page.getByRole('button',{name:'Filters',exact:true}).click();
+  const search=page.getByRole('searchbox',{name:'Search events'});
+  await search.focus();
+  await page.locator('.explore-filter-drawer').evaluate(async element=>Promise.all(element.getAnimations().map(animation=>animation.finished)));
+  await page.locator('.intro-directory').evaluate(async element=>Promise.all(element.getAnimations().map(animation=>animation.finished)));
+  const initial=await search.boundingBox();
+  const clear=page.locator('.explore-clear');
+  await expect(clear).toBeDisabled();
+  await expect(page.getByRole('button',{name:'Clear filters',exact:true})).toHaveCount(0);
+  await search.fill('work');
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  expect(await page.locator('#results').evaluate(element=>element.getAnimations().length)).toBe(0);
+  const active=await search.boundingBox();
+  for(const key of ['x','y','width','height'] as const) expect(Math.abs(active![key]-initial![key])).toBeLessThan(1);
+  await search.fill('Workshop 1');
+  await expect(page.locator('.explore-select')).toHaveCount(3);
+  // Freeze a live fade to exercise an actual interruption, independent of machine speed.
+  await page.locator('#results').evaluate(element=>element.getAnimations().forEach(animation=>{animation.pause();animation.currentTime=60;animation.play();}));
+  await search.fill('Workshop 2');
+  await expect(page.locator('.explore-select')).toHaveText(['Workshop 2']);
+  expect(await page.locator('#results').evaluate(element=>element.getAnimations().length)).toBeLessThanOrEqual(1);
+  await expect(search).toBeFocused();
+  await clear.click();
+  await expect(search).toHaveValue('');
+  await expect(search).toBeFocused();
+  await expect(clear).toBeDisabled();
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  await expect(page.locator('#results')).toHaveCSS('opacity','1');
+  const cleared=await search.boundingBox();
+  for(const key of ['x','y','width','height'] as const) expect(Math.abs(cleared![key]-initial![key])).toBeLessThan(1);
+  await search.fill('no match');
+  await expect(page.locator('.explore-empty')).toBeVisible();
+  await page.locator('.explore-empty').getByRole('button',{name:'Clear filters'}).click();
+  await expect(search).toBeFocused();
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  await search.fill('Workshop 2');
+  const filters=page.getByRole('button',{name:'Filters',exact:true});
+  await filters.click();
+  await clear.click();
+  await expect(filters).toBeFocused();
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+for(const mode of ['reduced','forced'] as const) test(`search motion: ${mode} uses immediate feedback`,async({page}) => {
+  await page.emulateMedia(mode==='reduced'?{reducedMotion:'reduce'}:{forcedColors:'active',reducedMotion:'no-preference'});
+  await page.route('**/api/events',route=>route.fulfill({json:payload}));
+  await page.goto('/');
+  await page.getByRole('button',{name:'Filters',exact:true}).click();
+  const search=page.getByRole('searchbox');
+  await search.fill('Workshop 2');
+  await expect(page.locator('.explore-select')).toHaveText(['Workshop 2']);
+  expect(await page.locator('#results').evaluate(element=>element.getAnimations().length)).toBe(0);
+  await expect(page.locator('.explore-clear')).toHaveCSS('transition-duration','0s');
+  await page.locator('.explore-clear').click();
+  await expect(search).toBeFocused();
+  await expect(page.locator('.explore-select')).toHaveCount(12);
+});

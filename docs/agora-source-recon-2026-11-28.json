@@ -1,0 +1,93 @@
+{
+  "checked_on": "2026-11-28",
+  "timezone": "Asia/Manila",
+  "assessment": "promising_research_candidate_not_collector_qualified",
+  "publisher": "Agora",
+  "role": "Organizer, co-organizer and publisher of global technology events; roles vary by event.",
+  "recurring_url": "https://www.agora.io/en/events/",
+  "archive_url": "https://www.agora.io/en/events/past-events/",
+  "discovery_path": [
+    "User requested assessment of Agora hackathons as a possible source.",
+    "Public web research located Agora's official recurring event directory and archive.",
+    "Followed directory detail links and inspected an event-specific Luma page."
+  ],
+  "recurrence_evidence": "Official directory publishes current invitations and a multi-year archive, including multiple hackathons, workshops and meetups. Individual detail pages link to Luma.",
+  "scope": {
+    "topics": ["Artificial intelligence", "Voice AI", "Software development"],
+    "geography": "Global, with a confirmed historical Philippine in-person event.",
+    "communit_filter": "Verify each event independently for PH in-person or supported public online scope. Retain concrete restrictions and unknown eligibility; foreign physical events remain excluded."
+  },
+  "historical_reference": {
+    "title": "Voice AI Hackathon Manila 2026",
+    "url": "https://luma.com/iuxsx2ia",
+    "event_date": "2026-03-16",
+    "venue": "Arthaland Century Pacific Tower, 4th Ave, 30th St, Taguig",
+    "attendance": "In-person, single-day event",
+    "audience": "Students, developers, professionals and tech enthusiasts with basic programming knowledge",
+    "team_size": "1 to 4",
+    "registration_observed": "Closed",
+    "evidence": "Public event description directly supplies date, venue, format, audience and team size. Agora's official archive independently lists the event.",
+    "use": "Research evidence only; not a runtime seed or discovery-score input."
+  },
+  "current_featured_items_reviewed": [
+    {
+      "title": "Physical AI Hackathon Malaysia 2026",
+      "url": "https://www.agora.io/en/events/evt-9fbQNrSrF546MzC/",
+      "date": "2026-11-28",
+      "location": "Kuala Lumpur, Malaysia",
+      "assessment": "Foreign physical event; outside CommunIT scope."
+    },
+    {
+      "title": "Voice AI Mixer | AWS re:Invent 2026",
+      "url": "https://www.agora.io/en/events/evt-A7hz9GRHJ213LTn/",
+      "date": "2026-12-02",
+      "location": "Las Vegas, United States",
+      "assessment": "Foreign physical event; outside CommunIT scope."
+    },
+    {
+      "title": "From Prototype to Production: Scaling Voice AI",
+      "url": "https://www.agora.io/en/events/evt-ZponHFR3xX5Cad8/",
+      "date": "2026-12-09",
+      "location": "New York City, United States, explicitly stated in the description",
+      "assessment": "Foreign physical event; missing city on the directory card does not establish online attendance."
+    }
+  ],
+  "other_routes": [
+    {
+      "url": "https://convoai.world/events/",
+      "finding": "Linked from Agora's official archive, with event links, but August and September 2026 entries still appear under Upcoming on this observation date. Prefer actual event dates and the current Agora directory."
+    },
+    {
+      "url": "https://luma.com/user/agoraio",
+      "finding": "Public host profile shows 85 hosted events but exposes no event links in the browser tool's returned text. A matching public publisher calendar was not established."
+    },
+    {
+      "url": "https://luma.com/user/AgoraIOPH",
+      "finding": "Public host profile shows 3 hosted events but exposes no event links in the browser tool's returned text. A host profile is not a qualified recurring calendar."
+    },
+    {
+      "url": "https://recipes.agora.io/topics/voice-ai-hackathon-2026",
+      "finding": "Agora archives a completed online AI Mobile Coders challenge. Its linked organizer rules page returned HTTP 404 through the browser tool; geographic eligibility was not verified. This archive is not a current invitation or a runtime seed."
+    }
+  ],
+  "repository_assessment": {
+    "dedicated_monitor_found": false,
+    "configuration_inspected": ["sources.community.json", "sources.json", "source-index.json"],
+    "possible_existing_path": "opportunity_calendar with explicitly allowed external pages, followed by existing primary event verification; actual traversal and extraction remain untested.",
+    "code_inspected": ["backend/opportunity_search.py", "backend/opportunity_pages.py", "backend/luma_discovery.py", "backend/discovery_trial.py"],
+    "remaining_qualification": "Use a new isolated backend.discovery_trial output and read-only saved baseline with a temporary full-profile configuration rooted at the recurring directory. Measure traversal, access outcomes, page budgets and unique in-scope contribution before any admission. Do not seed the historical event or reinterpret web research as collector discovery."
+  },
+  "verification": {
+    "method": "Public browser-tool search and page reads, plus read-only repository inspection.",
+    "collector_trial_run": false,
+    "current_in_scope_contribution_demonstrated": false,
+    "automated_application_tests_run": false,
+    "limitations": [
+      "Bounded reconnaissance, not exhaustive coverage or a blind benchmark.",
+      "Browser-tool readability does not prove normal collector access, robots compatibility, HTML traversal or parsing.",
+      "No matched Agora Luma calendar identity established.",
+      "No current in-scope listing demonstrated among the three featured upcoming items reviewed; this does not establish that Agora has no other qualifying events."
+    ]
+  },
+  "changes": "Research record and project handoff only. No runtime source admission, application changes, collection, database access, service change or benchmark rescore."
+}

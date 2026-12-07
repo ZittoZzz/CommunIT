@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-29",
+  "authorization": "User requested the proposed backend upgrade, including qualification and recurring discovery.",
+  "decision": "Two provisional Philippine monitors; manual review 2026-12-29. No automatic expiry or service change.",
+  "sources": [
+    {
+      "id": "ict-davao-public",
+      "name": "ICT Davao · Public events",
+      "kind": "opportunity_calendar",
+      "url": "https://www.ictdavao.ph/",
+      "allow_external_pages": true,
+      "max_pages": 24,
+      "window_days": 45,
+      "enabled": true,
+      "listing_scope": "philippines",
+      "online_scope": "public",
+      "calendar_urls": [
+        "https://www.ictdavao.ph/",
+        "https://www.ictdavao.ph/event"
+      ],
+      "reason": "User-requested backend upgrade 2026-11-29: provisionally admitted after isolated qualification. Recurring organizer homepage and calendar independently found a new dated Philippine conference; exact venue and linked ticket terms need review. Strict unflagged Upcoming contribution is not established. Manual contribution review due 2026-12-29; no automatic expiry.",
+      "public_listing": {
+        "name": "ICT Davao",
+        "context": "Public technology events from the Davao ICT community.",
+        "url": "https://www.ictdavao.ph/event",
+        "destination": "Visit event calendar",
+        "category": "community"
+      }
+    },
+    {
+      "id": "aicd-public",
+      "name": "AI Community Days · Philippine rounds",
+      "kind": "opportunity_calendar",
+      "url": "https://aicommunitydays.ai/events",
+      "allow_external_pages": true,
+      "max_pages": 40,
+      "window_days": 45,
+      "enabled": true,
+      "listing_scope": "philippines",
+      "online_scope": "public",
+      "directory_links": {
+        "container": "main #date-set",
+        "card": "article[id]",
+        "link": "a:has(svg.lucide-ticket)"
+      },
+      "reason": "User-requested backend upgrade 2026-11-29: provisionally admitted after isolated qualification. Upcoming directory independently reached a Philippine country round and its application window; exact competition date remains unresolved and the lead stays internal. Strict unflagged Upcoming contribution is not established. Manual contribution review due 2026-12-29; no automatic expiry."
+    }
+  ],
+  "qualification": [
+    {
+      "baseline": "/home/miguel/Documents/GitHub/CommunIT/data/backend-upgrade-2026-11-29/baseline.sqlite3",
+      "baseline_event_count": 71,
+      "database": "/home/miguel/Documents/GitHub/CommunIT/data/backend-upgrade-2026-11-29/trial-final-directories/events.sqlite3",
+      "metrics": [
+        {
+          "source_id": "ict-davao-public",
+          "status": "partial",
+          "accepted_events": 1,
+          "verified_upcoming": 0,
+          "needs_confirmation": 1,
+          "new_verified_upcoming_vs_baseline": 0,
+          "public_page_checks": 6,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "not_established",
+          "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+        },
+        {
+          "source_id": "aicd-public",
+          "status": "ok",
+          "accepted_events": 1,
+          "verified_upcoming": 0,
+          "needs_confirmation": 1,
+          "new_verified_upcoming_vs_baseline": 0,
+          "public_page_checks": 27,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "not_established",
+          "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+        }
+      ],
+      "monitor_proposals": [],
+      "limitations": [
+        "Bounded current observation, not a blind benchmark or completeness claim.",
+        "Proposals remain disabled; no runtime configuration, baseline or service was changed."
+      ]
+    },
+    {
+      "baseline": "/home/miguel/Documents/GitHub/CommunIT/data/backend-upgrade-2026-11-29/baseline.sqlite3",
+      "baseline_event_count": 71,
+      "database": "/home/miguel/Documents/GitHub/CommunIT/data/backend-upgrade-2026-11-29/trial-scoped-aicd/events.sqlite3",
+      "metrics": [
+        {
+          "source_id": "aicd-public",
+          "status": "ok",
+          "accepted_events": 1,
+          "verified_upcoming": 0,
+          "needs_confirmation": 1,
+          "new_verified_upcoming_vs_baseline": 0,
+          "public_page_checks": 28,
+          "deferred": 0,
+          "incomplete_directories": 0,
+          "searches_ok": 0,
+          "next_retry_at": null,
+          "qualification": "not_established",
+          "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+        }
+      ],
+      "monitor_proposals": [],
+      "limitations": [
+        "Bounded current observation, not a blind benchmark or completeness claim.",
+        "Proposals remain disabled; no runtime configuration, baseline or service was changed."
+      ]
+    }
+  ],
+  "search": {
+    "initial": "rate_limited",
+    "retry": "Two generic queries after cooldown; 30 public checks, zero accepted events, bounded partial results. Remains disabled.",
+    "evolve": "No recurring route demonstrated; organizer home has no event links. No individual event seed added."
+  }
+}

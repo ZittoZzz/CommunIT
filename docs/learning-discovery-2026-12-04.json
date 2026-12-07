@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Official learning discovery into an internal review queue; no automatic publication",
+  "profile": {
+    "path": "sources.community.json",
+    "total": 52,
+    "enabled": 28
+  },
+  "candidates": 103,
+  "sources": [
+    {
+      "id": "microsoft-skills-watch",
+      "status": "ok",
+      "directory_entries": 10,
+      "observed_candidates": 3,
+      "enabled": true,
+      "message": "Official global learning leads only; no unverified offer published. Recurring root is a bounded current slice."
+    },
+    {
+      "id": "aws-students-watch",
+      "status": "ok",
+      "directory_entries": 4,
+      "observed_candidates": 4,
+      "enabled": true,
+      "message": "AWS official learning leads saved for internal review; no offers published or availability inferred."
+    },
+    {
+      "id": "ibm-credentials-watch",
+      "status": "ok",
+      "directory_entries": 59,
+      "observed_candidates": 59,
+      "enabled": true,
+      "message": "IBM official learning leads saved for internal review; no offers published or availability inferred."
+    },
+    {
+      "id": "github-education-watch",
+      "status": "ok",
+      "directory_entries": 2,
+      "observed_candidates": 2,
+      "enabled": true,
+      "message": "GitHub official learning leads saved for internal review; no offers published or availability inferred."
+    },
+    {
+      "id": "microsoft-credentials-watch",
+      "status": "partial",
+      "directory_entries": 35,
+      "observed_candidates": 35,
+      "enabled": true,
+      "message": "Microsoft official learning leads saved for internal review; no offers published or availability inferred. Primary-page budget reached; remaining entries have directory evidence only; Rendered catalog is a bounded public slice; additional pages/filters may contain more entries"
+    },
+    {
+      "id": "cisco-learning-watch",
+      "status": "error",
+      "directory_entries": 0,
+      "observed_candidates": 0,
+      "enabled": false,
+      "message": "Learning catalog rendering failed: Public catalog entries did not become readable; no empty result inferred"
+    }
+  ],
+  "selected_examples": [
+    {
+      "id": "292e670d86c5ff1cd390c037",
+      "title": "Microsoft Applied Skills: Get started with Azure management tasks",
+      "url": "https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks",
+      "status": "needs_review",
+      "publication": "not_published"
+    },
+    {
+      "id": "68500e88b9ea326c5eebc113",
+      "title": "GitHub Foundations Certification",
+      "url": "https://education.github.com/experiences/foundations_certificate",
+      "status": "needs_review",
+      "publication": "not_published"
+    },
+    {
+      "id": "3983df32058c8306ebdb1c26",
+      "title": "Getting Started with Generative AI",
+      "url": "https://ibm.biz/Bde7Me",
+      "status": "needs_review",
+      "publication": "not_published"
+    },
+    {
+      "id": "71337a77adc354b967f6ab42",
+      "title": "Verified students get 1 year of full Skill Builder access for free",
+      "url": "https://builder.aws.com/student-rewards",
+      "status": "needs_review",
+      "publication": "not_published"
+    }
+  ],
+  "repeat_collection": {
+    "new_candidates": 0,
+    "changed_candidates": 0
+  },
+  "public_records_created": 0,
+  "service_changes": false,
+  "schedule": "Existing 06:00 Asia/Manila collector; new definitions loaded next run",
+  "served_database": "data/ignite-aws-additions-2026-12-03/preview.sqlite3",
+  "scheduled_database": "data/search-motion/local-preview.sqlite3",
+  "evidence_directory": "data/learning-discovery-2026-12-04",
+  "review_report": "data/learning-discovery-2026-12-04/review.json",
+  "limitations": [
+    "Directory and detail reads are bounded, not exhaustive.",
+    "Candidates are unverified; dedicated program review and verifiers are still required to publish.",
+    "Cisco catalog remains disabled pending permitted readable transport and qualification.",
+    "Account-only voucher availability is not observed.",
+    "PortSwigger is not part of this initial implementation."
+  ],
+  "validation": {
+    "focused_backend_tests_passed": 276,
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": 0,
+    "javascript_syntax": "passed",
+    "diff_whitespace": "passed"
+  }
+}

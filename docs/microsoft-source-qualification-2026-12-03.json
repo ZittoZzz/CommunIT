@@ -1,0 +1,161 @@
+{
+  "checked_on": "2026-12-03",
+  "timezone": "Asia/Manila",
+  "purpose": "User-requested Microsoft source qualification; not a blind benchmark.",
+  "decision": "Do not enable Microsoft routes yet; readable public directories require parser support and demonstrated Philippine contribution.",
+  "scope": "Philippine community events, in person and online; 45-day listing window; existing verification and access policies unchanged.",
+  "baseline": "/home/miguel/Documents/GitHub/CommunIT/data/backend-recovery-2026-12-03/preview.sqlite3",
+  "baseline_comparison_identities": 72,
+  "trial_limits": {
+    "max_pages_per_route": 12,
+    "only_recurring_urls_as_inputs": true,
+    "baseline_access": "read-only",
+    "full_profile_reconciled_in_isolated_trial": true
+  },
+  "metrics": [
+    {
+      "source_id": "microsoft-developer-events",
+      "status": "partial",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 1,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "microsoft-events-catalog",
+      "status": "partial",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 2,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    },
+    {
+      "source_id": "global-ai-manila-meetup",
+      "status": "partial",
+      "accepted_events": 1,
+      "verified_upcoming": 1,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 6,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "useful_observed",
+      "reason": "Verified current events through this recurring/search route; coverage is bounded."
+    },
+    {
+      "source_id": "microsoft-reactor",
+      "status": "partial",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 1,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report."
+    }
+  ],
+  "route_findings": [
+    {
+      "id": "microsoft-developer-events",
+      "url": "https://developer.microsoft.com/en-us/events",
+      "transport": "public page fetched successfully under normal robots-aware client",
+      "outcome": "unsupported_directory_schema",
+      "detail": "84 records in script#events-data application/json; no ordinary event anchor extraction. Current collector attempts primary-page verification and records missing Event metadata. This is a parser gap, not a healthy empty calendar.",
+      "embedded_rows": 84,
+      "asia_pacific_rows": 19,
+      "nonempty_location_rows": 15,
+      "philippine_location_or_text_matches": 0,
+      "caveat": "Directory text is discovery evidence only. No event detail pages were traversed from the embedded records; zero text matches does not prove no Philippine events exist."
+    },
+    {
+      "id": "microsoft-events-catalog",
+      "url": "https://www.microsoft.com/en-us/events/search-catalog?scenario=events",
+      "transport": "public catalogue and linked /en-us/events root fetched successfully",
+      "outcome": "unsupported_directory_schema",
+      "detail": "Current traversal followed general Events navigation but no verifiable event details. Dynamic card/filter shell is not a healthy empty result; no private or undocumented endpoint called."
+    },
+    {
+      "id": "microsoft-reactor",
+      "url": "https://developer.microsoft.com/en-us/reactor/",
+      "transport": "public root fetched successfully",
+      "outcome": "unsupported_directory_schema",
+      "detail": "One primary-page check; no discovered event details; verifier reports unavailable primary Event structured metadata."
+    },
+    {
+      "id": "global-ai-manila-meetup",
+      "url": "https://www.meetup.com/globalaiphilippines/",
+      "outcome": "verified_existing_coverage",
+      "detail": "Separate community publisher, not evidence of Microsoft corporate-directory support. Recurring calendar discovered AI Unwrapped: Agents, Data & Intelligence, December 10 2026, 13:00–17:00 Asia/Manila, hybrid, Microsoft Makati office. Already covered by meetup-tech-ph; zero new verified Upcoming events versus baseline. Price and registration state remain unknown. An auxiliary calendar view lacks Event metadata, so aggregate status is partial.",
+      "baseline_matches": [
+        {
+          "event_id": "5efab59be55a5e573f6d8f1a",
+          "source_id": "meetup-tech-ph",
+          "url": "https://www.meetup.com/globalaiphilippines/events/317510987/",
+          "first_seen": "2026-11-23T11:11:15.074529+00:00"
+        }
+      ]
+    }
+  ],
+  "required_before_microsoft_admission": [
+    "Add bounded, identity-checked extraction for the actual public directory schema, with explicit malformed/empty/pagination outcomes.",
+    "Follow supplied event links through normal primary-page verification; independently establish schedule, Philippine scope and event identity.",
+    "Demonstrate useful Philippine contribution in a fresh isolated qualification; do not label global/APAC online events Philippine solely by access or timezone conversion.",
+    "Keep AI Skills Fest as historical research, not a runtime individual-event seed; global scope and expired schedule do not meet this board."
+  ],
+  "other_company_research_only": [
+    {
+      "publisher": "AWS",
+      "candidate_url": "https://builder.aws.com/",
+      "supporting_url": "https://builder.aws.com/content/3LL8EMj0rgIuN4FgS9y7JFjZbOR/find-a-reinvent-watch-and-build-party-near-you",
+      "finding": "Official Builder Center exposes community events, including a Cebu December 4 Watch & Build Party. Candidate only; no collection qualification or admission in this task.",
+      "priority": "next candidate"
+    },
+    {
+      "publisher": "Google developer ecosystem",
+      "candidate_url": "https://developers.google.com/community/",
+      "chapter_url": "https://gdg.community.dev/v0/gdg-manila/",
+      "finding": "Prefer Philippine chapter calendars. GDG Cebu and USTP already configured; Manila publicly reports no upcoming events at this check. Community groups are not Google corporate events.",
+      "priority": "expand locally after useful qualification"
+    },
+    {
+      "publisher": "NVIDIA",
+      "candidate_url": "https://luma.com/nvidia-events",
+      "finding": "Search surfaced a branded public calendar. Ownership and Philippine relevance unqualified; not admitted.",
+      "priority": "lower until Philippine relevance demonstrated"
+    }
+  ],
+  "evidence_paths": [
+    "data/microsoft-source-test-2026-12-03/candidates.json",
+    "data/microsoft-source-test-2026-12-03/trial-01/report.json",
+    "data/microsoft-source-test-2026-12-03/trial-01/qualification.json",
+    "data/microsoft-source-test-2026-12-03/trial-02-reactor/report.json",
+    "data/microsoft-source-test-2026-12-03/trial-02-reactor/qualification.json",
+    "data/microsoft-source-test-2026-12-03/public-pages"
+  ],
+  "limitations": [
+    "Bounded current source qualification, not completeness or prior-discovery proof.",
+    "Global AI Manila was already known from conversation; its successful traversal is reference-assisted source qualification, not blind discovery.",
+    "The second trial uses the first trial database as its read-only baseline for cooldown continuity; no accepted events make novelty comparison moot.",
+    "No source admission, runtime parser changes, live board database writes, collection schedule changes or UI edits. All new collection writes are inside the isolated trial directories."
+  ]
+}

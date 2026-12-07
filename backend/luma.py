@@ -10,13 +10,16 @@ import json
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .domain import MANILA, canonical_url, in_window, instant, moment, parse_moment, region_from
+from .event_images import retain_event_image
+from .domain import MANILA, canonical_url, in_window, instant, moment, parse_moment, region_from, manila_day
 from .extract import CTF, extract
 from .event_text import retain_description
+from .event_location import philippine_location
+from .online_scope import geographic_restriction
 from .network import FetchError, RateLimited
 
 LUMA_HOSTS = ('luma.com', 'lu.ma')
@@ -26,8 +29,12 @@ TEACHING = re.compile(r'\b(?:workshops?|training|tutorials?|lessons?|learn(?:ing
 CTF_DECLARATION = re.compile(r'\b(?:a|an|is|presents?|includes?|features?|featuring|hosts?)\s+(?:[\w&+/-]+\s+){0,7}(?:capture[\s-]+the[\s-]+flag|CTF)\b', re.I)
 PARTICIPATION = re.compile(r'\b(?:participants?|players?|teams?|competitors?|attendees?)\b[^.!?\n]{0,180}\b(?:challenges?|flags?|puzzles?)\b', re.I)
 AI_TOPIC = re.compile(r'\bAI\b|artificial intelligence|machine learning|large language models?|\bLLMs?\b', re.I)
-IT_TOPIC = re.compile(r'\b(?:software (?:development|engineering)|web development|cloud computing|computer programming|information technology|developer conference|technology conference|DevFest|Google I/O|AWS|Google Cloud|Kubernetes|DevOps|Python|JavaScript|Ruby|Rails|PHP|Magento|agile|scrum|open source|embedded systems|operating systems|chaos engineering|site reliability engineering|data engineering)\b', re.I)
+IT_TOPIC = re.compile(r'\b(?:software (?:development|engineering)|web development|cloud computing|computer programming|information technology|developer conference|technology conference|DevFest|Google I/O|AWS|Google Cloud|Kubernetes|DevOps|Python|JavaScript|Ruby|Rails|PHP|Magento|agile|scrum|open source|embedded systems|operating systems|chaos engineering|site reliability engineering|data engineering|n8n|workflow automation|(?:no[- ]code|low[- ]code) (?:development|platforms?|tools?)|data privacy|data protection)\b', re.I)
 WORLDWIDE = re.compile(r'\b(?:(?:open|available|accessible)\s+(?:to\s+(?:\w+\s+){0,5})?(?:worldwide|all countries|any country)|(?:participants?|students?|developers?|builders?|attendees?|teams?|people|anyone|everyone)\s+(?:from\s+)?(?:worldwide|all countries|any country|around the world|anywhere(?: in the world)?)|(?:join|participate|attend|register|compete)\s+(?:online\s+)?from\s+(?:anywhere(?: in the world)?|any country))\b', re.I)
+
+
+# Explicit platform attendance types, not guesses from a description or host.
+ONLINE_LOCATION_TYPES = ('online', 'virtual', 'meet', 'zoom')
 
 
 def worldwide_participation(description):
@@ -101,7 +108,19 @@ def page_data(raw, kind):
     soup = BeautifulSoup(raw, 'html.parser')
     node = soup.select_one('script#__NEXT_DATA__')
     try:
-        data = json.loads(node.string or node.get_text())['props']['pageProps']['initialData']
+        document = json.loads(node.string or node.get_text())
+        data = document['props']['pageProps']['initialData']
+        # Public calendars without a slug use a dedicated route and an
+        # unwrapped initialData object. Its route identity must agree with
+        # the calendar; an arbitrary object containing a calendar is not enough.
+        if kind == 'calendar' and document.get('page') == '/calendar/[...calendarId]' and 'kind' not in data:
+            calendar = data.get('calendar') or {}
+            calendar_id = calendar.get('api_id')
+            if (isinstance(calendar_id, str) and re.fullmatch(r'cal-[A-Za-z0-9_-]+', calendar_id)
+                    and (document.get('query') or {}).get('calendarId') == [calendar_id]
+                    and calendar.get('access_level') == 'public' and data.get('has_access') is True):
+                return data
+            raise ValueError('Unconfirmed public calendar route identity')
         if data['kind'] != kind or not isinstance(data['data'], dict):
             raise ValueError('Unexpected Luma page kind')
         return data['data']
@@ -121,7 +140,7 @@ def event_url(value):
     return 'https://luma.com/' + p.path.strip('/')
 
 
-def subscription_links(raw):
+def subscription_links(raw, *, now=None, window_days=45):
     """Unfold only the URL-bearing ICS fields; never interpret ICS as full facts."""
     text = raw.decode('utf-8', errors='replace') if isinstance(raw, bytes) else raw
     if 'BEGIN:VCALENDAR' not in text or 'END:VCALENDAR' not in text:
@@ -129,6 +148,20 @@ def subscription_links(raw):
     text = re.sub(r'\r?\n[ \t]', '', text)
     urls = []
     entries = re.findall(r'BEGIN:VEVENT\r?\n(.*?)END:VEVENT', text, re.S)
+    if now is not None:
+        # A subscription includes past editions as well as the upcoming slice.
+        # Schedule hints order bounded checks; they never become event facts or
+        # remove links. Missing/unreadable hints are still checked before history.
+        def priority(entry):
+            start = re.search(r'(?m)^DTSTART(?:;[^:\r\n]+)?:([^\r\n]+)', entry)
+            value = start[1] if start else ''
+            try:
+                day = datetime.strptime(value[:8], '%Y%m%d').date()
+                distance = (day - now.astimezone(MANILA).date()).days
+                return (0 if -1 <= distance <= window_days else 2 if distance > window_days else 3, value)
+            except ValueError:
+                return (1, '')
+        entries.sort(key=priority)
     for entry in entries:
         for line in entry.splitlines():
             if line.startswith(('DESCRIPTION:', 'URL:')):
@@ -279,9 +312,16 @@ def parse_community_event(raw, data, url, source, now):
             or not calendar.get('name') or not re.fullmatch(r'evt-[A-Za-z0-9_-]+', event.get('api_id') or '')):
         return None, 'Event ownership by the discovered organizer calendar is unconfirmed'
     address = event.get('geo_address_info') or {}
-    ph_venue = address.get('country_code') == 'PH' or address.get('country') == 'Philippines'
+    location_status, location_quote = philippine_location(event, title, description)
+    ph_venue = location_status is not None
+    venue_pending = location_status == 'title'
     worldwide = worldwide_participation(description)
-    international_online = (generic and not ph_venue and event.get('location_type') in ('online', 'virtual', 'meet') and worldwide)
+    online = event.get('location_type') in ONLINE_LOCATION_TYPES
+    relaxed_online = source.get('online_scope') == 'public' and online
+    if relaxed_online and not ph_venue and geographic_restriction(description):
+        return None, 'Explicit geographic participation restriction: ' + geographic_restriction(description)
+    international_online = (not ph_venue and online and ((generic and worldwide) or relaxed_online))
+    participation_pending = bool(international_online and not worldwide)
     if not ph_venue and not international_online:
         return None, 'No confirmed Philippine venue; calendar membership alone is insufficient'
     if generic and ph_venue and topic == 'cybersecurity':
@@ -297,7 +337,15 @@ def parse_community_event(raw, data, url, source, now):
     elif physical and attendance == {'onsite'}:
         mode = 'in_person'
     else:
-        mode = 'in_person' if physical else 'online' if event.get('location_type') in ('online', 'virtual', 'meet') else 'unknown'
+        mode = 'in_person' if physical else 'online' if online else 'unknown'
+    # Group an already-admitted online event by its own declared timezone.
+    # Normalized display times and calendar/host timezones do not establish it.
+    # Physical-location metadata takes precedence over this grouping fallback.
+    ph_online_timezone = bool(international_online and mode == 'online'
+                              and 'onsite' not in attendance
+                              and event.get('timezone') == 'Asia/Manila'
+                              and not address and not event.get('coordinate'))
+    ph_group = ph_venue or ph_online_timezone
     city = address.get('city') or address.get('region') or 'Philippines'
     options = ([f'Onsite — {city}'] if 'onsite' in attendance else []) + (['Online'] if 'online' in attendance else [])
     eligibility = ('Standard public tickets are available; organizer approval required.' if state == 'approval_required'
@@ -305,25 +353,83 @@ def parse_community_event(raw, data, url, source, now):
     if any(t['access'] == 'restricted' for t in tickets):
         eligibility += ' Restricted ticket requirements apply only to their named tickets.'
     start, end = manila_moment(event.get('start_at')), manila_moment(event.get('end_at'))
+    from .event_terms import payment_statement, payment_price, booking_deadline, free_flag_safe
+    payment_text = description + '\n' + str(address.get('description') or '')
+    paid_quote = payment_statement(payment_text)
+    free_quote = None
+    payment_pending = False
+    if paid_quote:
+        # A free platform RSVP may still require payment to the organizer.
+        # Do not select a promotional amount or treat a deposit as full price.
+        if len(public) == 1:
+            prose_price = payment_price(payment_text)
+            if price.get('kind') in ('unknown', 'free'):
+                price = prose_price
+                public[0]['price'] = dict(price)
+            elif ('amount' in prose_price and price != prose_price):
+                price = {'kind': 'unknown'}
+                public[0]['price'] = dict(price)
+                payment_pending = True
+        else:
+            # A general workshop fee cannot assign charges to individual
+            # onsite/online or other distinct ticket routes.
+            price = {'kind': 'unknown'}
+            payment_pending = True
+    elif price.get('kind') == 'free' and not free_flag_safe(payment_text):
+        price = {'kind': 'unknown'}
+        for ticket in public:
+            ticket['price'] = {'kind': 'unknown'}
+        payment_pending = True
+    elif (public and price.get('kind') == 'unknown' and (data.get('ticket_info') or {}).get('is_free') is True
+          and free_flag_safe(description + '\n' + str(address.get('description') or ''))):
+        offered = [t for t in data.get('ticket_types', []) if t.get('name') in {p['name'] for p in public}]
+        if offered and all(t.get('type') == 'free' and t.get('cents') in (None, 0) for t in offered):
+            price = {'kind': 'free', 'amount': 0}
+            for ticket in public:
+                ticket['price'] = dict(price)
+            free_quote = 'Luma ticket_info.is_free=true; all public ticket types explicitly free; no event payment requirement found'
+    prose_deadline, deadline_quote = booking_deadline(description, start)
+    deadline_conflict = bool(deadline and prose_deadline and manila_day(deadline) != manila_day(prose_deadline))
+    if deadline is None and prose_deadline:
+        deadline = prose_deadline
+    elif deadline_conflict:
+        deadline_quote = 'Ticket sales end_at=' + deadline['raw'] + '; ' + deadline_quote
+        deadline = None
+    else:
+        deadline_quote = None
     if instant(start) and instant(end) and instant(end) < instant(start):
         raise FetchError('Conflicting Luma event schedule; end precedes start')
-    facts = {'name': title, 'organizer': calendar['name'], 'geography': 'PH' if ph_venue else 'international_online', 'topic': topic,
-             'region': region_from(' '.join(str(x) for x in address.values()), 'Philippines') if ph_venue else 'International online',
+    facts = {'name': title, 'organizer': calendar['name'], 'geography': 'PH' if ph_group else 'international_online', 'topic': topic,
+             'region': (region_from(location_quote or ' '.join(str(x) for x in address.values()), 'Philippines') if ph_venue
+                        else 'Philippines' if ph_online_timezone else 'International online'),
+             'location_needs_confirmation': False,
+             'venue_needs_confirmation': venue_pending,
+             'participation_needs_confirmation': participation_pending,
              'format': mode, 'attendance_options': options, 'ticket_options': tickets,
              'start': start if start.get('value') else None, 'end': end if end.get('value') else None,
              'competition_date': None, 'deadline': deadline, 'submission_deadline': None,
              'registration_opens': None, 'registration_state': state, 'registration_url': url,
              'organizer_event_url': url, 'eligibility': eligibility, 'price': price,
              'account_required': None, 'summary': None, 'lifecycle': None}
+    facts['payment_terms_needs_confirmation'] = payment_pending
+    facts['booking_deadline_needs_confirmation'] = deadline_conflict
     proof = {}
     def cite(field, quote, evidence_url=url):
         proof[field] = {'url': evidence_url, 'quote': quote[:600]}
     cite('name', title)
     cite('organizer', f"Luma presenting calendar: {calendar['name']} ({calendar_id})")
     cite('organizer_event_url', 'Public event page linked from organizer calendar: ' + url, source['url'])
-    cite('geography', json.dumps(address, ensure_ascii=False) if ph_venue else 'Luma online location; ' + worldwide[0])
-    cite('region', json.dumps(address, ensure_ascii=False) if ph_venue else worldwide[0])
+    location_evidence = location_quote or json.dumps(address, ensure_ascii=False)
+    online_quote = 'Luma event.location_type=' + str(event.get('location_type')) + ('; ' + worldwide[0] if worldwide else '; geographic eligibility not stated')
+    grouping_quote = ('Luma event.timezone=Asia/Manila; online event grouped with Philippine opportunities '
+                      'by its declared timezone; physical location and geographic eligibility are not inferred'
+                      if ph_online_timezone else online_quote)
+    cite('geography', ('PH scope from the offline event title: ' if venue_pending else '') + location_evidence if ph_venue else grouping_quote)
+    if venue_pending:
+        cite('venue_needs_confirmation', 'PH city in the event title; exact venue unconfirmed: ' + title)
+    cite('region', location_evidence if ph_venue else grouping_quote)
     cite('topic', topic_quote or title + ' | ' + description)
+    retain_event_image(raw, url, facts, proof, explicit_image=event.get('cover_url'))
     retain_description(facts, proof, description, url)
     for field, key in [('start', 'start_at'), ('end', 'end_at')]:
         if facts[field]:
@@ -338,8 +444,15 @@ def parse_community_event(raw, data, url, source, now):
     if state in ('open', 'approval_required'):
         proof['registration_state']['basis'] = 'live_registration_widget'
     if deadline:
-        cite('deadline', 'All public ticket sales end_at=' + deadline['raw'])
+        cite('deadline', deadline_quote or 'All public ticket sales end_at=' + deadline['raw'])
+    if paid_quote or free_quote:
+        cite('price', (proof['price']['quote'] + '; ' + paid_quote) if payment_pending and paid_quote else paid_quote or free_quote)
+        cite('ticket_options', proof['ticket_options']['quote'] + '; ' + (paid_quote or free_quote))
+    if deadline_conflict:
+        cite('booking_deadline_needs_confirmation', deadline_quote)
     hosts = [lead for host in data.get('hosts', []) if (lead := public_host(host, url))]
+    # Display grouping is not part of event identity: keep existing saved IDs,
+    # first-seen dates and revisions stable when a declared timezone changes.
     return {'url': url, 'external_id': event['api_id'], 'title': title, 'posted_at': None,
             'access': 'full', 'official': True, 'verification_method': 'event_page', 'kind': 'registration' if state in ('open', 'approval_required') else 'announcement',
             'identity': {'organizer_key': 'luma:' + calendar_id, 'series': 'Luma event',
@@ -404,6 +517,7 @@ def parse_event(raw, url, source, now):
     if not ann:
         return None, 'Competition identity could not be established conservatively'
     facts, proof = ann['facts'], ann['field_evidence']
+    retain_event_image(raw, url, facts, proof, explicit_image=event.get('cover_url'))
     retain_description(facts, proof, description, url)
     ann['title'] = title[:240]
     name_quote = title
@@ -433,7 +547,7 @@ def parse_event(raw, url, source, now):
         proof['organizer'] = {'url': url, 'quote': '; '.join(lead['evidence']['quote'] for lead in hosts)[:600]}
     else:
         proof.pop('organizer', None)
-    facts['format'] = 'in_person' if event.get('location_type') == 'offline' else ('online' if event.get('location_type') in ('online', 'virtual', 'meet') else 'unknown')
+    facts['format'] = 'in_person' if event.get('location_type') == 'offline' else ('online' if event.get('location_type') in ONLINE_LOCATION_TYPES else 'unknown')
     if facts['format'] != 'unknown':
         proof['format'] = {'url': url, 'quote': 'Luma location_type=' + str(event.get('location_type'))}
     # A conference/meetup ticket and schedule do not promise entry into its CTF.
@@ -528,6 +642,32 @@ def luma(source, client, known, now):
     from .adapters import Result
     result = Result()
     result.route_checks, result.publisher_leads = [], []
+    if source.get('ical_url') and source.get('event_scope') == 'community':
+        # The subscription contains discovery links only. Establish the owner
+        # on its public page before allowing it to supply community events.
+        try:
+            raw = client.public_page(source['url'], allowed_hosts=list(LUMA_HOSTS))
+            public = page_data(raw, 'calendar')
+            calendar = public.get('calendar') or {}
+            calendar_id = calendar.get('api_id')
+            feed = urlsplit(source['ical_url'])
+            if (not source.get('expected_calendar_id') or calendar_id != source['expected_calendar_id']
+                    or not re.fullmatch(r'cal-[A-Za-z0-9_-]+', calendar_id or '')
+                    or public.get('has_access') is False
+                    or not calendar.get('name') or calendar.get('is_personal')
+                    or calendar.get('access_level') != 'public'
+                    or feed.scheme != 'https' or feed.netloc != 'api.luma.com' or feed.path != '/ics/get'
+                    or feed.fragment or parse_qs(feed.query) != {'entity': ['calendar'], 'id': [calendar_id]}):
+                raise FetchError('Community subscription does not match its verified public calendar')
+            source = {**source, '_calendar_id': calendar_id}
+            result.route_checks.append({'route': 'calendar_identity', 'url': source['url'], 'status': 'ok', 'calendar_id': calendar_id})
+        except (FetchError, ValueError, KeyError) as exc:
+            result.failed = True
+            result.failure_status = 'rate_limited' if isinstance(exc, RateLimited) else 'error'
+            result.retry_after = exc.retry_after if isinstance(exc, RateLimited) else None
+            result.message = 'Public community calendar identity could not be verified: ' + str(exc)
+            result.route_checks.append({'route': 'calendar_identity', 'url': source['url'], 'status': result.failure_status, 'error': str(exc)})
+            return result
     urls, origin = [], source['url']
     routes = [('ical', source['ical_url'])] if source.get('ical_url') else []
     if source.get('page_fallback', True):
@@ -537,7 +677,8 @@ def luma(source, client, known, now):
         try:
             raw = client.public_page(url, allowed_hosts=[urlsplit(url).hostname])
             if kind == 'ical':
-                urls, count = subscription_links(raw)
+                urls, count = subscription_links(raw, now=now if source.get('event_scope') == 'community' else None,
+                                                 window_days=source.get('window_days', 45))
                 check = {'route': kind, 'url': url, 'status': 'ok', 'entries': count, 'event_links': len(urls)}
             else:
                 kind_name = source.get('page_kind', 'discover-place')

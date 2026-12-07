@@ -1,0 +1,24 @@
+# Read-only monitoring template. Install/enable only during qualified VM cutover.
+# Route this unit's failures to the reviewed host alert destination before use.
+[Unit]
+Description=Check CommunIT collector coverage and freshness
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=communit
+Group=communit
+WorkingDirectory=/srv/communit/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/etc/communit/communit.env
+ExecStart=/srv/communit/app/.venv/bin/python -m backend.collection_health --database ${CTF_DATABASE} --config ${CTF_SOURCES} --max-age-hours 36
+TimeoutStartSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectHome=true
+ProtectSystem=strict
+ReadOnlyPaths=/var/lib/communit/listings
+InaccessiblePaths=/var/lib/communit/owner -/var/lib/communit/accounts -/etc/communit/accounts.env

@@ -1,0 +1,302 @@
+<link href="https://learn.microsoft.com/en-us/credentials/applied-skills/get-started-with-azure-management-tasks/" rel="canonical"/><main class="layout-body-main" id="main">
+<div class="">
+<div class="">
+<div class="background-color-body display-none-print" id="article-header">
+<div class="display-flex align-items-center justify-content-space-between uhf-container">
+<details class="popover popover-left" id="article-header-breadcrumbs-overflow-popover">
+<summary aria-label="All breadcrumbs" class="button button-clear button-primary button-sm inner-focus">
+</summary>
+<div class="popover-content" id="article-header-breadcrumbs-overflow"></div>
+</details>
+<bread-crumbs aria-label="Breadcrumbs" class="overflow-hidden flex-grow-1 margin-right-sm margin-right-md-tablet margin-right-lg-desktop margin-left-negative-xxs padding-left-xxs" id="article-header-breadcrumbs"></bread-crumbs>
+<div class="opacity-none margin-left-auto display-flex flex-wrap-no-wrap align-items-stretch" id="article-header-page-actions">
+<details class="popover popover-right" id="article-header-page-actions-overflow">
+<summary aria-label="More actions" class="justify-content-flex-start button button-clear button-sm button-primary inner-focus">
+</summary>
+<div class="popover-content">
+<button class="collection button button-clear button-sm button-block justify-content-flex-start text-align-left inner-focus">
+<span class="collection-status">Add</span>
+</button>
+</div>
+</details>
+</div>
+</div>
+</div>
+<div class=""><div id="applied-skill">
+<section class="hero hero-sm hero-image background-color-body-accent gradient-border-right gradient-border-body-accent margin-bottom-lg" id="applied-skill-hero">
+<div class="hero-content">
+<div class="margin-right-xs-tablet margin-bottom-xs">
+<figure class="image is-64x64">
+
+</figure>
+</div>
+<div>
+<p class="supertitle is-spaced font-size-sm letter-spacing-wide is-uppercase margin-bottom-xxs">
+					Applied Skills
+				</p>
+<h1 class="title is-2 is-responsive margin-bottom-xs">Microsoft Applied Skills: Get started with Azure management tasks</h1>
+<p class="color-text-subtle font-size-lg margin-bottom-xs">
+					Validate your technical skills and open doors to new possibilities of advancement with Microsoft Applied Skills.
+				</p>
+<div>
+</div>
+</div>
+</div>
+</section>
+<section class="modular-content-container padding-inline-xs margin-bottom-lg">
+<div class="padding-sm background-color-body-medium border-radius-lg" id="at-a-glance">
+<h2 class="title is-4 gradient-text-purple-blue display-inline-block has-line-height-reset">
+		At a glance
+	</h2>
+<ul class="columns is-multiline">
+<li class="column is-half">
+<div class="media">
+<div class="media-left">
+<span class="icon">
+</span>
+</div>
+<div class="media-content">
+<p class="list-label is-capitalized font-weight-semibold">
+				Level
+			</p>
+<div class="list-container is-comma-delimited">
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?levels=beginner&amp;credential_types=applied%20skills">Beginner</a>
+</div>
+</div>
+</div>
+</li>
+<li class="column is-half">
+<div class="media">
+<div class="media-left">
+<span class="icon">
+</span>
+</div>
+<div class="media-content">
+<p class="list-label is-capitalized font-weight-semibold">
+				Product
+			</p>
+<div class="list-container is-comma-delimited">
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?products=azure-resource-manager&amp;credential_types=applied%20skills">Azure Resource Manager</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?products=azure-managed-applications&amp;credential_types=applied%20skills">Azure Managed Applications</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?products=azure-storage-accounts&amp;credential_types=applied%20skills">Azure Storage Accounts</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?products=azure-virtual-machines&amp;credential_types=applied%20skills">Azure Virtual Machines</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?products=azure-virtual-network&amp;credential_types=applied%20skills">Azure Virtual Network</a>
+</div>
+</div>
+</div>
+</li>
+<li class="column is-half">
+<div class="media">
+<div class="media-left">
+<span class="icon">
+</span>
+</div>
+<div class="media-content">
+<p class="list-label is-capitalized font-weight-semibold">
+				Role
+			</p>
+<div class="list-container is-comma-delimited">
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?roles=service-adoption-specialist&amp;credential_types=applied%20skills">Service Adoption Specialist</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?roles=support-engineer&amp;credential_types=applied%20skills">Support Engineer</a>
+</div>
+</div>
+</div>
+</li>
+<li class="column is-half">
+<div class="media">
+<div class="media-left">
+<span class="icon">
+</span>
+</div>
+<div class="media-content">
+<p class="list-label is-capitalized font-weight-semibold">
+				Subject
+			</p>
+<div class="list-container is-comma-delimited">
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?subjects=networking&amp;credential_types=applied%20skills">Networking</a>
+<a class="applied-skills-browse-page-link" href="/en-us/credentials/browse/?subjects=virtual-machine&amp;credential_types=applied%20skills">Virtual machine</a>
+</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section class="modular-content-container padding-inline-xs margin-bottom-lg">
+<h2 class="font-size-h4 gradient-text-purple-blue display-inline-block">Overview</h2>
+<div class="content"><p>To earn this Microsoft Applied Skills credential, learners demonstrate the ability to complete basic compute, network, and storage tasks in Azure given specific requirements.</p>
+<p>As a candidate for this credential, you should be familiar with Azure services.</p>
+</div>
+</section>
+<div id="skill-badge-list-container">
+<section class="modular-content-container padding-inline-xs margin-bottom-lg">
+<div id="skill-badge-list-section">
+<h3 class="title is-5">Skills earned upon completion</h3>
+<ul id="skill-badge-list">
+<li class="display-inline">
+<a class="button button-sm line-clamp-1 display-inline-block-tablet is-loading" href="#">
+<span>Loading...</span>
+</a>
+</li>
+<li class="display-inline">
+<a class="button button-sm line-clamp-1 display-inline-block-tablet is-loading" href="#">
+<span>Loading...</span>
+</a>
+</li>
+<li class="display-inline">
+<a class="button button-sm line-clamp-1 display-inline-block-tablet is-loading" href="#">
+<span>Loading...</span>
+</a>
+</li>
+</ul>
+</div>
+</section>
+</div>
+<section class="modular-content-container padding-inline-xs margin-bottom-lg" id="applied-skill-study-guide">
+<div id="tabpanel-learning-paths">
+<div class="level margin-none padding-bottom-sm">
+<div class="level-left margin-none padding-none">
+<div class="level-item flex-shrink-1 justify-content-flex-start has-line-height-reset">
+<h2 class="title is-4 text-gradient-purple-blue">Prepare for the assessment</h2>
+</div>
+</div>
+<div class="level-right authenticated margin-top-xxs margin-top-none-tablet">
+<div class="level-item justify-content-flex-start">
+<label class="checkbox checkbox-sm is-hidden authenticated" id="hide-completed-paths-label">
+<input id="path-section-hide-completed"/>
+<span class="checkbox-check"></span>
+<span class="checkbox-text font-weight-semibold">Hide completed</span>
+</label>
+</div>
+</div>
+</div>
+<div class="padding-bottom-none margin-bottom-xxs">
+<ul class="grid is-horizontal margin-left-none" id="learning-paths-list">
+<li class="grid-item margin-bottom-sm">
+<article aria-label="Learning Paths" class="card border-color-accent border-left-lg has-loading-skeleton">
+<div class="card-template">
+<p class="card-supertitle"></p>
+<button class="card-title link-button"></button>
+<div class="card-template-detail">
+<ul class="card-content-metadata margin-top-xxs has-bullets" id="">
+<li class="margin-bottom-none margin-bottom-xxs-tablet">
+</li>
+</ul>
+<ul class="metadata page-metadata font-size-xs" id="learn.wwl.introduction-microsoft-azure-management-tasks_tags">
+<li></li>
+<li></li>
+<li></li>
+</ul>
+</div>
+<p class="margin-top-xxs">
+<button class="start-learn-path button button-sm button-primary button-filled">
+<span>Start course</span>
+</button>
+</p>
+</div>
+<div class="card-footer">
+<div class="card-footer-item is-hidden">
+<progress class="progress-bar progress-bar-success"></progress><span class="progress-label"></span>
+</div>
+<div class="card-footer-item">
+<div class="buttons">
+<button class="button button-clear button-sm"></button>
+<button class="button button-primary button-filled button-sm"></button>
+</div>
+</div>
+</div>
+</article>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="modular-content-container padding-inline-xs margin-bottom-lg" id="applied-skill-take-the-assessment">
+<h2 class="font-size-h4 gradient-text-purple-blue display-inline-block">Take the assessment</h2>
+<div class="display-flex align-items-center padding-block-sm border-bottom">
+<div>
+</div>
+<div>
+<p>English</p>
+</div>
+</div>
+<div class="display-flex align-items-center padding-block-sm border-bottom">
+<div>
+</div>
+<div>
+<p>
+						This assessment will use an interactive lab to evaluate your performance. It will take a few minutes to load the lab, and you may do other activities while it loads. After you launch the lab, you will need to wait <strong>72 hours</strong> to launch it again. Your mouse movements and text entered during the lab will be recorded for quality purposes. <a href="https://learn.microsoft.com/credentials/support/assessment-duration-lab-experience">Learn more</a>
+</p>
+</div>
+</div>
+<div class="display-flex align-items-start padding-block-sm border-bottom">
+<div class="content">
+<p class="margin-top-none">
+<strong>
+								Evaluated in this assessment
+							</strong>
+</p>
+<ul>
+<li class="font-size-sm">Perform basic subscription tasks</li>
+<li class="font-size-sm">Perform basic network services tasks</li>
+<li class="font-size-sm">Perform basic virtual machine tasks</li>
+<li class="font-size-sm">Perform basic storage tasks</li>
+</ul>
+</div>
+</div>
+<div class="display-flex align-items-center padding-block-sm border-bottom margin-bottom-sm">
+<div>
+</div>
+<div>
+<p><strong>Need accommodations?</strong></p>
+<p>We offer a variety of accommodations to support you. <a href="https://learn.microsoft.com/credentials/support/appliedskills-assessment-lab-accommodations">Learn more</a></p>
+</div>
+</div>
+<div class="margin-bottom-sm">
+<a class="button button-filled button-primary width-full width-unset-tablet is-loading is-disabled" id="applied-skill-take-assessment-cta">Start</a>
+</div>
+</section>
+<section class="modular-content-container padding-inline-xs margin-bottom-lg">
+<h2 class="title is-4 text-gradient-purple-blue" id="certification-resources">
+			Applied Skills Resources
+		</h2>
+<div class="columns is-multiline">
+<div class="column is-6">
+<article class="card border-color-accent border-left-lg is-full-height">
+<div class="card-content">
+<a class="card-title" href="https://aka.ms/APL0100-StudyGuide">Study guide for Applied Skills</a>
+<p>This study guide provides a summary of the topics covered in the assessment lab, along with additional resources to help you prepare.</p>
+</div>
+</article>
+</div>
+<div class="column is-6">
+<article class="card border-color-accent border-left-lg is-full-height">
+<div class="card-content">
+<a class="card-title" href="https://aka.ms/AppliedSkillsPoster">Applied Skills poster</a>
+<p>Explore all credentials in a concise guide.</p>
+</div>
+</article>
+</div>
+<div class="column is-6">
+<article class="card border-color-accent border-left-lg is-full-height">
+<div class="card-content">
+<a class="card-title" href="https://aka.ms/ChooseYourMicrosoftCredential">Choose your Microsoft Credential</a>
+<p>Microsoft Applied Skills or Microsoft Certifications? Choose the path that fits your career goals, desired skillset, and schedule.</p>
+</div>
+</article>
+</div>
+<div class="column is-6">
+<article class="card border-color-accent border-left-lg is-full-height">
+<div class="card-content">
+<a class="card-title" href="/en-us/credentials/support/help">Support for Credentials</a>
+<p>Get help through Microsoft Credentials support forums. A forum moderator will respond in one business day, Monday–Friday.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+</main>

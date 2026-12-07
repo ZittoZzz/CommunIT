@@ -1,0 +1,326 @@
+{
+  "title": "Provincial lead qualification: first six sources, test only",
+  "checked_at_manila": "2026-11-27T23:31:02.519592+08:00",
+  "scope": "User-authorized testing of recurring source leads. No source admission, active query change, deployment or site refresh.",
+  "trial_started_at": "2026-11-27T15:28:24.417683+00:00",
+  "trial_finished_at": "2026-11-27T15:29:27.777320+00:00",
+  "inputs": {
+    "baseline": "/home/miguel/Documents/GitHub/CommunIT/data/tutorialsdojo-preview.sqlite3",
+    "baseline_summary": {
+      "quick_check": "ok",
+      "events": 67,
+      "announcements": 70
+    },
+    "source_ids": [
+      "trial-ub-aws",
+      "trial-gdg-baguio",
+      "trial-gdg-hau",
+      "trial-gdg-bicol",
+      "trial-gdg-bacolod",
+      "trial-gdg-ustp"
+    ],
+    "max_pages_per_source": 24,
+    "runtime_source_additions": false,
+    "individual_event_inputs": false
+  },
+  "summary": {
+    "sources_tested": 6,
+    "source_statuses": {
+      "ok": 6
+    },
+    "public_page_checks": 34,
+    "transport_requests_including_robots": 36,
+    "unique_public_listings": 3,
+    "public_upcoming": 3,
+    "strict_verified_upcoming_without_required_review": 2,
+    "upcoming_with_eligibility_review": 1,
+    "new_public_upcoming_vs_baseline": 3,
+    "deferred": 0,
+    "active_sources_added": 0
+  },
+  "sources": [
+    {
+      "source_id": "trial-ub-aws",
+      "name": "AWS Student Builder Group at University of Batangas - Batangas Campus",
+      "recurring_url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/",
+      "status": "ok",
+      "accepted_events": 2,
+      "verified_upcoming": 2,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 2,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "useful_observed",
+      "reason": "Verified current events through this recurring/search route; coverage is bounded.",
+      "actual_public_sections": {
+        "upcoming": 2
+      },
+      "new_public_upcoming_vs_baseline": 2,
+      "rejection_reasons": {
+        "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 1,
+        "No supported AI, cybersecurity or general IT topic in the primary event text": 1
+      },
+      "newly_enabled_in_active_profile": false
+    },
+    {
+      "source_id": "trial-gdg-baguio",
+      "name": "GDG Baguio",
+      "recurring_url": "https://gdg.community.dev/gdg-baguio/",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report.",
+      "actual_public_sections": {},
+      "new_public_upcoming_vs_baseline": 0,
+      "rejection_reasons": {
+        "No Philippine physical venue or explicitly worldwide online participation": 4
+      },
+      "newly_enabled_in_active_profile": false
+    },
+    {
+      "source_id": "trial-gdg-hau",
+      "name": "GDG on Campus Holy Angel University",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-holy-angel-university-angeles-philippines/",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report.",
+      "actual_public_sections": {},
+      "new_public_upcoming_vs_baseline": 0,
+      "rejection_reasons": {
+        "No supported AI, cybersecurity or general IT topic in the primary event text": 4
+      },
+      "newly_enabled_in_active_profile": false
+    },
+    {
+      "source_id": "trial-gdg-bicol",
+      "name": "GDG on Campus Bicol University",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-bicol-university-legazpi-city-philippines/",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 5,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report.",
+      "actual_public_sections": {},
+      "new_public_upcoming_vs_baseline": 0,
+      "rejection_reasons": {
+        "No supported AI, cybersecurity or general IT topic in the primary event text": 3,
+        "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 1
+      },
+      "newly_enabled_in_active_profile": false
+    },
+    {
+      "source_id": "trial-gdg-bacolod",
+      "name": "GDG Bacolod",
+      "recurring_url": "https://gdg.community.dev/gdg-bacolod/",
+      "status": "ok",
+      "accepted_events": 0,
+      "verified_upcoming": 0,
+      "needs_confirmation": 0,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 6,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report.",
+      "actual_public_sections": {},
+      "new_public_upcoming_vs_baseline": 0,
+      "rejection_reasons": {
+        "Primary event organizer identity is unavailable": 2,
+        "No confirmed start or cutoff inside the 45-day Manila window (date-only boundaries unresolved)": 1,
+        "No Philippine physical venue or explicitly worldwide online participation": 2
+      },
+      "newly_enabled_in_active_profile": false
+    },
+    {
+      "source_id": "trial-gdg-ustp",
+      "name": "GDG on Campus USTP",
+      "recurring_url": "https://gdg.community.dev/gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines/",
+      "status": "ok",
+      "accepted_events": 1,
+      "verified_upcoming": 0,
+      "needs_confirmation": 1,
+      "new_verified_upcoming_vs_baseline": 0,
+      "public_page_checks": 8,
+      "deferred": 0,
+      "incomplete_directories": 0,
+      "searches_ok": 0,
+      "next_retry_at": null,
+      "qualification": "not_established",
+      "reason": "No verified Upcoming contribution demonstrated; blocked, empty and unconfirmed results remain distinct in the report.",
+      "actual_public_sections": {
+        "upcoming": 1
+      },
+      "new_public_upcoming_vs_baseline": 1,
+      "rejection_reasons": {
+        "No supported AI, cybersecurity or general IT topic in the primary event text": 5,
+        "No Philippine physical venue or explicitly worldwide online participation": 1
+      },
+      "newly_enabled_in_active_profile": false
+    }
+  ],
+  "events": [
+    {
+      "id": "2cdba484371f85252fa3bd38",
+      "title": "Algothon: Innovate with Gen AI and Google Tech",
+      "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-science-and-technology-of-southern-philippines-cagayan-de-oro-city-philippines-presents-algothon-innovate-with-gen-ai-and-google-tech/",
+      "start": {
+        "precision": "datetime",
+        "raw": "2026-12-04T13:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-12-04T13:00:00+08:00"
+      },
+      "end": {
+        "precision": "datetime",
+        "raw": "2026-12-04T17:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-12-04T17:00:00+08:00"
+      },
+      "format": "online",
+      "geography": "international_online",
+      "section": "upcoming",
+      "organizer": "Google Developer Groups",
+      "review": {
+        "required": true,
+        "reasons": [
+          "Online attendance is stated, but geographic eligibility is not confirmed. Check the organizer’s entry requirements."
+        ],
+        "expired": false,
+        "expires_at": null
+      },
+      "registration_state": "unknown",
+      "new_vs_baseline": true,
+      "venue_note": null
+    },
+    {
+      "id": "ee0e675569d04fc30bfdcdf5",
+      "title": "CTRL + AI: Advancing Artificial Intelligence Through Development and Management",
+      "url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/events/317476416/",
+      "start": {
+        "precision": "datetime",
+        "raw": "2026-11-28T08:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-11-28T08:00:00+08:00"
+      },
+      "end": {
+        "precision": "datetime",
+        "raw": "2026-11-28T12:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-11-28T12:00:00+08:00"
+      },
+      "format": "in_person",
+      "geography": "PH",
+      "section": "upcoming",
+      "organizer": "AWS SBG at University of Batangas - Batangas Campus",
+      "review": {
+        "required": false,
+        "reasons": [],
+        "expired": false,
+        "expires_at": null
+      },
+      "registration_state": "unknown",
+      "new_vs_baseline": true,
+      "venue_note": "Individual Meetup metadata supports Batangas / PH, but venue is null and no specific building is verified."
+    },
+    {
+      "id": "e29477b08370b2d40898b971",
+      "title": "AWS re:Invent Watch & Build Party",
+      "url": "https://www.meetup.com/aws-sbg-at-university-of-batangas-batangas-campus/events/317269516/",
+      "start": {
+        "precision": "datetime",
+        "raw": "2026-12-02T08:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-12-02T08:00:00+08:00"
+      },
+      "end": {
+        "precision": "datetime",
+        "raw": "2026-12-02T13:00:00+08:00",
+        "timezone": "Asia/Manila",
+        "value": "2026-12-02T13:00:00+08:00"
+      },
+      "format": "in_person",
+      "geography": "PH",
+      "section": "upcoming",
+      "organizer": "AWS SBG at University of Batangas - Batangas Campus",
+      "review": {
+        "required": false,
+        "reasons": [],
+        "expired": false,
+        "expires_at": null
+      },
+      "registration_state": "unknown",
+      "new_vs_baseline": true,
+      "venue_note": "Individual Meetup metadata supports Batangas / PH, but venue is null and no specific building is verified."
+    }
+  ],
+  "findings": [
+    "UB AWS group resolved through its current recurring Meetup page and independently yielded two future events; no individual event was supplied as a collector input.",
+    "USTP Algothon is primary-page-confirmed online. Unknown geographic eligibility remains a public review note; it still belongs to Upcoming. Strict qualification therefore counts zero unflagged Upcoming for this source despite one useful public listing.",
+    "Bacolod Professional Network Day has PH/offline metadata and a future November 28 schedule, but its organizer object names a Person without a URL. The current verifier rejects organizer identity before admission.",
+    "USTP Pathway Expo and Google MEET have future schedules and online metadata but their descriptions fail current topic recognition. These remain rejected candidates; classifier changes were not made.",
+    "Baguio visible history is past. DevFest Baguio 2026 metadata combines University of Baguio / Baguio with addressCountry US, and its organizer lacks a URL. The existing verifier stops at PH scope; no country was corrected or inferred.",
+    "Holy Angel visible links were club assemblies/orientation rejected by topic recognition. Bicol includes a past AI workshop plus club/info-session entries; no current contribution was demonstrated.",
+    "GDG/Meetup Load more history was not expanded. No deferred budget decisions does not establish complete calendar coverage.",
+    "GDG Algothon currently projects generic organizer Google Developer Groups from schema; its visible USTP chapter identity is not projected by the current parser."
+  ],
+  "verification": {
+    "focused_pytest": {
+      "passed": 186,
+      "failed": 0,
+      "log": "data/provincial-lead-trial-2026-11-27/tests.log"
+    },
+    "trial_database_quick_check": "ok",
+    "full_test_profile_sources": 41,
+    "only_selected_six_collected": true,
+    "protected_hashes_unchanged": 54,
+    "active_community_enabled": 18,
+    "active_community_disabled": 17,
+    "normal_public_projection_checked": true,
+    "environment_attempt": "Initial sandbox run could not connect to robots.txt and is retained separately as sandbox-attempt. The completed live trial used approved network access; no access rules or parser gates were bypassed.",
+    "not_run": [
+      "Full backend suite",
+      "Frontend build/browser checks; no frontend changes"
+    ]
+  },
+  "artifacts": {
+    "qualification": "data/provincial-lead-trial-2026-11-27/trial-01/qualification.json",
+    "collector_report": "data/provincial-lead-trial-2026-11-27/trial-01/report.json",
+    "public_projection": "data/provincial-lead-trial-2026-11-27/public-projection.json",
+    "metadata_audit": "data/provincial-lead-trial-2026-11-27/metadata-audit.json",
+    "protected_files": "data/provincial-lead-trial-2026-11-27/protected-after.json"
+  },
+  "limitations": [
+    "Known-lead source qualification, not a blind discovery benchmark or exhaustive provincial census.",
+    "All six sources remain outside active community configuration. The trial generated an enabled execution configuration only inside its isolated output directory; do not use it to serve or refresh the site.",
+    "Unknown specific venues, price, entry eligibility and signup status are not inferred from a university affiliation, calendar membership or generic platform branding.",
+    "The baseline was opened read-only; no server, installed service, schedule or main database was changed."
+  ]
+}

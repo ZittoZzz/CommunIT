@@ -1,0 +1,108 @@
+<link href="https://techcommunity.microsoft.com/blog/skills-hub-blog/real-skills-for-real-time-results-with-microsoft-applied-skills-credentials/4056254" rel="canonical"/><main><h1>Real skills for real-time results with Microsoft Applied Skills credentials</h1><div class="styles_lia-g-message-body__LkV7_ styles_clearfix__xFEoC styles_lia-g-message-body-blog__TUnqH styles_text-body__F7QRV"><p>As a seasoned Microsoft Certified Trainer and consultant, I’ve conquered more than 40 Microsoft Certification exams over the past three decades and amassed an impressive collection of Microsoft Certifications. They’ve been the keys to unlocking countless doors to new opportunities, along with substantial financial rewards. They’ve also been game-changers for my career, and I can personally attest to their value.</p>
+<p> </p>
+<p>Earning Microsoft Certifications has been a journey for me—one that has required dedication, comprehensive study, and plenty of practical experience. But it’s not all about the grind. There’s also reward! Microsoft Learn is now expanding the horizons of its credentials, adding streamlined and focused task-based scenarios. This new offering is designed to equip professionals with practical knowledge by honing in on specific, in-demand skills that can be immediately applied within your organization to tackle critical business challenges. And the best part? You can earn <a href="https://learn.microsoft.com/credentials/browse/?credential_types=applied%20skills&amp;wt.mc_id=community_expert_blog_wwl" rel="noopener noreferrer"><strong>Microsoft </strong><strong>Applied Skills credentials</strong></a> in the process.</p>
+<p> </p>
+<p><strong>What are Applied Skills credentials?</strong></p>
+<p>These are timely credentials, especially as the industry shifts toward skills-based hiring, valuing practical skills over theoretical knowledge. Applied Skills are a new breed of Microsoft Credentials that complement certifications. They focus on<strong> scenario-based skills</strong> and validate your ability to implement critical projects aligned to business goals and objectives, perform specific tasks, and solve real-world problems by using Microsoft technologies.</p>
+<p> </p>
+<p><span class="lia-media-object lia-media-is-inline lia-media-size-medium"><button aria-label="Enlarge Image madisonmast_0-1708539262780.png" class="lia-media-unstyled-btn"></button></span></p>
+<p><em><u>Currently available Applied Skills credentials.</u></em></p>
+<p> </p>
+<p>Here are some of my favorites:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/credentials/applied-skills/build-azure-ai-vision-solution/?ocid=learncomm_lc1000_organicsocial_wwl" rel="noopener noreferrer">Build an Azure AI Vision solution</a></li>
+<li><a href="https://learn.microsoft.com/en-us/credentials/applied-skills/build-natural-language-solution-azure-ai/?ocid=learncomm_lc1000_organicsocial_wwl" rel="noopener noreferrer">Build a natural language processing solution with Azure AI Language</a></li>
+<li><a href="https://learn.microsoft.com/en-us/credentials/applied-skills/develop-generative-ai-solutions-with-azure-openai-service/?ocid=learncomm_lc1000_organicsocial_wwl" rel="noopener noreferrer">Develop generative AI Vision Solution with Azure Open AI Service</a></li>
+</ul>
+<p><strong><br/>What’s in it for you?</strong></p>
+<p>Earning an Applied Skills credential can result in numerous benefits, including:</p>
+<ul>
+<li><strong>Practical knowledge.</strong> Experience with Microsoft technologies can prepare you for real-world challenges.</li>
+<li><strong>Industry recognition.</strong> Microsoft Credentials are globally recognized and can highlight your skills for current or potential employers.</li>
+<li><strong>Career advancement.</strong> Professionals who have earned credentials often have an edge in job promotions and salary negotiations.</li>
+</ul>
+<p> </p>
+<p><strong>Are Applied Skills right for you?</strong></p>
+<p>Take into account these additional considerations:</p>
+<ul>
+<li><strong>Career goals.</strong> If you’re aiming for a career that involves practical application of Microsoft technologies, Applied Skills can be a great fit.</li>
+<li><strong>Learning style.</strong> If you prefer interactive, task-based learning and enjoy solving real-world problems, you might find these credentials particularly rewarding.</li>
+<li><strong>Industry demand.</strong> If you’re in an industry or role in which Microsoft technologies are widely used, Applied Skills can enhance your credibility, confidence, and employability.</li>
+<li><strong>Skill level.</strong> These credentials are designed for individuals who already have some experience with the relevant Microsoft technologies. If you’re a beginner, you might want to start with <a href="https://learn.microsoft.com/credentials/browse/?wt.mc_id=community_expert_blog_wwl&amp;terms=fundamentals" rel="noopener noreferrer">Microsoft Fundamentals certifications</a>.</li>
+</ul>
+<p> </p>
+<p><strong>How do Applied Skills credentials compare with Microsoft Certifications?<br/></strong>To compare these complementary offerings, check out <a href="https://query.prod.cms.rt.microsoft.com/cms/api/am/binary/RW1dopH" rel="noopener noreferrer">Choose your Microsoft Credential</a> and review the specifics in this table.</p>
+<table>
+<tbody>
+<tr>
+<td> </td>
+<td>
+<p><strong>Applied Skills credentials</strong></p>
+</td>
+<td>
+<p><strong>  Microsoft Certifications</strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Validates</strong></p>
+</td>
+<td>
+<p>One specific skill set that can be directly applied in your organization to solve a scenario-based critical business challenge</p>
+</td>
+<td>
+<p>Four to six skill sets designed to address the needs of a specific job role that makes the most of Microsoft solutions and technologies</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Focus</strong></p>
+</td>
+<td>
+<p>Project-based</p>
+</td>
+<td>
+<p>Role-based</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Preparation time</strong></p>
+</td>
+<td>
+<p>Varies depending on the specific scenario and your familiarity with the subject matter</p>
+</td>
+<td>
+<p>Varies depending on the specific certification and your familiarity with the subject matter</p>
+</td>
+</tr>
+<tr>
+<td>
+<p><strong>Assessment <br/>or exam</strong></p>
+</td>
+<td>
+<p>Take the online lab-based assessment over a total of two hours</p>
+</td>
+<td>
+<p>Take the proctored certification exam (multiple choice, case studies, and other question types), with Microsoft Learn resources, over a total of two hours or more</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p> </p>
+<p><strong>How should you prepare?</strong></p>
+<p>If you’d like to earn Applied Skills credentials, consider these high-level steps as you prepare:</p>
+<ol>
+<li><strong>Explore the </strong><a href="https://aka.ms/AppliedSkillsPoster?wt.mc_id=community_expert_blog_wwl" rel="noopener noreferrer"><strong>Microsoft Applied Skills poster</strong></a> to find one you would like to pursue.</li>
+<li><strong>Review the tasks performed.</strong> After you <a href="https://learn.microsoft.com/credentials/browse/?credential_types=applied%20skills&amp;wt.mc_id=community_expert_blog_wwl" rel="noopener noreferrer">select an Applied Skills credential</a>, review the credential details page to understand the tasks performed in the assessment lab.</li>
+<li><strong>Use Microsoft Learn resources.</strong> Find free, self-paced learning paths on each credential details page to help you prepare. Work through them, and do any lab exercises.</li>
+<li><strong>Take the assessment.</strong> Earn your credential by passing a free, interactive, lab-based assessment online, which takes you through a series of scenario-based tasks.</li>
+</ol>
+<p> </p>
+<p><strong>Ready to earn a credential?</strong><br/>If you still have questions, read <a href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/announcing-microsoft-applied-skills-the-new-credentials-to/ba-p/3775645?wt.mc_id=community_expert_blog_wwl">Announcing Microsoft Applied Skills, the new credentials to verify in-demand technical skills</a> and the recent <a href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/microsoft-credentials-roundup-in-demand-news-for-in-demand/ba-p/4022637?wt.mc_id=community_expert_blog_wwl">Microsoft Credentials roundup: In-demand news for in-demand skills</a>. Plus, watch <a href="https://aka.ms/AppliedSkillsVideo?wt.mc_id=community_expert_blog_wwl" rel="noopener noreferrer"><em>Explore Microsoft Applied Skills</em></a>. For help, go to <a href="https://learn.microsoft.com/credentials/support/help?wt.mc_id=community_expert_blog_wwl" rel="noopener noreferrer">Credentials support</a>.</p>
+<p>If you’re considering earning a Microsoft Applied Skills credential, my advice is to go for it. There’s really nothing to lose! You can gain and validate critical skills to help open career doors. Remember, your learning journey is continuous. Embrace the process, and watch as the rewards unfold.</p>
+<p> </p>
+<p><strong>Meet Barbara Andrews, Microsoft Learn expert </strong></p>
+<p>Barbara Andrews began her professional career as an accountant but soon discovered that she loves technology and has a passion for learning and teaching. She has worked with almost every on-premises Microsoft server technology (except Exchange Server) and has worked her way through many Azure services. As a Microsoft Technical Trainer, Barbara specializes in Azure infrastructure, data, and AI. She has a passion for helping working professionals and career changers build skills and pursue their dream careers, and she has upskilled more than 20,000 students, both online and in person.</p>
+<p> </p>
+<p><a href="https://www.linkedin.com/in/barbara-andrews-socal/" rel="noopener nofollow noreferrer">Learn more about Barbara Andrews.</a></p></div></main>

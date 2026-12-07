@@ -1,0 +1,732 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Manila",
+  "evaluation_type": "one-event known-reference benchmark; not blind, exhaustive or a full-field pass",
+  "reference": {
+    "url": "https://devcon.plus/events/hour-of-ai-connecther-bridging-generations-69f808c4",
+    "title": "Hour of AI: ConnectHER Bridging Generations",
+    "devcon_id": "69f808c4-218d-4f8e-be10-35d1ebd9118a"
+  },
+  "scores": {
+    "saved_preview_event_match": {
+      "matched": 0,
+      "total": 1
+    },
+    "fresh_discovered_event_match": {
+      "matched": 1,
+      "total": 1
+    },
+    "fresh_accepted_event_match": {
+      "matched": 1,
+      "total": 1
+    },
+    "normal_public_api_event_match": {
+      "matched": 1,
+      "total": 1
+    },
+    "exact_supplied_url_discovered": {
+      "matched": 0,
+      "total": 1
+    },
+    "direct_devcon_html_verification": {
+      "accepted": 0,
+      "total": 1,
+      "scored_discovery": false
+    }
+  },
+  "matched_event": {
+    "saved_id": "4ea971305436488a4a025c04",
+    "url": "https://luma.com/4ltg7f3a",
+    "luma_id": "evt-04PhfWoUDI2QadO",
+    "source_id": "luma-public-search",
+    "first_accepted_run": 1,
+    "queries": [
+      "Manila",
+      "Philippines"
+    ],
+    "category": "ai",
+    "fetched_at": "2026-11-29T08:23:51.604921+00:00",
+    "section": "upcoming",
+    "identity_assessment": "Strong event-level match: exact title, whitespace-normalized full description, and identical UTC start. End times differ. This is evaluation matching, not database merging.",
+    "description_equal_normalized": true
+  },
+  "field_comparison": {
+    "start": {
+      "devcon": "2026-12-05T04:30:00+00:00",
+      "luma": "2026-12-05T04:30:00.000Z",
+      "display_pht": "2026-12-05 12:30"
+    },
+    "end": {
+      "devcon": "2026-12-05T09:00:00+00:00",
+      "luma": "2026-12-05T08:30:00.000Z",
+      "finding": "Conflicting source schedules: DEVCON 17:00 PHT, Luma and collected API 16:30 PHT. No authoritative winner established."
+    },
+    "price": {
+      "devcon_is_free": true,
+      "devcon_ticket_price_php": 0,
+      "luma_ticket_info_is_free": true,
+      "collected_api": {
+        "kind": "unknown"
+      },
+      "finding": "Explicit-free extraction gap with null ticket cents."
+    },
+    "organizer": {
+      "devcon_presenter": "DEVCON Manila Chapter",
+      "description_roles": [
+        "SHE IS DEVCON Manila",
+        "DEVCON KIDS Manila"
+      ],
+      "collected_host": "April Laude",
+      "finding": "Named linked Luma host is supported; program organizer roles remain in description."
+    },
+    "audience": {
+      "source_description": "mothers and daughters (ages 5–18)",
+      "collected_eligibility": "Standard public tickets are available; organizer approval required.",
+      "finding": "Audience retained in full description, absent from compact eligibility; invitation wording not elevated to a strict admission restriction."
+    },
+    "registration": {
+      "devcon_requires_approval": true,
+      "devcon_registration_closed": false,
+      "collected_api": "approval_required"
+    },
+    "location": {
+      "devcon": "Amihan Global Strategies",
+      "luma": {
+        "mode": "obfuscated",
+        "city": "Pasig",
+        "city_state": "Pasig, Philippines",
+        "sublocality": "San Antonio",
+        "country": "Philippines",
+        "country_code": "PH",
+        "region": "Metro Manila",
+        "region_short": "NCR"
+      },
+      "collected_geography": "PH",
+      "finding": "Luma verifies Pasig, Philippines, with exact address hidden; no restricted address accessed."
+    },
+    "unconfirmed": [
+      "signup deadline",
+      "account requirement"
+    ]
+  },
+  "protocol": {
+    "profile": "sources.community.json",
+    "total_sources": 38,
+    "enabled": 21,
+    "disabled": 17,
+    "baseline_copy": "data/benchmark-devcon-connecther-2026-11-29/saved-preview.sqlite3",
+    "copied_baseline_data": "cooldowns only; none present",
+    "database_fresh": true,
+    "reference_inputs_excluded_from_discovery": true,
+    "runtime_profile_matches_protocol": true,
+    "runs": [
+      {
+        "run": 1,
+        "started_at": "2026-11-29T08:19:13.529242+00:00",
+        "finished_at": "2026-11-29T08:24:02.237371+00:00",
+        "source_statuses": {
+          "ok": 17,
+          "disabled": 17,
+          "partial": 4
+        },
+        "request_count": 316,
+        "successful_responses": 312,
+        "matching_requests": [],
+        "events_after_run": 38,
+        "announcements_after_run": 39,
+        "sources": [
+          {
+            "id": "rootcon-bluesky",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:13.543624+00:00",
+            "observed_at": "2026-11-29T08:19:15.147592+00:00",
+            "finished_at": "2026-11-29T08:19:15.152973+00:00",
+            "discovered": 146,
+            "accepted": 3,
+            "message": "Public author feed and full post text read through the documented Bluesky API; only extracted facts and brief excerpts retained, no media.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "hackthenorth",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:15.154838+00:00",
+            "observed_at": "2026-11-29T08:19:22.992226+00:00",
+            "finished_at": "2026-11-29T08:19:22.992313+00:00",
+            "discovered": 12,
+            "accepted": 0,
+            "message": "Organizer index scanned for new announcements; known announcement pages rechecked. Generic conferences and evergreen CTF descriptions are excluded.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "up-acm",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:22.994518+00:00",
+            "observed_at": "2026-11-29T08:19:24.110103+00:00",
+            "finished_at": "2026-11-29T08:19:24.110188+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Organizer index scanned for new announcements; known announcement pages rechecked. Generic conferences and evergreen CTF descriptions are excluded.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "pup-announcements",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:24.111820+00:00",
+            "observed_at": "2026-11-29T08:19:27.750724+00:00",
+            "finished_at": "2026-11-29T08:19:27.750881+00:00",
+            "discovered": 10,
+            "accepted": 0,
+            "message": "Public RSS/Atom feed scanned; 10 new or retained article URLs rechecked.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "pup-news",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:27.753797+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:27.753831+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Six saved checks of the same ten-item news feed produced no accepted events/leads. Keep university announcements separately; revisit news on invitation evidence.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "ncert",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:27.755632+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:27.755666+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Qualification 2026-11-23: robots verification still returns HTTP 403; paused under existing access rules.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "dict",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:27.758666+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:27.758722+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Qualification 2026-11-23: robots verification still returns HTTP 403; paused under existing access rules.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "rootcon-website",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:27.760747+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:27.760774+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Website extraction is policy restricted. Retain the permitted independent Bluesky route.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "ctftime",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:27.762323+00:00",
+            "observed_at": "2026-11-29T08:19:37.916303+00:00",
+            "finished_at": "2026-11-29T08:19:37.916597+00:00",
+            "discovered": 176,
+            "accepted": 0,
+            "message": "Supplementary event metadata only. Included Philippine venues or explicitly configured Philippine organizers; global events open to everyone are excluded.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "safeai-luma-calendar",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:37.923047+00:00",
+            "observed_at": "2026-11-29T08:19:40.160432+00:00",
+            "finished_at": "2026-11-29T08:19:40.160646+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Public Luma calendar returned 1 event links; 0 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "mlh-global-hack-week",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:40.163050+00:00",
+            "observed_at": "2026-11-29T08:19:43.639728+00:00",
+            "finished_at": "2026-11-29T08:19:43.647635+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "MLH calendar read successfully: 1 edition links, 1 qualifying or retained editions. Unstated cutoffs remain unknown.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "up-manila",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:43.649514+00:00",
+            "observed_at": "2026-11-29T08:19:44.873887+00:00",
+            "finished_at": "2026-11-29T08:19:44.885384+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "Public RSS/Atom feed scanned; 1 new or retained article URLs rechecked.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "htb-meetup-ph",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:44.886989+00:00",
+            "observed_at": "2026-11-29T08:19:46.291788+00:00",
+            "finished_at": "2026-11-29T08:19:46.297640+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "Public RSS/Atom feed scanned; 1 new or retained article URLs rechecked.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "feu-eventually",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.299111+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.299135+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Calendar is readable, but the documented CTF invitation needs structured date/venue extraction outside its article body. Advance publication timing is also unverified. Not counted as a working CTF monitor.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "crest-asia",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.300354+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.300372+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Partner evidence retained; current route follows ROOTCON only and duplicates its permitted primary Bluesky announcements. Requalify broader recurring coverage.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "um-sdc",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.301563+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.301581+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Historical CTF invitation exists, but a reliable recurring calendar returning event links has not been verified. No event URL seeded.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "owasp-cebu",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.302787+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.302803+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "CTF index redirects to login; public feed access not verified. No credentials or cookies used.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "pia",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.303927+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.303945+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Advance competition invitations documented, but robots.txt verification returns HTTP 403. Candidate only.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "vektr-community",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.304946+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.304963+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Website readable but no recurring announcement feed or archive links found. Indexed social reshares are not a working publisher integration.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "luma-manila",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.306300+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.306318+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Same recurring city root is already covered by luma-tech-community; no demonstrated unique contribution from the CTF-only route.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "kakacomputer-ctf",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.307640+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.307657+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Research/partner-lead candidate only: observed recap duplicates CyberPH event evidence; no advance invitation demonstrated.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "cyber404-news",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:46.308896+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:46.308916+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Publisher research only: two partner leads, no event invitations in saved runs. Requalify before routine event collection.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "cyberph-luma-calendar",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:46.310646+00:00",
+            "observed_at": "2026-11-29T08:19:50.018640+00:00",
+            "finished_at": "2026-11-29T08:19:50.024607+00:00",
+            "discovered": 3,
+            "accepted": 1,
+            "message": "Public Luma calendar returned 3 event links; 1 qualifying or retained events. Read descriptions before configured topic filtering. No login, cookies, or paid API.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "cisco-netconnect-luma-calendar",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:19:50.025896+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:19:50.025925+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Readable recurring calendar, but nine observed training/community entries did not qualify through the CTF adapter. Candidate until scope/parser contribution is qualified.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "agora-events",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:50.027341+00:00",
+            "observed_at": "2026-11-29T08:19:54.981462+00:00",
+            "finished_at": "2026-11-29T08:19:54.983858+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Public calendars: 1 search hits; 8 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 8,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "ub-aws-meetup",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:54.985536+00:00",
+            "observed_at": "2026-11-29T08:19:58.859159+00:00",
+            "finished_at": "2026-11-29T08:19:58.863724+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "Public calendars: 1 search hits; 4 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 4,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "gdg-ustp",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:19:58.865575+00:00",
+            "observed_at": "2026-11-29T08:20:16.174165+00:00",
+            "finished_at": "2026-11-29T08:20:16.181237+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "Public calendars: 1 search hits; 8 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 8,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "tutorialsdojo-luma-calendar",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:20:16.184627+00:00",
+            "observed_at": "2026-11-29T08:20:17.079545+00:00",
+            "finished_at": "2026-11-29T08:20:17.090592+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Public calendars: 1 search hits; 1 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 1,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "meetup-tech-ph",
+            "status": "partial",
+            "attempted_at": "2026-11-29T08:20:17.093599+00:00",
+            "observed_at": "2026-11-29T08:20:30.346674+00:00",
+            "finished_at": "2026-11-29T08:20:30.364255+00:00",
+            "discovered": 3,
+            "accepted": 10,
+            "message": "Public calendars: 3 search hits; 20 public page checks; 10 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: HTTP 308 after redirect",
+            "discovery_metrics": {
+              "public_page_checks": 20,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "luma-tech-community",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:20:30.365581+00:00",
+            "observed_at": "2026-11-29T08:21:09.152646+00:00",
+            "finished_at": "2026-11-29T08:21:09.210800+00:00",
+            "discovered": 4,
+            "accepted": 6,
+            "message": "Public calendars: 4 search hits; 34 public page checks; 6 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 34,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "online-tech-conferences",
+            "status": "partial",
+            "attempted_at": "2026-11-29T08:21:09.214619+00:00",
+            "observed_at": "2026-11-29T08:21:18.507804+00:00",
+            "finished_at": "2026-11-29T08:21:18.517331+00:00",
+            "discovered": 1,
+            "accepted": 1,
+            "message": "Public calendars: 1 search hits; 8 public page checks; 1 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public detail limit 8; 110 pages were not checked",
+            "discovery_metrics": {
+              "public_page_checks": 8,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 110
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "devpost-public-hackathons",
+            "status": "partial",
+            "attempted_at": "2026-11-29T08:21:18.519056+00:00",
+            "observed_at": "2026-11-29T08:22:41.801867+00:00",
+            "finished_at": "2026-11-29T08:22:41.827702+00:00",
+            "discovered": 1,
+            "accepted": 6,
+            "message": "Public calendars: 1 search hits; 50 public page checks; 6 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called. Public opportunity verification failed: Devpost country exceptions are not readable; Philippine eligibility is unverified; Public opportunity verification failed: Devpost country exceptions are not readable; Philippine eligibility is unverified; Public opportunity verification failed: Devpost country exceptions are not readable; Philippine eligibility is unverified; Shared public-page budget reached; ownership or event verification incomplete; Public detail limit 50; 42 pages were not checked",
+            "discovery_metrics": {
+              "public_page_checks": 50,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 43
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "cebby-events",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:22:41.831635+00:00",
+            "observed_at": "2026-11-29T08:22:48.980215+00:00",
+            "finished_at": "2026-11-29T08:22:48.980334+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Public calendars: 1 search hits; 14 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 14,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "gdg-cebu",
+            "status": "ok",
+            "attempted_at": "2026-11-29T08:22:48.987853+00:00",
+            "observed_at": "2026-11-29T08:22:59.859165+00:00",
+            "finished_at": "2026-11-29T08:22:59.859288+00:00",
+            "discovered": 1,
+            "accepted": 0,
+            "message": "Public calendars: 1 search hits; 6 public page checks; 0 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Public calendar links fetched directly; no search provider was called.",
+            "discovery_metrics": {
+              "public_page_checks": 6,
+              "resumed_deferred": 0,
+              "search_page_checks": 0,
+              "incomplete_directories": 0,
+              "deferred": 0
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "community-opportunity-search",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:22:59.863633+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:22:59.863656+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Requalification 2026-11-26: six free keyless queries completed, but 48 hits and 40 primary checks yielded zero accepted events. Broader rotating regions/current-date templates are ready; keep this provider disabled pending useful verified contribution. Qualified native Luma search runs separately.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "luma-public-search",
+            "status": "partial",
+            "attempted_at": "2026-11-29T08:22:59.866916+00:00",
+            "observed_at": "2026-11-29T08:24:01.012074+00:00",
+            "finished_at": "2026-11-29T08:24:01.162642+00:00",
+            "discovered": 101,
+            "accepted": 12,
+            "message": "Luma public search: 101 search hits; 60 public page checks; 12 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. online: Luma public search returned a bounded result slice; more events may exist; Philippines: Luma public search returned a bounded result slice; more events may exist; online: Luma public search returned a bounded result slice; more events may exist; Shared public-page budget reached; ownership or event verification incomplete; Public detail limit 60; 34 pages were not checked",
+            "discovery_metrics": {
+              "public_page_checks": 60,
+              "resumed_deferred": 0,
+              "search_page_checks": 6,
+              "incomplete_directories": 0,
+              "deferred": 35
+            },
+            "next_retry_at": null
+          },
+          {
+            "id": "tavily-keyless",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:24:01.167608+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:24:01.167638+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Research-only search leads and temporary quota failures; no newly verified future pages demonstrated. Retain saved leads/history and keyless adapter; requalify for advance verified coverage.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          },
+          {
+            "id": "facebook-search",
+            "status": "disabled",
+            "attempted_at": "2026-11-29T08:24:01.171612+00:00",
+            "observed_at": null,
+            "finished_at": "2026-11-29T08:24:01.171654+00:00",
+            "discovered": 0,
+            "accepted": 0,
+            "message": "Disabled in the zero-API-fee configuration; Tavily keyless is the secondary search provider. No credentials are read for this source.",
+            "discovery_metrics": null,
+            "next_retry_at": null
+          }
+        ]
+      },
+      {
+        "run": 2,
+        "started_at": "2026-11-29T08:24:02.958620+00:00",
+        "finished_at": "2026-11-29T08:25:06.929901+00:00",
+        "source_statuses": {
+          "partial": 1
+        },
+        "request_count": 68,
+        "successful_responses": 68,
+        "matching_requests": [],
+        "events_after_run": 41,
+        "announcements_after_run": 42,
+        "sources": [
+          {
+            "id": "luma-public-search",
+            "status": "partial",
+            "attempted_at": "2026-11-29T08:24:03.342400+00:00",
+            "observed_at": "2026-11-29T08:25:06.390668+00:00",
+            "finished_at": "2026-11-29T08:25:06.465324+00:00",
+            "discovered": 101,
+            "accepted": 5,
+            "message": "Luma public search: 101 search hits; 60 public page checks; 5 verified or retained opportunities. Search output supplies discovery only; public pages supply event facts. Anonymous public Luma search; no account, API key or paid fallback. online: Luma public search returned a bounded result slice; more events may exist; Philippines: Luma public search returned a bounded result slice; more events may exist; online: Luma public search returned a bounded result slice; more events may exist; Shared public-page budget reached; ownership or event verification incomplete; Public detail limit 60; 37 pages were not checked",
+            "discovery_metrics": {
+              "public_page_checks": 60,
+              "resumed_deferred": 35,
+              "search_page_checks": 6,
+              "incomplete_directories": 0,
+              "deferred": 38
+            },
+            "next_retry_at": null
+          }
+        ]
+      }
+    ],
+    "continuation": "Second run resumes 35 deferred URLs, returns reference in generic search but defers its detail; Run 1 acceptance remains. No second verification credit."
+  },
+  "api": {
+    "status": 200,
+    "public_event_count": 38,
+    "matching_event_count": 1,
+    "isolated_database": true
+  },
+  "direct_devcon_diagnostic": {
+    "html_result": "Default unsupported primary URL; external-page path lacks readable Event structured metadata.",
+    "raw_recurring_root_extracted_event_links": 0,
+    "rendered_directory_contains_reference": true,
+    "observed_public_upcoming_endpoint": "https://api.devcon.plus/api/events?scope=upcoming&limit=100&offset=0",
+    "public_upcoming_total": 3,
+    "reference_present": true,
+    "admission_status": "No DEVCON source enabled or adapter implemented; endpoint remains an unqualified candidate.",
+    "scored_discovery": false
+  },
+  "validation": {
+    "targeted_tests_passed": 128,
+    "sqlite_integrity": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "protected_paths_unchanged": 55,
+    "backend_or_configuration_changes": false,
+    "preview_or_production_collection": false,
+    "frontend_or_full_backend_suite_run": false
+  },
+  "evidence_root": "data/benchmark-devcon-connecther-2026-11-29",
+  "limitations": [
+    "One reference only; generic queries and ranking are date-dependent.",
+    "Four first-run routes were partial; bounded slices and deferred pages are not exhaustive coverage.",
+    "Field discrepancies remain unfixed; source end-time conflict is external to the collected single-source record.",
+    "Supplied DEVCON URL and reference-assisted endpoints never entered scored runtime inputs."
+  ]
+}

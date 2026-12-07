@@ -1,0 +1,382 @@
+{
+  "recorded_at": "2026-12-03T05:26:24.894177+00:00",
+  "purpose": "User-directed recurring tech-company source qualification; reference-assisted retest, not a blind benchmark.",
+  "user_decisions": {
+    "devcon": "Do not add; no new DEVCON request or admission in this follow-up.",
+    "paid_professional_training": "Included equally, per previous explicit user answer."
+  },
+  "aws": {
+    "root": "https://builder.aws.com/connect/events?country=PH",
+    "discovery": "Fresh anonymous browser read of recurring public Events directory with the site country query; one unique detail link, independently fetched through normal robots-aware client and fresh public browser.",
+    "visible_event_links": 1,
+    "primary_url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+    "title": "AWS re:Invent Watch & Build Party CEBU Philippines",
+    "self_canonical_and_unique_heading": true,
+    "event_start": "2026-12-04T09:00:00+08:00",
+    "event_end": "2026-12-04T19:00:00+08:00",
+    "venue": "DICT Mandaue Conference Room, M. Logarta Rd, Mandaue City, Central Visayas, 6014",
+    "organizer": "AWS Users Group Cebu (AWSUG Cebu) and AWS Student Builder Group CTU; AWS is the hosting platform, not inferred as the organizer.",
+    "price": "Free, explicitly stated on event page",
+    "registration": "Closed, from disabled Registration closed control; not inferred from 60/60 count. Stale invitation prose does not override control.",
+    "current_collector": [
+      {
+        "kind": "http",
+        "accepted": false,
+        "error": "Primary Event structured metadata unavailable; page may require JavaScript"
+      },
+      {
+        "kind": "rendered",
+        "accepted": false,
+        "error": "Primary Event structured metadata unavailable; page may require JavaScript"
+      }
+    ],
+    "viability": "Demonstrated current future Philippine contribution through public browser; not yet an automated admitted route.",
+    "remaining_requirements": [
+      "Bounded anonymous browser transport with robots/host/cooldown controls and declared collector runtime dependencies.",
+      "Primary AWS detail parser with identity, schedule, location, topic and registration conflict regression checks.",
+      "Fresh isolated normal collector qualification before recurring source admission."
+    ],
+    "scope_limit": "One visible country-filtered slice, not an exhaustive AWS event inventory; no direct call to undocumented APIs or persisted browser credentials."
+  },
+  "microsoft": {
+    "viability": "Viable candidate, not rejected. Rendered catalogs work; current tested Philippine queries have no matching upcoming cards.",
+    "queries": [
+      {
+        "directory": "catalog",
+        "term": "Philippines",
+        "url": "https://www.microsoft.com/en-us/events/search-catalog?scenario=events&filters=primary-language%3Aenglish&q=Philippines",
+        "observed_results": 0,
+        "language_scope": "default English registration-language filter"
+      },
+      {
+        "directory": "catalog",
+        "term": "Manila",
+        "url": "https://www.microsoft.com/en-us/events/search-catalog?scenario=events&filters=primary-language%3Aenglish&q=Manila",
+        "observed_results": 0,
+        "language_scope": "default English registration-language filter"
+      },
+      {
+        "directory": "reactor",
+        "term": "Philippines",
+        "url": "https://developer.microsoft.com/en-us/reactor/?search=Philippines&page=1",
+        "observed_results": 0,
+        "language_scope": "all listed event languages; English UI"
+      },
+      {
+        "directory": "reactor",
+        "term": "Manila",
+        "url": "https://developer.microsoft.com/en-us/reactor/?search=Manila&page=1",
+        "observed_results": 0,
+        "language_scope": "all listed event languages; English UI"
+      }
+    ],
+    "catalog_initial_visible_results": 334,
+    "catalog_initial_page": "1 of 28",
+    "reactor_initial_visible_event_links": 6,
+    "historic_philippine_primary_example": "https://developer.microsoft.com/en-us/reactor/events/27237/",
+    "historic_example_note": "Search surfaced Microsoft Build //localhost:manila, June 26, 2026, Ascendion Makati; historical evidence of PH coverage only, not a runtime seed or current listing.",
+    "limitations": [
+      "Keywords do not cover every Philippine city or globally described event.",
+      "Catalog uses default English registration-language filter; all-language follow-up failed before a usable capture and is not counted as a successful check.",
+      "The earlier embedded Developer-directory scan and this rendered UI test do not establish absence across all Microsoft programs."
+    ],
+    "admitted": false
+  },
+  "other_companies": [
+    {
+      "company": "Cisco",
+      "root": "https://www.cisco.com/site/us/en/learn/events/cisco-connect/index.html",
+      "normal_public_read": "readable",
+      "finding": "Cisco Connect Philippines, May 5, 2027, Solaire Resort; Coming soon.",
+      "state": "Promising recurring source; explicit future Philippine directory lead, outside current 45-day window.",
+      "limits": "No event-specific detail/registration link in current PH cards; directory lead is not a verified collector event.",
+      "admitted": false
+    },
+    {
+      "company": "Oracle",
+      "root": "https://www.oracle.com/asean/events/",
+      "normal_public_read": "readable",
+      "followed_directory": "https://search.oracle.com/events?q=&location=Africa%7C%7CAsia+Pacific%7C%7CEurope%7C%7CLatin+America%7C%7CMiddle+East",
+      "finding": "Linked event search shows technical difficulty in public browser.",
+      "state": "Unavailable search, not healthy empty. ASEAN landing featured events alone do not establish current PH contribution.",
+      "admitted": false
+    },
+    {
+      "company": "NVIDIA",
+      "root": "https://www.nvidia.com/en-us/events/",
+      "normal_public_read": "readable",
+      "finding": "Featured global events render; worldwide event-calendar section supplies no usable cards in this bounded browser check.",
+      "state": "Extraction/loading unresolved, not proof of zero PH events.",
+      "admitted": false
+    },
+    {
+      "company": "IBM",
+      "root": "https://community.ibm.com/community/user/events/usergroupevents",
+      "normal_public_read": "readable",
+      "event_links_in_inspected_container": 20,
+      "finding": "No explicit Philippines, Manila or Cebu mention in inspected directory container.",
+      "state": "No current PH contribution established; card/detail census incomplete.",
+      "admitted": false
+    },
+    {
+      "company": "Google",
+      "state": "Earlier deeper GDG tests retained; not rerun in this follow-up.",
+      "evidence": "docs/aws-google-deeper-qualification-2026-12-03.json",
+      "admitted": false
+    }
+  ],
+  "normal_public_reads": [
+    {
+      "name": "aws",
+      "url": "https://builder.aws.com/connect/events?country=PH",
+      "status": "readable",
+      "bytes": 72681,
+      "scripts": [
+        "/assets/__runtime-env-UI5KFCOr.js",
+        "/assets/index-BScG0CqV.js"
+      ]
+    },
+    {
+      "name": "reactor",
+      "url": "https://developer.microsoft.com/en-us/reactor/",
+      "status": "readable",
+      "bytes": 50841,
+      "scripts": [
+        "/reactor/js/shared/time-zone-abbreviations.js?v=Lh6RyjV-0obHlNTiAHttrWU_I-XLaHsejyX9rGvJsdU",
+        "/reactor/js/shared/set-time-zone.js?v=9uDeOdO_UWH8C1jgb48wvMTgnhj_Z6HogVRyqyxX3sk",
+        "/reactor/js/dropdown-handler.js?v=nc3igdWV6ZkIDyD36IvBL3AzMrpyOQnf6ZrGywtglKU",
+        "/reactor/js/shared/login-partial-keyboard-trap.js?v=FOH52HmAMRvIWNxDQUZvxN_hMhYKBmWPbq8G2TpTbgc",
+        "https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js",
+        "/reactor/js/cookie-banner-init.js?v=wj5Ujs1H5Eb8PEhbxwDhRHLginQ53zMwnlQ7W3T9Nx0",
+        "/reactor/lib/jquery/dist/jquery.min.js?v=eqaw4I9IoPldjffqieTL_h7z0ejA9zc_fyXt-05KMl4",
+        "/reactor/lib/jquery-validation/dist/jquery.validate.min.js?v=6e0N-WJiVKBeTitK1GKSwPi3rbdPpLtuqaiitZjeD2w",
+        "/reactor/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js?v=RFWFWIIPsjB4DucR4jqwxTWw13ZmtI-s6tVR2LJmZXk",
+        "/reactor/lib/moment/moment-with-locales.min.js?v=UOcdfMzkAExbYm8m-B7_AcQx__mqGUEGyHdomROhBSs",
+        "/reactor/lib/focus-visible/dist/focus-visible.min.js?v=_9fC7ik3JoSq_CfmrypSxuAYyYs_r2-W4d8viQOe0m8",
+        "/reactor/js/shared/show-burger-menu.js?v=drF7JTwX-8kt1KQJH7zNDjvu4QmSsWLRt0eC4yvm6gg",
+        "/reactor/lib/moment/moment-timezone.min.js?v=jn0oWkSRYN1tvR1IpFFL594Ow090RIc40eJgPYVe4_o",
+        "/reactor/lib/moment/moment-timezone-with-data.min.js?v=EgLHsIgdfFq_VysQCLA2HPSFKY3aVzSne3kZ7NgJ0Gs",
+        "/reactor/js/time-zone-default.js?v=bH2KMWbifI-SkIpEsueose8jXTcnwR5TVhCCpN82FLY",
+        "/reactor/lib/ms-analytics-web/ms.analytics-web-3.min.js?v=2X6pYg_ZYpbWCjozWgE2_G6TgV4Fb4JyPQw9aM1xs5o",
+        "/reactor/js/shared/oneDS-aplication-insights.js?v=-X3FQUj8g1Gt2xgxpKxemdxQfWNubvb2xhjNNR2BERA",
+        "/reactor/js/time-zone-execute.js?v=pk-UvHBCuNyOVuEzaRN2xfU-s8cgMaUQzP5v4cXODLE",
+        "/reactor/publish/app.bundle.js?v=4DYp5qc9ugtvunW6Pgn0x72jLvWbfuofm5fxyTnl_6A"
+      ]
+    },
+    {
+      "name": "microsoft",
+      "url": "https://www.microsoft.com/en-us/events/search-catalog?scenario=events",
+      "status": "readable",
+      "bytes": 329854,
+      "scripts": [
+        "https://rum.hlx.page/.rum/@adobe/helix-rum-js@%5E2/dist/micro.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-env/base.ACSHASH8cd32d1ad0be8a1a9b98c8f1eda1aae6.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-shared-utils.ACSHASH85582cd0daa0608c383d45e2eba85e28.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-vars/publisher.ACSHASHd04116a7de4f2a26cdce768dfe83c5b0.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-onecloud-util.ACSHASHf9af4146713cc77d59a4ab6cfe87ae75.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-mwf-new/main-light.ACSHASHfe9d5283cc0a38f995b64bf0f39192eb.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-reimagine/main-light.ACSHASH47725f7556884bb46b5101bb64e1d41f.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-events.ACSHASH4c28b55b872280fe389b01920b5c9315.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-polyfills.ACSHASHtrue.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-jquery.ACSHASH75d0cb3e9ff9fee40f5ce5fd93c17fb2.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-jquery-cookie.ACSHASH5c75a4fa9fb3503322f8a0c9dd51512d.min.js",
+        "/golf/etc.clientlibs/microsoft/clientlibs/exp-analytics/v1.ACSHASHbf7b336dbb370c984e1bf59b1a980d86.min.js",
+        "/golf/etc.clientlibs/microsoft/clientlibs/exp-cookiecomp/v1.ACSHASHa238861e6209e4e02576ddf5d1749c8b.min.js",
+        "/msonecloudapi/assets/msochead.js",
+        "/msonecloudapi/assets/ocv-feedback.js",
+        "https://play.vidyard.com/embed/v4.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-serversideconsent.ACSHASHb2684a0927e08f99397982aa54f43cb0.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/dynamicclientsidelibs/handlerscripts/v1.ACSHASH6734c5d7a732130b83c7d4a6ba54dcec.min.js",
+        "/golf/etc.clientlibs/microsoft/components/content/universalheader/v1/universalheader/clientlibs/site.ACSHASHd9c9fd98fe2a540a7662eb6492aa9c30.min.js",
+        "/golf/etc.clientlibs/microsoft/components/content/dynamic-price/v1/dynamic-price/clientlibs/sites.ACSHASHa26d031bf8c00f082570666bfff25659.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagineui/web-components/link/v1.ACSHASH7bfe30bbddd4f53b65142ebaf732a061.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-site.ACSHASHa6896a8aeb4cfffd9202c553c29b233d.min.js",
+        "/golf/etc.clientlibs/microsoft/components/content/skagit/foundational/action/v1/action/clientlib/site.ACSHASHe9136334e4449a2e72e7960b3ddac5d9.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagineui/web-components/media/v1.ACSHASH57cd83eaf2095763fe9c8f99bef31652.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagineui/web-components/announcement/v1.ACSHASH3bb83359d54ca0e8c1804299502ddf87.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-product-pricing.ACSHASHf9c4f2ed4e61ec88e9a455f543919e32.min.js",
+        "/golf/etc.clientlibs/onecloud/components/content/reimagine/foundation/action/v1/action/clientlibs/sites.ACSHASH28145ea922039d6e81d73391c55fb222.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-ajaxutil.ACSHASH3473c7d90bd072edee7d20686eb3fd28.min.js",
+        "/golf/etc.clientlibs/onecloud/components/content/reimagine/blade/in-page-search-bar/v1/in-page-search-bar/clientlibs/sites.ACSHASHd46ce5ccd53205825f080e587394216e.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-localstorage.ACSHASHb884ef4864d6867bd00aa4a7a5cfb368.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-action.ACSHASH3d25c25f9dac7c8c4b7ed2fedb879a2f.min.js",
+        "/golf/etc.clientlibs/onecloud/components/content/reimagine/blade/filter-search-results/v2/filter-search-results/clientlibs/sites.ACSHASH7f98461a5af351bc8907c4abac9ee1b5.min.js",
+        "/golf/etc.clientlibs/onecloud/components/content/reimagine/atomic/footnote/v2/footnote/clientlibs/site.ACSHASHd1da57737f7587d5304532e6afd0b53c.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-onecloud-util.ACSHASHf9af4146713cc77d59a4ab6cfe87ae75.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-product-pricing.ACSHASHf9c4f2ed4e61ec88e9a455f543919e32.min.js",
+        "/etc.clientlibs/onecloud/components/content/reimagine/foundation/action/v1/action/clientlibs/sites.ACSHASH28145ea922039d6e81d73391c55fb222.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-localstorage.ACSHASHb884ef4864d6867bd00aa4a7a5cfb368.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-action.ACSHASH3d25c25f9dac7c8c4b7ed2fedb879a2f.min.js",
+        "/etc.clientlibs/onecloud/components/content/reimagine/foundation/action/v1/action/clientlibs/sites.ACSHASH28145ea922039d6e81d73391c55fb222.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-localstorage.ACSHASHb884ef4864d6867bd00aa4a7a5cfb368.min.js",
+        "/etc.clientlibs/onecloud/clientlibs/clientlib-action.ACSHASH3d25c25f9dac7c8c4b7ed2fedb879a2f.min.js",
+        "https://uhf.microsoft.com/statics/20261102.14.06/js/entry.js",
+        "https://wcpstatic.microsoft.com/mscc/lib/v2/wcp-consent.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/reimagine/clientlib-reimagine-base.ACSHASHf41d97440f6fa5cbbebf0321d674529b.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-base.ACSHASH2b143bed0ff34bc70bc0703346f70e08.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-click-group-telemetry.ACSHASHf25fec6821f63d701a6b6291a4011894.min.js",
+        "/golf/etc.clientlibs/microsoft/clientlibs/clientlib-httpclient.ACSHASH81e898694b0509d4273f98ebfa8f3470.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-cookieconsent.ACSHASHc892f451b0c4db9c8ab2601a427c9b2c.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-cookievalidator.ACSHASH04b308d6872be66a642fe37e02b619c2.min.js",
+        "/golf/etc.clientlibs/microsoft/components/structure/page/clientlibs/featurecontrol.ACSHASHf120033122e43a4cb0b53bb306afc5dc.min.js",
+        "/golf/etc.clientlibs/microsoft/components/structure/page/clientlibs/custom-oneds.ACSHASH4d22f621051b942501faa5091ffd2394.min.js",
+        "/golf/etc.clientlibs/microsoft/clientlibs/cookie-compliance-manager.ACSHASHdec0d75e509be6ebf6b36ff24c516111.min.js",
+        "/msonecloudapi/assets/msocbody.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-chat.ACSHASHb21767ddb88a6a72011a1e8a790118f8.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-env/publisher.ACSHASHcd629aed3cfa3b0e32904897f5959c98.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-utils.ACSHASHdf9f1aee11e26e2efda89e1d85b07bb3.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-telemetry.ACSHASHb33f0eded9691a4768b4a5547997362c.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagine-csp.ACSHASHd96f33132be65b878f1461ed46629ec7.min.js",
+        "/golf/etc.clientlibs/cascade.component.authoring/clientlibs/clientlib-reimagineui/web-components/inline-price/v1.ACSHASH18e556fd5c9181f0405121ef8c48add1.min.js",
+        "/golf/etc.clientlibs/onecloud/clientlibs/clientlib-contact-sales.ACSHASH7a524381cfd41a23a665d6a325c6f129.min.js"
+      ]
+    },
+    {
+      "name": "nvidia",
+      "url": "https://www.nvidia.com/en-us/events/",
+      "status": "readable",
+      "bytes": 344534,
+      "scripts": [
+        "/etc.clientlibs/clientlibs/granite/jquery.min.cf5bdf053ce8fb11dd5d95ebdc71b234.js",
+        "/etc.clientlibs/clientlibs/granite/utils.min.899004cc02c33efc1f6694b1aee587fd.js",
+        "/etc.clientlibs/foundation/clientlibs/shared.min.f431c9860147bcb7a2f1d2b64b3c775b.js",
+        "/etc.clientlibs/nvidiaweb/clientlibs/clientlib-webfoundation.min.ea96efb4e69f69a879ae4590677217bc.js",
+        "https://cdn.cookielaw.org/scripttemplates/otSDKStub.js",
+        "https://images.nvidia.com/aem-dam/Solutions/ot-js/ot-custom.js",
+        "//assets.adobedtm.com/5d4962a43b79/96fada676f0e/launch-95431b44ee81.min.js",
+        "/etc.clientlibs/nvidiaweb/clientlibs/clientlib-preload.min.7eed05151d50bfabceb7cd781b776ebc.js",
+        "https://www.nvidia.com/akam/13/6c1435e1",
+        "/assets/account-wrapper/starfleet.js",
+        "https://www.nvidia.com/nvidia-artifacts/nv-contenthub/promo/content-hub-promo.umd.cjs",
+        "https://www.nvidia.com/nvidia-artifacts/nv-contenthub/widget/content-hub-widget.umd.cjs",
+        "/content/dam/en-zz/Solutions/librarian/bundle-search-prod-pub-v3.1.js",
+        "/etc.clientlibs/nvidiaweb/clientlibs/clientlib-dependencies.min.d41d8cd98f00b204e9800998ecf8427e.js",
+        "/etc.clientlibs/nvidiaweb/clientlibs/clientlib-site.min.9e55bc98df1e7a80ca08bcf5c4649c90.js",
+        "/etc.clientlibs/nvidiaweb/clientlibs/clientlib-base.min.3a69340e6ba7b4d9554d0be9ab29021d.js",
+        "/content/dam/en-zz/Solutions/country-selector/countrySelector.js"
+      ]
+    },
+    {
+      "name": "oracle",
+      "url": "https://www.oracle.com/asean/events/",
+      "status": "readable",
+      "bytes": 40801,
+      "scripts": [
+        "/asset/web/js/jquery-min.js",
+        "https://tms.oracle.com/main/prod/utag.sync.js"
+      ]
+    },
+    {
+      "name": "ibm",
+      "url": "https://community.ibm.com/community/user/events/usergroupevents",
+      "status": "readable",
+      "bytes": 250283,
+      "scripts": [
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/JavaScript/promise-fetch-polyfill.js",
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/JavaScript/systemjs/3.1.6/system.min.js",
+        "/HigherLogic/JavaScript/importmapping-cdn.json?639318540041982673",
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/jquery/jquery-3.7.1.min.js",
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/jquery/jquery-migrate-3.5.2.min.js",
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/jquery/jquery-ui-1.13.3.min.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/i18n/index.ea931f70.js",
+        "https://d2x5ku95bkycr3.cloudfront.net/HigherLogic/bootstrap/3.4.1/js/bootstrap.min.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/Ribbit/Ribbit~main.bundle.18570da8280f47461817.hash.js",
+        "/HigherLogic/CORS/easyXDM/easyXDM.Min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/prism.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/video.js/7.21.6/video.min.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/Desktop/Bundles/Desktop_bundle.min.b2c14ddab7db8a89752d18dc163e453af08c4b4e.hash.js",
+        "https://use.fortawesome.com/5f1de027.js",
+        "https://higherlogicdownload.s3.amazonaws.com/IMWUC/782e2fc1-009d-482a-bca4-3ec52411dbc8/UploadedImages/ibm_script_v7.js",
+        "https://dw1.s81c.com/IMWUC/283c7d59-6b6f-4d11-b462-10c651c5034b/UploadedFiles/1rFWyqbDRLFOJTgYNgPR_analtytic_js2.js",
+        "https://1.www.s81c.com/common/stats/ida_stats.js",
+        "https://www.ibm.com/software/info/js/tactic.js",
+        "https://www.ibm.com/software/info/js/tacticbindlinks.js",
+        "https://dw1.s81c.com/IMWUC/ce2f9198-d252-4d62-abfe-d3c54d64886d/UploadedFiles/wMO1F6ClRTuDlmUKaGU3_adfixjs.js",
+        "https://dw1.s81c.com/IMWUC/283c7d59-6b6f-4d11-b462-10c651c5034b/UploadedFiles/8kxiHbg3RldlybQqz7fl_ibmc.analytics.ddo.js?_ga=2.102812672.1643456056.1618415076-2025921859.1613415697",
+        "https://cdn.jsdelivr.net/jquery.slick/1.6.0/slick.min.js",
+        "https://unpkg.com/isotope-layout@3/dist/isotope.pkgd.js",
+        "https://ajax.aspnetcdn.com/ajax/4.6/1/MicrosoftAjax.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRootLegacy/ReactRootLegacy~hlReactRootLegacyRemote.bundle.5b48303e602e33ac71bb.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~runtime~main.bundle.9ccc773b93a52e7562e6.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~icons-_yarn_cache_fortawesome-pro-light-svg-icons-npm-7_1_0-36a798f648-c9d2dc4096_zip_node_mo-e7e80c.bundle.95ea46e48005bf00aa59.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~icons-_yarn_cache_fortawesome-pro-solid-svg-icons-npm-7_1_0-543a704882-1519895a78_zip_node_mo-bae77c.bundle.a8e7b7eb23896111ab74.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~vendor-_yarn_cache_call-bound-npm-1_0_4-359cfa32c7-ef2b96e126_zip_node_modules_call-bound_ind-cbc994.bundle.3e1f2229a99d7764e1a0.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~vendor-_yarn_cache_has-symbols-npm-1_1_0-9aa7dc2ac1-959385c986_zip_node_modules_has-symbols_i-f808fc.bundle.ec14ac70ac4cac1da3f3.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~vendor-_yarn_cache_lodash-npm-4_18_1-a64c3070ac-306fea53df_zip_node_modules_lodash_lodash_js.bundle.e793b6093958d631ec9e.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~vendor-_yarn_cache_side-channel-npm-1_1_1-3d97a5a6fb-5fa6393ff6_zip_node_modules_side-channel-b711cd.bundle.e6c2f1d9a97826d6ab3c.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~vendor-_yarn_cache_superagent-npm-10_2_3-792c09e71d-377bf938e6_zip_node_modules_superagent_li-c16a5a.bundle.8d13084be72b165f466e.hash.js",
+        "https://d3uf7shreuzboy.cloudfront.net/WebRoot/stable/ReactRoot/ReactRoot~main.bundle.e4f7d23486f70d28fdd0.hash.js",
+        "https://cdn.jsdelivr.net/gh/eConverse-Media/code-snippets/background-images.min.js",
+        "https://cdn.jsdelivr.net/gh/eConverse-Media/code-snippets/ajax-images-blogs.min.js",
+        "https://1.www.s81c.com/common/carbon-for-ibm-dotcom/version/v2.10.0/footer.min.js"
+      ]
+    },
+    {
+      "name": "aws-detail",
+      "url": "https://builder.aws.com/connect/event/eec07cf8-f973-3346-a3d3-d69278e4d117",
+      "status": "readable",
+      "bytes": 65478
+    },
+    {
+      "name": "oracle-search",
+      "url": "https://search.oracle.com/events?q=&location=Africa%7C%7CAsia+Pacific%7C%7CEurope%7C%7CLatin+America%7C%7CMiddle+East",
+      "status": "readable",
+      "bytes": 11724
+    },
+    {
+      "name": "cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/events/cisco-connect/index.html",
+      "status": "readable",
+      "bytes": 213920
+    }
+  ],
+  "operational_changes": {
+    "source_admissions": 0,
+    "event_insertions": 0,
+    "runtime_code_edits": 0,
+    "ui_edits": 0,
+    "service_or_schedule_changes": 0,
+    "main_database_writes": 0,
+    "current_public_listings": 48,
+    "current_upcoming": 23
+  },
+  "checks": {
+    "aws_rendered_identity_and_fact_assertions": "pass",
+    "four_microsoft_query_empty_states": "pass",
+    "runtime_file_hashes": {
+      "backend/opportunity_search.py": {
+        "before": "26e91c367b47efdd60cc402ad60460259db2a9f2e775dca907b20de80cb410d9",
+        "after": "26e91c367b47efdd60cc402ad60460259db2a9f2e775dca907b20de80cb410d9",
+        "unchanged": true
+      },
+      "backend/opportunity_pages.py": {
+        "before": "c33c0e87fc74e900a6a499e6f2efc07a09b4918d50ce1df5c11ad4b877dc6a66",
+        "after": "c33c0e87fc74e900a6a499e6f2efc07a09b4918d50ce1df5c11ad4b877dc6a66",
+        "unchanged": true
+      },
+      "backend/adapters.py": {
+        "before": "c3f92c56589897e7c3f7e50c6e72163bb0069fc87b2c77c0df81e54d41d82f68",
+        "after": "c3f92c56589897e7c3f7e50c6e72163bb0069fc87b2c77c0df81e54d41d82f68",
+        "unchanged": true
+      },
+      "sources.community.json": {
+        "before": "547af86dac5488ee3166ef026933dccb68f9d585b7384cfc5dc566e01943611c",
+        "after": "547af86dac5488ee3166ef026933dccb68f9d585b7384cfc5dc566e01943611c",
+        "unchanged": true
+      },
+      "sources.json": {
+        "before": "55bfb785ebd83823e39b28252c4ee5447e4acb3347c1646c672d01d9af884c85",
+        "after": "55bfb785ebd83823e39b28252c4ee5447e4acb3347c1646c672d01d9af884c85",
+        "unchanged": true
+      },
+      "data/local-preview-sources.json": {
+        "before": "4dc9dd778a81b552cf6e742f1e9e2bd06570a12076baf80ea982fe1c053aa46a",
+        "after": "4dc9dd778a81b552cf6e742f1e9e2bd06570a12076baf80ea982fe1c053aa46a",
+        "unchanged": true
+      }
+    }
+  },
+  "evidence_directory": "data/tech-giants-2026-12-03",
+  "conclusion": "Prioritize AWS implementation; retain Microsoft as a candidate and Cisco for longer-horizon monitoring. DEVCON excluded. Other candidates have not earned automated admission."
+}

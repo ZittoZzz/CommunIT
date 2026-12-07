@@ -1,0 +1,13 @@
+# Persistent=true can run immediately after enabling a missed schedule.
+# Do not enable during preparation or before the collector is approved.
+[Unit]
+Description=CommunIT collection daily at 06:00 Asia/Manila
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 Asia/Manila
+Persistent=true
+AccuracySec=1min
+Unit=communit-collect.service
+
+[Install]
+WantedBy=timers.target

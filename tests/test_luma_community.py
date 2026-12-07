@@ -96,6 +96,71 @@ def attendance_modes(event):
     return {label.split()[0].lower() for label in event['attendance_options']}
 
 
+@pytest.mark.parametrize('cents', [None, 0])
+def test_participation_fee_overrides_platform_free_rsvp_in_public_listing(cents):
+    data = detail()
+    data['ticket_types'] = data['ticket_types'][:1]
+    data['ticket_types'][0]['cents'] = cents
+    data['description_mirror'] = 'Software development roundtable.\nParticipation Fee: 950 PHP\nIncludes food, drinks and venue.'
+    source = {**SOURCE, 'topic': 'community'}
+    db, report = run(Pages({EVENT: page(data)}), source=source)
+    event, = events(db, NOW)
+    assert report['sources'][0]['accepted'] == 1
+    assert event['price'] == {'kind': 'paid', 'amount': 950, 'currency': 'PHP'}
+    assert event['ticket_options'][0]['price'] == event['price']
+    assert event['registration_status'] == 'approval_required'
+    assert 'Participation Fee: 950 PHP' in event['field_evidence']['price']['quote']
+    db.close()
+
+
+@pytest.mark.parametrize('body', [
+    'Free admission. Optional exchange gift: ₱300.',
+    'Registration is free. Software subscription costs PHP 950.',
+])
+def test_optional_extras_keep_free_community_admission(body):
+    data = detail()
+    data['description_mirror'] = 'AI community gathering. ' + body
+    db, _ = run(Pages({EVENT: page(data)}))
+    assert events(db, NOW)[0]['price']['kind'] == 'free'
+    db.close()
+
+
+@pytest.mark.parametrize('title,body,accepted', [
+    ('Meet n8n', 'Learn workflow automation with the community.', True),
+    ('Workflow automation meetup', 'Build integrations with software tools.', True),
+    ('Low-code development meetup', 'Explore new platforms.', True),
+    ('Data privacy conference', 'Data protection practices for Philippine organizations.', True),
+    ('Home automation showcase', 'Motorized blinds and lighting.', False),
+    ('Business automation meetup', 'Business networking.', False),
+    ('Community dinner', 'Dinner and networking.\nSponsors: n8n', False),
+])
+def test_general_topic_support_retains_scope_and_sponsor_guards(title, body, accepted):
+    data = detail()
+    data['event']['name'] = title
+    data['description_mirror'] = body
+    data.update(registration_availability='waitlist', waitlist_active=True)
+    db, report = run(Pages({EVENT: page(data)}), source={**SOURCE, 'topic': 'community'})
+    assert report['sources'][0]['accepted'] == int(accepted)
+    if accepted:
+        event, = events(db, NOW)
+        assert event['topic'] == 'general_it'
+        assert event['registration_status'] == 'waitlisted'
+    db.close()
+
+
+def test_conflicting_positive_prices_remain_unconfirmed():
+    data = detail()
+    data['ticket_types'] = data['ticket_types'][:1]
+    data['ticket_types'][0].update(cents=50000, currency='PHP')
+    data['description_mirror'] = 'AI community roundtable.\nParticipation fee: PHP 950.'
+    db, _ = run(Pages({EVENT: page(data)}))
+    event, = events(db, NOW)
+    assert event['price']['kind'] == 'unknown'
+    assert event['ticket_options'][0]['price']['kind'] == 'unknown'
+    assert stored_payload(db)['facts']['payment_terms_needs_confirmation']
+    db.close()
+
+
 def test_calendar_only_discovery_reaches_normal_listing_with_separate_field_evidence():
     pages = Pages()
     db, report = run(pages)
@@ -109,7 +174,7 @@ def test_calendar_only_discovery_reaches_normal_listing_with_separate_field_evid
     assert event['format'] == 'hybrid' and event['section'] == 'upcoming'
     assert event['registration_status'] == 'approval_required'
     assert event['registration_url'] == EVENT and event['announcement_url'] == EVENT
-    assert event['price'] == {'kind': 'unknown'}
+    assert event['price'] == {'kind': 'free', 'amount': 0}
     assert event['deadline'] is None
     assert event['start']['value'] == '2035-11-29T15:00:00+08:00'
     assert event['end']['value'] == '2035-11-29T18:00:00+08:00'
@@ -132,7 +197,8 @@ def test_public_and_restricted_ticket_conditions_are_not_conflated():
     assert tickets['Fellow - Onsite']['eligibility'] == 'Only fellows who completed the training program may apply.'
     assert tickets['Standard - Onsite']['attendance'] == 'onsite'
     assert tickets['Standard - Online']['attendance'] == 'online'
-    assert all(ticket['price'] == {'kind': 'unknown'} for ticket in tickets.values())
+    assert tickets['Standard - Onsite']['price'] == tickets['Standard - Online']['price'] == {'kind': 'free', 'amount': 0}
+    assert tickets['Fellow - Onsite']['price'] == {'kind': 'unknown'}
     assert 'standard' in event['eligibility'].lower() or 'public' in event['eligibility'].lower()
     db.close()
 

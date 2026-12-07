@@ -1,0 +1,4 @@
+.snapshot-owner { max-width: 42rem; margin: 12vh auto; padding: 24px; }
+.snapshot-owner h1 { margin-block: 32px 16px; line-height: 1.2; }
+.snapshot-owner p { line-height: 1.65; }
+.snapshot-owner a { color: #2454d3; text-underline-offset: .2em; }

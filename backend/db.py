@@ -11,7 +11,8 @@ from .domain import canonical_url, event_key, lifecycle, manila_day, norm, utcno
 from .event_context import context_match
 from .topics import project_topics
 from .event_text import project_content
-from .verification import event_page_verified, meetup_id, parent_schedule, review_listing
+from .event_duplicates import fold_directory_mirrors
+from .verification import event_page_verified, meetup_id, aws_builder_id, parent_schedule, review_listing
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -58,8 +59,17 @@ def connect(path=None):
       first_seen TEXT NOT NULL,
       UNIQUE(announcement_id, source_id, path_json, query_json)
     );
+    CREATE TABLE IF NOT EXISTS retired_event_keys (
+      key TEXT PRIMARY KEY, retired_at TEXT NOT NULL
+    );
     ''')
     # Additive migrations preserve existing first-seen timestamps and history.
+    from .global_opportunities import ensure_schema as ensure_opportunity_schema
+    ensure_opportunity_schema(db)
+    from .learning_candidates import ensure_schema as ensure_candidate_schema
+    ensure_candidate_schema(db)
+    from .learning_auto_review import ensure_schema as ensure_auto_review_schema
+    ensure_auto_review_schema(db)
     # Old revisions have no retained evidence; do not manufacture it from the
     # current announcement, which may have been edited since that observation.
     migrations = {
@@ -243,19 +253,29 @@ def _context_linked_event(db, announcement):
 
 
 def ingest(db, source_id, announcement, now=None):
+    from .event_retention import is_retired
+    # Serialize the retirement check with ingestion: a concurrent purge must
+    # not delete the event between this check and our first write.
+    owns_transaction = not db.in_transaction
+    if owns_transaction:
+        db.execute('BEGIN IMMEDIATE')
+    if is_retired(db, announcement):
+        if owns_transaction:
+            db.rollback()
+        return None, False
     now = now or utcnow()
     key = event_key(announcement['identity'])
     announcement = dict(announcement)
     existing = db.execute('SELECT * FROM announcements WHERE event_id=? AND url=?',
                           (key, announcement['url'])).fetchone()
-    platform_id = meetup_id(announcement['url'])
+    platform_id = meetup_id(announcement['url']) or aws_builder_id(announcement['url'])
     if platform_id:
         announcement['external_id'] = platform_id
         candidates = db.execute('''SELECT a.*,e.identity_json FROM announcements a
           JOIN events e ON e.id=a.event_id ORDER BY a.first_seen,a.id''').fetchall()
         # Platform identity wins over an editable title/organizer/date. Existing
         # duplicate rows remain available as history; the read view folds them.
-        existing = next((row for row in candidates if meetup_id(row['url']) == platform_id), None)
+        existing = next((row for row in candidates if (meetup_id(row['url']) or aws_builder_id(row['url'])) == platform_id), None)
         if existing:
             key = existing['event_id']
             announcement['identity'] = json.loads(existing['identity_json'])
@@ -359,7 +379,7 @@ def observation_order(item):
     return row['first_seen']
 
 
-def events(db, now=None, window_days=None):
+def events(db, now=None, window_days=None, *, include_storage_ids=False):
     output = []
     records = list(db.execute('SELECT * FROM events ORDER BY first_seen,id'))
     groups, platform_groups = {}, {}
@@ -371,6 +391,7 @@ def events(db, now=None, window_days=None):
         groups.setdefault(group, (event, []))[1].extend(rows)
         for platform_id in platform_ids:
             platform_groups[platform_id] = group
+    groups = fold_directory_mirrors(groups)
     for event, rows in reversed(list(groups.values())):
         if not rows:
             continue
@@ -394,6 +415,11 @@ def events(db, now=None, window_days=None):
             for item in fact_items:
                 latest[meetup_id(item[0]['url']) or item[0]['url']] = item
             fact_items = list(latest.values())
+            # A verified directory mirror corroborates a platform event. Keep
+            # its full history, but prefer the platform's facts and action URL.
+            if isinstance(event, dict) and event.get('_directory_mirror'):
+                fact_items = [item for item in fact_items
+                              if (item[1].get('identity') or {}).get('series') != 'web event']
         # Search titles are discovery evidence, never corrections to a fetched
         # announcement, even when the search result has an earlier timestamp.
         for row, payload in fact_items:
@@ -423,7 +449,7 @@ def events(db, now=None, window_days=None):
             for k, v in facts.items():
                 if k == 'competition_date' and same_day:
                     continue  # The supporting date remains in announcement evidence.
-                if v is not None and (v != 'unknown' or k not in current):
+                if k in ('image_url', 'image_source_url') or v is not None and (v != 'unknown' or k not in current):
                     current[k] = v
                     evidence = field_evidence.get(k)
                     if evidence:
@@ -460,6 +486,8 @@ def events(db, now=None, window_days=None):
         if original[1].get('field_evidence', {}).get('posted_at'):
             current['field_evidence']['posted_at'] = original[1]['field_evidence']['posted_at']
         current['last_checked'] = max(row['last_seen'] for row in rows)
+        if include_storage_ids:
+            current['_storage_event_ids'] = list({event['id'], *(row['event_id'] for row in rows)})
         current['status'], current['registration_status'], current['section'] = lifecycle(current, now)
         current['notices'] = []
         dated = [p.get('posted_at') for _, p in items if p.get('posted_at')]
@@ -487,6 +515,7 @@ def events(db, now=None, window_days=None):
         if current.get('deadline') and not current['deadline'].get('timezone'):
             current['notices'].append('The registration deadline has no confirmed time zone or cutoff time. Check the announcement.')
         current['announcements'] = []
+        current['_source_ids'] = sorted({row['source_id'] for row in rows})
         for row, payload in reversed(chronological):
             current['announcements'].append({k: payload.get(k) for k in ('url', 'title', 'kind', 'posted_at', 'access', 'evidence', 'publisher', 'publisher_role', 'index_id')} | {
                 'first_seen': row['first_seen'], 'last_seen': row['last_seen'],

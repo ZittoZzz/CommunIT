@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-03",
+  "scope": "PH-first IT opportunities; free or explicitly verified subsidized training; remote or locally redeemable international benefits",
+  "implementation": {
+    "taxonomy": [
+      "type",
+      "audience",
+      "cost",
+      "subsidized",
+      "cost_conflict",
+      "mode",
+      "region",
+      "evidence"
+    ],
+    "backfill": "Read projection over saved evidence; original event facts and revision history unchanged",
+    "shared_filters": [
+      "type",
+      "audience",
+      "cost",
+      "attendance",
+      "search"
+    ],
+    "event_only_filters": [
+      "date",
+      "interest"
+    ],
+    "submission": "Visitor-prepared email draft; no automatic sending, storage or publication",
+    "internal_reporting": "backend.opportunity_report: source tiers, source mix, taxonomy backfill and saved Needs confirmation leads"
+  },
+  "sources": {
+    "tesda": {
+      "status": "admitted",
+      "url": "https://e-tesda.gov.ph/course/",
+      "tier": "semi_automated",
+      "verification": "Recurring catalog plus linked About terms and ICT category; isolated qualification followed by normal collection",
+      "result": "One free self-paced learning program; zero dated events",
+      "limits": [
+        "No exam voucher or free assessment inferred",
+        "No guaranteed individual enrollment",
+        "No invented dates"
+      ]
+    },
+    "isc2": {
+      "status": "reverified",
+      "url": "https://www.isc2.org/landing/1mcc",
+      "tier": "semi_automated",
+      "limits": [
+        "Existing unexpired code holders only",
+        "New enrollment closed",
+        "Exam must be booked and taken by December 31, 2026",
+        "Appointment availability and individual expiry require checks",
+        "Certification or membership costs are separate"
+      ]
+    },
+    "dict": {
+      "status": "disabled manual review",
+      "tier": "manual",
+      "reason": "Main-site robots read returned HTTP 403; ILCDB DNS lookup failed",
+      "bypassed": false
+    },
+    "microsoft": {
+      "status": "existing reviewed lead monitor",
+      "unpublished_leads": 3
+    },
+    "profile": {
+      "enabled": 22,
+      "disabled": 23
+    },
+    "exclusions": [
+      "DEVCON recurring source not admitted",
+      "ISACA paused and saved listings hidden",
+      "Ordinary paid training excluded; possible sponsorship alone does not establish subsidy"
+    ]
+  },
+  "listing": {
+    "retained_public_events": 43,
+    "upcoming_events": 18,
+    "separate_programs": 2,
+    "upcoming_platforms": {
+      "Luma": {
+        "count": 12,
+        "percent": 66.7
+      },
+      "Meetup": {
+        "count": 5,
+        "percent": 27.8
+      },
+      "ICT Davao": {
+        "count": 1,
+        "percent": 5.6
+      }
+    },
+    "upcoming_non_luma_percent": 33.3,
+    "retained_non_luma_percent": 44.2,
+    "target_non_luma_percent": [
+      40,
+      50
+    ],
+    "metric_basis": "Unique public event listings by primary publication platform. Standing programs reported separately.",
+    "retained_types": {
+      "meetup": 17,
+      "training": 5,
+      "conference": 2,
+      "unknown": 19
+    },
+    "upcoming_types": {
+      "meetup": 10,
+      "training": 3,
+      "unknown": 5
+    }
+  },
+  "validation": {
+    "backend_passed": 101,
+    "browser_passed": 34,
+    "browser_configuration_skip": 1,
+    "production_build": "passed",
+    "sqlite_integrity_and_foreign_keys": "passed",
+    "stored_event_announcement_revision_equivalence": "passed",
+    "git_diff_check": "passed",
+    "visual_review": {
+      "disposition": "ship",
+      "sizes": [
+        1366,
+        390
+      ],
+      "material_fixes": [],
+      "evidence_limit": "Expanded disclosures, form, filtered states and reading metadata reviewed in code and browser tests, not dedicated captures. Existing card reveal opacity outside scope."
+    }
+  },
+  "runtime": {
+    "preview_url": "http://127.0.0.1:5173/",
+    "api_port": 5002,
+    "database": "data/opportunity-normalization-2026-12-03/preview.sqlite3",
+    "observed_api_pid": 104277,
+    "deployed": false,
+    "protected_main_and_scheduled_databases_changed": false,
+    "installed_services_or_schedules_changed": false,
+    "scheduled_snapshot_sync": false
+  },
+  "evidence": "data/opportunity-normalization-2026-12-03/",
+  "visual_evidence": ".impeccable/review/opportunity-taxonomy/"
+}
