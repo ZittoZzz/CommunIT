@@ -88,6 +88,13 @@ for(const width of [1366,390,320]) test(`share actions ${width}px: adjacent, tou
   await page.screenshot({path:testInfo.outputPath(`actions-${width}.png`)});
   await share.focus();await page.keyboard.press('Space');await expect(share).toBeFocused();
   const input=page.getByRole('textbox',{name:'CommunIT event link'});await expect(input).toHaveValue(permalink(page));
+  await expect(input).toHaveCSS('color','rgb(23, 24, 28)');
+  await expect.poll(()=>page.evaluate(()=>{
+    const board=document.querySelector('.warm-board')!.getBoundingClientRect();
+    const facts=document.querySelector('.event-reading-essentials')!.getBoundingClientRect();
+    const backdrop=getComputedStyle(document.querySelector('.event-color-backdrop')!);
+    return parseFloat(backdrop.getPropertyValue('--event-color-hold'))>=facts.bottom-board.top;
+  })).toBe(true);
   await expect(page.locator('.actions [role=status]')).toContainText('Couldn’t copy automatically');
   await page.keyboard.press('Tab');await expect(input).toBeFocused();
   expect(await input.evaluate((e:HTMLInputElement)=>e.selectionEnd!-e.selectionStart!)).toBe(permalink(page).length);

@@ -122,7 +122,9 @@
   .submission-figure-slot { width: 32px; height: 40px; }
   .submission-community-mark { width: 32px; height: 40px; }
   .submission-invitation-content { flex-direction: column; align-items: stretch; gap: 8px; }
-  .submission-invitation-content > .submission-magnetic { align-self: flex-end; }
+  .submission-invitation-content > .submission-magnetic { align-self: flex-start; max-width: 100%; margin: 0; padding: 0; }
+  .submission-invitation-content .submission-magnetic-surface { justify-content: flex-start; min-height: 44px; padding: 0; border: 0; background: transparent; color: #1768c8; }
+  .submission-invitation .submission-magnetic:is(:hover, :active) .submission-magnetic-surface { background: transparent; color: #1458a6; text-decoration: underline; text-underline-offset: 4px; }
   .submission-sheet { padding: 24px 20px; }
   .submission-date-time { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .submission-actions { gap: 16px 24px; }

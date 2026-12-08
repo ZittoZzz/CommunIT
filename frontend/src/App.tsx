@@ -540,21 +540,21 @@ function EventPaper({ event, art, imagePlaceholder, readingLayout = false, relat
     const calendar = eventCalendar(event, eventLink(event.id), venue?.detail || location);
     const related = relatedEvents.filter(item => item.id !== event.id && item.section === 'upcoming' && item.topics?.some(topic => event.topics?.includes(topic) && topic in topics)).slice(0, 3);
     return <article className="paper event-reading" aria-labelledby="paper-title">
-      <header className="event-reading-heading">
-        <h2 id="paper-title" tabIndex={-1}>{event.name}</h2>
-        {(organizer || chips.length > 0 || (event.contributors?.length ?? 0) > 0) && <div className="event-reading-byline">
-          {organizer && <p className="organizer"><span className="event-reading-organizer-mark" aria-hidden="true">{Array.from(organizer)[0]}</span><span>Organized by <strong>{organizer}</strong></span></p>}
-          {event.contributors && event.contributors.length > 0 && <p className="event-contributors">{event.contributors.length === 1 ? 'Contributor' : 'Contributors'}: {event.contributors.map((name, index) => <span key={index}>{index > 0 && ", "}<bdi>{name}</bdi></span>)}</p>}
-          {chips.length > 0 && <ul className="event-reading-chips" aria-label="Event categories">{chips.map(chip => <li key={chip} className={interests.includes(chip) ? 'event-reading-interest' : undefined}>{chip}</li>)}</ul>}
-        </div>}
-      </header>
       <div className="event-reading-layout">
         <aside className="event-reading-poster" aria-label="Event poster"><EventCover event={event} large art={art} placeholder={imagePlaceholder}/></aside>
           <section className="event-reading-essentials" aria-label="Event details at a glance">
+            <header className="event-reading-heading">
+              <h2 id="paper-title" tabIndex={-1}>{event.name}</h2>
+              {(organizer || chips.length > 0 || (event.contributors?.length ?? 0) > 0) && <div className="event-reading-byline">
+                {organizer && <p className="organizer"><span className="event-reading-organizer-mark" aria-hidden="true">{Array.from(organizer)[0]}</span><span>Organized by <strong>{organizer}</strong></span></p>}
+                {event.contributors && event.contributors.length > 0 && <p className="event-contributors">{event.contributors.length === 1 ? 'Contributor' : 'Contributors'}: {event.contributors.map((name, index) => <span key={index}>{index > 0 && ", "}<bdi>{name}</bdi></span>)}</p>}
+                {chips.length > 0 && <ul className="event-reading-chips" aria-label="Event categories">{chips.map(chip => <li key={chip} className={interests.includes(chip) ? 'event-reading-interest' : undefined}>{chip}</li>)}</ul>}
+              </div>}
+            </header>
             <dl className="event-reading-facts">
               <div className="schedule-detail"><dt>{day ? <time className="event-reading-date" dateTime={day} aria-hidden="true"><span>{monthFormat.format(new Date(`${day}T00:00:00+08:00`))}</span><strong>{Number(day.slice(8, 10))}</strong></time> : <Icon name="calendar" size={20}/>}<span className="sr-only">When</span></dt><dd><p className="event-schedule">{event.parent_event_start && <span>CTF schedule · </span>}{schedule && scheduleBreak >= 0 ? <><span>{schedule.slice(0, scheduleBreak)}</span><span className="event-reading-time"><span className="sr-only"> · </span>{schedule.slice(scheduleBreak + 3)}</span></> : schedule || 'Date and time to be confirmed'}</p>{status && <p className="paper-status">{status}</p>}{parentSchedule && <div className="parent-schedule"><p>Parent event schedule: {parentSchedule}</p><p className="detail-context">These dates do not establish the complete CTF schedule.</p></div>}</dd></div>
               <div className="location-detail"><dt><Icon name={event.format === 'online' ? 'globe' : 'pin'} size={20}/><span className="sr-only">Where</span></dt><dd><p className="paper-location">{venue?.detail || location || 'Location to be confirmed'}</p>{venue?.address && <p className="venue-address">{venue.address}</p>}<p className="detail-context">{event.geography === 'international_online' ? 'International online' : 'Philippines'}{!venue && ['in_person', 'hybrid'].includes(event.format) ? ' · Exact venue not confirmed' : ''}</p></dd></div>
-              <div className="price-detail"><dt><Icon name="ticket" size={20}/><span className="sr-only">Cost and signup</span></dt><dd><p>{price || 'Cost not confirmed'}</p>{registration && <p className="detail-context signup-detail">{registration}</p>}</dd></div>
+              {registration && <div className="signup-detail"><dt><Icon name="users" size={20}/><span className="sr-only">Registration</span></dt><dd><p>{registration}</p></dd></div>}
             </dl>
             <div className="actions">
               {primaryUrl && <Link href={primaryUrl} className="button primary" analyticsId={event.id}><span className="organizer-link-label">{primaryLabel}</span><span aria-hidden="true">↗</span></Link>}

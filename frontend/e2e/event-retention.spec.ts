@@ -26,7 +26,8 @@ test('upcoming browse and retained Past permalinks contain only dated events; un
   await expect(page.getByRole('button',{name:'Undated lead',exact:true})).toHaveCount(0);
   await page.goto('/?event=upcoming');await expect(page.locator('#paper-title')).toHaveText('Dated workshop');
   await expect(page.getByText('What we found', {exact: true})).toBeVisible();
-  await expect(page.getByText('Cost not confirmed', {exact: true})).toBeVisible();
+  await expect(page.locator('.event-reading-facts .price-detail')).toHaveCount(0);
+  await expect(page.getByText('Cost not confirmed', {exact: true})).toHaveCount(0);
 });
 
 test('v2 cache is sanitized before a failed refresh, including its freshness',async({page})=>{

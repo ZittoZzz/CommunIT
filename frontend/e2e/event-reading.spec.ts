@@ -61,8 +61,10 @@ for (const width of [1440, 820, 390, 320]) test(`event reading has a coherent la
   await page.setViewportSize({width, height: 900});
   await page.goto('/?event=reading-one');
   await expect(page.locator('#paper-title')).toHaveText(event.name);
+  await expect(page.locator('.event-reading-essentials > .event-reading-heading #paper-title')).toHaveText(event.name);
   await expect(page.getByRole('list', {name: 'Event categories'})).toContainText('Software Development');
   const poster = await page.locator('.event-reading-poster').boundingBox();
+  const actions = await page.locator('.event-reading .actions').boundingBox();
   const facts = await page.locator('.event-reading-essentials').boundingBox();
   const hero = await page.locator('.event-reading-layout').boundingBox();
   const content = await page.locator('.event-reading-content').boundingBox();
@@ -71,7 +73,7 @@ for (const width of [1440, 820, 390, 320]) test(`event reading has a coherent la
   const evidence = await page.locator('.event-reading-evidence').boundingBox();
   expect(content!.y).toBeGreaterThan(hero!.y + hero!.height);
   if (width > 800) {
-    expect(Math.abs(poster!.y - facts!.y)).toBeLessThan(2);
+    expect(Math.abs(poster!.y + poster!.height - actions!.y - actions!.height)).toBeLessThan(2);
     expect(facts!.x).toBeGreaterThan(poster!.x + poster!.width);
     expect(Math.abs(description!.y - evidence!.y)).toBeLessThan(2);
     expect(evidence!.x).toBeGreaterThan(body!.x + body!.width);
@@ -83,6 +85,27 @@ for (const width of [1440, 820, 390, 320]) test(`event reading has a coherent la
   await expect(page.locator('.event-reading-related a')).toHaveCount(1);
   await expect(page.getByRole('button', {name: 'Share', exact: true})).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+for (const rows of [2, 3]) test(`event actions align with portrait artwork with ${rows} fact rows`, async ({page}, testInfo) => {
+  await setup(page);
+  await page.setViewportSize({width: 1440, height: 1000});
+  const imageUrl = 'https://example.org/aligned-poster.svg';
+  await page.route(imageUrl, route => route.fulfill({contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900"><rect width="600" height="900" fill="#48635b"/></svg>'}));
+  await page.route('**/api/events', route => route.fulfill({json: {events: [{...event, image_url: imageUrl, registration_status: rows === 3 ? 'approval_required' : 'unknown', eligibility: 'Bring a laptop.'}]}}));
+  await page.goto('/?event=reading-one');
+  await expect(page.locator('.event-reading-facts > div')).toHaveCount(rows);
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('.event-reading-poster img').evaluate((img: HTMLImageElement) => img.decode());
+  const poster = await page.locator('.event-reading-poster img').boundingBox();
+  const details = await page.locator('.event-reading-essentials').boundingBox();
+  const actions = await page.locator('.event-reading .actions').boundingBox();
+  const requirements = await page.locator('.event-reading-requirements').boundingBox();
+  expect(Math.abs(poster!.y - details!.y)).toBeLessThan(2);
+  expect(Math.abs(poster!.y + poster!.height - actions!.y - actions!.height)).toBeLessThan(2);
+  expect(requirements!.y).toBeGreaterThan(actions!.y + actions!.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path: testInfo.outputPath(`aligned-${rows}-rows.png`)});
 });
 
 test('the date badge uses the event start in Philippine time and omits conflicting dates', async ({page}) => {
@@ -135,7 +158,8 @@ test('unknown details remain explicit and unsafe schedules have no calendar acti
   await expect(page.locator('.event-schedule')).toHaveText('Dec 14, 2035');
   await expect(page.locator('.event-reading-date')).toHaveAttribute('datetime', '2035-12-14');
   await expect(page.locator('.paper-status')).toHaveText('Cancelled');
-  await expect(page.locator('.event-reading-facts')).toContainText('Cost not confirmed');
+  await expect(page.locator('.event-reading-facts .price-detail')).toHaveCount(0);
+  await expect(page.locator('.event-reading-facts')).not.toContainText('Cost not confirmed');
   await expect(page.getByRole('button', {name: 'Add to calendar'})).toHaveCount(0);
   await expect(page.locator('.event-reading .event-image-placeholder')).toBeVisible();
   await page.emulateMedia({forcedColors: 'active'});

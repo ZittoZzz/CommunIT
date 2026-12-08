@@ -11,6 +11,12 @@ Mode: Operate. Local extension of the adopted CommunIT design.
 
 ## Direction contract
 
+December 8 mobile refinement: at 600px and below, replace the solid right-aligned
+action with a left-aligned Submit Event text link and arrow beneath the copy.
+Keep a 44px tap target, keyboard focus, system-color fallback and the existing
+submission route. Preserve the pale-blue invitation, figures, factual copy and
+desktop button. Evidence: `data/mobile-submission-link-2026-12-08/`.
+
 THESIS: After browsing the list, a visitor can suggest a missing event with three facts and understand it awaits review.
 OWN-WORLD: Inherit paper, ink, Manrope, cobalt actions, eight-pixel control corners and visible focus. The listing invitation reuses the logo’s two figures and the latest reference’s flat pale-blue surface, in a compact horizontal strip that is noticeably shorter than event cards, with a small logo, two text lines and a right-aligned action. The i hops and t waves continuously while visible; reduced motion keeps the original static logo. The form stays restrained on opaque paper, against a fixed CommunIT cobalt-tinted blue-to-paper page gradient.
 STORY: “Good events bring us together.”, “Know one we’re missing? Help the community find it.” and Submit Event open a separate reading page at /?view=submit-event. Name, Philippine start date/time and public link go to private owner review. Back, Escape and history restore the browsing context; drafts remain in memory. Owner filters pending/approved/rejected; confirmed approval publishes the event and saves its benchmark reference.

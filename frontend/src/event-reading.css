@@ -47,6 +47,14 @@
 [data-no-filters] .warm-detail .event-reading .cover-large.generated {aspect-ratio:1}
 [data-no-filters] .warm-detail .event-reading .cover-large .event-image-placeholder {width:100%;height:100%}
 [data-no-filters] .event-reading-essentials {align-self:stretch;min-width:0;padding:24px;background:rgb(250 249 246 / .8);border:1px solid rgb(255 255 255 / .52);border-radius:18px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+[data-no-filters] .warm-board .event-reading-essentials {align-self:start;padding:0;background:none;border:0;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-no-filters] .warm-board .event-reading-essentials {--text:#fff;--muted:#e4e9f2;color:var(--text)}
+[data-no-filters] .warm-board .event-reading-facts>div,[data-no-filters] .warm-board .event-reading-requirements {border-color:rgb(255 255 255 / .24)}
+[data-no-filters] .warm-board .event-reading-date {background:#faf9f6;border-color:transparent;color:#17181c}
+[data-no-filters] .warm-board .event-reading-date>span {color:#4a4f5e}
+[data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share) {border-color:rgb(255 255 255 / .4)}
+[data-no-filters] .warm-board .event-share-fallback input {background:#faf9f6;color:#17181c}
+[data-no-filters] .warm-board .event-reading-essentials :is(a,button,input):focus-visible {outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #17181c}
 [data-no-filters] .event-reading-facts {margin:0}
 [data-no-filters] .event-reading-facts>div {display:grid;grid-template-columns:minmax(64px,max-content) minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgb(23 24 28 / .1)}
 [data-no-filters] .event-reading-facts>div:last-child {border:0}
@@ -102,6 +110,18 @@
 [data-no-filters] .event-reading-related strong {display:block;font-size:15px;line-height:1.5;font-weight:650;overflow-wrap:anywhere}
 [data-no-filters] .event-reading-related strong+span {display:block;margin-top:5px;font-size:13px;line-height:1.6;color:var(--muted)}
 [data-no-filters] .event-reading-related a:hover strong {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@supports(grid-template-rows:subgrid){
+  @media(min-width:801px){
+    /* Share the poster's height with the heading, facts and actions. Extra
+       requirements stay below that baseline; short artwork stays uncropped. */
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-layout {grid-template-rows:auto minmax(min-content,1fr) auto auto;row-gap:0}
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-poster {grid-row:1 / 4;align-self:end}
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-essentials {display:grid;grid-template-rows:subgrid;grid-row:1 / 5;align-self:stretch}
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-facts {display:flex;flex-direction:column}
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-facts>div {flex:1}
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-requirements {grid-row:4}
+  }
+}
 @media(max-width:1100px){
   [data-no-filters] .event-reading-layout {grid-template-columns:minmax(220px,34%) minmax(0,1fr)}
   [data-no-filters] .warm-detail .event-reading :is(#paper-title,#learning-detail-title) {font-size:36px}
@@ -122,8 +142,8 @@
   [data-no-filters] .warm-detail .event-reading :is(#paper-title,#learning-detail-title) {font-size:30px;line-height:1.2;text-wrap:wrap}
   [data-no-filters] .event-reading-chips {gap:6px}
   [data-no-filters] .event-reading-chips li {padding:4px 9px;font-size:12px}
-  [data-no-filters] .warm-detail .event-reading .cover-large,[data-no-filters] .warm-detail .event-reading .cover-large.artwork img {max-height:280px}
-  [data-no-filters] .warm-detail .event-reading .cover-large.generated {width:280px}
+  [data-no-filters] .warm-detail .event-reading .cover-large,[data-no-filters] .warm-detail .event-reading .cover-large.artwork img {width:100%;max-height:none}
+  [data-no-filters] .warm-detail .event-reading .cover-large.generated {width:100%}
   [data-no-filters] .event-reading-essentials {padding:20px}
   [data-no-filters] .event-reading-facts>div {grid-template-columns:minmax(56px,max-content) minmax(0,1fr);gap:12px}
   [data-no-filters] .event-reading-date {min-width:56px}
@@ -143,6 +163,13 @@
   [data-no-filters] .warm-reading[data-event-colors] .warm-footer {background:#faf9f6}
 }
 @media(forced-colors:active){
+  [data-no-filters] .warm-board .event-reading-essentials {--text:CanvasText;--muted:CanvasText;color:CanvasText}
+  [data-no-filters] .warm-board .event-reading-date {background:Canvas;color:CanvasText;border-color:ButtonBorder}
+  [data-no-filters] .warm-board .event-reading-date>span {color:CanvasText}
+  [data-no-filters] .warm-board .event-reading-facts>div,[data-no-filters] .warm-board .event-reading-requirements {border-color:ButtonBorder}
+  [data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share) {border-color:ButtonBorder}
+  [data-no-filters] .warm-board .event-share-fallback input {background:Field;color:FieldText}
+  [data-no-filters] .warm-board .event-reading-essentials :is(a,button,input):focus-visible {outline-color:Highlight;box-shadow:none}
   [data-no-filters] .event-color-backdrop {display:none}
   [data-no-filters] .event-reading-paper {background:Canvas}
   [data-no-filters] .warm-reading[data-event-colors] .warm-footer {background:Canvas;-webkit-backdrop-filter:none;backdrop-filter:none}

@@ -1,3 +1,31 @@
+## Unboxed event details · December 8, 2026
+
+Above 800px, the poster and details share rows for the heading, facts and actions.
+Two or three fact rows expand into available image height, aligning the bottom
+of the actions with the actual poster. Short artwork stays proportional and
+aligns at the bottom when wrapped content needs more room. Optional requirements
+occupy a separate row beneath the actions. At 800px and below, the original
+natural stack remains. This uses CSS subgrid with the existing flow as fallback.
+Verification: `data/aligned-event-facts-2026-12-08/`.
+
+The event heading, organizer and category tags now lead the details column,
+directly above the date, location, registration status and actions. On phones,
+the original picture comes first, followed by this entire group. Event details
+have no containing panel, padding, border, blur or shadow and scroll normally.
+The cost row is removed; recorded event prices and ticket information remain
+unchanged. Existing registration, sharing and calendar behavior is preserved.
+
+The bare group uses the heading's white and muted light text, with a neutral
+paper date badge and outlined secondary buttons. The existing fixed poster
+gradient holds its dark colors through the whole group before fading to paper.
+Its bounds update when details wrap or sharing expands, including when the
+poster is taller than the details. Forced colors uses system colors; the manual
+share-link input retains dark text on paper. Course details keep their panel.
+
+This supersedes the event facts-panel and title-above-poster composition below.
+Mobile artwork still fills the details column at widths up to 600px. Evidence:
+`data/bare-event-facts-2026-12-08/`.
+
 ## Back animation · December 6, 2026
 
 Back to events and Back to courses now use the same native 120ms ease-out
@@ -224,10 +252,11 @@ native links and internal chevrons.
 At 1100px and below, the poster column becomes `minmax(220px, 34%)`, the title is
 36px and the evidence column is 320px. At 800px and
 below, both grids stack in DOM order with 28px gaps, the poster stops sticking and
-artwork is capped at 320px high. At 600px and below, the title is 30px, artwork is
-capped at 280px, facts-panel padding is 20px, the primary action fills a row and
+artwork is capped at 320px high. At 600px and below, the title is 30px, event artwork
+fills the same width as the facts panel with its original aspect ratio and no height
+cap; the fallback painting remains square. Facts-panel padding is 20px, the primary action fills a row and
 requirement labels stack above their values. The lower grid's top gap becomes
-32px. These are maximum artwork sizes, not fixed page or text heights.
+32px. These are responsive artwork sizes, not fixed page or text heights.
 
 Valid organizer artwork uses the existing recorded image and contain treatment.
 Missing, unsafe or failed artwork reuses the decorative painting at

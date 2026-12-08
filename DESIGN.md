@@ -145,11 +145,32 @@ Calendar/navigation regression checks: `frontend/e2e/listing-calendar.spec.ts` (
 
 ## Readiness refinements · December 6, 2026
 
+December 8 mobile event artwork refinement: at widths up to 600px, the event
+picture aligns with both edges of the details column below it. Preserve original
+image proportions, square fallback artwork, 18px corners and the 28px column gap.
+Tablet, desktop and course artwork sizing retain their existing rules.
+
+The December 8 event details refinement removes the enclosing facts panel and
+its price row. The title, organizer and categories now lead the details column,
+after the picture on phones. Date, location, registration status and actions sit
+directly on the backdrop and scroll normally. Light text and outlined secondary
+buttons match the heading; the date badge remains paper. The fixed dark gradient
+extends through the bare group, including expanded Share fallback content.
+Course panels and the continuous paper behind the description remain unchanged.
+
+Above 800px, event facts distribute spare poster height across their two or three
+rows; the actions and poster share a bottom edge. Extra requirements sit below
+that edge. If text needs more height than the image, preserve its proportions
+and align it at the bottom. Mobile keeps its natural stack. CSS subgrid handles
+this alignment without image measurements or fixed detail heights.
+
 The reading masthead uses a stable 96% paper backing over the poster palette,
 fully opaque with reduced transparency and Canvas in forced colors. This replaces
 its former transparent backing without changing navbar geometry or motion.
-The Submit Event invitation uses `#1768c8` for readable small text, preserving its
-existing hover/pressed color and shape. Main event headings in the list are native
+The Submit Event invitation uses `#1768c8` for readable small text. At 600px and
+below, its action is a left-aligned text link with an arrow beneath the copy,
+without a solid button fill; retain a 44px tap target and visible keyboard focus.
+Desktop retains its solid button. Main event headings in the list are native
 permalink anchors with the same card typography and focus treatment.
 
 Main footers follow the supplied December 6 reference: compact logo/wordmark and

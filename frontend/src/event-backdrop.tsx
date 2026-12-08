@@ -41,6 +41,7 @@ export function EventBackdrop({imageUrl, host}: {imageUrl: string | null; host: 
     const backdrop = layer.current;
     const readingPaper = paper.current;
     const heading = board?.querySelector('.event-reading-heading');
+    const bareFacts = board?.querySelector('.paper.event-reading .event-reading-essentials');
     const content = board?.querySelector('.event-reading-content');
     const footer = board?.querySelector('.warm-footer');
     if (!board || !backdrop || !readingPaper || !heading || !content || !footer) return;
@@ -55,8 +56,10 @@ export function EventBackdrop({imageUrl, host}: {imageUrl: string | null; host: 
       const headingBottom = heading.getBoundingClientRect().bottom;
       const contentTop = content.getBoundingClientRect().top;
       const footerTop = footer.getBoundingClientRect().top;
-      // Hold the dark colors through the entire title, including enlarged text.
-      const hold = Math.ceil(headingBottom - bounds.top + 12);
+      // Bare event facts share the heading's light text. Keep their entire
+      // reading area on the dark palette, including wrapped or expanded content.
+      const lightTextBottom = Math.max(headingBottom, bareFacts?.getBoundingClientRect().bottom ?? headingBottom);
+      const hold = Math.ceil(lightTextBottom - bounds.top + 12);
       const end = Math.max(hold + 120, window.innerHeight);
       setPixels(backdrop, '--event-color-hold', hold);
       setPixels(backdrop, '--event-color-end', end);
@@ -68,6 +71,7 @@ export function EventBackdrop({imageUrl, host}: {imageUrl: string | null; host: 
     const observer = new ResizeObserver(measure);
     observer.observe(board);
     observer.observe(heading);
+    if (bareFacts) observer.observe(bareFacts);
     const hero = board.querySelector('.event-reading-layout');
     if (hero) observer.observe(hero);
     const masthead = board.querySelector('.warm-masthead');

@@ -12,6 +12,7 @@ const productionAssets = [
   'brand/google-sign-in.svg',
   'brand/communit-cit-32.png',
   'brand/communit-cit-64.png',
+  'brand/communit-share.png',
   'brand/event-placeholder-painting.webp',
   'fonts/manrope-latin.woff2',
   'fonts/manrope-latin-ext.woff2',
