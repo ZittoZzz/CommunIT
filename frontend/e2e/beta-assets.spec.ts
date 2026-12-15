@@ -78,7 +78,7 @@ for (const width of [1440, 320]) test(`event details share the painted image fal
   const painting = await card.locator('.event-image-placeholder img').getAttribute('src');
   await card.getByRole('link', {name: 'missing-art', exact: true}).click();
   await expect(page.locator('.warm-detail .event-image-placeholder img')).toHaveAttribute('src', painting!);
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await expect(page.locator('#notice-missing-art')).toBeFocused();
 
   for (const id of ['missing-art', 'failed-art', 'unsafe-art']) {

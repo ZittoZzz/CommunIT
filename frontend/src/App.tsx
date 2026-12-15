@@ -1,11 +1,15 @@
+import {hasRestrictedAudience} from './public-audience';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ComponentType } from 'react';
 import './styles.css';
+import {PosterDepth} from './poster-depth';
 import {eventExcerpt, EventDescription} from './event-copy';
 import {publicDataUrl, snapshotCapturedAt, contributorUpdateEvent} from './public-data';
 import {DeskItem, useDeskSlot} from './desk';
 import {MASCOT_ENABLED, PeekingCat} from './mascot';
 import {TopicArt} from './topic-art';
 import {EventCorrection} from './contact';
+import {EventUpdatesInvitation} from './accounts';
+import './event-updates-invitation.css';
 import {useEventTransition} from './use-event-opening';
 import {publicReadingView} from './navigation';
 import {opportunityTypes, validTaxonomy, type Taxonomy} from './opportunity-taxonomy';
@@ -165,22 +169,6 @@ function communityRegistration(state: string) {
   return state === 'approval_required' ? 'Applications open · approval required' : state !== 'unknown' ? registrations[state] || null : null;
 }
 
-function TicketOptions({ tickets, event }: { tickets: TicketOption[]; event: Competition }) {
-  // A single generic ticket that repeats the event status adds no decision detail.
-  const useful = tickets.filter(ticket => eligibilityText(ticket.eligibility) || priceLabel(ticket.price) || knownMoment(ticket.deadline) || detailText(ticket.attendance) || (communityRegistration(ticket.registration_state) && ticket.registration_state !== event.registration_status) || (detailText(ticket.name) && !/^(standard|general admission|default)$/i.test(ticket.name)));
-  if (!useful.length) return null;
-  const groups = [{access:'public',label:'Standard public tickets'}, {access:'restricted',label:'Restricted tickets'}, {access:'unknown',label:'Other tickets'}];
-  return <div className="ticket-options">{groups.map(group => {
-    const options = useful.filter(ticket => ticket.access === group.access);
-    return options.length > 0 && <div key={group.access}><h4>{group.label}</h4><ul>{options.map((ticket, index) => <li key={`${ticket.name}-${index}`}>
-      {detailText(ticket.name) && <strong>{ticket.name}</strong>}{eligibilityText(ticket.eligibility) && <p>{eligibilityText(ticket.eligibility)}</p>}
-      {ticket.attendance && <p>{ticket.attendance === 'onsite' ? 'In person' : 'Online'}</p>}
-      {communityRegistration(ticket.registration_state) && <p>{communityRegistration(ticket.registration_state)}</p>}
-      {priceLabel(ticket.price) && <p>Price: {priceLabel(ticket.price)}</p>}{knownMoment(ticket.deadline) && <p>Registration deadline: {knownMoment(ticket.deadline)}</p>}
-    </li>)}</ul></div>;
-  })}</div>;
-}
-
 // Calendar labels never add a time to date-only evidence. Datetimes must have
 // an explicit zone before converting their calendar day to Asia/Manila.
 function calendarDay(value?: Moment | null): string | null {
@@ -198,6 +186,10 @@ function calendarDay(value?: Moment | null): string | null {
 }
 function eventDay(event: Competition): string | null {
   return event.status === 'date_conflict' || event.date_conflicts?.length ? null : calendarDay(event.start) || calendarDay(event.competition_date);
+}
+function eventStartTime(event: Competition): number | null {
+  const start = calendarDay(event.start) ? event.start : event.competition_date;
+  return start?.precision === 'datetime' && calendarDay(start) ? Date.parse(start.value!) : null;
 }
 function eventExpiry(event: Competition): number | null {
   if (event.date_conflicts?.length || event.status === 'date_conflict' || event.lifecycle === 'postponed') return null;
@@ -502,6 +494,52 @@ function EventSharing({event}: {event: Competition}) {
   </div>;
 }
 
+function EventReadingContent({event, description, children}: {event: Competition; description: string | null; children: ReactNode}) {
+  const [expanded, setExpanded] = useState(() => window.history.state?.communitEventExpanded === event.id);
+  const descriptionSection = useRef<HTMLElement>(null);
+  const restoreAfterCollapse = useRef(false);
+  useLayoutEffect(() => {
+    if (expanded || !restoreAfterCollapse.current) return;
+    restoreAfterCollapse.current = false;
+    const section = descriptionSection.current;
+    if (!section) return;
+    section.querySelector<HTMLButtonElement>('.event-description-toggle')?.focus({preventScroll: true});
+    const headerBottom = document.querySelector('.warm-masthead')?.getBoundingClientRect().bottom ?? 0;
+    const top = section.getBoundingClientRect().top;
+    const inset = Math.max(0, headerBottom) + 16;
+    if (top < inset || top >= window.innerHeight) {
+      window.scrollTo({top: window.scrollY + top - inset, behavior: 'instant'});
+    }
+  }, [expanded]);
+  const toggle = () => {
+    // A native history traversal can change the URL before its visual commit.
+    if (linkedEventId() !== event.id) return;
+    const next = !expanded;
+    window.history.replaceState({...window.history.state, communitEventExpanded: next ? event.id : null}, '');
+    setExpanded(next);
+  };
+  return <div className="event-reading-content">
+    <div className="event-detail-body">
+      <section className="event-description" ref={descriptionSection} onClick={click => {
+        // Native clicks exclude touch scrolling; keep selection and nested actions usable.
+        if (!expanded || click.defaultPrevented || window.getSelection()?.toString()
+          || (click.target instanceof Element && click.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]'))
+          || linkedEventId() !== event.id) return;
+        restoreAfterCollapse.current = true;
+        toggle();
+      }}>
+        <h3>About this event</h3>
+        <div id="event-description-text">{description && <EventDescription text={description} preview={!expanded}/>}</div>
+        <button type="button" className="event-description-toggle" aria-expanded={expanded} aria-controls="event-description-text event-reading-evidence" onClick={toggle}>{expanded ? 'See less' : 'See more'}<Icon name="chevron" size={16}/></button>
+      </section>
+    </div>
+    <div className="event-reading-sidebar">
+      <EventUpdatesInvitation/>
+      <aside id="event-reading-evidence" className="event-reading-evidence" aria-label="About this listing" hidden={!expanded}>{expanded && children}</aside>
+    </div>
+  </div>;
+}
+
 // The same evidence-backed detail content now lives on one pinned paper.
 function EventPaper({ event, art, imagePlaceholder, readingLayout = false, relatedEvents = [], onSelectRelated, contextLabel = 'Pinned notice' }: { event: Competition; art?: ReactNode; imagePlaceholder?: ReactNode; readingLayout?: boolean; relatedEvents?: Competition[]; onSelectRelated?: (id: string) => void; contextLabel?: string | null }) {
   const taxonomy = validTaxonomy(event.taxonomy) ? event.taxonomy : null;
@@ -541,7 +579,7 @@ function EventPaper({ event, art, imagePlaceholder, readingLayout = false, relat
     const related = relatedEvents.filter(item => item.id !== event.id && item.section === 'upcoming' && item.topics?.some(topic => event.topics?.includes(topic) && topic in topics)).slice(0, 3);
     return <article className="paper event-reading" aria-labelledby="paper-title">
       <div className="event-reading-layout">
-        <aside className="event-reading-poster" aria-label="Event poster"><EventCover event={event} large art={art} placeholder={imagePlaceholder}/></aside>
+        <aside className="event-reading-poster" aria-label="Event poster"><PosterDepth key={event.id} identity={event.id}><EventCover event={event} large art={art} placeholder={imagePlaceholder}/></PosterDepth></aside>
           <section className="event-reading-essentials" aria-label="Event details at a glance">
             <header className="event-reading-heading">
               <h2 id="paper-title" tabIndex={-1}>{event.name}</h2>
@@ -568,19 +606,13 @@ function EventPaper({ event, art, imagePlaceholder, readingLayout = false, relat
             </dl>}
           </section>
       </div>
-      <div className="event-reading-content">
-        <div className="event-detail-body">
-          {description && <section className="event-description"><h3>About this event</h3><EventDescription text={description}/></section>}
-          {!!event.ticket_options?.length && <TicketOptions tickets={event.ticket_options} event={event}/>}
-        </div>
-          <aside className="event-reading-evidence" aria-label="About this listing">
+      <EventReadingContent key={event.id} event={event} description={description}>
             <FoundNote event={event} compact/>
             {(event.source_credit || checked) && <div className="event-reading-source">{event.source_credit && <p>Source: {event.source_credit}</p>}{checked && <p>Event page checked <time dateTime={checked}>{recorded(checked)}</time></p>}</div>}
-            <EventCorrection eventName={event.name} eventUrl={eventLink(event.id)}/>
+            <EventCorrection eventId={event.id}/>
             {provenance.length > 0 && <div className="provenance">{provenance.map(([label, value]) => <span key={label}>{label} <b>{recorded(value)}</b></span>)}</div>}
-          </aside>
-      </div>
-      {related.length > 0 && <section className="event-reading-related" aria-labelledby="related-events-title"><h3 id="related-events-title">More events like this</h3><ul>{related.map(item => <li key={item.id}><a href={eventLink(item.id)} onClick={click => {if (onSelectRelated && click.button === 0 && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault(); onSelectRelated(item.id);}}}><span><strong>{item.name}</strong><span>{[eventDay(item) ? recorded(eventDay(item)!) : null, detailText(item.organizer)].filter(Boolean).join(' · ')}</span></span><Icon name="chevron" size={18}/></a></li>)}</ul></section>}
+      </EventReadingContent>
+      {related.length > 0 && <section className="event-reading-related" aria-labelledby="related-events-title"><h3 id="related-events-title">More events like this</h3><ul>{related.map(item => <li key={item.id}><a href={eventLink(item.id)} onClick={click => {if (onSelectRelated && click.button === 0 && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault(); onSelectRelated(item.id);}}}><EventCover event={item} placeholder={<img src="/brand/event-placeholder-painting.webp" alt="" loading="lazy"/>}/><span className="related-event-copy"><span className="related-event-date">{eventDay(item) ? recorded(eventDay(item)!) : 'Date to be confirmed'}</span><strong>{item.name}</strong><span className="related-event-organizer">{detailText(item.organizer)}</span></span><Icon name="chevron" size={18}/></a></li>)}</ul></section>}
     </article>;
   }
   return <article className="paper" aria-labelledby="paper-title">
@@ -625,9 +657,8 @@ function EventPaper({ event, art, imagePlaceholder, readingLayout = false, relat
           <EventSharing key={`share:${event.id}`} event={event}/>
         </div>
         {event.source_credit && <p className="detail-context">Source: {event.source_credit}</p>}
-        <EventCorrection eventName={event.name} eventUrl={eventLink(event.id)}/>
+        <EventCorrection eventId={event.id}/>
         {description && <section className="event-description"><h4>Description</h4><EventDescription text={description}/></section>}
-        {!!event.ticket_options?.length && <TicketOptions tickets={event.ticket_options} event={event}/>}
         {provenance.length > 0 && <div className="provenance">{provenance.map(([label, value]) => <span key={label}>{label} <b>{recorded(value)}</b></span>)}</div>}
 
       </div>
@@ -833,31 +864,38 @@ function useBoard(immersive = false, retainFilteredSelection = false, extraFilte
   const hasFilters = !!(query.trim() || topic || format || extraFilter);
   const clear = () => { setQuery(''); setTopic(''); setFormat(''); extraFilter?.clear(); };
   const browseable = useMemo(() => (data?.events || []).filter(e =>
-    (!format || e.format === format) &&
+    (hasFilters || !hasRestrictedAudience(e)) && (!format || e.format === format) &&
     [e.name, e.organizer, e.eligibility, e.region, e.summary, e.description].join(' ').toLowerCase().includes(query.trim().toLowerCase())
-  ), [data, format, query]);
+  ), [data, format, query, hasFilters]);
   const matching = useMemo(() => browseable.filter(event => (!topic || event.topics?.includes(topic)) && (!extraFilter || extraFilter.matches(event))), [browseable, topic, extraFilter]);
   const counts = Object.fromEntries(sections.map(key => [key, matching.filter(event => inSection(event, key)).length]));
   const filtered = useMemo(() => matching.filter(e => inSection(e, section)).sort((a, b) => {
     const aDay = eventDay(a), bDay = eventDay(b);
-    // Unresolved dates stay last in either direction; same-day ties stay stable.
+    // Unresolved dates stay last in either direction.
     if (!aDay) return bDay ? 1 : 0;
     if (!bDay) return -1;
-    return section === 'finished' ? bDay.localeCompare(aDay) : aDay.localeCompare(bDay);
+    const dayOrder = section === 'finished' ? bDay.localeCompare(aDay) : aDay.localeCompare(bDay);
+    if (dayOrder) return dayOrder;
+    const aTime = eventStartTime(a), bTime = eventStartTime(b);
+    if (aTime === null) return bTime === null ? 0 : 1;
+    if (bTime === null) return -1;
+    return aTime - bTime;
   }), [matching, section]);
   // Match the Manila calendar date shown on each card; undated cards come last.
-  // Stable ties preserve source order without inventing times for date-only facts.
+  // Same-day starts run earliest first; missing times and equal-time ties stay stable.
   // Legacy presentations retain geography subsets; the main board uses filtered.
   const international = filtered.filter(event => event.geography === 'international_online');
   const local = filtered.filter(event => event.geography !== 'international_online');
   const [selectedId, setSelectedId] = useState<string | null>(linkedEventId);
   const [reading, setReading] = useState(() => linkedEventId() !== null);
   const readingState = useRef(reading);
+  const readingId = useRef(selectedId);
   const returnRequested = useRef(false);
   useLayoutEffect(() => {
     readingState.current = reading;
-    if (!reading) returnRequested.current = false;
-  }, [reading]);
+    readingId.current = selectedId;
+    returnRequested.current = false;
+  }, [reading, selectedId]);
   useEffect(() => {
     if (!immersive || !reading) return;
     // Keep browser traversal from moving the outgoing page before its snapshot.
@@ -868,26 +906,36 @@ function useBoard(immersive = false, retainFilteredSelection = false, extraFilte
   }, [immersive, reading]);
   const paperRef = useRef<HTMLDivElement>(null);
   const scrollbar = useActivityScrollbar();
-  type ReturnPosition = { y: number; id: string; direct?: boolean };
+  type ReturnPosition = { y: number; id: string; focusId?: string; direct?: boolean };
+  type EventPosition = { y: number; id: string; relatedId: string };
+  const eventReturnPosition = useRef<EventPosition | null>(null);
   const savedReturn = window.history.state?.communitReturn;
-  const returnPosition = useRef<ReturnPosition | null>(isRecord(savedReturn) && typeof savedReturn.y === 'number' && typeof savedReturn.id === 'string' ? {y: savedReturn.y, id: savedReturn.id} : null);
+  const returnPosition = useRef<ReturnPosition | null>(isRecord(savedReturn) && typeof savedReturn.y === 'number' && typeof savedReturn.id === 'string' ? {y: savedReturn.y, id: savedReturn.id, focusId: typeof savedReturn.focusId === 'string' ? savedReturn.focusId : undefined} : null);
   // A shared link selects from the whole public board, regardless of the tab.
   // Never substitute an unrelated first card when a linked event is missing.
   const selected = reading ? data?.events.find(event => event.id === selectedId)
     : filtered.find(event => event.id === selectedId) || (immersive ? filtered[0] : local[0] || international[0]);
   const selectEvent = useCallback((id: string) => {
+    if (linkedEventId() === id) return;
     transitionEvent(() => {
+      eventReturnPosition.current = null;
       setSelectedId(id);
-      // Related-event navigation keeps the original listing return context.
-      if (readingState.current) { writeEventLocation(id, {...window.history.state}); return; }
+      if (readingState.current) {
+        // Each recommendation gets its own entry. Keep the original listing
+        // return separate from the event and recommendation we are leaving.
+        window.history.replaceState({...window.history.state,
+          communitEventPosition: {id: linkedEventId(), y: window.scrollY, relatedId: id}}, '');
+        writeEventLocation(id, {...window.history.state, communitEvent: true, communitEventPosition: null, communitEventExpanded: null}, true);
+        return;
+      }
       if (immersive || window.matchMedia('(max-width: 760px)').matches) {
         // Scroll restoration belongs to each history entry; mark the board before
         // pushing so traversal cannot scroll the outgoing reading snapshot.
         if (immersive) window.history.scrollRestoration = 'manual';
-        returnPosition.current = { y: window.scrollY, id };
-        const state = {...window.history.state, communitSectionHref: null, communitReturn: returnPosition.current};
+        returnPosition.current = { y: window.scrollY, id, focusId: document.activeElement instanceof HTMLElement ? document.activeElement.id : undefined };
+        const state = {...window.history.state, communitSectionHref: null, communitReturn: returnPosition.current, communitEventPosition: null};
         window.history.replaceState({...state, communitEvent: false}, '');
-        writeEventLocation(id, {...state, communitEvent: true}, true);
+        writeEventLocation(id, {...state, communitEvent: true, communitEventExpanded: null}, true);
         setReading(true);
       }
     }, 'open');
@@ -919,14 +967,20 @@ function useBoard(immersive = false, retainFilteredSelection = false, extraFilte
     const onPop = () => {
       const id = linkedEventId();
       const returning = readingState.current && id === null && !publicReadingView();
-      returnRequested.current = returning;
+      const savedEvent = window.history.state?.communitEventPosition;
+      const eventPosition = id !== null && id !== readingId.current && isRecord(savedEvent) && savedEvent.id === id
+        && typeof savedEvent.y === 'number' && Number.isFinite(savedEvent.y) && savedEvent.y >= 0
+        && typeof savedEvent.relatedId === 'string'
+        ? {id, y: savedEvent.y, relatedId: savedEvent.relatedId} : null;
+      returnRequested.current = returning || !!eventPosition;
       const position = window.history.state?.communitReturn;
       transitionEvent(() => {
+        eventReturnPosition.current = eventPosition;
         if (window.history.state?.communitSectionHref === location.href) returnPosition.current = null;
         if (id !== null) setSelectedId(id);
-        if (isRecord(position) && typeof position.y === 'number' && typeof position.id === 'string') returnPosition.current = {y: position.y, id: position.id};
+        if (isRecord(position) && typeof position.y === 'number' && typeof position.id === 'string') returnPosition.current = {y: position.y, id: position.id, focusId: typeof position.focusId === 'string' ? position.focusId : undefined};
         setReading(id !== null);
-      }, returning ? 'back' : null);
+      }, returning || eventPosition ? 'back' : null);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -942,11 +996,44 @@ function useBoard(immersive = false, retainFilteredSelection = false, extraFilte
     // The auxiliary-page controller owns focus and scroll while its view is open.
     if (publicReadingView()) return;
     if (reading) {
-      document.getElementById('paper-title')?.focus({ preventScroll: true });
-      paperRef.current?.closest('.pinned-detail')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      const position = eventReturnPosition.current;
+      if (position && selected?.id === position.id) {
+        eventReturnPosition.current = null;
+        const trigger = Array.from(paperRef.current?.querySelectorAll<HTMLAnchorElement>('.event-reading-related a') || [])
+          .find(link => new URL(link.href).searchParams.get('event') === position.relatedId);
+        (trigger || document.getElementById('paper-title'))?.focus({preventScroll: true});
+        window.scrollTo({top: position.y, behavior: 'instant'});
+        // A returning poster can load after this commit and initially make the
+        // page too short for the saved position. Retry once its layout is ready,
+        // unless the reader has already interacted or left this event.
+        const poster = paperRef.current?.querySelector<HTMLImageElement>('.event-reading-poster .artwork img');
+        if (poster && !poster.complete) {
+          let frame = 0;
+          const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize'] as const;
+          const cancel = () => {
+            cancelAnimationFrame(frame);
+            poster.removeEventListener('load', loaded);
+            poster.removeEventListener('error', loaded);
+            inputs.forEach(type => window.removeEventListener(type, cancel, true));
+          };
+          const loaded = () => {
+            frame = requestAnimationFrame(() => {
+              if (linkedEventId() === position.id) window.scrollTo({top: position.y, behavior: 'instant'});
+              cancel();
+            });
+          };
+          poster.addEventListener('load', loaded, {once: true});
+          poster.addEventListener('error', loaded, {once: true});
+          inputs.forEach(type => window.addEventListener(type, cancel, {capture: true, passive: true}));
+          return cancel;
+        }
+      } else {
+        document.getElementById('paper-title')?.focus({ preventScroll: true });
+        paperRef.current?.closest('.pinned-detail')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
     } else if (returning && returnPosition.current) {
-      const { y, id, direct } = returnPosition.current;
-      const card = document.getElementById(`notice-${id}`);
+      const { y, id, direct, focusId } = returnPosition.current;
+      const card = (focusId ? document.getElementById(focusId) : null) || document.getElementById(`notice-${id}`);
       const target = card || document.querySelector<HTMLElement>('.intro-directory-heading h2');
       target?.focus({ preventScroll: true });
       if (direct) target?.scrollIntoView({block: 'center', behavior: 'instant'});
@@ -1007,7 +1094,7 @@ function useBoard(immersive = false, retainFilteredSelection = false, extraFilte
 
 export type BoardViewModel = ReturnType<typeof useBoard>;
 export type { Competition };
-export { BoardFilters, EventCover, EventDate, EventPaper, OpeningTicket, RefreshSlip, Icon, StickyTabs, calendarDay, clockTime, eventDay, ongoingLabel, locationLabel, detailText, priceLabel, communityRegistration, topics, formats, sections, sectionLabels, recorded, safeEventUrl };
+export { eventVenue, BoardFilters, EventCover, EventDate, EventPaper, OpeningTicket, RefreshSlip, Icon, StickyTabs, calendarDay, clockTime, eventDay, ongoingLabel, locationLabel, detailText, priceLabel, communityRegistration, topics, formats, sections, sectionLabels, recorded, safeEventUrl };
 
 // The public presentation does not need the legacy board's renderer. Keep that
 // renderer available to prototypes without bundling it into the main entry.

@@ -1,0 +1,8 @@
+# Install as /etc/apparmor.d/communit-collector, then load with apparmor_parser -r.
+# Selected explicitly by systemd, without an executable-wide attachment rule.
+# Keep Ubuntu's global unprivileged-userns restriction enabled.
+abi <abi/4.0>,
+include <tunables/global>
+profile communit-collector flags=(unconfined) {
+  userns,
+}

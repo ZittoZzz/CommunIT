@@ -22,7 +22,7 @@ async function setup(page: Page, signedIn = false, owner: Partial<AccountSession
   return {savedRequests};
 }
 
-test('Google is the only public sign-in, with native Back and separate owner access', async ({page}) => {
+test('Google account sign-in retains native Back without a separate password-page link', async ({page}) => {
   await setup(page);
   await page.goto('/#events');
   const signIn = page.getByRole('link', {name: 'Sign in', exact: true});
@@ -30,10 +30,10 @@ test('Google is the only public sign-in, with native Back and separate owner acc
   await expect(page).toHaveURL(/view=account/);
   await expect(page.getByRole('button', {name: 'Sign in with Google', exact: true})).toBeEnabled();
   await expect(page.getByLabel(/password/i)).toHaveCount(0);
-  await expect(page.getByRole('link', {name: 'Owner access'})).toHaveAttribute('href', '/?owner=sign-in');
+  await expect(page.getByRole('link', {name: 'Owner access'})).toHaveCount(0);
   await page.getByRole('link', {name: 'Sources', exact: true}).filter({visible: true}).click();
   await page.getByRole('button', {name: 'Back to account', exact: true}).first().click();
-  await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Community, in your inbox.'})).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL('/#events');
   await expect(signIn).toBeFocused();

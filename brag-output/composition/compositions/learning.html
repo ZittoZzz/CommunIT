@@ -1,0 +1,49 @@
+<template>
+<style>
+@font-face{font-family:Manrope;src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+#root{position:absolute;inset:0;font-family:Manrope,sans-serif;color:var(--color-ink,#1e252b)}
+.ground{position:absolute;inset:0;background:var(--color-ground,#faf9f6)}
+.scene-content{position:absolute;inset:0}
+.ink{color:var(--color-ink,#1e252b)}
+.accent{color:var(--color-accent,#2454d3)}
+.label{font-size:30px;font-weight:650;letter-spacing:.005em;color:#596269}
+.screen-stage{position:absolute;left:192px;top:222px;width:1536px;height:744px;border:2px solid #d4d8db;border-radius:22px;overflow:hidden;background:#dfe1df;box-shadow:0 24px 70px rgba(30,37,43,.18)}
+.browser-bar{height:48px;background:#faf9f6;border-bottom:1px solid #d4d8db;display:flex;align-items:center;justify-content:center;color:#596269;font-size:28px;font-weight:600}
+.dots{position:absolute;left:24px;top:18px;display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:#a5adb2}
+.screen-viewport{position:relative;height:696px;overflow:hidden}
+.plate{position:absolute;inset:0}.plate img{display:block;width:1536px;height:960px;object-fit:contain;max-width:none}
+.chapter{position:absolute;left:192px;top:99px;font-size:64px;font-weight:750;line-height:1.2;letter-spacing:-.045em}
+.cursor{position:absolute;left:0;top:0;width:42px;height:54px;z-index:20;filter:drop-shadow(0 3px 3px rgba(0,0,0,.24));pointer-events:none}
+.cursor svg{width:42px;height:54px}
+
+
+#learning-plate img{position:absolute;left:-120px;top:-220px;width:2200px;height:1375px;max-width:none}
+#learning-sub{position:absolute;left:1112px;top:123px;font-size:30px;line-height:1.3;font-weight:600;color:#596269}
+</style>
+<div id="root" data-composition-id="learning" data-duration="4.36" data-width="1920" data-height="1080">
+ <div class="ground"></div>
+ <div id="learning-clip" class="clip scene-content" data-start="0" data-duration="4.36" data-track-index="0">
+<h2 class="chapter" id="learning-title">Keep <span class="accent">learning.</span></h2>
+<p id="learning-sub">Courses &amp; certification offers</p>
+<div class="screen-stage" id="learning-screen">
+ <div class="browser-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>communit-ph.tech</div>
+ <div class="screen-viewport"><div class="plate" id="learning-plate"><img src="assets/courses.png" alt="Real learning cards and their eligibility conditions"></div></div>
+</div>
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+
+// beat-locked: Courses navigation at absolute 13.11s.
+tl.fromTo('#learning-screen',{opacity:0},{opacity:1,duration:.25,ease:'power1.out'},0);
+tl.fromTo('#learning-title',{opacity:0,y:14},{opacity:1,y:0,duration:.42,ease:'power3.out'},.06);
+tl.fromTo('#learning-sub',{opacity:0},{opacity:1,duration:.3},.25);
+tl.to('#learning-plate',{y:-86,duration:1.15,ease:'power2.inOut'},2.24);
+tl.to('#learning-screen',{opacity:0,y:-10,duration:.24,ease:'power2.in'},4.10);
+tl.to('#learning-title,#learning-sub',{opacity:0,duration:.20},4.14);
+
+window.__timelines=window.__timelines||{};
+window.__timelines['learning']=tl;
+</script>
+</template>

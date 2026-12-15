@@ -38,7 +38,7 @@ test('calendar follows Manila day groups, jumps without filtering, and crosses t
   await expect(page.locator('#event-day-2036-01-02')).toBeFocused();
   await page.getByRole('link', {name: 'New year', exact: true}).click();
   await expect(calendar).toBeHidden();
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await expect(calendar.getByRole('heading')).toHaveText('January 2036');
 });
 
@@ -105,6 +105,17 @@ for (const width of [1440, 390, 320]) test(`adopted navigation and sections at $
   await expect(page.locator('.explore-select')).toHaveCount(3);
   await expect(page.locator('.warm-toolbar,.warm-interest-rail,.warm-timezone,.warm-introduction p')).toHaveCount(0);
   const nav = page.getByRole('navigation', {name: 'Main navigation'});
+  if (width <= 600) {
+    await expect(nav.getByRole('link')).toHaveText(['Sign in']);
+    await page.goto('/#courses');
+    await expect(page.locator('#global-opportunities-title')).toBeInViewport();
+    await page.goto('/?view=sources');
+    await expect(page.locator('.source-page')).toBeVisible();
+    await page.locator('.source-page').getByRole('button', {name: 'Back to events', exact: true}).first().click();
+    await expect(page.getByRole('searchbox', {name: 'Search events'})).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    return;
+  }
   await expect(nav.getByRole('link')).toHaveText(['Events', 'Courses', 'Sources', 'Sign in']);
   for (const [name, href] of [['Events', '/#events'], ['Courses', '/#courses'], ['Sources', '/?view=sources'], ['Sign in', route === '/' ? '/?view=account' : '/?owner=sign-in']]) {
     await expect(nav.getByRole('link', {name, exact: true})).toHaveAttribute('href', href);

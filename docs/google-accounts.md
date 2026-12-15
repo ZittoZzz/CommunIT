@@ -198,6 +198,42 @@ the private runtime environment. Start an isolated saved-data backend as describ
 
 ## Email behavior and Azure activation
 
+Presentation update (December 10, deployed at 13:41 UTC after user approval):
+both confirmation and weekly digest now
+use the requested lilac/mint frame, pale inset sheet, plum type and underlined
+links. Confirmation has an outlined purple action. The digest's HTML alternative
+uses the same selected events, saved markers and optional learning offers as its
+unchanged plain text, with readable Philippine dates. Empty sections are omitted.
+All content and URL attributes are escaped. No catalogue, consent, token, schedule,
+transport or retry behavior changed. The original PNG is optional; solid colors,
+inline styling and table layout keep basic email clients readable without the
+gradient, translucency, head styles or image. Font and decorative support vary by
+client; actual inbox rendering remains untested.
+
+Local previews: `http://127.0.0.1:5218/`; startup and evidence:
+`data/lilac-email-2026-12-10/`. Preview data and links are disposable fixtures;
+actions do not modify an account or send mail. This release supersedes the
+December 9 email styling below. All 227 installed source hashes, 72 frontend hashes,
+11 protected hashes and public health/homepage/logo checks passed. Staged and
+installed probes each checked four email variants with networking disabled and
+in-memory fixtures. The mail timer is active; no test email or manual outbox pass
+was invoked. Deployment/rollback evidence: `data/lilac-email-live-2026-12-10/`.
+
+Presentation update (December 9, deployed to Azure at 14:59 UTC after user approval):
+confirmation messages include both the
+original plain text and branded HTML. The HTML uses the existing CommunIT logo,
+paper/pale-blue account colors and a cobalt confirmation link; raw token URLs stay
+out of its visible copy. The logo is optional, uses the configured site's existing
+public PNG and contains no tracking token. Manrope falls back to standard email
+fonts. Subject, 48-hour expiry, confirmation and unsubscribe semantics are unchanged.
+SMTP preserves both MIME parts; Azure receives `plainText` and optional `html`.
+Digest bodies remain plain text. All 67 isolated account/mail tests and staged and
+installed server render/preflight checks passed. The existing mail timer is active;
+no test message or manual outbox pass was invoked. Actual inbox-client rendering of
+the new HTML remains unverified. Synthetic previews are under
+`data/confirmation-email-2026-12-09/`; deployment evidence is under
+`data/confirmation-email-live-2026-12-09/`.
+
 The API only records consent and queues work. It never sends email during requests.
 Opt-in queues a confirmation message; the link expires in 48 hours and is single-use.
 No digest is sent until confirmed. Saving preferences can request a fresh confirmation
@@ -214,7 +250,8 @@ offers. Saved events are marked when selected, but this is not yet a personalize
 reminder service. Empty digests are skipped. No collection or verification refresh runs.
 Public event projections retain the existing normal read-time expiry/pruning behavior.
 
-Azure Communication Services Email is the supported transport. Use a verified sender
+Azure Communication Services Email and implicit-TLS SMTP are supported transports.
+For Azure Email, use a verified sender
 and review its availability, subscription eligibility, quotas and complete cost fit
 within the user's no-out-of-pocket Azure student plan before provisioning/activation.
 Email is consumption-billed; neither this integration nor a daily application cap is
@@ -236,11 +273,21 @@ COMMUNIT_ACCOUNT_EMAIL_DAILY_LIMIT=100
 COMMUNIT_ACCOUNT_EMAIL_APPROVED=1
 ```
 
+For Gmail instead, set transport to `smtp`, sender to the authenticated Gmail
+mailbox (or a verified alias), and configure `COMMUNIT_ACCOUNT_SMTP_HOST`,
+`COMMUNIT_ACCOUNT_SMTP_PORT`, `COMMUNIT_ACCOUNT_SMTP_USERNAME` and
+`COMMUNIT_ACCOUNT_SMTP_PASSWORD`. Use `smtp.gmail.com`, port `465`, and an app
+password. Retain the same explicit approval and daily cap. SMTP verifies TLS and
+sends once; an ambiguous outcome is never automatically retried. Changing
+transport does not reset consent, confirmation, outbox state or the daily budget.
+
 The last switch is a deliberate activation gate after the Google, sender, budget and
 deployment checks. Until then, use the disabled transport. The templates
 `communit-account-mail.service` and `.timer` are inert repository files: the timer
 checks every five minutes, is non-persistent, and does not change the collector's
-06:00 schedule. The worker uses the same explicit listing/profile paths as the API.
+06:00 schedule. The worker retains explicit listing/profile paths for configuration
+and storage-separation checks; it reads published event/course projections over
+bounded HTTPS from the API. It cannot read owner storage or write listing storage.
 `account-preflight.py --mail` validates environment, storage metadata/header bytes and
 installed packages without a SQLite connection or provider request. It reads the
 process environment; systemd loads the environment files before invoking it.

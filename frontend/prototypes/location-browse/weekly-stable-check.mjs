@@ -1,0 +1,32 @@
+import {chromium} from '../../node_modules/@playwright/test/index.mjs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const b=await chromium.launch();const results=[];
+for(const width of [1440,824,390]) {
+ const p=await b.newPage({viewport:{width,height:1000},reducedMotion:'reduce'});
+ await p.goto('http://127.0.0.1:5209/');await p.locator('.location-tokens button').first().waitFor();
+ const weekly=()=>p.locator('.weekly-new .weekly-event-link').evaluateAll(es=>es.map(e=>e.getAttribute('href')));
+ const before=await weekly();assert(before.some(x=>x.includes('3488300340840abcf3cf05d2')));
+ assert.equal(await p.locator('#results .explore-select').count(),19);
+ assert(await p.locator('.weekly-closing').isVisible());
+ assert(await p.locator('.location-browse').evaluate(e=>!!(document.querySelector('.weekly-home').compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING)));
+ await p.getByRole('button',{name:/^Cebu,/}).click();
+ assert.equal(await p.locator('#results .explore-select').count(),1);
+ assert.deepEqual(await weekly(),before);
+ await p.locator('#results .explore-select').first().click();await p.locator('#paper-title').waitFor();
+ assert((await p.locator('#paper-title').innerText()).includes('NU Cebu'));
+ await p.locator('.warm-back').click();await p.locator('.location-result button').click();
+ assert.equal(await p.locator('#results .explore-select').count(),19);
+ const search=p.getByRole('searchbox',{name:'Search events'});await search.fill('zz-absent');await p.waitForTimeout(650);assert.deepEqual(await weekly(),before);await search.fill('');await p.waitForTimeout(650);
+ await p.evaluate(()=>{const e=document.querySelector('.weekly-home');const h=document.querySelector('.warm-masthead').getBoundingClientRect().height;window.scrollTo(0,scrollY+e.getBoundingClientRect().top-h-20);});
+ assert(!await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth));
+ await p.screenshot({path:`.impeccable/review/location-browse/weekly-stable/${width}.png`});
+ results.push({width,weeklyStable:true,restrictedLocation:true,reset:true,order:true});await p.close();
+}
+const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+await p.route('**/api/events',async route=>{const r=await route.fetch();const data=await r.json();data.events=data.events.map(e=>({...e,deadline:null}));await route.fulfill({json:data});});
+await p.goto('http://127.0.0.1:5209/');await p.getByText('No confirmed registration deadlines in the next 7 days. Check back soon.').waitFor();
+await p.evaluate(()=>{const e=document.querySelector('.weekly-home');window.scrollTo(0,scrollY+e.getBoundingClientRect().top-110);});
+await p.screenshot({path:'.impeccable/review/location-browse/weekly-stable/empty.png'});
+results.push({emptyClosingPlaceholder:true});await b.close();
+fs.writeFileSync('data/location-browse-2026-12-11/refinement/weekly-stable.json',JSON.stringify(results,null,2));console.log(results);

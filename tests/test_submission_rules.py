@@ -36,16 +36,13 @@ def test_missing_invalid_replayed_tokens_and_provider_before_fields(app, monkeyp
         assert len(tokens) == 1 and tokens[0][0] != 'bad'
 
 
-def test_outage_requires_token_flags_review_and_still_blocks_replay(app, monkeypatch):
+def test_outage_fails_closed_and_still_blocks_replay(app, monkeypatch):
     monkeypatch.setattr(security, 'verify_captcha', lambda token, config: 'unavailable')
     assert post(app).status_code == 400
-    assert post(app, captcha_token='outage-token').status_code == 202
+    assert post(app, captcha_token='outage-token').status_code == 503
     assert post(app, captcha_token='outage-token').status_code == 400
     client, _ = owner(app)
-    row = queue(client)[0]
-    assert row['captcha_status'] == 'unavailable'
-    assert row['is_anonymous'] == 1 and row['submitter_user_id'] is None
-    assert row['status'] == 'pending'
+    assert queue(client) == []
 
 
 def test_absent_configuration_is_not_an_outage(app):
@@ -78,16 +75,19 @@ def account(app, uid='fixture-user'):
     return client, {**HEADERS, 'X-CSRF-Token': csrf}
 
 
-def test_account_cookie_alias_csrf_skip_and_expiry(app, monkeypatch):
+def test_account_cookie_alias_csrf_captcha_and_expiry(app, monkeypatch):
     client, headers = account(app)
-    monkeypatch.setattr(security, 'verify_captcha', lambda *a: pytest.fail('Signed-in users skip CAPTCHA'))
+    verified = []
+    monkeypatch.setattr(security, 'verify_captcha', lambda token, config: verified.append(token) or 'verified')
     config = client.get('/api/account/event-submissions/config').json
-    assert config['captcha_required'] is False and config['csrf_token'] == headers['X-CSRF-Token']
+    assert config['captcha_required'] is True and config['csrf_token'] == headers['X-CSRF-Token']
     assert client.post('/api/account/event-submissions', json=payload(), headers=HEADERS).status_code == 403
-    assert client.post('/api/account/event-submissions', json=payload(), headers=headers).status_code == 202
+    assert client.post('/api/account/event-submissions', json=payload(), headers=headers).status_code == 400
+    assert client.post('/api/account/event-submissions', json=payload(captcha_token='signed-token'), headers=headers).status_code == 202
+    assert verified == ['signed-token']
     owner_client, _ = owner(app)
     row = queue(owner_client)[0]
-    assert row['submitter_user_id'] == 'fixture-user' and row['is_anonymous'] == 0 and row['captcha_status'] == 'not_required'
+    assert row['submitter_user_id'] == 'fixture-user' and row['is_anonymous'] == 0 and row['captcha_status'] == 'verified'
     # Browser does not attach its account cookie to the legacy anonymous path.
     assert client.post('/api/event-submissions', json=payload(), headers=headers).json['code'] == 'captcha_required'
     with app.extensions['accounts'].connect() as db:
@@ -96,13 +96,13 @@ def test_account_cookie_alias_csrf_skip_and_expiry(app, monkeypatch):
     assert result.status_code == 400 and result.json['captcha_required'] is True
 
 
-def test_account_limits_twenty_per_day_shared_across_sessions(app):
+def test_account_limits_five_per_hour_shared_across_sessions(app):
     client, headers = account(app)
     other, other_headers = account(app, 'other-user')
-    for index in range(20):
-        assert client.post('/api/account/event-submissions', json=payload(event_link=f'https://example.org/{index}'), headers=headers).status_code == 202
+    for index in range(5):
+        assert client.post('/api/account/event-submissions', json=payload(event_link=f'https://example.org/{index}', captcha_token=f'account-{index}'), headers=headers).status_code == 202
     assert client.post('/api/account/event-submissions', json=payload(), headers=headers).status_code == 429
-    assert other.post('/api/account/event-submissions', json=payload(), headers=other_headers).status_code == 202
+    assert other.post('/api/account/event-submissions', json=payload(captcha_token='other-token'), headers=other_headers).status_code == 202
     with app.extensions['accounts'].connect() as db:
         db.execute('DELETE FROM account_users WHERE id=?', ('fixture-user',))
     assert client.get('/api/account/event-submissions/config').json['captcha_required'] is True

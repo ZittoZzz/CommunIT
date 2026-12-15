@@ -7,17 +7,11 @@ const report = {days: 7, timezone: 'Asia/Manila', tracking_enabled: true, totals
   courses: [{id: 'course-123', title: 'Getting Started with Generative AI', clicks: 4}],
   referrers: [{name: 'google.com', visits: 10}], devices: [{name: 'mobile', visits: 16}], actions: [{name: 'calendar_select', count: 3}]};
 
-async function mockOwner(page: Page, configured = true) {
-  let signedIn = false;
+async function mockOwner(page: Page, configured = true, signedIn = true) {
   const session = () => ({configured, authenticated: signedIn, ...(signedIn ? {username: 'zittomiguel', csrf_token: 'fixture-csrf'} : {})});
   await page.route('**/api/events', r => r.fulfill({json: {events: []}}));
   await page.route('**/api/opportunities', r => r.fulfill({json: {opportunities: []}}));
   await page.route('**/api/owner/session', r => r.fulfill({json: session()}));
-  await page.route('**/api/owner/sign-in', async r => {
-    const body = r.request().postDataJSON();
-    signedIn = body.username === 'zittomiguel' && body.password === 'fixture-only-password';
-    await r.fulfill({status: signedIn ? 200 : 401, json: session()});
-  });
   await page.route('**/api/owner/sign-out', async r => {
     expect(r.request().headers()['x-csrf-token']).toBe('fixture-csrf');
     signedIn = false;
@@ -25,37 +19,25 @@ async function mockOwner(page: Page, configured = true) {
   });
   await page.route('**/api/owner/analytics?*', r => r.fulfill({status: signedIn ? 200 : 401, json: signedIn ? report : {message: 'Sign in'}}));
 }
-async function signIn(page: Page) {
-  await page.getByLabel('Username').fill('zittomiguel');
-  await page.getByLabel('Password', {exact: true}).fill('fixture-only-password');
-  await page.getByRole('button', {name: 'Sign in', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Website activity'})).toBeVisible();
-}
-
-test('owner authentication handles invalid credentials, reports, ranges and logout', async ({page}) => {
+test('Google-authorized owner session supports reports, ranges and logout', async ({page}) => {
   await mockOwner(page);
   await page.goto('/?owner=analytics');
-  await expect(page.getByText('Owner access only.')).toBeVisible();
-  await expect(page.getByRole('link', {name: /sign up|create account/i})).toHaveCount(0);
-  await page.getByLabel('Username').fill('someone');
-  await page.getByLabel('Password', {exact: true}).fill('wrong');
-  await page.getByRole('button', {name: 'Sign in', exact: true}).click();
-  await expect(page.getByRole('alert')).toContainText('wasn’t recognized');
-  await signIn(page);
+  await expect(page.getByLabel('Password', {exact: true})).toHaveCount(0);
   await expect(page.getByRole('rowheader', {name: 'Community cloud workshop'})).toBeVisible();
   await page.getByRole('button', {name: 'Last 30 days'}).click();
   await expect(page.getByRole('button', {name: 'Last 30 days'})).toHaveAttribute('aria-pressed', 'true');
   await page.getByText('Traffic sources, devices and actions', {exact: true}).click();
   await expect(page.getByRole('rowheader', {name: 'google.com'})).toBeVisible();
   await page.getByRole('button', {name: 'Sign out', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Sign in'})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
   await expect(page.getByRole('heading', {name: 'Website activity'})).toHaveCount(0);
 });
 
-test('unconfigured owner is unavailable with no account-creation controls', async ({page}) => {
-  await mockOwner(page, false);
+test('retired owner URL opens the Google account page even without owner configuration', async ({page}) => {
+  await mockOwner(page, false, false);
   await page.goto('/?owner=sign-in');
-  await expect(page.getByRole('status')).toContainText('not configured');
+  await expect(page).toHaveURL('/?view=account');
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
   await expect(page.getByLabel('Password', {exact: true})).toHaveCount(0);
 });
 
@@ -63,15 +45,14 @@ for (const width of [1440, 390, 320]) test(`owner pages fit at ${width}px with k
   await mockOwner(page);
   await page.setViewportSize({width, height: 900});
   await page.emulateMedia({reducedMotion: 'reduce'});
-  await page.goto('/?owner=sign-in');
-  await page.getByLabel('Username').focus();
+  await page.goto('/?owner=analytics');
+  const heading = page.getByRole('heading', {name: 'Owner dashboard', exact: true});
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS('outline-style', 'none');
   await page.keyboard.press('Tab');
-  await expect(page.getByLabel('Password', {exact: true})).toBeFocused();
-  await page.getByRole('button', {name: 'Show password'}).click();
-  await expect(page.getByLabel('Password', {exact: true})).toHaveAttribute('type', 'text');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.screenshot({path: `../.impeccable/review/owner-analytics/sign-in-${width}.png`, fullPage: true});
-  await signIn(page);
+  const submissions = page.getByRole('button', {name: 'Submissions', exact: true});
+  await expect(submissions).toBeFocused();
+  await expect(submissions).toHaveCSS('outline-style', 'solid');
   await expect(page.getByRole('heading', {name: 'Popular events'})).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({path: `../.impeccable/review/owner-analytics/dashboard-${width}.png`, fullPage: true});
@@ -82,7 +63,7 @@ for (const width of [1440, 390, 320]) test(`owner pages fit at ${width}px with k
 test('empty reports, failures and expired sessions are recoverable', async ({page}) => {
   await mockOwner(page);
   await page.route('**/api/owner/analytics?*', r => r.fulfill({json: {...report, totals: Object.fromEntries(Object.keys(totals).map(key => [key, 0])), events: [], courses: [], tracking_enabled: false}}));
-  await page.goto('/?owner=sign-in'); await signIn(page);
+  await page.goto('/?owner=analytics');
   await expect(page.getByText('Your first visits will appear here.')).toBeVisible();
   await expect(page.getByRole('status')).toContainText('Tracking is paused');
   await page.route('**/api/owner/analytics?*', r => r.fulfill({status: 503, json: {}}));
@@ -90,7 +71,8 @@ test('empty reports, failures and expired sessions are recoverable', async ({pag
   await expect(page.getByRole('alert')).toContainText('could not be loaded');
   await page.route('**/api/owner/analytics?*', r => r.fulfill({status: 401, json: {}}));
   await page.getByRole('button', {name: 'Reload activity'}).click();
-  await expect(page.getByRole('alert')).toContainText('session has ended');
+  await expect(page).toHaveURL('/?view=account');
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
 });
 
 test('main navigation exposes Sign in without collecting automated traffic', async ({page}) => {
@@ -101,8 +83,8 @@ test('main navigation exposes Sign in without collecting automated traffic', asy
   await page.goto('/');
   await page.getByRole('link', {name: 'Sign in', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
-  await page.getByRole('link', {name: 'Owner access', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Sign in'})).toBeVisible();
+  await expect(page.getByRole('link', {name: 'Owner access', exact: true})).toHaveCount(0);
+  await expect(page.getByLabel('Password', {exact: true})).toHaveCount(0);
   expect(events).toEqual([]);
 });
 
@@ -160,4 +142,32 @@ test('page-only opt-out wins over a delayed analytics configuration response', a
   await expect(page.getByRole('button', {name: 'Analytics off for this page'})).toBeDisabled();
   await page.waitForTimeout(150);
   expect(sent).toEqual([]);
+});
+
+
+test('registered user count is independent of activity period and supports retry', async ({page}) => {
+  await mockOwner(page);
+  await page.route('**/api/owner/users/count', route => route.fulfill({json: {registered_users: 1234}}));
+  await page.goto('/?owner=analytics');
+  const count = page.locator('.owner-user-count');
+  await expect(count).toContainText('Registered users');
+  await expect(count.locator('dd')).toHaveText('1,234');
+  await page.getByRole('button', {name: 'Last 30 days'}).click();
+  await expect(count.locator('dd')).toHaveText('1,234');
+  await page.route('**/api/owner/users/count', route => route.fulfill({status: 503, json: {}}));
+  await page.reload();
+  await expect(count).toContainText('User count is unavailable.');
+  await expect(page.getByRole('heading', {name: 'Popular events'})).toBeVisible();
+  await page.route('**/api/owner/users/count', route => route.fulfill({json: {registered_users: 0}}));
+  await page.getByRole('button', {name: 'Retry user count'}).click();
+  await expect(count.locator('dd')).toHaveText('0');
+});
+
+test('expired user-count authorization returns to the account page', async ({page}) => {
+  await mockOwner(page);
+  await page.route('**/api/owner/users/count', route => route.fulfill({status: 401, json: {}}));
+  await page.goto('/?owner=analytics');
+  await expect(page).toHaveURL('/?view=account');
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account'})).toBeVisible();
+  await expect(page.locator('.owner-user-count')).toHaveCount(0);
 });

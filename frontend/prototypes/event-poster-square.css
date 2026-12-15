@@ -1,0 +1,37 @@
+/* Local prototype only. Keep artwork inside a width-matched square frame. */
+[data-no-filters] .warm-board .paper.event-reading .event-reading-poster {
+  position: static;
+}
+
+[data-no-filters] .warm-board .paper.event-reading .cover-large {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+[data-no-filters] .warm-board .paper.event-reading .cover-large.artwork img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 801px) {
+    /* Only heading, facts and actions set this shared height. Notes stay in row 4. */
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-poster {
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+  }
+}
+
+@media (min-width: 601px) and (max-width: 800px) {
+  [data-no-filters] .warm-board .paper.event-reading .cover-large {
+    max-width: 320px;
+  }
+}

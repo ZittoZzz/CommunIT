@@ -1,0 +1,27 @@
+/* Local palette overlay. Layout, imagery, glow and motion use the saved build. */
+@media (forced-colors: none) {
+  .weekly-new-surface { background: #e7eefc; }
+  .weekly-new h2,
+  .weekly-new .weekly-event-link { color: #243b63; }
+  .weekly-new :is(.weekly-organizer, .weekly-event-meta, .weekly-event-note, .weekly-status) { color: #40526f; }
+
+  .weekly-closing,
+  .weekly-closing h2,
+  .weekly-closing .weekly-event-link { color: #78351f; }
+  .weekly-closing-surface { background: #ffd8c7; }
+  .weekly-closing :is(.weekly-organizer, .weekly-event-meta, .weekly-event-note, .weekly-attendance) { color: #794b3d; }
+  .weekly-cutoff { color: #983c20; }
+  .weekly-closing .weekly-event-link:hover h3 { color: #8b321b; }
+  .weekly-closing .weekly-event-link:active h3 { color: #632816; }
+  .weekly-closing a:focus-visible,
+  .weekly-closing button:focus-visible { outline-color: #983c20; }
+
+  .weekly-closing .weekly-page,
+  .weekly-closing .weekly-ellipsis { color: #794b3d; }
+  .weekly-closing .weekly-page > span,
+  .weekly-closing .weekly-page > svg { border-color: #a46a55; background: #fff0e8; }
+  .weekly-closing .weekly-page[aria-current="true"] > span { background: #983c20; border-color: #983c20; color: #fff; }
+  .weekly-closing .weekly-page:hover > span,
+  .weekly-closing .weekly-page:hover > svg { border-color: #983c20; }
+  .weekly-closing ::selection { background: #78351f; color: #fff; }
+}

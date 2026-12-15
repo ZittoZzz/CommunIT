@@ -64,10 +64,9 @@ def client_address(request, config):
 
 
 def verify_captcha(token, config):
-    """Provider boundary: verified, unavailable (extra review), or invalid.
+    """Provider boundary: verified, unavailable, or invalid.
 
-    Missing configuration and malformed responses fail closed. Only transport
-    failures and provider 5xx fail open.
+    Routes accept only verified results, including during a provider outage.
     Neither the token nor IP is logged or included in notifications.
     """
     if not captcha_configured(config):

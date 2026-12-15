@@ -52,6 +52,24 @@ test('real submission publishes on confirmation and removal retains its benchmar
   await page.getByRole('link', {name: 'Full-stack fixture workshop', exact: true}).click();
   await expect(page).toHaveURL(new RegExp('event=' + published[0].id));
   await expect(page.getByRole('heading', {name: 'Full-stack fixture workshop', exact: true})).toBeVisible();
+  await page.getByRole('link', {name: 'Report a correction', exact: true}).click();
+  await expect(page.getByLabel('Event ID', {exact: true})).toHaveValue(published[0].id);
+  await page.getByLabel('What needs to change?', {exact: true}).fill('Fixture correction: please check the start time.');
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
+  await page.getByRole('button', {name: 'Send message', exact: true}).click();
+  await expect(page.getByRole('heading', {name: 'Message received.', exact: true})).toBeVisible();
+  expect((await (await request.get('/api/events')).json()).events).toEqual(published);
+  expect((await request.get('/api/owner/contact-messages')).status()).toBe(401);
+  await owner.getByRole('button', {name: 'Messages', exact: true}).click();
+  await expect(owner.getByText('Fixture correction: please check the start time.', {exact: true})).toBeVisible();
+  const messages = await (await fresh.request.get('http://127.0.0.1:5188/api/owner/contact-messages')).json();
+  expect(messages.messages).toHaveLength(1);
+  expect(messages.messages[0]).toMatchObject({kind: 'correction', event_id: published[0].id, event_name: 'Full-stack fixture workshop', notification_status: 'disabled'});
+  await owner.getByRole('button', {name: 'Mark resolved', exact: true}).click();
+  await expect(owner.getByText('Message marked as resolved.', {exact: true})).toBeVisible();
+  await owner.getByRole('button', {name: 'Resolved', exact: true}).click();
+  await expect(owner.getByText('Fixture correction: please check the start time.', {exact: true})).toBeVisible();
+  await page.getByRole('button', {name: 'Done', exact: true}).click();
   await owner.getByRole('button', {name: 'Current listings', exact: true}).click();
   await expect(owner.getByRole('link', {name: 'Full-stack fixture workshop', exact: true})).toBeVisible();
   await owner.getByRole('button', {name: 'Remove Full-stack fixture workshop'}).click();
@@ -78,8 +96,9 @@ test('real submission publishes on confirmation and removal retains its benchmar
   await fresh.close();
 });
 
-test('real cookie session skips CAPTCHA, links the pending row and rejects duplicate URLs', async ({page, context}) => {
+test('real cookie session requires CAPTCHA, links the pending row and rejects duplicate URLs', async ({page, context}) => {
   await context.addCookies([{name: 'communit_account', value: 'fixture-account-session-' + 'x'.repeat(32), domain: '127.0.0.1', path: '/api/account'}]);
+  await captchaFixture(page);
   let captchaRequests = 0;
   page.on('request', request => { if (request.url().includes('/recaptcha/')) captchaRequests++; });
   await page.goto('/?view=submit-event');
@@ -88,14 +107,17 @@ test('real cookie session skips CAPTCHA, links the pending row and rejects dupli
   await page.getByLabel('Start time', {exact: true}).fill('14:30');
   await page.getByLabel('Event link', {exact: true}).fill('https://example.org/account-fixture?utm_source=mail');
   await page.getByRole('button', {name: 'Submit for approval'}).click();
+  await expect(page.getByRole('alert')).toContainText('CAPTCHA');
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
+  await page.getByRole('button', {name: 'Submit for approval'}).click();
   await expect(page.getByRole('heading', {name: 'Thanks for sharing.'})).toBeVisible();
-  expect(captchaRequests).toBe(0);
+  expect(captchaRequests).toBe(1);
   const headers = {Origin: 'http://127.0.0.1:5188'};
   await context.request.post('/api/owner/sign-in', {headers, data: {username: 'fixture-owner', password: 'fixture-only-long-password'}});
   const queue = await (await context.request.get('/api/owner/submissions')).json();
   const row = queue.submissions.find((value: {event_name: string}) => value.event_name === 'Account fixture workshop');
-  expect(row).toMatchObject({status: 'pending', submitter_user_id: 'fixture-user', is_anonymous: 0, captcha_status: 'not_required'});
-  const duplicate = await context.request.post('/api/account/event-submissions', {headers: {...headers, 'X-CSRF-Token': 'fixture-csrf'}, data: {event_name: 'Another title', event_start: row.event_start, event_link: 'https://example.org/account-fixture/'}});
+  expect(row).toMatchObject({status: 'pending', submitter_user_id: 'fixture-user', is_anonymous: 0, captcha_status: 'verified'});
+  const duplicate = await context.request.post('/api/account/event-submissions', {headers: {...headers, 'X-CSRF-Token': 'fixture-csrf'}, data: {captcha_token: 'fixture-captcha-duplicate', event_name: 'Another title', event_start: row.event_start, event_link: 'https://example.org/account-fixture/'}});
   expect(duplicate.status()).toBe(409);
   expect((await (await context.request.get('/api/events')).json()).events).toEqual([]);
 });

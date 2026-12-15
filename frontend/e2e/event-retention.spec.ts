@@ -21,10 +21,11 @@ test('upcoming browse and retained Past permalinks contain only dated events; un
   await expect(page.locator('.explore-select')).toHaveText(['Dated workshop']);
   await expect(page.getByRole('tab')).toHaveCount(0);
   await page.goto('/?event=past');await expect(page.locator('#paper-title')).toHaveText('Recent meetup');
-  await page.getByRole('button',{name:'Back to events',exact:true}).click();
+  await page.getByRole('button',{name:'Back',exact:true}).click();
   await expect(page.locator('.explore-select')).toHaveText(['Dated workshop']);
   await expect(page.getByRole('button',{name:'Undated lead',exact:true})).toHaveCount(0);
   await page.goto('/?event=upcoming');await expect(page.locator('#paper-title')).toHaveText('Dated workshop');
+  await page.getByRole('button', {name:'See more', exact:true}).click();
   await expect(page.getByText('What we found', {exact: true})).toBeVisible();
   await expect(page.locator('.event-reading-facts .price-detail')).toHaveCount(0);
   await expect(page.getByText('Cost not confirmed', {exact: true})).toHaveCount(0);

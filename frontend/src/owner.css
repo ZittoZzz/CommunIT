@@ -6,6 +6,8 @@
 .owner-nav-button { border: 0; padding: 0; background: transparent; }
 .owner-main { width: min(1160px, calc(100% - 80px)); margin: 0 auto; padding: 64px 0 88px; }
 .owner-main h1 { margin: 0; font-size: clamp(29px, 4vw, 42px); line-height: 1.15; letter-spacing: -.03em; }
+/* Page-arrival focus announces the heading without drawing a control outline. */
+.owner-page .owner-main h1[tabindex="-1"]:focus { outline: none; }
 .owner-main h2 { margin: 0 0 16px; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
 .owner-main p { line-height: 1.65; }
 .owner-muted, .owner-footnote { color: var(--muted); font-size: 14px; }
@@ -24,6 +26,12 @@
 .owner-return { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: var(--accent); font-size: 14px; }
 .owner-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 32px; }
 .owner-heading .owner-muted { margin: 12px 0 0; }
+.owner-user-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 24px; margin: 0 0 32px; }
+.owner-user-count dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 0; }
+.owner-user-count dt { color: var(--muted); font-size: 14px; }
+.owner-user-count dd { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 650; font-variant-numeric: tabular-nums; }
+.owner-user-count p { margin: 0; }
+.owner-user-count .owner-text-button { margin-top: 0; }
 .owner-range { display: flex; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
 .owner-range button { min-height: 44px; padding: 9px 13px; border: 1px solid var(--discovery-control-line); border-radius: 8px; color: inherit; background: transparent; font-size: 14px; font-weight: 650; }
 .owner-range button[aria-pressed="true"] { border-color: var(--accent); color: var(--discovery-on-accent); background: var(--accent); }

@@ -1,5 +1,12 @@
 # Azure student + Vercel beta preparation
 
+**December 7 deployment:** the user selected Azure-only hosting. The backend-connected
+web app now runs at https://communit-ph-beta.eastasia.cloudapp.azure.com; Vercel
+remains a separate unchanged static site. See [current deployment](azure-beta-2026-12-07.md)
+for verified behavior, private migration, recovery and remaining collector/mail work.
+The two-host instructions below describe the alternative preparation architecture.
+Homepage metadata and the branded PNG are now carried into the normal backend build.
+
 This prepares a working beta with Vercel serving the UI and one Azure Linux VM
 running the API, daily collector and persistent SQLite storage. Preparation does
 not provision resources, deploy, collect, migrate live data or alter installed jobs.
@@ -27,15 +34,14 @@ credit, retain its spending limit, and do not upgrade to pay-as-you-go automatic
   the Vercel address even when Caddy/Gunicorn sees an internal backend host. Forwarded
   request headers are not trusted to choose this canonical origin.
 
-The current static Vercel release also has a homepage social card and build-time
-event HTML; see [Share previews](vercel-static-preview.md#share-previews). Those
-Open Graph/Twitter tags and the branded PNG can be carried to Azure, but Vercel's
-query-routing configuration does not run there. When switching to this normal
-backend-connected build, preserve the homepage metadata/image explicitly and use
-the existing dynamic event handler with `COMMUNIT_PUBLIC_ORIGIN`. Verify raw HTML
-for `/` and event URLs, public image access, unknown IDs and canonical origins on
-the chosen deployment. This is a migration requirement, not an Azure deployment
-or backend activation performed by the static preview update.
+The static Vercel release has a homepage social card and build-time event HTML;
+see [Share previews](vercel-static-preview.md#share-previews). The normal backend
+now emits homepage/event Open Graph and Twitter tags using
+`COMMUNIT_PUBLIC_ORIGIN`, and its asset allowlist includes the same branded PNG.
+Vercel's query-routing configuration does not run on Azure: Caddy sends requests
+to Flask's dynamic event handler. Raw HTML, public image access, unknown IDs and
+canonical origins were verified during the December 7 Azure web activation.
+That later deployment is separate from the earlier static preview update.
 
 ## Local preparation
 

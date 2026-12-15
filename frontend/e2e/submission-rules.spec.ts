@@ -1,14 +1,15 @@
 import {test, expect, type Page} from './beta-fixtures';
 import {captchaFixture} from './submission-captcha-fixture';
 
-async function setup(page: Page, signedIn = false) {
+async function setup(page: Page, signedIn = false, captchaFailure = false) {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.route('**/api/events', route => route.fulfill({json: {events: []}}));
   await page.route('**/api/opportunities', route => route.fulfill({json: {opportunities: []}}));
   await page.route('**/api/account/event-submissions/config', route => route.fulfill({json: {
-    enabled: true, captcha_required: !signedIn, captcha_site_key: signedIn ? null : 'fixture-site-key', csrf_token: signedIn ? 'fixture-csrf' : null,
+    enabled: true, captcha_required: true, captcha_site_key: 'fixture-site-key', csrf_token: signedIn ? 'fixture-csrf' : null,
   }}));
-  await captchaFixture(page);
+  if (captchaFailure) await page.route('https://www.google.com/recaptcha/enterprise.js?*', route => route.abort());
+  else await captchaFixture(page);
   await page.goto('/?view=submit-event');
   await page.getByLabel('Event name', {exact: true}).fill('Community workshop');
   await page.getByLabel('Event date', {exact: true}).fill(new Date(Date.now() + 10 * 86400000).toISOString().slice(0, 10));
@@ -37,15 +38,17 @@ test('anonymous requires CAPTCHA, submits once and clears the receipt form', asy
   await expect(page.getByRole('button', {name: 'Complete test CAPTCHA'})).toBeVisible();
 });
 
-test('signed-in session skips CAPTCHA; expiry requests it without losing fields', async ({page}) => {
+test('signed-in session requires CAPTCHA; expiry retains fields', async ({page}) => {
   let scriptLoads = 0;
   page.on('request', request => { if (request.url().includes('/recaptcha/enterprise.js')) scriptLoads++; });
   await setup(page, true);
-  await expect(page.getByRole('button', {name: 'Complete test CAPTCHA'})).toHaveCount(0);
-  expect(scriptLoads).toBe(0);
+  await expect(page.getByRole('button', {name: 'Complete test CAPTCHA'})).toBeVisible();
+  expect(scriptLoads).toBe(1);
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
+  await expect(page.getByText('Signed-in users can submit without completing a CAPTCHA.')).toHaveCount(0);
   await page.route('**/api/account/event-submissions', route => {
     expect(route.request().headers()['x-csrf-token']).toBe('fixture-csrf');
-    expect(route.request().postDataJSON()).not.toHaveProperty('captcha_token');
+    expect(route.request().postDataJSON().captcha_token).toMatch(/^fixture-captcha-/);
     return route.fulfill({status: 400, json: {code: 'captcha_required', field: 'captcha', message: 'Complete the CAPTCHA to submit. Your details are still here.', captcha_required: true, captcha_site_key: 'fixture-site-key'}});
   });
   await page.getByRole('button', {name: 'Submit for approval'}).click();
@@ -75,8 +78,7 @@ test('field validation and duplicate errors preserve values and reset CAPTCHA', 
 });
 
 test('CAPTCHA load failure retains draft and can be retried', async ({page}) => {
-  await setup(page, true);
-  await page.route('https://www.google.com/recaptcha/enterprise.js?*', route => route.abort());
+  await setup(page, true, true);
   await page.route('**/api/account/event-submissions', route => route.fulfill({status: 400, json: {code: 'captcha_required', field: 'captcha', message: 'Complete the CAPTCHA.', captcha_required: true, captcha_site_key: 'fixture-site-key'}}));
   await page.getByRole('button', {name: 'Submit for approval'}).click();
   await expect(page.getByRole('button', {name: 'Retry CAPTCHA'})).toBeVisible();
@@ -94,7 +96,7 @@ for (const width of [320, 390, 820, 1440]) {
     await setup(page);
     await page.getByRole('button', {name: 'Submit for approval'}).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({path: `../data/submission-rules-2026-12-05/anonymous-${width}.png`, fullPage: true});
+    await page.screenshot({path: `../data/contact-intake-2026-12-09/anonymous-${width}.png`, fullPage: true});
     expect(errors).toEqual([]);
   });
 }

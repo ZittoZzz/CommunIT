@@ -52,7 +52,9 @@
 [data-no-filters] .warm-board .event-reading-facts>div,[data-no-filters] .warm-board .event-reading-requirements {border-color:rgb(255 255 255 / .24)}
 [data-no-filters] .warm-board .event-reading-date {background:#faf9f6;border-color:transparent;color:#17181c}
 [data-no-filters] .warm-board .event-reading-date>span {color:#4a4f5e}
-[data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share) {border-color:rgb(255 255 255 / .4)}
+/* Solid paper faces stay readable where the poster fades into the white card. */
+[data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share) {background:#faf9f6;color:#17181c;border-color:rgb(23 24 28 / .16)}
+[data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share):hover {background:#fff;border-color:rgb(23 24 28 / .28)}
 [data-no-filters] .warm-board .event-share-fallback input {background:#faf9f6;color:#17181c}
 [data-no-filters] .warm-board .event-reading-essentials :is(a,button,input):focus-visible {outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #17181c}
 [data-no-filters] .event-reading-facts {margin:0}
@@ -88,6 +90,16 @@
 [data-no-filters] .event-reading .event-description {margin:0}
 [data-no-filters] .event-reading .event-description h3 {font-size:22px;line-height:1.4;font-weight:700;margin:0 0 12px;letter-spacing:-.02em}
 [data-no-filters] .event-reading .event-description :is(p,li) {font-size:16px;line-height:1.65;color:#2a2e3a}
+[data-no-filters] .event-reading #event-description-text {max-width:68ch}
+[data-no-filters] .event-reading #event-description-text :is(p,li) {text-wrap:pretty;overflow-wrap:anywhere}
+[data-no-filters] .event-reading #event-description-text p + p {margin-top:18px}
+[data-no-filters] .event-reading .event-description-subheading {margin:28px 0 8px;font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.01em;color:var(--text);text-wrap:balance;overflow-wrap:anywhere}
+[data-no-filters] .event-reading .event-description-subheading:first-child {margin-top:0}
+[data-no-filters] .event-reading #event-description-text .event-description-subheading + p {margin-top:0}
+[data-no-filters] .event-description-toggle {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+[data-no-filters] .event-description-toggle:hover {text-decoration:underline;text-underline-offset:4px}
+[data-no-filters] .event-description-toggle[aria-expanded="true"] svg {transform:rotate(180deg)}
+[data-no-filters] .event-reading-evidence[hidden] {display:none}
 [data-no-filters] .event-reading-evidence {min-width:0;margin:0;padding:20px;border:1px solid #f0e2a8;border-radius:16px;background:#fff9e6;color:#4a4630}
 [data-no-filters] .warm-detail .event-reading .found-note {padding:0;margin:0;border:0}
 [data-no-filters] .event-reading .note-heading {justify-content:space-between;flex-wrap:wrap;gap:8px}
@@ -167,7 +179,8 @@
   [data-no-filters] .warm-board .event-reading-date {background:Canvas;color:CanvasText;border-color:ButtonBorder}
   [data-no-filters] .warm-board .event-reading-date>span {color:CanvasText}
   [data-no-filters] .warm-board .event-reading-facts>div,[data-no-filters] .warm-board .event-reading-requirements {border-color:ButtonBorder}
-  [data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share) {border-color:ButtonBorder}
+  [data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share),
+  [data-no-filters] .warm-board .event-reading .actions :is(.secondary,.event-share):hover {background:ButtonFace;color:ButtonText;border-color:ButtonBorder}
   [data-no-filters] .warm-board .event-share-fallback input {background:Field;color:FieldText}
   [data-no-filters] .warm-board .event-reading-essentials :is(a,button,input):focus-visible {outline-color:Highlight;box-shadow:none}
   [data-no-filters] .event-color-backdrop {display:none}
@@ -190,4 +203,72 @@
   [data-no-filters] .event-reading-evidence .event-correction p,
   [data-no-filters] .event-reading-related strong+span {color:CanvasText}
   [data-no-filters] .event-reading-related a {color:LinkText}
+}
+
+/* Approved alignment: align the reading paper with the existing poster/content grid. */
+[data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+  inset-inline: max(40px, calc((100% - 1240px) / 2));
+}
+
+/* Preserve comfortable padding after moving the paper edge inward. */
+[data-no-filters] .warm-board.warm-reading .event-reading-content,
+[data-no-filters] .warm-board.warm-reading .event-reading-related {
+  padding-inline: 20px;
+}
+
+@media (max-width: 1099px) {
+  [data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+    inset-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-no-filters] .warm-board.warm-reading .event-reading-content,
+  [data-no-filters] .warm-board.warm-reading .event-reading-related {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  [data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+    inset-inline: 16px;
+  }
+}
+
+/* Approved square poster: center within the main details, excluding notes. */
+[data-no-filters] .warm-board .paper.event-reading .event-reading-poster {
+  position: static;
+}
+
+[data-no-filters] .warm-board .paper.event-reading .cover-large {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+[data-no-filters] .warm-board .paper.event-reading .cover-large.artwork img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 801px) {
+    /* Only heading, facts and actions set this shared height. Notes stay in row 4. */
+    [data-no-filters] .warm-board .paper.event-reading .event-reading-poster {
+      grid-row: 1 / 4;
+      align-self: center;
+    }
+  }
+}
+
+@media (min-width: 601px) and (max-width: 800px) {
+  [data-no-filters] .warm-board .paper.event-reading .cover-large {
+    max-width: 320px;
+  }
 }

@@ -50,7 +50,7 @@ for (const width of [1366, 390, 320]) test(`separate global program at ${width}p
   await expect(preview).toBeFocused();
   await page.getByRole('link', {name: event.name, exact: true}).click();
   await expect(page.locator('#global-opportunities')).toBeHidden();
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await expect(page.locator('#global-opportunities')).toBeVisible();
   await expect(page.locator('.warm-card-frame')).toHaveCount(1);
 });
@@ -110,6 +110,7 @@ test('reviewed venue needs matching primary-page evidence', async ({page}) => {
   await page.route('**/api/opportunities', route => route.fulfill({json:{opportunities:[]}}));
   await page.goto('/?event=ph-example');
   await expect(page.locator('.paper')).toContainText('Community Conference Room · Cebu City');
+  await page.getByRole('button', {name:'See more', exact:true}).click();
   await expect(page.locator('.missing-fields')).not.toContainText('exact venue');
   primary = false;
   await page.reload();

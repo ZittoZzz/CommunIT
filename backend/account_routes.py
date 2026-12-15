@@ -75,6 +75,10 @@ def register_accounts(app):
         ('ACCOUNT_EMAIL_SENDER', 'COMMUNIT_ACCOUNT_EMAIL_SENDER', ''),
         ('ACCOUNT_EMAIL_CONNECTION', 'COMMUNIT_ACCOUNT_EMAIL_CONNECTION', ''),
         ('ACCOUNT_EMAIL_DAILY_LIMIT', 'COMMUNIT_ACCOUNT_EMAIL_DAILY_LIMIT', '100'),
+        ('ACCOUNT_SMTP_HOST', 'COMMUNIT_ACCOUNT_SMTP_HOST', ''),
+        ('ACCOUNT_SMTP_PORT', 'COMMUNIT_ACCOUNT_SMTP_PORT', '465'),
+        ('ACCOUNT_SMTP_USERNAME', 'COMMUNIT_ACCOUNT_SMTP_USERNAME', ''),
+        ('ACCOUNT_SMTP_PASSWORD', 'COMMUNIT_ACCOUNT_SMTP_PASSWORD', ''),
     ):
         app.config.setdefault(key, os.environ.get(env, default) == '1' if key == 'ACCOUNTS_ENABLED' else os.environ.get(env, default))
     store = AccountStore(app)
@@ -91,8 +95,8 @@ def register_accounts(app):
                     and app.config['GOOGLE_CLIENT_SECRET'])
 
     def delivery_available():
-        return bool(app.config['ACCOUNT_EMAIL_TRANSPORT'] == 'azure'
-                    and app.config['ACCOUNT_EMAIL_SENDER'] and app.config['ACCOUNT_EMAIL_CONNECTION']
+        from .account_delivery import configured as delivery_configured
+        return bool(delivery_configured(app.config)
                     and os.environ.get('COMMUNIT_ACCOUNT_EMAIL_APPROVED') == '1')
 
     app.extensions['accounts_configured'] = configured

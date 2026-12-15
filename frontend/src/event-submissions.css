@@ -53,8 +53,8 @@
 }
 .submission-page button:disabled { opacity: .65; cursor: wait; }
 .submission-page { min-height: 100svh; display: flex; flex-direction: column; }
-/* Shared account/submission background, independent of event poster colors. */
-[data-no-filters] :is(.submission-page, .account-page).source-surface {
+/* Shared account/submission/Sources background, independent of event poster colors. */
+[data-no-filters] :is(.submission-page, .source-page).source-surface {
   --muted: #40526f;
   background-color: var(--discovery-surface);
   background-image: linear-gradient(to bottom, #b7c9f4, #e7effa 45%, var(--discovery-surface) 85%);
@@ -136,7 +136,7 @@
   .submission-form-close .submission-actions { gap: 12px 20px; }
 }
 @media (forced-colors: active) {
-  [data-no-filters] :is(.submission-page, .account-page).source-surface { background: Canvas; }
+  [data-no-filters] :is(.submission-page, .source-page).source-surface { background: Canvas; }
   .submission-timeline-label::before { background: CanvasText; }
   .submission-invitation { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
   .submission-invitation::before { display: none; }

@@ -47,7 +47,7 @@ for (const width of [1366, 390, 320]) test(`switching events keeps one current S
     await share.click();
     await expect(share).toHaveText('Link copied');
     expect(await page.evaluate(() => Reflect.get(window, 'copied'))).toBe(new URL(link(event.id), page.url()).href);
-    await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+    await page.getByRole('button', {name: 'Back', exact: true}).click();
   }
   await page.getByRole('link', {name: workshops[2].name, exact: true}).click();
   // Seed consecutive permalink entries so traversal changes the event without
@@ -83,7 +83,7 @@ test('CommunIT clipboard link opens the same event in a fresh tab and survives r
   await expect(recipient.locator('#paper-title')).toHaveText('Software workshop');await expect(recipient.locator('.warm-hero')).toBeHidden();
   await expect(recipient).toHaveTitle('Software workshop | CommunIT');
   await recipient.reload();await expect(recipient.locator('#paper-title')).toHaveText('Software workshop');
-  await recipient.getByRole('button',{name:'Back to events',exact:true}).click();
+  await recipient.getByRole('button',{name:'Back',exact:true}).click();
   await expect(recipient).not.toHaveURL(/event=/);await expect(recipient.getByRole('link', {name: 'Software workshop',exact:true})).toBeFocused();
 });
 
@@ -91,7 +91,7 @@ for(const item of events.slice(1,2)) test(`cold link opens ${item.section} event
   await fixture(page);await page.goto(link(item.id));
   await expect(page.locator('#paper-title')).toHaveText(item.name);
   await expect(page.locator('#paper-title')).toBeFocused();
-  await page.getByRole('button',{name:'Back to events',exact:true}).click();
+  await page.getByRole('button',{name:'Back',exact:true}).click();
   await expect(page.locator('#warm-board-title')).toBeFocused();
   await expect(page.locator('#warm-board-title')).toHaveText('Upcoming events');
   await expect(page.getByRole('link', {name: item.name,exact:true})).toHaveCount(0);
@@ -107,7 +107,7 @@ test('browser Back and Forward preserve the selected card and scroll',async({pag
   await page.goForward();await expect(page.locator('#paper-title')).toHaveText('Software workshop');
   await page.keyboard.press('Escape');await expect(card).toBeFocused();
   expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(3);
-  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await expect(page.getByRole('searchbox', {name: 'Search events'})).toBeVisible();
 });
 
 test('missing and empty event IDs never substitute another event',async({page})=>{
@@ -133,7 +133,7 @@ test('late refresh cannot reopen a shared event after returning to the board',as
   let release!:()=>void;const held=new Promise<void>(resolve=>release=resolve);
   await page.route('**/api/events',async r=>{await held;await r.fulfill({json:payload});});
   await page.goto(link('workshop'));await expect(page.locator('#paper-title')).toHaveText('Software workshop');
-  await page.getByRole('button',{name:'Back to events',exact:true}).click();
+  await page.getByRole('button',{name:'Back',exact:true}).click();
   const card=page.getByRole('link', {name: 'Software workshop',exact:true});
   await expect(card).toBeFocused();
   const refreshed=page.waitForResponse('**/api/events');

@@ -333,11 +333,39 @@ def register_owner(app):
                 return jsonify(message='Choose 7, 30 or 90 days.'), 400
             return jsonify(analytics_summary(db, days, tracking_allowed(config)))
 
+    @bp.get('/api/owner/users/count')
+    def user_count():
+        config = owner()
+        if not config or not re.fullmatch(r'[A-Za-z0-9_-]{40,100}', request.cookies.get(COOKIE, '')):
+            return jsonify(message='Sign in to continue.'), 401
+        with storage() as db:
+            if session(db, config) is None:
+                return jsonify(message='Your session has ended. Sign in again.'), 401
+        # Release owner storage before a read-only aggregate of registered users.
+        return jsonify(registered_users=registered_user_count(app))
+
     # Reuse the same session and CSRF verification for the private review queue.
     # The separate blueprint keeps its stricter origin/body rules scoped to intake.
     from .submission_routes import register_submissions
     register_submissions(app, owner=owner, owner_storage=storage, session=session)
     app.register_blueprint(bp)
+
+
+def registered_user_count(app):
+    """Current account rows only; no sessions, identities, cleanup or migration."""
+    from .owner_google import private_path
+    store = app.extensions.get('accounts')
+    if store is None:
+        raise ValueError('Account storage is unavailable.')
+    path = private_path(store.path())
+    if not path.exists():
+        return 0
+    db = sqlite3.connect(f'{path.as_uri()}?mode=ro', uri=True, timeout=3)
+    try:
+        db.execute('PRAGMA query_only=ON')
+        return db.execute('SELECT count(*) FROM account_users').fetchone()[0]
+    finally:
+        db.close()
 
 
 def valid_event(body):

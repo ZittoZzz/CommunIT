@@ -1,0 +1,78 @@
+/* Separate, quiet invitation below the calendar's painted surface. */
+[data-no-filters] .listing-side-rail { gap: 12px; }
+[data-no-filters] .calendar-email-reminder {
+  flex: none;
+  margin: 0;
+  min-width: 0;
+  padding: 12px 14px 4px;
+  border-radius: 12px;
+  background: #e1d7ff;
+  color: #38235e;
+}
+[data-no-filters] .calendar-email-reminder p {
+  margin: 0;
+  color: #51416d;
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+[data-no-filters] .calendar-email-reminder a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 8px;
+  color: #38235e;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  border-radius: 3px;
+}
+[data-no-filters] .calendar-email-reminder a svg { flex: none; }
+[data-no-filters] .calendar-email-reminder a:hover { text-decoration-color: currentColor; }
+[data-no-filters] .calendar-email-reminder a:focus-visible { outline: 2px solid #603b8d; outline-offset: 3px; }
+[data-no-filters] .calendar-email-reminder ::selection { color: #fff; background: #38235e; }
+@media (max-width: 1099px), (max-height: 599px) {
+  /* The calendar shares the available rail height with the natural-height note. */
+  [data-no-filters] .listing-side-rail > .listing-tools {
+    flex: 0 1 auto;
+    min-height: 44px;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #78668f transparent;
+    background: var(--discovery-surface);
+    border-radius: 12px;
+  }
+  [data-no-filters] .listing-side-rail .listing-calendar details::before { display: none; }
+  [data-no-filters] .listing-side-rail .listing-calendar summary {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--discovery-surface);
+  }
+  [data-no-filters] .listing-side-rail .listing-tools .listing-calendar-content {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 8px 12px 12px;
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+@media (forced-colors: active) {
+  [data-no-filters] .listing-side-rail .listing-calendar summary { background: Canvas; color: CanvasText; }
+  [data-no-filters] .calendar-email-reminder { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  [data-no-filters] .calendar-email-reminder p { color: CanvasText; }
+  [data-no-filters] .calendar-email-reminder a { color: LinkText; text-decoration-color: LinkText; }
+  [data-no-filters] .calendar-email-reminder a:focus-visible { outline-color: Highlight; }
+}
+.calendar-preview-note { position: fixed; bottom: 6px; left: 8px; z-index: 50; padding: 3px 7px; border-radius: 4px; background: #faf9f6; color: #51416d; font: 10px/1.4 sans-serif; pointer-events: none; }

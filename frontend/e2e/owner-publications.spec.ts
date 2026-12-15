@@ -53,7 +53,7 @@ test('failed publication keeps confirmation and session expiry closes management
   await page.getByRole('button', {name: 'Cancel', exact: true}).click();
   await page.route('**/api/owner/listings', route => route.fulfill({status: 401, json: {}}));
   await page.getByRole('button', {name: 'Current listings', exact: true}).click();
-  await expect(page.getByRole('heading', {name: 'Sign in', exact: true})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account', exact: true})).toBeVisible();
   await expect(page.getByRole('group', {name: 'Manage events'})).toHaveCount(0);
 });
 

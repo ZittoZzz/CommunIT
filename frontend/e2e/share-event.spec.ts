@@ -109,7 +109,7 @@ test('absent clipboard offers manual copying and unsafe URLs are never shared',a
   await openEvent(page,[{...event,organizer_event_url:'javascript:alert(1)'},{...event,id:'unsafe',name:'No usable link',organizer_event_url:'javascript:alert(1)',announcement_url:'data:text/plain,invalid',registration_url:'https://user:pass@example.org/private'}]);
   await page.getByRole('button',{name:'Share',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'CommunIT event link'})).toHaveValue(permalink(page));
-  await page.getByRole('button',{name:'Back to events',exact:true}).click();
+  await page.getByRole('button',{name:'Back',exact:true}).click();
   await page.getByRole('link',{name:'No usable link',exact:true}).click();
   const share=page.getByRole('button',{name:'Share',exact:true});
   await expect(share).toBeVisible();await share.click();

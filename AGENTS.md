@@ -1,3 +1,1963 @@
+## Location rail and weekly card dates deployed · December 13, 2026
+
+User approved publication. Live at https://communit-ph.tech: Browse by location
+sits in the sticky listing side rail above the calendar. Desktop uses the
+calendar’s frosted paper glass, and a selected row uses the calendar blue
+highlight. The heading All locations chip is gone; the count stays, and Clear
+still resets. Through 600px the location button stacks directly above the
+calendar button. Weekly cards show the Manila date and start time. Fixed
+carousel height, peek, progress footer, today/week switch, and exact Back
+remain. Eight runtime files changed: location-browse.tsx/css, listing-tools.tsx,
+warm-discovery.tsx, listing-calendar.tsx, compact-scroll.css, and
+weekly-home.tsx/css.
+
+Fresh live export reproduced 19 baseline build files. Seven candidate groups,
+ten Back/filter regressions, and 12 installer/recovery cases pass. Four public
+widths pass, including card dates, equal height, the today/week switch, exact
+event Back, desktop glass above the calendar, and the phone button stacked on
+the calendar. All 18 public asset hashes, health, and unchanged events except
+generated_at pass. All 231 source, 105 frontend, and 11 protected hashes
+verify; 101 prior assets retained. Assets 102→105. API 85084 and Caddy 3676
+unchanged. Collector remains failed/static. Temporary candidate 5222 stopped;
+preview 5220 remains. Physical devices/Safari untested. No backend restart,
+private data, mail, collection, real sign-in, Vercel change, commit, or push.
+
+Release 20261213T122213Z (20:22:13 PHT). Backup:
+/var/backups/communit/location-rail-dates-20261213T122213Z.
+Evidence/guarded rollback: data/location-rail-dates-live-2026-12-13/review.md.
+Never restore private databases or overwrite later releases. Supersedes the
+weekly carousel release 20261213T113536Z.
+
+## Fixed-height weekly carousel deployed · December 13, 2026
+
+User approved publication. Live at https://communit-ph.tech: New today / New this
+week and Registration closing soon stay a fixed height, with one event visible and
+the next peeking. The footer is previous, a progress bar, “n / total”, and next.
+Numbered pagination is removed. Arrows stop at the ends; a single event is 1/1
+with a full bar, and an empty New today keeps the same height. Week stays the
+default. Listing facts, the switch, event open, and exact Back remain. Through
+760px the panels stack at the same fixed height. Only weekly-home.tsx and
+weekly-home.css changed.
+
+Fresh live export reproduced 19 baseline build files. Ten candidate groups, a
+12-slide walk, ten Back/filter regressions, and 12 installer/recovery cases pass.
+Four public widths pass, including equal height, peek and count, listing facts,
+the today/week switch, and exact event Back. All 18 public asset hashes, health,
+and unchanged events except generated_at pass. All 231 source, 102 frontend, and
+11 protected hashes verify; 98 prior assets retained. Assets 99→102. API 85084
+and Caddy 3676 unchanged. Collector remains failed/static. Temporary candidate
+5219 stopped; preview 5220 remains. Physical devices/Safari untested. No backend
+restart, private data, mail, collection, real sign-in, Vercel change, commit, or
+push.
+
+Release 20261213T113536Z (19:35:36 PHT). Backup:
+/var/backups/communit/weekly-carousel-20261213T113536Z.
+Evidence/guarded rollback: data/weekly-carousel-live-2026-12-13/review.md.
+Never restore private databases or overwrite later releases.
+
+## Weekly card facts and equal panels deployed · December 13, 2026
+
+User approved publication. Live at https://communit-ph.tech: New today / New this
+week and Registration closing soon rows show the same facts as a listing card:
+start time, title, organizer, location, and topic when the event has one. Deadline,
+weekday, and eligibility lines are no longer on the row. Side-by-side panels match
+height on every slide, including an empty New today and when only one carousel has
+pagination. Through 760px the panels stack and each stays content-sized. Switch,
+pagination, event open, and exact Back remain. Only weekly-home.tsx and
+weekly-home.css changed.
+
+Fresh live export reproduced 19 baseline build files. Ten candidate groups, a
+12-slide pagination walk, ten Back/filter regressions, and 12 installer/recovery
+cases pass. Four public widths pass, including equal desktop/tablet height, stacked
+phones, listing facts, today/week switch, and exact event Back. All 18 public asset
+hashes, health, and unchanged events except generated_at pass. All 231 source, 99
+frontend, and 11 protected hashes verify; 95 prior assets retained. API 85084 and
+Caddy 3676 unchanged. Collector remains failed/static. No backend restart, private
+data, mail, collection, real sign-in, Vercel change, commit, or push. Physical
+devices/Safari untested. Candidate server 5219 stopped; preview 5220 remains.
+
+Release 20261213T110925Z (19:09:25 PHT). Backup:
+/var/backups/communit/weekly-card-parity-20261213T110925Z.
+Evidence/guarded rollback: data/weekly-card-parity-live-2026-12-13/review.md.
+Never restore private databases or overwrite later releases.
+
+## Event actions and About card deployed · December 13, 2026
+
+User approved publication. Live at https://communit-ph.tech/?event=6bd31249b69fe8ba454bb77c:
+Share and Add to calendar use a solid paper face on the event hero. The About card
+is measured in CSS pixels inside the 90% desktop zoom, so it sits below the poster
+and the action buttons. Phone and tablet gaps were already correct. Forced colors
+keep system button colors. Only event-reading.css and event-backdrop.tsx changed.
+
+Fresh live export reproduced 19 baseline build files. Twelve installer/recovery
+cases and three candidate plus three public viewport checks pass. Public JS/CSS
+hashes, health, and unchanged units pass. Assets 93→96; 92 prior assets retained.
+API 85084 and Caddy 3676 unchanged. Collector remains failed/static. No backend
+restart, private data, mail, collection, real sign-in, Vercel change, commit, or
+push. Physical devices/Safari untested.
+
+Release 20261213T104501Z (18:45:01 PHT). Backup:
+/var/backups/communit/event-actions-20261213T104501Z.
+Evidence/guarded rollback: data/event-actions-live-2026-12-13/review.md.
+Never restore private databases or overwrite later releases.
+
+## Compact mobile locations · December 11, 2026 (local only)
+
+Through600px, location panel uses12px padding,8px heading gap,14px breadcrumbs,
+13px chips,8px chip padding and4px gaps. Repeated All [area] becomes All, back is
+icon-only and decorative chip chevrons hide; full accessible labels and44px tap
+targets remain. Counts/sort/full city names, fades, slow scroll and Back remain.
+At390px, root271→144px (47% shorter), Metro219→144px; at320px root323→192px and
+Metro300→144px. Tablet/desktop geometry unchanged. Only location-browse.tsx/css.
+Build, nine interaction/state groups and five before/after layout groups pass.
+Mobile captures inspected, including320px and390px. Physical devices/Safari untested.
+Preview: http://127.0.0.1:5213/#locations. Evidence/startup/screenshots:
+data/location-mobile-2026-12-11/review.md. Not deployed; earlier previews preserved.
+No backend/private data/mail/collection/sign-in/commit/push.
+
+## Location drill-down deployed · December 11, 2026
+
+User approved publication. Live at https://communit-ph.tech/#locations: area-to-city
+browsing, Metro Manila/NCR grouping, breadcrumb title, content-width chips sorted
+by event count, consistent chip-row Back, no helper explanations, sequential fades
+and slower cancellable 860ms results scrolling. Reduced motion/forced colors remain
+instant. Existing filters, eligibility, exact event Back and weekly features remain.
+Only location-browse.tsx/css and warm-discovery.tsx predicate/import changed.
+
+Fresh production export reproduced 19 baseline build files; approved main sources
+match production. Nine candidate and nine public Chromium groups, three fade and
+three scroll groups, and 12 installer/recovery cases pass. All 18 public asset hashes,
+health, metadata and unchanged event data except generated_at pass. All 231 source,
+93 frontend and 11 protected hashes verify; 89 prior assets retained. API52704/Caddy3676
+and timers unchanged. Temporary 5216 stopped; preview 5212 and prior previews retained.
+Physical devices/Safari untested. No backend restart/private data/mail/collection/
+real sign-in/Vercel/commit/push.
+
+Release 20261211T032808Z (11:28:08 PHT). Backup:
+/var/backups/communit/location-drilldown-20261211T032808Z.
+Evidence and guarded rollback: data/location-drilldown-live-2026-12-11/review.md.
+Never restore private databases or overwrite later releases. Supersedes the local-
+only status of the location drill-down and its refinements below.
+
+## Locations ordered by event count · December 11, 2026 (local only)
+
+Area and city chips sort by upcoming event count descending, then alphabetically
+for ties. All/reset controls retain their positions. Only runtime
+frontend/src/location-browse.tsx comparator changed. Build passes; targeted
+Chromium check confirms root 15/2/2/1 order and alphabetical city ties. Evidence:
+data/location-drilldown-2026-12-11/order-check.json and count-order.png.
+Preview5212 updated; not deployed. Handoff updated. Safari/physical devices
+untested. No backend/private data/mail/collection/commit/push.
+
+## Slower location-results scroll · December 11, 2026 (local only)
+
+Location result navigation uses an 860ms eased scroll, about twice the previous
+native duration measured at 428ms on the 390px saved-fixture journey (578px travel).
+Native duration varies by browser/distance, so half speed is approximate. Reduced
+motion/forced colors remain instant. Wheel, touch, pointer, keyboard, history,
+pagehide, another selection and component cleanup cancel active movement.
+Only runtime frontend/src/location-browse.tsx changed. Preview5212 updated.
+Production build, three targeted scroll groups (duration/landing, interruption,
+reduced motion/focus) and nine existing browser groups pass. Evidence:
+data/location-drilldown-2026-12-11/scroll-checks.json and review.md. Not deployed;
+Safari/physical devices untested. No backend/private data/mail/collection/commit/push.
+
+## Consistent location spacing · December 11, 2026 (local only)
+
+All areas now sits in the chip row instead of making the selected-view header
+44px tall. Breadcrumb title and chips retain the same vertical gap in both views;
+content-width buttons, no helper notes and fades remain. Runtime changes:
+frontend/src/location-browse.tsx/css. Build, nine browser groups and three motion
+groups pass. Added measured gap checks at five widths and matching total panel
+height for root/Western Visayas at1440px. Natural content wrapping remains on
+small screens. Desktop selected-area capture inspected.
+Preview: http://127.0.0.1:5212/#locations. Evidence:
+data/location-drilldown-2026-12-11/review.md. Not deployed; Safari/physical devices
+untested. No backend/private data/mail/collection/commit/push.
+
+## Compact location chips and breadcrumb title · December 11, 2026 (local only)
+
+User requested content-width buttons, no explanatory notes and a persistent title.
+Location chips no longer stretch to fill rows. All helper explanations are removed;
+necessary loading/error/empty status remains concise. Heading now reads Browse by
+location › [area] › [city], wrapping naturally. All areas, filters, focus/Back and
+prior sequential fades remain. Runtime: frontend/src/location-browse.tsx/css.
+
+Production build, nine updated browser groups and three motion groups pass. Checks
+now verify breadcrumb selections and absent notes; prior explanation assertions
+were replaced to match the new requested UI. Desktop/mobile captures inspected.
+Preview: http://127.0.0.1:5212/#locations. Evidence:
+data/location-drilldown-2026-12-11/review.md. Not deployed; physical devices/Safari
+untested. No backend/private data/mail/collection/commit/push.
+
+## Location drill-down fades · December 11, 2026 (local only)
+
+Area navigation now fades outgoing panel content for 140ms, then fades incoming
+content in over 220ms. The warm surface stays visible. Latest rapid selection wins;
+unmount/external selection cancels stale animations. Reduced motion and forced
+colors switch instantly. Runtime change: frontend/src/location-browse.tsx only.
+Preview remains http://127.0.0.1:5212/#locations. Production build and three motion
+checks plus all nine existing browser groups pass (actual intermediate exit/entry opacity, reverse navigation, focus,
+rapid selection, reduced motion and forced colors). See
+data/location-drilldown-2026-12-11/motion-checks.json. Not deployed; physical devices
+and Safari untested.
+
+## Area-to-city location browsing · December 11, 2026 (local only)
+
+Main location browser now starts with broader areas. Choosing one replaces the
+umbrella chips with its available evidenced cities and All [area]; focus stays in
+the panel. City/All [area] selections visit results. All areas clears location and
+returns to the umbrella choices. NCR is displayed as Metro Manila, including its
+recognized cities and records without a confirmed city. Counts deduplicate IDs
+and remain independent of filters; unknown cities stay in the area total. Saved
+regions supply other groups, with verified Cebu/Lapu-Lapu/Mandaue membership.
+No title/organizer-based inference. Exact event Back and prior weekly work remain.
+
+Runtime: frontend/src/location-browse.tsx/css and warm-discovery.tsx predicate.
+Build and nine Chromium groups pass (five widths, counts/drill-down/reset, keyboard,
+forced colors/doubled text, touch/event Back focus, empty/error recovery).
+Preview: http://127.0.0.1:5212/#locations. Evidence/startup and limitations:
+data/location-drilldown-2026-12-11/review.md. Physical devices/Safari untested;
+not a complete national city gazetteer. No deployment/backend/private data/mail/
+collection/real sign-in/commit/push. Earlier previews preserved.
+
+## New today switch and stable pagination deployed · December 11, 2026
+
+User approved publication. Live at https://communit-ph.tech: tappable New today
+and New this week titles around a centered always-dark switch; inactive title is
+gray. Today uses valid first_seen in Philippine Time across upcoming records,
+independent of listing filters. Week remains default. Both carousels reserve
+pagination gaps and stable target positions. Pointer interaction stops rotation.
+Only weekly-home.tsx/css changed; main sources match production.
+
+Fresh baseline reproduced19 assets. Eleven candidate groups,11-event touch check,
+10 existing regressions,12 installer/recovery cases and four public viewport
+journeys pass.18 public asset hashes, health/metadata and unchanged events except
+generated_at verify. All231 source,90 frontend and11 protected hashes verify;
+86 old assets retained. API52704/Caddy3676 and timers unchanged. Candidate5212
+stopped; preview5211 retained. Physical devices/Safari untested. No backend restart,
+private data/mail/collection/real sign-in/Vercel changes/commit/push.
+
+Release20261211T025635Z (10:56:35 PHT). Backup:
+/var/backups/communit/new-today-20261211T025635Z.
+Evidence/guarded rollback: data/new-today-live-2026-12-11/review.md.
+Never restore private databases or overwrite later releases. Supersedes local-only
+status of the New today switch and pagination fix.
+
+## New today switch and stable pagination · December 11, 2026 (local only)
+
+User requested New today / New this week labels around a centered always-dark
+switch. Both labels are tappable; inactive text is gray. New today uses valid
+first_seen dates in Asia/Manila, independently of listing filters, preserving the
+upcoming-event scope and existing week rules. Week remains the default. Empty,
+loading and retry states remain usable; switching retains control focus. New and
+closing pagination reserve ellipsis slots and use stable DOM positions so arrows
+and number targets do not move. Pointer interaction stops automatic rotation.
+
+Runtime changes: frontend/src/weekly-home.tsx and weekly-home.css only. Isolated
+build and Chromium checks cover five widths, date boundaries, touch/keyboard,
+error recovery, exact selected-view/event Back, forced colors and doubled text.
+Preview: http://127.0.0.1:5211/ (saved public fixture, December11 PHT clock).
+Evidence/startup: data/new-today-2026-12-11/review.md. Not deployed; no backend,
+private data, real account/mail operation, collection, commit or push.
+Physical devices/Safari untested.
+
+## Desktop density and contextual mobile controls deployed · December 11, 2026
+
+User approved publication. Live at https://communit-ph.tech: desktop widths from
+1100px render at 90%; phone/tablet sizing stays unchanged. Phones through 600px
+show a 48px up-arrow after scrolling down and a centered circular calendar only
+in event listings. Calendar is below the arrow; date jumps, smooth return,
+reduced motion, Escape/outside dismissal and exact Back remain. Next-month arrow
+highlights when that month has matching events. Only main.tsx, listing-calendar.tsx
+and new compact-scroll.css changed; main approved sources match production.
+
+Fresh live export reproduced 19 baseline files. Five candidate and five public
+viewport groups, 64 navigation/filter/calendar regressions and 16 installer/
+recovery cases pass. Eight original tests were adapted locally for the
+approved floating 48px controls and CSS zoom subpixel rounding; original tests
+remain unchanged. Additional touch, forced-color, short-height, empty-filter and
+icon-centering checks pass. All 18 public asset hashes, health/metadata and event
+data excluding generated_at pass. All 231 source, 87 frontend and 11 protected
+hashes verify; 83 prior assets retained. API52704/Caddy3676 and timers unchanged.
+Temporary candidate5216 stopped; prototype5210 and prior previews retained.
+Physical devices/Safari untested. No backend restart, private data, collection,
+mail, real sign-in, Vercel change, commit or push.
+
+Release 20261210T181611Z (December 11, 02:16 PHT). Backup:
+/var/backups/communit/compact-scroll-20261210T181611Z.
+Evidence/guarded rollback: data/compact-scroll-live-2026-12-11/review.md.
+Never restore private databases or overwrite later releases. Supersedes local-only
+status of desktop density and contextual mobile scroll controls.
+
+## Location browser and stable weekly features deployed · December11,2026
+
+User approved publication. Live at https://communit-ph.tech: rose/apricot location
+tokens follow New this week and Registration closing soon. Weekly features use
+all upcoming records independently of filters, retaining their date rules. Closing
+panel persists with a truthful empty/loading/error state. Tokens include restricted
+events' locations and NCR fallback; choosing a location filters and scrolls to
+Upcoming events. Explicit audience-only events hide only in unfiltered listings;
+filtered browsing/features retain access and eligibility labels. Reset and Back stay.
+
+Fresh live export reproduced19 assets; seven runtime files changed (three new).
+Four candidate and four public browser groups,65 applicable regressions and16
+installer/recovery cases pass.11 obsolete hero-typing/hidden-mobile-link assertions
+are documented with unchanged-baseline evidence.18 public asset hashes, health,
+metadata and unchanged public events except generated_at pass. All230 source,84
+frontend and11 protected hashes verify;80 prior assets retained. Main sources match
+production. API52704/Caddy3676 and timers unchanged. Temporary5216/5217 stopped;
+preview5209 and older previews retained. No backend restart/private data/mail/
+collection/real sign-in/Vercel change/commit/push. Physical devices/Safari untested.
+
+Release20261210T174638Z (December11,01:46PHT). Backup:
+/var/backups/communit/location-browse-20261210T174638Z.
+Evidence/guarded rollback: data/location-browse-live-2026-12-11/review.md.
+Never restore private databases or overwrite later releases. Supersedes local-only
+location/weekly refinements; current snapshot has18 default upcoming events.
+
+## Stable weekly features and full location coverage · December11,2026
+
+Latest user direction supersedes the earlier exclusion/position behavior: New this week and Registration closing soon use all upcoming events independent of listing filters (while retaining their original week/deadline criteria). Explicit audience restrictions hide events only from the unfiltered normal listing. Any active listing filter can reveal them. Weekly features and location tokens include those events; detail eligibility remains. Registration closing soon always renders, with an honest no-confirmed-deadlines placeholder if empty, and loading/error recovery. Location panel now follows both weekly sections.
+
+Local preview: http://127.0.0.1:5209/#locations.19 default events; Cebu and Taguig restored to tokens. Three-width browser checks verify fixed weekly event IDs during search/location filtering, Cebu-only restricted result/detail/Back, reset19, order and overflow; no-deadline fixture verifies placeholder.13 audience-rule cases pass. Main94 source hashes unchanged; no deployment/backend/private data/mail/commit/push. Captures: .impeccable/review/location-browse/weekly-stable/. Evidence: data/location-browse-2026-12-11/refinement/weekly-stable.json.
+
+## Local audience visibility prototype · December11,2026
+
+Location preview5209 now excludes explicit audience-only events from discovery,
+weekly notices and location counts. Public-ticket alternatives and unknown access
+remain. Saved PUP-only and NU Cebu-only events hidden;19 upcoming remain.13 rule
+cases plus browser reset/reload and six interaction groups pass. Prototype-only
+public-audience.ts/build.py; no main/backend/deployment changes. Evidence:
+data/location-browse-2026-12-11/refinement/review.md.
+
+## Warm location prototype refinement · December11,2026 (local only)
+
+User replaced blue with colors matching the weekly panels, moved location above
+both notices, removed tagline/pin and requested balanced rows plus hover. Local
+5209 now uses rose/apricot/cream with berry controls; tokens fill each row. A
+650ms glint and2px text lift run on fine-pointer hover only, inside stable targets.
+Touch/reduced/forced stay still. Filtering/NCR fallback/reset/Back remain.
+Source/startup: `frontend/prototypes/location-browse/README.md`. Preview:
+http://127.0.0.1:5209/#locations. Build, five viewport/hover groups and six existing
+interaction/state groups pass; note contrast≥5.25:1. Evidence/finish verdict:
+`data/location-browse-2026-12-11/refinement/review.md`.94 recursive main source
+hashes unchanged. Saved public data only; no deployment/backend/private data/
+collection/mail/real sign-in/commit/push. Physical devices/Safari untested.
+Supersedes the blue panel and below-notices placement in the initial prototype.
+
+## Location browsing prototype · December 11, 2026 (local only)
+
+User requested location tokens below the weekly notices, confirmed single-city
+selection with NCR/broad-region fallback, and the same section design with a
+unique color. Isolated prototype5209 adds a blue/aqua rounded panel, upcoming
+location counts, filtering and heading scroll/focus. All locations and Clear
+filters reset appropriately; exact event Back retains selection/scroll/focus.
+Uses existing verified city extraction, otherwise saved region; no geocoding or
+inference from organizer/title. NCR is a broad-only bucket. Generic country and
+online records remain in All locations. Counts are independent of other filters.
+
+Source/startup: `frontend/prototypes/location-browse/README.md`. Preview:
+http://127.0.0.1:5209/#locations. Saved December10 public JSON/clock/artwork;
+synthetic accounts, writes rejected. Main src/dist and production unchanged.
+Isolated build, four width groups and six interaction/state groups pass; contrast
+≥5.26:1 for secondary copy.94 recursive main-source hashes unchanged. Evidence:
+`data/location-browse-2026-12-11/review.md`. Independent finish review: ship for the local prototype. Physical devices/Safari/live feed untested. No backend,
+private data, collection, mail, sign-in, deployment, commit or push. The earlier
+audience-restriction discussion remains a proposal, not an implemented rule.
+
+## Readable About event and tap collapse deployed · December 10, 2026
+
+User approved publication. Live at https://communit-ph.tech: expanded long plain
+descriptions now have source section headings, separated paragraphs and a68ch
+reading measure. Tapping the expanded heading/text collapses it and recovers the
+About heading below the masthead. Original wording/order, compact excerpt,
+formatted emphasis/bullets, selection, keyboard controls and exact Back remain.
+Only App.tsx, event-copy.tsx and event-reading.css changed.
+
+Fresh live export reproduced19 assets. Build,31 candidate regressions, five
+candidate and five public browser groups,12 installer/recovery cases and18 public
+asset hashes pass. Two known delayed-image assertions remain excluded with prior
+unchanged-baseline evidence. All227 source,81 frontend and11 protected hashes
+verify;77 prior assets retained. Health/metadata and public event data unchanged
+except generated_at. API/Caddy and timers unchanged. Candidate5216 stopped;
+previews5207/5208 retained. Physical devices/Safari untested. No backend restart,
+private data/mail/collection/real sign-in/Vercel/commit/push.
+
+Release20261210T152917Z (23:29:17 PHT). Backup:
+/var/backups/communit/about-readable-20261210T152917Z.
+Evidence/guarded rollback: data/about-readable-live-2026-12-10/review.md.
+Never restore private databases or overwrite later releases. Supersedes local-only
+status of readable About text and tap-to-collapse.
+
+## Readable About event text · December 10, 2026 (local only)
+
+Long expanded plain descriptions now separate existing paragraphs and emphasize
+short source section labels. Original wording/order, formatted bullets/emphasis,
+compact excerpt and tap-to-collapse remain. 68ch measure, 18px paragraph gaps and
+18px section headings; existing face/colors retained. Runtime: event-copy.tsx and
+event-reading.css. Build,31 regressions and four responsive/expanded-text groups
+pass. Two known delayed-image tests excluded with prior baseline evidence.
+Preview: http://127.0.0.1:5208/?event=1f9e70098f7151f4bc2c5252.
+Evidence/startup: data/about-readable-2026-12-10/review.md. Not deployed; earlier
+previews preserved. No backend/private data/mail/collection/sign-in/commit/push.
+Physical devices/Safari untested.
+
+## Compact mobile UI and blue calendar deployed · December10,2026
+
+User approved publication. Live at https://communit-ph.tech: compact44px mobile
+filter dropdown rows with bounded scrolling; logo/search/Sign in in a64px header;
+Events/Courses/Sources hidden through600px; no visible search placeholder;56px
+blue-gradient calendar disclosure. Accessible labels, selection/reset, keyboard,
+Back/focus and tablet/desktop behavior remain. Only five runtime files changed.
+
+Fresh live export reproduced all19 assets.41 candidate regressions pass (39 initial,
+two timing-sensitive tests passed after controlling their clock without weakening
+assertions), five candidate and five public journeys pass, as do12 installer/
+recovery cases and18 public asset hashes. One pre-existing390px debounce-geometry
+assertion remains excluded with baseline evidence. All227 source,78 frontend and11
+protected hashes verify;74 prior assets retained. Public health/metadata/events
+unchanged except generated_at. API52704/Caddy3676 and timer/known collector states
+unchanged. Main approved sources match production; temporary5216 stopped,5206 and
+other previews retained. No backend restart/private data/mail/collection/real
+sign-in/Vercel change/commit/push. Physical devices/Safari untested.
+
+Release20261210T151600Z (23:16PHT). Backup:
+/var/backups/communit/mobile-ui-20261210T151600Z.
+Evidence/guarded rollback: data/mobile-ui-live-2026-12-10/review.md.
+Never restore private databases or overwrite later releases. Supersedes local-only
+status of compact dropdown, mobile navbar and blue-gradient calendar below.
+
+## About event tap to collapse · December 10, 2026 (local only)
+
+Expanded About heading/description taps now collapse the disclosure and recover
+an offscreen heading below the masthead. See more receives focus; normal button,
+text selection, nested actions, touch scrolling and history remain. Only runtime
+App.tsx changed. Isolated build and four touch/layout groups (320/390/820/1440px)
+pass. 31 existing regressions pass; two delayed-image assertions reproduce on
+unchanged preview5206. Evidence: data/about-collapse-2026-12-10/review.md.
+Preview: http://127.0.0.1:5207/?event=1f9e70098f7151f4bc2c5252.
+Prior previews preserved; not deployed. Physical devices/Safari untested.
+No backend/private data/mail/collection/sign-in/commit/push.
+
+## Blue gradient mobile calendar · December10,2026 (local only)
+
+User requested blue gradient. Mobile calendar disclosure now fades deep blue to
+cobalt to brighter blue with light text/icons. Only two listing-tools.css rules
+changed. Build and four rendered checks pass:320/390/820px, forced colors,
+open/close and no overflow. Text contrast≥5.08:1; icon contrast≥3.60:1. Evidence:
+data/mobile-navigation-2026-12-10/blue-gradient/. Preview5206 updated; not deployed.
+
+## Compact mobile navbar and visible calendar · December10,2026 (local only)
+
+User requested hiding Events/Courses/Sources on mobile while keeping Sign in,
+search in the top row without placeholder text, and a more noticeable calendar.
+Through600px the normal header is64px with logo/search/account; enlarged labels
+wrap. Calendar has a56px cobalt icon/tint/outline disclosure. Mobile filters retain
+the compact dropdown, with centered viewport-sized popovers. Accessible search
+name, keyboard order and visible Back focus remain; desktop/tablet layouts retain
+existing behavior. Hidden navigation decorations no longer cause phone overflow.
+
+Build and41 Chromium regression tests pass, including320/390/600px, short landscape,
+forced colors, doubled text, signed-in fixture, calendar/date jumps, filters and
+exact event Back. Six layout captures have no horizontal overflow. One previously
+reproduced390px debounced-search baseline assertion remains excluded/documented.
+Preview: http://127.0.0.1:5206/#events; screenshot /mobile-navigation.png.
+Evidence: data/mobile-navigation-2026-12-10/review.md. Main-source/local-build only;
+no deployment/backend/private data/mail/collection/sign-in/commit/push. Physical
+devices/Safari untested. Earlier previews preserved.
+
+## Compact mobile dropdown · December10,2026 (local only)
+
+User requested less screen coverage. Mobile-only listing-tools.css now tightens
+spacing, limits the options to156px/28dvh and keeps count/Clear/Show results on one
+wrapping footer row. Options/fields retain16px text and44px targets. At390×844,
+expanded picker height is684→430px (37% shorter); closed368→270px. At320px the
+expanded picker is430px. Dropdown flow, handlers and desktop CSS are unchanged.
+
+Isolated build, six existing mobile browser tests and four visual/touch checks
+pass, including short landscape, forced colors, doubled text, keyboard, scrolling
+without selection, reset and exact event Back/focus. Physical devices/Safari
+untested. Preview: http://127.0.0.1:5206/#events; image /mobile-dropdown.png.
+Evidence: data/mobile-filters-2026-12-10/compact/review.md. Main-source/local-build
+only; no deployment/backend/private data/collection/mail/sign-in/commit/push.
+Supersedes the preceding dropdown dimensions; earlier previews preserved.
+
+## Mobile dropdown redesign · December10,2026 (local only)
+
+User clarified that the mobile dropdown itself should be improved. This supersedes
+the earlier bottom-sheet/chip approach below. Interest and Attendance retain their
+dropdown flow inside the navbar filter popover. Through600px each opens a compact
+vertical list with48px rows, cobalt selected state/checkmarks and bounded scrolling.
+Selection applies immediately and closes the list. Keyboard browsing/typeahead,
+inner-before-outer Escape, outside dismissal and focus restoration are supported.
+Desktop/tablet native selects, query/counts/Clear/Show results and exact Back remain.
+
+Isolated build, six mobile browser tests and21 existing regressions pass. Four
+captures/touch-swipe checks include forced colors and actual doubled text. Existing
+390px search heading geometry failure remains reproduced in unchanged baseline.
+Physical devices/Safari untested. Preview: http://127.0.0.1:5206/#events; screenshot:
+http://127.0.0.1:5206/mobile-dropdown.png. Startup: frontend/prototypes/mobile-filters/README.md.
+Evidence: data/mobile-filters-2026-12-10/dropdown/review.md. Main source/local build
+only; no deployment/backend/private data/collection/mail/sign-in/commit/push.
+
+## Mobile filter selection · December 10, 2026 (local only)
+
+User supplied Android's full-screen Interest select and requested easier mobile
+selection. Main listing-tools.tsx/css now use a bottom-aligned nonmodal popover
+through600px with native radio chips for Interest and Attendance, selected checks,
+16px text and44px targets. Choices scroll; Close/count/Clear/Show results remain
+reachable. Immediate filtering, search composition, calendar and exact event Back
+remain. Desktop/tablet keep native selects; desktop panel is pixel-identical.
+
+Isolated production build,27 browser tests and seven visual/overflow scenarios
+pass, including touch taps/swipe, keyboard, forced colors, doubled text, short
+landscape and focus restoration. Text contrast≥5.49:1. One existing390px normal-
+motion search heading assertion reproduces the same22.09375px shift in the unchanged
+deployed baseline; see baseline-test.log. Physical devices/Safari remain untested.
+Preview: http://127.0.0.1:5206/#events; comparison `?layout=before#events`.
+Startup: `frontend/prototypes/mobile-filters/README.md`. Evidence:
+`data/mobile-filters-2026-12-10/review.md`. Main source/local build only; no deployment,
+backend/private data, collection, mail, sign-in, commit or push. Prior previews intact.
+
+## Compact event detail footer deployed · December 10, 2026
+
+User requested removal of the footer logo and email reminder on event details,
+then approved shipping. Reading routes now omit the footer identity/tagline and
+email invitation, leaving a compact lilac utility footer with listing check,
+Contact, copyright and timezone. Header logo, homepage footer and in-content
+email invitation remain unchanged. Only warm-discovery.tsx/footer-community.css
+changed; main source matches the deployed release.
+
+Fresh live baseline reproduced19 assets. Candidate build, five candidate and
+five public Chromium groups,12 installer/recovery cases and18 public asset hashes
+pass. Covers320/390/1350px, forced colors, doubled text,44px Contact and exact
+Contact/event Back focus/scroll. All227 source,75 frontend and11 protected hashes
+verify;71 prior assets retained. Health/metadata/events and service/timer states
+unchanged. Physical devices/Safari untested. Candidate5216 stopped; older previews
+preserved. No backend restart/private data/collection/mail/sign-in/Vercel/commit/push.
+
+Release20261210T141018Z (22:10:18PHT). Backup:
+`/var/backups/communit/event-footer-20261210T141018Z`.
+Evidence/guarded rollback: `data/event-footer-live-2026-12-10/review.md`.
+Never restore private databases or overwrite later releases. Supersedes the
+full community footer on event details only.
+
+## Lilac digest and confirmation emails deployed · December 10, 2026
+
+User approved publication. Both email templates now use the approved lilac/mint
+frame, pale inset, plum text and readable links on the existing Azure app.
+Confirmation has an outlined purple action; weekly digest includes HTML alongside
+its original plain text. Only backend/account_email_templates.py and account_mail.py
+were installed. Selection/order/caps, saved markers, optional learning, consent,
+tokens, expiry, transport and delivery controls remain unchanged.
+
+Fresh live baseline matched the approved preview's baseline. Retained75 Python
+checks and23 browser scenarios;12 disposable installer/recovery cases passed.
+Staged and installed sandbox probes each passed confirmation plus three digest
+variants with identical plain text/headers and matching action links. Network was
+disabled; preflight read metadata/SQLite header only, with no live SQLite connection.
+All227 source hashes,72 frontend hashes and11 protected hashes verify. Public
+health/homepage/logo returned200 with unchanged bodies. API52704/Caddy3676 and
+collector/health states are unchanged. Mail timer was briefly paused then restored
+active/enabled; no manual outbox pass or test email. Actual inbox rendering untested.
+
+Release20261210T134104Z (21:41:04PHT). Source-only backup:
+`/var/backups/communit/lilac-email-20261210T134104Z/`.
+Evidence/recovery: `data/lilac-email-live-2026-12-10/review.md`.
+Never restore private databases or overwrite later source releases for this change.
+Local preview5218 and all other previews remain. No frontend deployment, web
+restart, real account mutation, collection, Vercel change, Git commit or push.
+This supersedes the lilac emails' local-only status below.
+
+## Lilac digest and confirmation emails · December 10, 2026 (local only)
+
+User supplied the lilac/mint signup email illustration and requested that treatment
+for the weekly digest and confirmation. Both now share a600px lilac/mint frame,
+pale white inset, original optional logo, plum type and readable links. Confirmation
+uses an outlined purple action; digest has dated event rows, saved markers and the
+optional learning section. Plain text, subjects, selection/order/caps, consent,
+tokens, expiry, worker transport/schedule and send controls remain unchanged.
+Only runtime account_email_templates.py and three account_mail.py lines changed.
+
+All75 isolated account/mail tests, five exact baseline plain-text/header comparisons
+and23 Chromium scenarios pass. Includes320/390/900px, section variants, long titles,
+doubled text, blocked images, stripped head CSS and forced colors. Links≥44px,
+no overflow/external requests/writes; conservative text contrast≥5.38:1. Independent
+finish review: ship locally. Actual inbox clients/physical devices remain untested.
+Detector purple/palette findings reflect the requested existing account palette;
+no ignore entries or global design-system changes were made.
+
+Preview http://127.0.0.1:5218/ remains running with discarded in-memory fixtures and
+inert local actions. Startup: `data/lilac-email-2026-12-10/serve.py` after `preview.py`;
+evidence/review in the same directory. Capture set: `.impeccable/review/lilac-email/`.
+No deployment, live/private data operation, real email, collection, service restart,
+Git commit or push. The December9 live confirmation design remains unchanged;
+this local HTML digest does not establish a live release.
+
+## Email-first account welcome deployed · December 10, 2026
+
+User approved publication. Live at https://communit-ph.tech/?view=account: compact
+email-first signup, soft lilac-white invitation, two-tone headline, larger Google
+action and lilac/mint illustrative email preview. Native checkbox previews the
+learning section without saving/sending. Back reads “Back”; normal sign-in,
+truthful capability copy and signed-in settings remain. Desktop1350×610 fits;
+phones/expanded content scroll naturally. Production currently reports email
+delivery available; the page uses that capability, not the preview fixture.
+
+Fresh live baseline reproduced19 build assets. Only accounts.tsx/accounts.css
+changed. All18 account/navigation regressions,10 candidate layout/interaction
+groups, six pixel-identical approved/settings comparisons,12 installer/recovery
+cases and three public browser journeys pass. Public Back scroll delta0;
+18 public asset hashes, health/metadata and unchanged event data pass. All227
+source,72 frontend and11 protected hashes verify;68 prior assets retained.
+All181 captured local source/build/prototype hashes unchanged. API52704/Caddy3676
+and timer/known collector state unchanged. Candidate5216 stopped; preview5205
+and earlier previews retained. No backend restart, private data, collection,
+mail, real sign-in, Vercel change, commit or push. Physical devices/Safari and
+actual authenticated delivery remain untested.
+
+Release20261210T132859Z (21:28:59PHT). Backup:
+`/var/backups/communit/account-welcome-20261210T132859Z`.
+Evidence/guarded rollback: `data/account-welcome-live-2026-12-10/review.md`.
+Never restore private databases. Supersedes signed-out welcome local-only status.
+
+## Warmer account invitation · December 10, 2026 (local only)
+
+User approved the right email preview and requested a more inviting left side.
+The invitation now has a soft lilac-white surface, a two-tone headline, larger
+Google action, warmer lead and compact icon-led delivery/privacy notes. The
+right preview is pixel-identical at1350×610. Default desktop still fits610px;
+phones and expanded content scroll naturally. Back and signed-in settings remain.
+Production build,18 account/navigation regressions and final six-width,
+keyboard/toggle, capability, forced-color and doubled-text checks pass. Preview:
+http://127.0.0.1:5205/?view=account&preview_account=guest (detached server healthy).
+Evidence: `data/account-welcome-2026-12-10/invitation-polish/review.md`.
+Main-source/local-build only; no deployment, backend/private data, real sign-in,
+mail, collection, commit or push. Physical devices/Safari remain untested.
+
+## Email-first account welcome · December 10, 2026 (local only)
+
+User made email updates the primary signup reason. accounts.tsx/css now lead
+with “Community, in your inbox.” and a lilac/mint illustrative email preview.
+A native checkbox previews the optional learning section; nothing is saved/sent.
+Contributor credit is a small secondary note; the nickname demo is removed.
+Actual delivery availability, privacy, Google action, signed-in settings and
+Back/focus remain. Default1350×610 still fits; expanded content scrolls naturally.
+Build,18 account/navigation regressions, six widths, preview toggle/isolation,
+keyboard/reload, capability states, forced colors, doubled text and touch Back
+pass. Evidence: `data/account-welcome-2026-12-10/email-focus/review.md`.
+Detached preview5205 remains available. Main-source/local-build only; no live,
+backend, private data, real sign-in/mail, collection, commit/push changes.
+Physical devices/Safari untested. Supersedes the nickname preview below.
+
+## Compact, interactive account welcome · December 10, 2026 (local only)
+
+User requested a shorter, more inviting signed-out account page and “Back,” then
+asked to consult sources first. Luma/Meetup signup references informed a compact
+lilac/mint invitation beside a live contributor-name preview. Preview text stays
+in component memory; no saving or request. Privacy and capability-driven email
+copy remain. Existing Back handler and signed-in layout are preserved; session
+arrival retains heading focus without overriding a focused control.
+
+Only runtime accounts.tsx/css changed. Preview:
+http://127.0.0.1:5205/?view=account&preview_account=guest (`&layout=before` compares).
+At1350×610 the default page fits without scrolling (815→610px);390px is113px
+shorter. Build,18 account/navigation regressions, seven widths, forced colors,
+doubled text, touch Back/focus and preview isolation checks pass. Signed-in
+geometry matches production. Contrast≥5.80:1. Evidence:
+`data/account-welcome-2026-12-10/review.md`; startup:
+`frontend/prototypes/account-welcome/README.md`. Main source only; live/dist and
+prior previews preserved. No deployment, backend/private data, real sign-in,
+mail, collection, commit or push. Physical devices/Safari remain untested.
+
+## Consistent mobile listing deployed · December 10, 2026
+
+User approved the final mobile cards and requested publication. Live at
+https://communit-ph.tech: all text stays right of80px artwork, posters center
+vertically, and untagged cards put the arrow beside location without an empty
+bottom row. Compact natural heights, full copy, exact Back/focus and calendar
+clearance remain. Desktop styles and other live features are preserved.
+
+Fresh live export reproduced all19 build assets. Only explore-board.tsx and
+listing-card-glass.css changed. All10 candidate groups match the approved preview;
+two touch-emulation,12 installer/recovery and four public browser groups pass.
+All18 public asset hashes, health/metadata and unchanged public events except
+generated_at pass. All227 source,69 frontend and11 protected hashes verify;
+65 older assets retained. Main sources match production. API52704/Caddy3676 and
+timer/known collector states unchanged. Temporary5216 stopped; preview5204 retained.
+
+Release20261210T123654Z (20:36:54PHT). Backup:
+`/var/backups/communit/mobile-listing-20261210T123654Z`.
+Evidence/guarded rollback: `data/mobile-listing-live-2026-12-10/review.md`.
+Never restore private databases. No backend restart, private data, collection,
+mail, real sign-in, Vercel change, commit or push. Physical devices/Safari untested.
+This supersedes the mobile listing's local-only status below.
+
+## Centered mobile posters and compact untagged cards · December 10, 2026 (local)
+
+User requested vertically centered images and removal of empty card bottoms.
+Only the mobile CSS in `frontend/src/listing-card-glass.css` changed: posters
+center beside the complete text column, and cards without a topic place the arrow
+beside location instead of reserving an empty topic row. The supplied n8n card is
+23.39px shorter at390px. All text stays right; desktop CSS is unchanged.
+Preview5204 rebuilt. Build and12 Chromium layout/touch groups pass. Evidence/captures: `data/mobile-listing-2026-12-10/centered/`.
+No deployment; physical devices/Safari untested. Existing previews preserved.
+
+## Mobile cards: all text beside the poster · December 10, 2026 (local only)
+
+User rejected the first mobile spacing pass and requested every text field on the
+right of the image. The phone card now uses80px artwork beside one natural-flow
+text column: time/title, organizer, location, topic. Padding/gap are12px; titles17px,
+organizer13px, location12px and topic11px. A32px arrow sits in the text column's
+bottom row; the full card remains the existing large link target. Heights follow
+content. This supersedes the full-width metadata rows in the previous pass.
+
+Only the mobile block in `frontend/src/listing-card-glass.css` changed this pass.
+Preview5204 is rebuilt. Production build,10 Chromium layout/navigation groups and
+two normal-motion touch-emulation groups pass, including all text staying right,
+320–1440px, doubled text, forced colors, missing fields, poster/arrow taps, exact
+Back and calendar clearance. Desktop CSS is byte-identical to the previous pass.
+Evidence: `data/mobile-listing-2026-12-10/right-column/`. Physical devices/Safari
+untested. Main source/local build only; not deployed. Prior previews preserved.
+
+## Consistent mobile event listing · December 10, 2026 (local source only)
+
+User supplied phone screenshots with uneven card title/metadata spacing. Main
+`explore-board.tsx` now groups time/title; `listing-card-glass.css` gives phones
+80px posters,18px full titles,16px padding, full-width organizer/location and a
+separate topic/44px arrow row. Natural card heights and existing facts/actions,
+glass/palettes, calendar and exact Back remain. Desktop geometry unchanged.
+
+Preview: http://127.0.0.1:5204/#events; comparison `?layout=before#events`.
+Startup: `frontend/prototypes/mobile-listing/README.md`. Isolated production build,
+10 Chromium scenario groups, four desktop geometry comparisons and two normal-
+motion touch-emulation groups pass. Includes320–1440px, forced colors, doubled
+text, long/missing fields, poster/arrow taps, Back/focus and calendar clearance.
+Evidence: `data/mobile-listing-2026-12-10/review.md`. Physical devices/Safari untested.
+Main source changed; live/main dist and prior previews preserved. Fixture-only
+server5204. No deployment, backend/private data/mail/collection/commit/push.
+
+## Community footer with lilac email panel deployed · December 10, 2026
+
+User approved the footer and requested the lilac email treatment first. Live at
+https://communit-ph.tech: large original identity, warm/lilac surface, lilac/mint
+email panel with white44% glass inset and outlined purple action. Freshness,
+Contact, existing Privacy visibility, account states and exact Back remain.
+Phones/doubled text reflow; event backgrounds cannot override footer contrast.
+
+Fresh live baseline reproduced19 assets exactly. Initial manifest guard stopped
+before site mutation because the account CSS had just been deployed; rebuilt on
+that new baseline and preserved it byte-for-byte. Four runtime files changed.
+All17 candidate,3 doubled-text,3 event-background,16 installer/recovery and3 public
+browser groups pass. All18 public asset hashes, health/metadata and unchanged
+public events (except generated_at) pass. All227 source,66 frontend and11 protected
+hashes verify;62 old assets retained. Main four source files match production.
+
+Release `20261210T114836Z` (19:48PHT). Backup:
+`/var/backups/communit/footer-community-20261210T114836Z`.
+Evidence/guarded rollback: `data/footer-community-live-2026-12-10/review.md`.
+Never restore private databases. API52704/Caddy3676 and timer/collector states
+unchanged. Candidate5216 stopped; preview5203 and others preserved. No backend
+restart, private data, collection, email, real sign-in, Vercel change, commit or
+push. Physical devices/actual delivery untested. Supersedes footer local-only
+status below; canonical footer design documentation now reflects approval.
+
+## Compact account layout and colors deployed · December 10, 2026
+
+User authorized publication at https://communit-ph.tech. Compact account layout
+now uses a shared title/identity row, side-by-side contributor/email settings,
+and shorter data/deletion row. Email preferences has lilac/mint gradients, white
+glass and plum controls; Sign out is a red outlined44px button; account data has
+faint blue. Regular owner view fits1366×768 and1153×760; phones/expanded states
+scroll naturally. All copy, handlers, normal sign-in and exact Back remain.
+
+Fresh live export reproduced all19 baseline assets. Only accounts.css changed;
+preview labels/clock/synthetic accounts stay local. All16 candidate checks, four
+approved-design comparisons,12 installer/recovery cases, three public journeys
+and three live-asset synthetic account checks pass. All18 public asset hashes,
+metadata/health and events excluding generated_at pass. All226 source,63 frontend
+and11 protected hashes verify;59 prior assets retained. API52704/Caddy3676 and
+timer/known collector state unchanged. Main account CSS matches production.
+
+Release20261210T114531Z (19:45:31 PHT). Backup:
+`/var/backups/communit/account-compact-20261210T114531Z`.
+Evidence/guarded rollback: `data/account-compact-live-2026-12-10/review.md`.
+Never restore private databases. Candidate5217 stopped; previews5202/5203 and
+unrelated work preserved. Concurrent footer work was excluded from this release;
+preinstall live state matched the baseline. No backend restart/private data,
+collection/mail/real sign-in/Vercel change/Git commit/push. Actual delivery and
+physical devices remain untested. Supersedes account layout/colors local-only status.
+
+## Lilac glass community footer · December 10, 2026 (local only)
+
+User requested references and a stronger footer prototype. Preview5203 extends
+latest saved event-depth release: larger existing CommunIT identity, lilac/warm
+surface, white-glass account-aware email invitation and solid plum action. Check
+date/disclaimer, Contact, existing Privacy visibility and exact account/contact
+Back remain. Stacks at760px; actual doubled text reflows. Event pages keep the
+footer’s own readable gradient over poster colors; forced colors uses Canvas.
+
+References: Luma closing invitation and Coterie brand/email hierarchy. Preview:
+http://127.0.0.1:5203/?preview=footer#footer; compare with `&footer=before`.
+Source/startup: `frontend/prototypes/footer-community/README.md`. Build,17 browser
+scenario groups,3 doubled-text cases and3 event-background cases pass; conservative
+body contrast≥5.78:1. Final independent review: ship locally. Evidence:
+`data/footer-community-2026-12-10/review.md`. Main/source/dist/release hashes unchanged;
+unrelated account-compact CSS changed concurrently and was preserved. Earlier
+previews untouched. Fixture-only loopback server; no backend, private data, real
+sign-in, mail, collection, deployment, Git commit or push. DESIGN.md unchanged.
+
+## Account panel colors · December 10, 2026 (local only)
+
+Preview5202 now gives Email preferences the requested lilac/mint gradient, white
+44% glass inset and plum/purple controls. Sign out is a red outlined44px button;
+owner access stays separate. Your account data has a faint blue#eef5fc surface.
+Original copy, handlers and compact desktop fit remain. Opaque/forced-color
+fallbacks retained. All16 layout and four color/fallback groups pass; conservative
+rendered body contrast≥4.62:1. All95 protected source/build hashes unchanged.
+Preview/source: `frontend/prototypes/account-compact/README.md`. Evidence:
+`data/account-compact-2026-12-10/color-treatment/` and review.md. Main/live and
+other previews unchanged; no backend/private data/mail/deployment/commit/push.
+
+## Compact account page · December 10, 2026 (local only)
+
+User requested less account-page scrolling. Preview5202 uses the saved latest
+release with a CSS-only overlay: title/identity share a row, Contributor name and
+Email preferences sit side by side, and account data/deletion form a short lower
+row. All original copy and controls remain. Default owner state fits1366×768 and
+1153×760 including footer. Below800px it stacks; enlarged/expanded states scroll
+naturally. No fixed content heights, hidden sections or internal scrollbars.
+
+Preview: http://127.0.0.1:5202/?view=account&preview_account=owner
+Compare with layout=before. Source/startup: `frontend/prototypes/account-compact/README.md`.
+Saved public fixtures/synthetic accounts; all server writes/sign-in/mail rejected.
+All16 Chromium groups pass, including exact event Back/focus, content parity,
+44px targets, phones, forced colors, long identity and doubled text. A heading
+wrap correction handles enlarged text. Evidence: `data/account-compact-2026-12-10/review.md`.
+All95 captured main-source/saved-build hashes unchanged. Primary visual review;
+independent reviewer tools unavailable. Main/live and earlier previews preserved.
+No deployment, backend/private data, collection, mail, Git commit or push.
+
+## Event poster depth, lilac glass and recommendations deployed · December 10, 2026
+
+User authorized the approved prototype at https://communit-ph.tech. Event posters
+now tilt under the mouse with soft depth shadows/reflection inside a stable wrapper.
+Touch/reduced/forced stay flat. Email notice has lilac-led gradients and white glass;
+related events have real thumbnails, dates and responsive cards. Existing facts,
+account states, registration and exact recommendation/account Back remain intact.
+
+Built from a fresh live export with all19 original assets reproduced exactly.
+Only five runtime files changed: App.tsx, accounts.tsx, main.tsx, plus depth.css and
+poster-depth.tsx. Prototype clock/account restrictions/labels are excluded; normal
+sign-in and static-snapshot guards preserved. Calendar reminder stays local.
+All14 candidate browser groups,16 installer/recovery cases and three public journeys
+pass. Prior exact-design contrast≥6.77:1 and independent motion review retained.
+All18 public asset hashes, health/metadata and unchanged event data except generated_at
+pass. All226 source,60 frontend and11 protected hashes verify;56 old assets retained.
+Main five source files match production; unrelated work and preview5201 preserved.
+
+Release `20261210T111003Z` (19:10 PHT). Backup:
+`/var/backups/communit/event-depth-20261210T111003Z`.
+Evidence/guarded rollback: `data/event-depth-live-2026-12-10/review.md`.
+Never restore private databases. API52704/Caddy3676 and timer/known collector states
+unchanged. Temporary5216 stopped. No backend restart, private data, collection, mail,
+real sign-in, Vercel change, Git commit or push. Physical devices/actual delivery
+remain untested. This supersedes these three features' local-only status below.
+
+## Event poster depth, lilac glass and recommendations · December 10, 2026 (local only)
+
+User requested prototype first. A separate copy of the latest weekly-colors release
+adds bounded pointer tilt to the event poster, stronger soft shadows and a restrained
+reflection. The outer hit area/layout stays still; touch/reduced/forced remain flat.
+Scroll/blur/preferences/resize/unmount reset motion. No animation loop or dependency.
+Email notice uses a lilac-led gradient and white glass with existing copy/account
+visibility. Related events gain real thumbnails, clearer dates and complete titles,
+three columns on wide screens and stacked rows below 1100px. Existing Back preserved.
+
+Preview: http://127.0.0.1:5201/?event=1f9e70098f7151f4bc2c5252&preview_account=pending
+Real poster: same URL with event=64271d19bd21d4ea0ad81412. Add depth=before to compare.
+Synthetic accounts, saved Dec10 clock/public fixtures; all writes/sign-in/mail disabled.
+Source/startup: `frontend/prototypes/event-depth/README.md`. Build, 14 Chromium groups,
+four artwork/reset groups and notice contrast above6.77:1 pass. Independent motion
+review: ship local prototype. Pointer capture samples geometry, not physical smoothness.
+Forced-color image-decode harness correction documented; no app fix needed.
+Evidence: `data/event-depth-2026-12-10/review.md`. All226 protected source/release hashes
+unchanged. Main/live and earlier previews preserved; server5201 remains running.
+No deployment, backend/private-data operation, collection, email, commit or push.
+
+## Weekly gradient and glass cards deployed · December 10, 2026
+
+User authorized the new weekly designs at https://communit-ph.tech. New this week
+uses mint/lime/butter with lilac; Registration closing soon uses peach/coral/gold
+with lilac and rust deadline text. Both have readable white glass event rows,
+12px backdrop blur and opaque/forced-color fallbacks. Existing sliders, hover
+motion and the just-deployed polished listing remain intact. Calendar reminder
+stays local. Only `frontend/src/weekly-home.css` changed; main local CSS now matches.
+
+Fresh live export reproduced all 19 baseline assets exactly. Six candidate and
+three public browser groups, 12 installer/recovery cases, 18 public asset hashes,
+health/metadata and unchanged events (except generated_at) pass. All 224 source,
+57 installed frontend and 11 protected hashes verify; 53 old assets retained.
+Exact approved overlay retains prior measured contrast evidence of at least 6.13:1.
+
+Release `20261210T104633Z` (18:46 PHT). Backup:
+`/var/backups/communit/weekly-colors-20261210T104633Z`.
+Evidence and guarded rollback: `data/weekly-colors-live-2026-12-10/review.md`.
+Never restore private databases. API 52704/Caddy 3676 and timers/known collector
+state unchanged. Candidate 5216 stopped; previews 5199/5200 and earlier preserved.
+No backend restart, private data, collection, mail, sign-in, Vercel change, Git
+commit or push. Physical devices and authenticated delivery remain untested.
+This supersedes the approved weekly gradient/glass palette's local-only status.
+
+## Polished glass event listing deployed · December 10, 2026
+
+User authorized publication to https://communit-ph.tech. Approved listing uses
+one continuous white glass face, evenly inset184px desktop posters,22px titles,
+centered arrows and soft shadows. Phones keep full-width organizer/location.
+Existing gray, tilt/reset timing and quiet/forced-color handling remain; no bevel.
+Runtime poster sampling replaces fixture-ID colors, using the existing bounded
+cache near the viewport and a readable blue fallback when sampling is denied.
+
+Fresh live export reproduced all19 baseline build files exactly. Only four runtime
+files changed (two additions); other live features and unrelated prototypes stay
+as they were. Eight candidate browser groups,4096 color-contrast samples,16
+installer/recovery cases and three public journeys pass. All18 public asset hashes,
+health, metadata and event-data equality (except generated_at) pass. All224 source,
+54 installed frontend and11 protected hashes verify;50 prior assets retained.
+Main four local source files match production; unrelated dirty work preserved.
+
+Release20261210T103606Z (18:36 PHT). Backup:
+`/var/backups/communit/listing-glass-20261210T103606Z`.
+Evidence/guarded rollback: `data/listing-glass-live-2026-12-10/review.md`.
+Never restore private databases. API52704/Caddy3676 and timer/collector states
+unchanged. Candidate5216 stopped; prototype5200 and earlier previews preserved.
+No backend restart, private data, collection, mail, sign-in, Vercel change, commit
+or push. Physical-device motion and authenticated delivery remain untested.
+This supersedes the listing design's local-only status below.
+
+## Event listing alignment polish · December 10, 2026 (local only)
+
+User liked the direction but called the offset treatment janky. Preview5200 now
+uses a continuous glass face with evenly inset184px desktop posters,22px titles,
+centered arrows and softer visible image shadows. Poster depth reduced to12px;
+existing tilt input/timing remain. Phones use16px padding and full-width metadata.
+Poster-derived palettes and gray background retained. Five Chromium groups pass
+desktop/tablet/phones/reduced motion, hit targets, exact Back/focus and no overflow.
+Preview: http://127.0.0.1:5200/#events. Current evidence:
+`data/event-listing-glass-2026-12-10/alignment-polish/review.md`.
+Supersedes overlapping artwork below. Main/live and other previews unchanged;
+no backend, private data, mail, collection, deployment, commit or push.
+
+## Poster-led event listing · December 10, 2026 (local only)
+
+User asked to pick and implement the strongest reference direction. Preview5200
+combines Apple Invites color atmosphere with DICE poster emphasis:196px desktop
+artwork overlaps white glass,24px titles, stronger time/topic treatments and the
+existing arrow at right. Phones span organizer/location beneath poster/title.
+Twenty-three cached public posters supply static CSS palette rules; unmatched
+events use blue. These are fixture rules, not production runtime sampling.
+Existing gray, strong poster shadows and tilt remain; no ribbing or bevel.
+
+Preview: http://127.0.0.1:5200/#events. Source/startup:
+`frontend/prototypes/event-listing-glass/README.md`. Six Chromium groups pass:
+desktop/tablet/phones/quiet/forced colors, poster/arrow hit targets, keyboard
+navigation and exact Back/focus. Final secondary text contrast is at least4.65:1
+against even the darkest sampled tint. Evidence:
+`data/event-listing-glass-2026-12-10/poster-glass/review.md`.
+Main/live and prior previews unchanged. No backend, private data, mail, collection,
+deployment, commit or push. This supersedes the previous white-only material.
+
+## Brighter white glass listing · December 10, 2026 (local only)
+
+Preview5200 now has prominent white reflections over translucent frosted faces,
+18px backdrop blur and soft downward card shadows. Existing #dfe1df page gray,
+strong poster shadows and tilt remain. No ribbing, bevel or rear plate. Opaque
+fallback #f3f4f3; existing forced colors retained. Desktop1440px and touch390px
+checks/captures pass, including poster links, tilt/quiet state and no overflow.
+Preview: http://127.0.0.1:5200/#events. Evidence:
+`data/event-listing-glass-2026-12-10/white-glass/review.md`.
+Supersedes the opaque gray-backed material below. Main/live and other previews
+unchanged; no backend, private data, mail, collection, deployment, commit or push.
+
+## Smooth gray event listing refinement · December 10, 2026 (local only)
+
+User removed the fluting and bevel from preview5200. Listing cards now have a
+smooth white-to-existing-gray (#dfe1df) gradient, with no rear plate, border or
+inset edge. Page gray remains unchanged. Stronger offset soft poster shadows
+retain the raised-artwork effect and existing tilt. Four Chromium groups pass
+for desktop,390px/320px phones and reduced motion, including poster link targets,
+overflow and tilt state. Desktop/phone captures visually reviewed.
+Preview: http://127.0.0.1:5200/#events. Source/startup:
+`frontend/prototypes/event-listing-glass/README.md`. Current evidence:
+`data/event-listing-glass-2026-12-10/smooth-gray/review.md`.
+This supersedes the fluted/beveled material below. Main/live and other previews
+unchanged; no backend, private data, mail, collection, deployment, commit or push.
+
+## 3D glass event listing · December 10, 2026 (local only)
+
+Preview5200 adapts the user's Spline screenshot into pale fluted glass listing
+cards with a shallow bevel and raised original posters. TikTok video access was
+blocked. CSS uses the existing pointer tilt and highlight variable; stationary
+hit targets, reveal, reset, full-card links and Back remain. Dark text stays sharp.
+Touch/reduced motion retain static depth; opaque and forced-color fallbacks remain.
+Weekly gradients come from frozen5199; later unrelated prototype changes are not
+merged. Main/live and earlier previews remain unchanged.
+
+Preview: http://127.0.0.1:5200/#events; comparison: `?listing=before#events`.
+Source/startup: `frontend/prototypes/event-listing-glass/README.md`.
+Six Chromium modes covered layout/navigation/quiet states. Baseline view-transition
+timing explained initial hit-test failures; a1px320px Back assertion passed its
+focused recheck. First-card contrast is at least5.60:1 across four widths. Actual
+pointer entry/exit and reduced-motion recaptures received independent review:
+ship the local prototype. Initial CLI captures did not trigger pointer tilt and
+are not used as motion proof. All149 protected source/build hashes unchanged.
+Evidence: `data/event-listing-glass-2026-12-10/review.md`.
+Detached fixture-only server5200; no backend, private data, mail, collection,
+deployment, Git commit or push. Physical-device smoothness remains untested.
+
+## Luminous weekly cards with glass rows · December 10, 2026 (local only)
+
+Preview5199 adapts the user's luminous lime/lilac reference: mint/lime/butter
+for New this week, warmer peach/coral/gold for Registration closing soon, with
+a shared lilac corner and white inset edge. Each event row has translucent white
+glass, background-only blur and solid dark text. Opaque reduced-transparency/
+unsupported-blur fallbacks and system forced colors remain. Earlier flat colors
+are at `palette=flat`; original colors at `palette=before`.
+
+Preview: http://127.0.0.1:5199/?preview=cards. Source/startup:
+`frontend/prototypes/weekly-card-colors/README.md`. Five Chromium groups pass;
+rendered gradient text contrast is at least6.13:1 across four widths. All144 main,
+local/copied/saved build hashes unchanged. Evidence:
+`data/weekly-card-colors-2026-12-10/gradient-glass/review.md`.
+Only detached preview5199 restarted; main/live and other previews preserved.
+No backend, private-data changes, collection, email, deployment, commit or push.
+
+## Separate lilac calendar email reminder · December 10, 2026 (local only)
+
+The user moved the reminder out of the calendar. Preview5198 now puts the same
+quiet lilac note in a separate panel below it, matching its painted width with a
+12px gap. It remains visible when the phone calendar is collapsed. The reminder
+keeps its natural height; small/short expanded calendars scroll within the shared
+rail budget with the calendar toggle reachable. The rail measurement includes
+both panels for date jumps. Copy, account-state behavior and exact Back remain.
+
+Preview: http://127.0.0.1:5198/#events. Source/startup:
+`frontend/prototypes/calendar-email-reminder/README.md`. The original nested version
+is superseded; original evidence is retained. Current evidence:
+`data/calendar-email-reminder-2026-12-10/separate-review.md`.
+Build and 22 Chromium groups pass across final/corrected runs, plus a normal-
+motion date-jump repeat. Independent review of thirteen captures/source: ship the
+local prototype. All 237 protected source/build hashes remain unchanged.
+Main/live and earlier previews are preserved. No private data, backend restart,
+collection, real sign-in, email, deployment, Git commit or push. Physical devices
+and real email delivery remain untested.
+
+## Weekly homepage and short opening deployed · December 10, 2026
+
+User authorized publication to https://communit-ph.tech. The full hero now reads
+“What’s on in Philippine tech.”, followed by blue New this week and lilac verified
+Registration closing soon sliders, external numbered controls, hover shake and
+paper-white glow, then the normal listing/calendar. Event rows open details;
+Back preserves exact slide/focus/scroll. The sidebar freshness board is replaced.
+
+The first-session opening reveals Find your next community, swaps ity → IT with
+commun stationary, and transfers the compact identity into the navbar. Nominal
+2.3s when ready; quiet modes, bounded loading and existing session markers remain.
+Production uses real time/live events and evidence-based eligibility labels; all
+preview clocks, banners/account guards stay local. The newer lilac event invitation
+and current account/contact behavior are preserved.
+
+Fresh live baseline reproduced19 build files exactly; only eight runtime files
+changed (two added). All47 candidate browser groups, three public journeys,
+16 installer/recovery cases and18 public asset hashes passed. Health, metadata and
+event-data equality (except generated_at) pass. All222 source,51 installed frontend
+and11 protected hashes verify;47 old non-index assets retained. API52704/Caddy3676
+and timers/known collector state unchanged. Main eight source files match release.
+
+Release stamp20261210T084924Z (16:49 PHT). Backup: `/var/backups/communit/weekly-home-20261210T084924Z`.
+Evidence and guarded rollback: `data/weekly-home-live-2026-12-10/review.md`.
+Never restore private databases. Temporary5214/5215 stopped; preview5197 and other
+previews preserved. No backend restart, private data, collection, email, real
+sign-in, Vercel update, Git commit or push. This supersedes weekly-home local-only
+status; physical-device motion and authenticated delivery remain untested.
+
+## Lilac email invitation deployed · December 10, 2026
+
+User selected Lilac and authorized the live update at https://communit-ph.tech.
+The event invitation now has fixed opaque lilac #e1d7ff, plum text/outlined action,
+16px corners and 20px padding (16px phones), independent of poster-derived page
+backgrounds. System forced colors, copy, subscription visibility, disclosure,
+account Back, primary registration and footer/listing styles are preserved.
+Prototype color controls remain local on 5196.
+
+Built from a fresh live export; original 19-file build reproduced exactly. Only
+`frontend/src/event-updates-invitation.css` changed. Nine layout, 16 account, 15 exact
+prototype comparison and three candidate journey groups passed; 12 disposable
+installer/recovery cases, three public journeys and 18 public asset hashes passed.
+Health/metadata/event-data checks pass. All 220 source, 48 installed frontend and 11
+protected hashes verify; 44 older non-index assets remain. API 43616/Caddy 3676 and
+all timer/known collector states are unchanged. No real sign-in or email tested.
+
+The first install guard caught a filename mismatch before site-file mutation;
+corrected and retested, with fresh live state matching the original baseline.
+Release stamp: 20261210T055520Z (13:55 PHT). Backup: `/var/backups/communit/lilac-invitation-20261210T055520Z/`.
+Evidence/guarded source-index rollback:
+`data/lilac-invitation-live-2026-12-10/review.md`. Never restore private databases.
+Main CSS now matches release; previews 5195/5196 and unrelated work preserved.
+Candidate 5213 stopped. No backend restart, private-store operation, collection,
+mail, Vercel change, Git commit or push. This supersedes the lilac option's local-only status.
+
+## Selectable email invitation colors · December 10, 2026 (local only)
+
+Preview5196 now has a bottom-left Prototype colors picker: Pink, Peach, Butter,
+Lilac, Sky and Original. Native named radios change the invitation immediately;
+View preview closes the picker and reveals it. An event selector compares three
+saved public posters with their real sampled backgrounds. Opaque invitation colors
+stay fixed inside the cream About paper, independent of those image palettes.
+Choice survives event navigation, account Back and reload. Original restores all
+invitation styling, including padding; Escape closes only the picker.
+
+Preview: http://127.0.0.1:5196/?event=64271d19bd21d4ea0ad81412&email_preview=invitation
+Source/startup: `frontend/prototypes/email-heads-up-pink/README.md`. All nine prior
+checks and 39 color/picker scenario groups pass; body/action contrast is at least
+5.65:1. Evidence: `data/email-heads-up-pink-2026-12-10/option-checks.json` and review.
+Main source and saved build still match all 89 protected hashes. Main/live and
+preview5195 remain unchanged; no backend, account write, mail, collection,
+deployment, Git commit or push. Only the fixture preview5196 server was restarted.
+
+## Pink email heads-up prototype · December 10, 2026 (local only)
+
+User requested a pink/eye-catching treatment for the invitation beside About.
+A separate local preview layers `frontend/prototypes/email-heads-up-pink/pink.css`
+over the saved latest deployed build: pink surface, berry text/outlined action,
+20px padding (16px phones), 16px corners and system forced-color fallback.
+Copy, registration, footer, disclosure and account-return behavior are preserved.
+
+Preview: http://127.0.0.1:5196/?event=64271d19bd21d4ea0ad81412
+Add `&email_color=before` for the deployed uncolored layout. Uses the saved public
+INTERACT event from the reference and cached artwork; accounts are synthetic.
+Startup: `frontend/prototypes/email-heads-up-pink/README.md`. Nine Chromium scenario
+groups pass; body/action contrast exceeds 6:1. Evidence:
+`data/email-heads-up-pink-2026-12-10/review.md`. All 89 main-source/saved-build hashes
+unchanged. Main/live and preview5195 preserved; no backend, private data, mail,
+collection, deployment, commit or push. No new build needed for the CSS overlay.
+
+## Event invitation, freshness and sticky sidebar deployed · December 10, 2026
+
+User authorized publication to https://communit-ph.tech. The event About invitation,
+subscription-aware footer and separate Recently added surface are now live. Circle
+info controls reveal the full Manila listing date on hover/focus/click; event names
+scroll to the exact card. The compact calendar and freshness share a bounded sticky
+wrapper. Touch targets, quiet modes, disclosure and exact event/account Back remain.
+
+Built from a fresh live export with all 19 original build files reproduced exactly;
+only eight runtime files changed, including two additions. Production omits preview
+account restrictions, checks configured account support and uses truthful copy when
+email delivery is unavailable. Calendar observation now measures the whole sticky
+rail: the mobile covered-date highlight defect was reproduced and corrected.
+
+Verification: all 63 existing Chromium cases passed across runs, 15 sidebar/popup
+scenario groups, 16 account/capability groups, three visible-date checks, three
+candidate and three public journeys, and 16 disposable installer/recovery cases.
+Eleven initial regression failures came from test-server intro/image-CSP overrides;
+removing those test-only overrides made every remaining case pass. Public metadata,
+health, unchanged event data (except generated_at) and all 18 asset hashes pass.
+All 220 source hashes, 45 installed frontend files, 19 candidate assets and 11
+protected hashes verify; 41 prior non-index assets are retained for open tabs.
+Authenticated subscription states use fixtures; no real sign-in or email was tested.
+
+Installed at 04:52:34 UTC / 12:52 PHT. API43616/Caddy3676 and all timer/known collector
+states are unchanged. Backup: `/var/backups/communit/event-updates-20261210T045234Z/`.
+Evidence and guarded source/index rollback: `data/event-updates-live-2026-12-10/review.md`.
+Never restore private databases for this frontend rollback. The eight main local
+source files now match the release; unrelated work and preview5195 are preserved.
+Temporary test servers5211/5212 stopped. No backend restart, private-store operation,
+collection, mail invocation, account change, Vercel update, Git commit or push.
+This supersedes all earlier invitation/freshness/sidebar local-only status below.
+
+## Info dates and compact sticky sidebar · December 10, 2026 (local only)
+
+The invitation prototype replaces visible Recently added dates with separate
+circle-info buttons. Hover/focus/click reveals the full saved Manila listing date;
+Escape/outside dismissal, touch pinning and clipped-trigger cleanup are supported.
+Event names retain exact-card scrolling and title focus without route changes.
+
+Calendar and freshness now share an always-sticky, viewport-bounded wrapper during
+listing scroll. Calendar fine-pointer rows are smaller; touch controls stay44px.
+The compact poster fan/spacing saves height. Phones and short desktops retain the
+calendar disclosure; only recent names scroll internally when space is limited.
+Mobile landing offsets measure the whole wrapper. This supersedes conditional
+sticky and visible compact dates below. Invitation/footer behavior is preserved.
+
+Preview: http://127.0.0.1:5195/?preview_account=guest#events
+Build, 10 regular and five extreme/native-scroll scenario groups pass. Evidence:
+`data/event-updates-invitation-2026-12-10/info-sticky-review.md`.
+Source/startup: `frontend/prototypes/event-updates-invitation/`. Main/live unchanged;
+no deployment, private-data changes, collection, email, Git commit or push.
+
+## Compact clickable Recently added · December 10, 2026 (local only)
+
+User requested removing the supporting sentence, matching the calendar width,
+compacting dates and scrolling to the chosen event. The invitation prototype now
+puts compact Manila dates beside full event names on the same painted width as
+the calendar. Each native 44px row scrolls to the exact listing card and focuses
+its title, without opening details or changing URL/history. Native smooth scroll
+has a brief arrival outline; quiet modes jump immediately and input can interrupt.
+
+The separate blue surface, poster fan, invitation and subscription-aware footer
+remain. Sticky policy is unchanged: desktop rail sticks only when it fits; phones
+keep only the calendar sticky. Compact content naturally fits more heights.
+Build, 11 scenario groups, three resize checks and six final scroll checks pass.
+Independent source/static review: ship for the local prototype. Evidence and
+motion qualification: `data/event-updates-invitation-2026-12-10/compact-freshness-review.md`.
+Preview: http://127.0.0.1:5195/?preview_account=guest#events
+Main/live remain unchanged. No deployment, private data, collection, mail, commit
+or push. This supersedes the prior paper-date-label presentation below.
+
+## Separate Recently added noticeboard · December 10, 2026 (local only)
+
+User requested Recently added separate from the calendar and more playful. The
+invitation prototype now gives it an independent pale-blue surface with a fan of
+existing event posters and paper date labels. Full event names and truthful Manila
+first_seen labels remain. This supersedes the embedded-calendar presentation below.
+
+Phones show the board even with the calendar closed; only the 44px calendar stays
+sticky and contributes to date landing offsets. Desktop keeps the combined rail
+sticky only when it fits; otherwise it scrolls with the page, without a shared
+inner scrollbar. Calendar source itself matches the saved deployed baseline.
+
+Preview: http://127.0.0.1:5195/?preview_account=guest#events
+The event invitation and subscription-aware footer remain. Source/startup:
+`frontend/prototypes/event-updates-invitation/`; verification and visual review:
+`data/event-updates-invitation-2026-12-10/separate-freshness-review.md`.
+Main/live remain unchanged; no deployment, private data, collection, mail, commit
+or push. The local server uses saved public fixtures and synthetic account states.
+
+## Prototype listing freshness and footer email action · December 10, 2026 (local only)
+
+Extended the invitation prototype with Recently added under the event calendar.
+It shows up to three matching events by first_seen, using Manila Added today /
+yesterday / date labels; missing, invalid and future timestamps are omitted.
+Saved fixture dates remain truthful (Dec 7 and Dec 6). Phones show freshness inside
+the existing calendar disclosure. The footer has one email CTA: Get email updates
+for guests and accounts with weekly emails off; Manage email updates for opted-in
+accounts, including confirmation pending. Navbar account identity stays separate.
+
+Listing preview: http://127.0.0.1:5195/?preview_account=guest#events
+Use preview_account=subscribed, unsubscribed or pending for synthetic account states.
+No real sign-in, account changes or email. Build, 11 extension scenario groups and
+all 10 earlier invitation checks pass. Evidence:
+`data/event-updates-invitation-2026-12-10/extension-review.md`.
+Main/live remain unchanged; no private data, collection, mail, commit or deployment.
+
+## Event email invitation prototype · December 10, 2026 (local only)
+
+User requested an invitation beside event details. A separate copy of the saved
+latest deployed frontend adds “Want to hear when new events are added?” alongside
+About this event, stacking after the description on phones. Supporting copy names
+an optional weekly email; Get event updates opens the account page and Back keeps
+exact focus, scroll and disclosure state. Confirmed subscribers see no invitation;
+pending subscribers see confirmation guidance. Registration stays primary.
+
+Preview: http://127.0.0.1:5195/?event=93ea4e8cc49a4c650896c916
+Append `&invitation=before` for the saved deployed layout. Source/startup:
+`frontend/prototypes/event-updates-invitation/`. Fixture-only server uses two saved
+public events and cached artwork; Google sign-in, mail and writes are disabled.
+Build/rebuild hashes and 10 Chromium scenarios pass; four responsive captures
+received independent visual/source review: ship for the local prototype. Evidence:
+`data/event-updates-invitation-2026-12-10/review.md`. Main/live remain unchanged.
+No private data, service change, collection, email, Git commit/push or deployment.
+
+## Square event posters, Sources background and user count deployed · December 10, 2026
+
+User authorized the approved event prototype on https://communit-ph.tech, then
+added the Sources gradient and admin user count. Event frames are square at their
+existing responsive width, centered against heading/facts/actions on desktop;
+Who can join and other requirement notes do not affect centering. All ticket-option
+blocks are removed from both event renderers. About alignment, padding, artwork,
+disclosure, recommended-event Back and the latest calendar/search/order stay intact.
+Sources now shares the account page’s blue-to-paper gradient and forced-color fallback.
+
+Owner dashboard shows Registered users above its management tabs. This is the
+current account-row total, including owner accounts and excluding deleted accounts;
+it is independent of analytics periods. Owner authorization precedes the read-only
+aggregate. Loading, retry and expired-session handling are independent of analytics.
+No account identities are returned and no schema change is needed.
+
+Built from a fresh verified live export: original 19-file build reproduced exactly;
+only six runtime files changed. Verification: 119 isolated backend tests, 46 unique
+Chromium checks across runs, four candidate and four public event/Sources journeys,
+three candidate listing regressions and seven disposable installer/recovery cases.
+Five initial browser failures were obsolete test assumptions: reserved square-image
+height eliminates the previous delayed-image scroll clamp, and current search needs
+its pending text committed before navigation. Corrected assertions all passed.
+
+All 218 source hashes, 19 candidate assets, 18 public asset hashes, 11 protected
+hashes and retained 38 prior non-index assets verify. API restarted as PID43616;
+Caddy3676 and timer/known collector-failure states are unchanged. Health, metadata
+and public events match (excluding generated_at). Aggregate-only service-UID probe
+returned 4, with SQLite rollback journal and unchanged main/sidecar metadata/content.
+Anonymous count request returns 401/no-store. Authenticated UI was exercised with
+fixtures; no real Google-owner browser session was created for verification.
+
+Backup: `/var/backups/communit/event-poster-20261209T174243Z/`.
+Evidence/guarded rollback: `data/event-poster-live-2026-12-10/review.md`.
+Rollback restores only six source files, index and manifest, then restarts the API;
+never restore private databases. No collection, mail invocation, test account,
+accepted submission, Vercel update, Git commit or push. Existing previews remain.
+This supersedes the square-poster/ticket-removal prototype’s earlier local-only status.
+
+## Calendar, navbar search and time ordering deployed · December 10, 2026
+
+User explicitly authorized the combined live release at https://communit-ph.tech.
+Within each Manila date, known starts now run earliest first, then events with no
+stated time; ties stay stable. Public eligibility still excludes undated/conflicting
+leads. The real example is AI Unwrapped 1 PM → BGC 4 PM → Digital Frontiers untimed.
+Calendar visible-date highlights/today underline/date-jump feedback and centered
+glass search with Interest/Attendance filters are live. Search applies after 350ms
+and IME completion, without requested scrolling; explicit reveal and Back preserve
+focus/context. This supersedes earlier local-only calendar/search status below.
+
+Built from a fresh live export: baseline's 19 build hashes reproduced exactly;
+only seven requested runtime files changed, including three additions. Latest
+contact/CAPTCHA, About alignment and reading navigation are preserved; square-poster
+and ticket-removal prototypes remain local. All 42 focused Chromium tests, three
+candidate and three public journeys pass. Final original-poster desktop/phone and
+forced-color captures received independent/source review. Search samples remain
+stationary. Native deep-document clamping and physical-device smoothness limits
+remain; do not claim universal motion elimination.
+
+All 18 public asset hashes, metadata, health and event-data comparisons pass
+(excluding only generated_at). All 218 source hashes, 39 installed frontend files,
+11 protected hashes and unit states verify. API40745/Caddy3676 and existing timer/
+collector states are unchanged; 35 older non-index assets remain for open tabs.
+Backup: `/var/backups/communit/listing-ui-20261209T172223Z/` (source/frontend only).
+Evidence/guarded rollback: `data/listing-release-2026-12-10/review.md`.
+No backend restart, private-store operation, collection, mail, Vercel update,
+commit or push. Existing local previews are preserved; reverify before further work.
+
+## Calm navbar search · December 10, 2026 (local only)
+
+Search now applies after a 350ms typing pause and IME completion; typing/facets
+no longer request a scroll. Enter/Show results flush pending text and reveal the
+matches; Clear cancels pending work. Leaving search or navigating cancels the
+uncommitted draft, preserving applied filters for Back. Root anchor padding is
+zero only while search/popover has focus, preventing native sticky-caret scrolling.
+Filtered lists keep a modest viewport minimum; native end-of-document clamping
+still applies to unsupported deep positions. Centered glass/calendar remain.
+
+Build, 35 unique Chromium checks and independent visual/source review pass.
+Refresh http://localhost:5186/#events (fixture PID58222; no private API). Evidence:
+`data/calm-search-2026-12-10/`, `.impeccable/review/calm-search/`. Test server5191
+stopped. No deployment, real data mutation, backend restart, collection, email,
+commit or push by this task; unrelated work is preserved.
+
+## Event About card alignment deployed · December 10, 2026
+
+User approved the prototype and authorized live publication to communit-ph.tech.
+The reading paper now aligns to the poster's left edge and the main content grid's
+right edge, with 20px desktop / 16px phone inner padding. Artwork, disclosure,
+recommendation navigation and course presentation are preserved.
+
+Deployed only `frontend/src/event-reading.css` plus its matching build, from a
+fresh live export that preserves the newer contact/CAPTCHA release. Original
+19-file build reproduced exactly; 32 older assets retained. All 49 existing
+browser cases pass across initial/corrected runs, plus ten alignment scenarios.
+Five initial failures were stale test expectations (old paper edge, unpublished
+searchbox and removed password heading); baseline evidence and corrections are
+recorded. Three public desktop/phone/forced-color flows, 18 asset hashes, health,
+metadata and unchanged event data pass. All 215 source and 11 protected hashes
+verify; API40745/Caddy3676 and timer states are unchanged.
+
+Backup: `/var/backups/communit/event-card-alignment-20261209T170329Z/` (source/frontend only; never restore data).
+Evidence and guarded rollback: `data/event-card-alignment-live-2026-12-10/review.md`.
+No backend restart, private-store operation, collection, mail, Vercel update,
+commit or push. This supersedes the prototype's local-only status below.
+
+## Square event poster and ticket removal prototype · December 10, 2026
+
+User requested prototype only, then clarified that all ticket-option blocks must
+be removed, including public, restricted and other tickets. A separate copy of
+the saved deployed frontend removes both ticket-option render sites. Main source
+and live deployment remain unchanged. Saved ticket data is retained.
+
+Poster frame height now equals its existing responsive width; artwork is contained
+and centered. On desktop the square centers against title/byline, facts and actions
+only. Requirements such as Who can join stay in the fourth grid row and do not
+affect poster size or centering. Phones keep the stacked layout. The earlier paper
+alignment is preserved. Prototype CSS: `frontend/prototypes/event-poster-square.css`.
+
+Preview: http://127.0.0.1:5194/?event=93ea4e8cc49a4c650896c916
+Ticket-removal example: `/?event=0e0f181a6c592098c3e3e9a6` on the same server.
+Append `&poster=before` to compare. Startup/evidence:
+`data/event-poster-square-2026-12-10/`. The fixture-only server serves two saved
+public events and locally cached artwork, without a backend. Node 22 build and
+16 Chromium scenarios pass, including breakpoint edges, phone/forced colors,
+long-note independence, disclosure/focus and all ticket categories removed.
+No deployment, private-store change, collection, mail, Git commit or push.
+
+## Event About card alignment prototype · December 10, 2026
+
+User requested a prototype first. A separate local copy of the verified deployed
+frontend now aligns the reading paper's left edge with the poster frame and its
+right edge with the existing content grid. Preserve 20px desktop / 16px phone
+internal padding, artwork, description disclosure and existing appearance.
+Only new prototype CSS is in `frontend/prototypes/event-card-alignment.css`;
+main application source and live deployment are unchanged.
+
+Preview: http://127.0.0.1:5193/?event=0e0f181a6c592098c3e3e9a6
+Add `&alignment=before` for the original. Serves one saved public event and locally
+cached organizer artwork with a fixture-only Python server; no real backend.
+Five Chromium scenarios passed at 1440/820/390/320px and 320px forced colors:
+exact edge alignment, no overflow, disclosure/focus, no page errors or writes.
+Evidence and startup script: `data/event-card-alignment-2026-12-10/`.
+No deployment, private-store mutation, collection, mail, Git commit or push.
+
+## Contact forms and shared CAPTCHA protection deployed · December 10, 2026
+
+User authorized publishing to https://communit-ph.tech. Contact us and Report a
+correction now open the browser form; corrections attach the exact public event
+ID. Guests and accounts require server-verified CAPTCHA for contact and event
+submissions. The old signed-in exemption text is removed without replacement.
+Private messages appear in the owner Messages tab; no automatic event edits or
+replies. Shared attempt limits, token replay checks, duplicate prevention and
+bounded storage apply. Owner alerts share 3 attempted sends/rolling hour and
+10/rolling day; excess alerts are suppressed while messages remain reviewable.
+
+Built from fresh live sources, changing only 15 feature files (five backend, ten
+frontend). The first install guard caught a newer live App.tsx navigation fix and
+aborted before mutation. Rebased onto it, reproduced the latest 19-file build
+exactly, and preserved live account/heading and event disclosure/Back changes.
+Other local navbar/calendar work is excluded. Never publish the entire local
+prototype over this live baseline. All older hashed frontend assets are retained.
+
+Installed at 16:50:29 UTC December 9 (00:50 PHT December 10). Four fresh SQLite
+backups passed integrity/FK checks after API drain. Additive migration preserved
+all existing submission-table records. API restarted as PID 40745; Caddy reloaded
+with PID 3676 unchanged; all three timers restored active/enabled and the known
+collector failed state preserved. No worker/outbox was manually invoked.
+
+Caddy now derives a best-effort client address from Cloudflare's published ranges
+and overwrites upstream X-Forwarded-For; intake trusts only the loopback proxy.
+Five isolated proxy cases passed. Two live empty requests returned 400
+captcha_required; only attempt counters changed. Own-client HMAC buckets grew by
+two, loopback buckets and stored event/message/token/benchmark rows stayed
+unchanged. This is rate-limit attribution, not authenticated Cloudflare zone
+identity; direct origin access remains, and CAPTCHA does not guarantee bot/DDoS
+prevention. Firewall, Cloudflare dashboard and other authentication are unchanged.
+
+Verification: 241 unique backend checks across runs, seven compatibility rollback
+checks, 70 initial browser checks, and 24 final affected checks after rebase.
+One fake-SMTP zero-timeout SQLite probe was given a bounded wait in isolated tests;
+the original passed alone and baseline passed 10/10, so baseline reproduction is
+NOT claimed. A stale password-page expectation reproduced on baseline and was
+updated only in isolated tests. Real public desktop/phone form, correction,
+return-focus and Google-owner redirect checks pass; real CAPTCHA checkboxes render.
+All 215 live source hashes, 19 built files, 29 retained old assets and nine
+unchanged protected hashes pass. Six public asset hashes and three public
+projections pass in 16 bounded GETs. The collector-health service last failed at
+16:31:21 UTC, before this release; its timer remains active. Human challenge
+completion and actual contact-alert inbox delivery remain untested.
+
+Backup: `/var/backups/communit/contact-intake-20261209T165029Z/`.
+Evidence: `data/contact-live-2026-12-10/`; operational details:
+`docs/azure-beta-2026-12-07.md`. Never restore old private databases to roll back
+this release. The saved compatibility storage module permits retaining newly
+received contact rows during emergency code rollback. No accepted live test
+submission/account, test email, collection, Vercel update, Git commit or push.
+This supersedes the contact feature's earlier local-only status.
+
+## Event descriptions and recommendation Back deployed · December 10, 2026
+
+User authorized publishing the three event updates to https://communit-ph.tech.
+About text now renders paired emphasis and bullets, starts with about 360
+characters, and reveals the full copy plus What we found through See more.
+See less collapses both. Back returns through each recommended event, preserving
+that history entry’s expansion, focus and scroll; cold links retain the in-site
+fallback. Saved event copy, checks and public data are unchanged.
+
+Built from a verified live-source export, changing only App.tsx, event-copy.tsx,
+event-reading.css and the warm-discovery Back label. The original 19-file build
+reproduced exactly. Other local navbar/calendar/contact changes are excluded;
+already-live account/heading changes remain. Old hashed assets are retained.
+
+All 87 initial browser checks passed. A real mobile reload exposed scroll clamping
+while the returning poster had no height; the final correction retries after its
+load/error and cancels on user input, resize or navigation. All 23 selected existing
+navigation checks and two new delayed-poster/input-cancellation checks pass.
+Final public verification: five desktop/phone/forced-color flows, 18 asset hashes,
+health and metadata pass; 212 source hashes and 11 protected config/unit hashes
+verify, with unchanged API34700/Caddy3676 and timer states. No backend restart,
+private-data operation, collection, mail invocation, Vercel update, commit or push.
+Browser automation blocked Cloudflare telemetry attempts; app analytics was opted
+out. Other browsers, native spoken readers and physical devices remain unqualified.
+
+Evidence and guarded two-step source/index rollback:
+`data/event-reading-live-2026-12-10/review.md`. Newest backup:
+`/var/backups/communit/event-reading-20261209T163925Z/`; original pre-feature backup:
+`/var/backups/communit/event-reading-20261209T163205Z/`. Never restore data for this
+frontend rollback. This supersedes these event features’ earlier local-only hold.
+
+## Centered glass navbar search, local only · December 10, 2026
+
+The user moved navbar search to the exact desktop center, between the left brand
+and right navigation. Equal side tracks and a fluid 280–440px central track keep
+it centered. The capsule uses 30% paper and the existing 18px blur, with dark
+placeholder/icon text so blurred cobalt content stays readable. Retain opaque
+reduced-transparency/unsupported fallbacks and Canvas/no blur in forced colors.
+
+Below 1100px retain the full search second row. Keyed search/navigation siblings
+follow visual order at both sizes; breakpoint reordering preserves focus and
+closes Filters, returning focused panel fields to its trigger. Two facets,
+calendar behavior and reading navigation remain unchanged. Preview remains
+http://localhost:5186/#events. Evidence: `data/navbar-search-centered-2026-12-10/`.
+No deployment, backend/data mutation, mail, collection, commit or push in this task.
+
+## Account heading outlines and owner password page removed on Azure · December 10, 2026
+
+User authorized this live frontend update. Account and owner headings retain
+navigation focus without the unwanted rectangle; interactive keyboard outlines
+remain. The separate owner username/password page and account-footer Owner access
+link are removed. `/?owner=sign-in` now replaces its browser history entry with
+`/?view=account`; anonymous owner routes, expiry and completed sign-out also return
+to the Google account page. Session-read failure retains Retry. Google owner grants,
+dashboard authorization/CSRF and backend authentication/private stores are unchanged.
+
+Deployed six source files plus matching built assets from a verified Azure-source
+copy, excluding other local-only work. Original 19-file current build reproduced
+exactly; old hashed assets are retained. Candidate checks: 45 browser passes, six
+visual/focus journeys; one existing Reject→Refresh focus failure reproduced on the
+unchanged Azure build. Both builds passed. Public asset hashes (18), health and two
+real anonymous redirect journeys pass. Authenticated rendering uses synthetic
+fixtures, not real accounts. Details/evidence: `data/heading-focus-2026-12-10/review.md`.
+All 212 source hashes, protected config and unchanged API/Caddy PIDs/timers pass.
+Rollback: `/var/backups/communit/heading-account-20261209T162040Z/` (frontend/source
+only). No backend restart, private-data change, collection, mail, Vercel update,
+Git commit or push. This supersedes prior browser password-page requirements only.
+
+## Contact and correction forms, local only · December 10, 2026
+
+Contact us and Report a correction now open one in-site form at `/?view=contact`.
+Corrections attach the exact event ID through `correction=...`; the server resolves
+it against the permitted public projection. Optional name/reply address and message
+remain private in the owner Messages inbox, with review/resolved status. No event
+changes automatically. Preserve in-memory drafts, receipt/error behavior, native
+links and original Back/Forward/Sources focus and scroll.
+
+Every public event/contact submission now requires verified CAPTCHA, with or
+without an account; signed requests retain CSRF. Provider outages fail closed.
+The signed-in CAPTCHA exemption sentence is removed without replacement explanation.
+Both forms share attempt quotas, token claims and existing trusted-address policy;
+contact content is deduplicated for 24 hours. Owner SMTP/webhook alerts share an
+atomic rolling cap of 3/hour and 10/24 hours. Excess alerts are suppressed while
+accepted messages remain reviewable. Account email controls are unchanged.
+
+The contact table is additive in the dedicated private submissions store. Before
+future deployment, reverify effective client addresses behind Caddy/Cloudflare and
+use protected backup/preflight. Older strict storage code cannot open the expanded
+schema: preserve table support or explicitly reconcile/export on rollback, never
+restore old private data over newer submissions. See `docs/event-submissions.md`.
+
+Normal TypeScript/Vite and fixture static builds pass. Verification totals 241
+unique isolated backend checks and 38 unique Chromium cases across final runs,
+including two disposable full-stack journeys and four static unavailability cases.
+An independent backend review found no blocker (98 repeated tests passed); visual
+review returned ship for four correction captures at 1440/820/390/320px. Real human
+CAPTCHA completion, inbox delivery, production proxy handling and other browsers
+remain unverified. Evidence: `data/contact-intake-2026-12-09/` and
+`.impeccable/review/contact-intake/`. The evidence directory retains the task’s
+start date. Existing unrelated design-sidecar drift and concurrent work are kept.
+
+Preview: http://127.0.0.1:5192/?view=contact uses disposable messages, a visibly
+labeled test CAPTCHA and no email. Existing previews are untouched. No deployment,
+real private-store mutation, service change, collection, mail, Git commit or push.
+
+## Navbar search and two-filter panel, local only · December 10, 2026
+
+The supplied search reference supersedes the inline rail controls below. Main
+now puts rounded event search in the sticky navbar, with an attached Filters
+button. Its native nonmodal popover exposes only Interest and Attendance, live
+result count, Clear all and Show results. Desktop order is brand, original links,
+then search; below 1100px search occupies a second navbar row. Keep the existing
+Manrope/paper/cobalt styling and native navigation hover/focus behavior.
+
+Calendar remains in its own sticky rail, with the existing compact disclosure,
+visible-date fills, today underline and native arrival feedback. Query/filter
+edits reveal results even from the hero and retain input focus. Enter reveals
+results; Show results closes the panel and focuses the visible events heading.
+Clear all resets query/facets, closes and focuses search. Escape/light-dismiss
+remain native. Close the top-layer panel when reading or an auxiliary route
+hides the mounted board. Keep courses independent and exact event Back context.
+
+Measure visible header/rail geometry synchronously before section returns as well
+as on resize, including resizes while an auxiliary page hides the board. Never
+replace real dimensions with hidden-element fallbacks. This work remains local;
+no deployment, backend/private-store mutation, collection or mail. Current
+verification and preview are in PROJECT_CONTEXT.md.
+
+## Short event description disclosure, local only · December 10, 2026
+
+About this event now starts with an approximately 360-character, word-boundary
+preview with paired emphasis preserved. See more reveals the complete saved copy
+and What we found, including source/provenance and correction action. See less
+collapses both. The 44px native button controls both regions and remains available
+with short or missing descriptions; ticket options stay independent. Saved text,
+status, requirements, artwork, palette and existing responsive measure are intact.
+
+Expansion belongs to the current event history entry and survives reload. Each
+new event push starts collapsed; Back restores the earlier expanded height before
+restoring the recommendation focus and scroll. The keyed disclosure body leaves
+sharing/actions independent, and URL guards prevent stale transition writes.
+
+Build and 99 unique Chromium checks passed across the main run and focused reruns,
+including nine new disclosure cases. Initial failures were fixture/assertion
+issues: invalid trailing-space emphasis, mixed paragraph text APIs, retained
+expansion between cutoff scenarios, and an older gradient test's one-Back-to-listing
+assumption. The latter now checks both prior events before original cleanup.
+Four saved-public-copy visual scenarios cover 1440/820/390/320px, reduced motion
+and forced colors, with no overflow, page errors, external requests or writes.
+Native spoken readers and physical devices remain unqualified. Evidence:
+`data/event-disclosure-2026-12-10/result.json`; visual/source review:
+`.impeccable/review/event-disclosure/review.md`. Temporary verification servers
+stopped. Existing previews were not replaced. No deployment, source collection,
+real data mutation, mail, service change, Git commit or push.
+
+Testing preview restarted at the user's request: http://localhost:5188/
+serves this verified disclosure build with saved BuilderFest copy and a labeled
+synthetic recommendation. The direct BuilderFest route, See more/evidence and
+recommended-event Back were checked again. This supersedes the stopped-preview
+status above for port 5188 only; existing previews remain unchanged.
+
+## Event Back follows recommendations, local only · December 9, 2026
+
+The event-detail button now reads “Back”. Recommendations push separate browser
+history entries, preserving the outgoing event's reading position and clicked
+recommendation. Back, Escape and browser Back return through those events one at
+a time, then restore the original listing card, filters and exact scroll. Direct
+links retain the in-site listing fallback. Recommendation return survives reload;
+Forward retains normal title/top opening for entries without a saved departure.
+Repeated activations are guarded through the transition commit. Existing native
+crossfades, quiet modes and auxiliary-page behavior are preserved.
+
+Source: `frontend/src/App.tsx` and `warm-discovery.tsx`. This supersedes the older
+recommendation replace-entry/listing-return behavior. Build and 71 unique checks
+passed, including five new chain/direct/reload cases plus revised related-event
+and native-transition checks. Four visual journeys (1440/820/390/320px, normal,
+reduced motion and forced colors) restore exact scroll/focus with no overflow,
+page errors, external requests or writes. Evidence: `data/event-back-2026-12-09/`.
+The visual fixture pairs saved public copy with an explicitly labeled synthetic
+recommendation and shared preview topic. No live source/data was changed.
+No deployment, backend/private-store change, collection, mail, Git commit or push.
+
+## Event description emphasis, local only · December 9, 2026
+
+`frontend/src/event-copy.tsx` now displays paired asterisk emphasis as bold,
+italic or both within the existing paragraphs and bullet lists. Saved wording,
+line breaks, decorative symbols and literal unmatched/escaped markers remain.
+HTML/links stay inert React text; no new dependency, CSS or collector change.
+This is a narrow emphasis subset, not full nested Markdown/code rendering.
+
+Build and 29 unique targeted checks passed across the main run and one rerun.
+The lone initial failure was an old expectation that the search box was absent;
+it reproduced on the earlier calendar build. The corrected assertion requires
+Search events to be visible while retaining exact Back/focus/scroll checks.
+Five saved-public-copy captures cover 1440/820/390/320px and forced colors, with
+both BuilderFest bold spans, all six bullets and no overflow/page errors/writes.
+Evidence: `data/event-description-2026-12-09/`. No deployment, data mutation,
+source fetch, service change, mail, Git commit or push.
+
+## Event search and calendar controls, local only · December 9, 2026
+
+Main has a sticky rail with search followed by two full-width native dropdowns:
+Interest and Attendance, then the calendar. This supersedes the earlier Filters
+popover and event type/cost controls at the user's request. Clear all appears
+beside search when active. Keep all three 44px input rows, 8px gaps and the desktop
+calendar within the viewport. Phones and short desktop viewports keep a bounded
+calendar disclosure; focusing controls or choosing a date closes it. Measure the
+masthead and rail height for date landing and visible groups. Preserve cobalt
+visible dates, today's underline, arrival motion and manually browsed months.
+
+Reuse existing interest/attendance matching; calendar dates/counts reflect matches.
+Courses stay independent. Explicit edits reveal results while retaining input
+focus; refresh and event Back keep original history/scroll. Clear resets query and
+facets and focuses search; announce result counts. All changes remain local, with
+no source collection, private data mutation or publishing. PROJECT_CONTEXT.md
+records the current verification and preview.
+
+## Confirmation email styling deployed · December 9, 2026
+
+User approved publishing the previously local email design. Installed only
+`backend/account_email_templates.py`, `account_mail.py` and `account_mail_worker.py`
+on the existing Azure app at 14:59 UTC. This supersedes the email-only deployment
+hold below; the separate calendar refinement remains local. Live baseline-to-local
+diffs contain only the HTML template, CommunIT sender display name and multipart
+Azure payload mapping. Existing SMTP, bounded public projections, storage
+restrictions, consent, tokens and delivery controls are preserved.
+
+All 67 isolated account/mail tests passed again. Staged and installed in-memory
+renders passed inside the mail storage sandbox with networking disabled; preflight
+read only the live SQLite header, without a SQLite connection or provider access.
+All 212 release hashes, all frontend hashes, private configuration/unit hashes and
+unchanged API/Caddy PIDs passed. Public health, homepage and logo returned 200 with
+unchanged bodies. Mail timer was briefly paused for installation and restored
+active/enabled; no outbox pass was manually invoked. No test email was sent, so
+actual inbox rendering of the new HTML remains unverified. No account-data change,
+web restart, collector invocation, Vercel update, Git commit or push.
+
+Source-only rollback backup:
+`/var/backups/communit/confirmation-email-20261209T145921Z/`.
+Evidence: `data/confirmation-email-live-2026-12-09/`; operational details:
+`docs/azure-beta-2026-12-07.md`. Never restore account data to roll back styling.
+
+## Calendar follows visible listing dates, local only · December 9, 2026
+
+User requested visible-date calendar highlights and clearer date-jump motion,
+then explicitly limited changes to local. Solid cobalt now marks every date
+group intersecting the viewport below the masthead; pale dates still have events.
+Today keeps an independent underline, even without events. This supersedes the
+earlier solid-cobalt Today rule. Keep whole-group observation, Manila date/count
+semantics, manual month browsing, automatic month following as visible groups
+change, existing heading focus, native history and exact event Back restoration.
+
+Date clicks use interruptible native smooth scrolling. The user rejected the pale
+full-row arrival wash: use cobalt date text and timeline dot with a 3px underline
+drawing/fading under only the date label for 1100ms, cleared at 1200ms. Quiet modes
+jump immediately with a static underline/system outline. Keep the background
+clear, and preserve phone disclosure and target sizes.
+Implementation: listing-calendar.tsx, use-listing-calendar.ts, no-filters.css.
+Build and 41 unique Chromium checks passed across runs, including nine new
+calendar cases. The initial page-end test expected zero highlights despite a
+still-visible group at the browser's maximum scroll; it was corrected and passed.
+Visual captures cover 1440/820/390/320px, reduced motion and forced colors. Native
+motion samples cover desktop/phone; screenshots add overhead and do not qualify
+physical-device smoothness. Evidence: data/calendar-scroll-2026-12-09/.
+No deployment, live data/service change, collection, mail, commit or push.
+Follow-up cobalt-marker verification: fresh build and all nine calendar checks
+passed again; new six-scenario captures and native motion evidence are under
+`data/calendar-scroll-2026-12-09/arrival-cobalt/`. The sample-data local preview
+remains running on localhost:5186; no deployment.
+
+## Confirmation email styling, local only · December 9, 2026
+
+User confirmed the email arrived and requested website-consistent styling, twice
+limiting changes to local. Confirmation mail now has an HTML alternative using
+the existing logo, paper/pale-blue palette and cobalt button. Preserve the original
+plain text, subjects, token fragments, opt-in, 48-hour expiry, unsubscribe and send
+controls. Account sender display name is CommunIT. Azure payload mapping retains
+plainText plus optional html; SMTP preserves the MIME message. Weekly digest body
+and catalogue-read behavior remain unchanged. No deployment or real mail send.
+
+New checks: 67 isolated Python passes; five browser scenarios including 320px,
+images blocked and head styles removed; independent visual review `ship`. Actual
+inbox-client rendering of the new HTML remains unverified. Evidence:
+`data/confirmation-email-2026-12-09/`, `.impeccable/review/confirmation-email/`.
+The preview contains only disposable fixture links. See PROJECT_CONTEXT.md.
+
+## Bounded Azure capacity measurements · December 9, 2026
+
+User authorized testing. Public-path tests stopped conservatively: Python Requests
+had one pre-response connection close at 1 request/second; a separate HTTP/2 run
+passed 30 reads at 1/second, then stopped at 2/second after 33 successful HTTP200s
+when rolling p95 exceeded two seconds. No Cloudflare 403/429/challenge was observed.
+Sampled host CPU stayed below 8%; the public-path delay/disconnect cause is unknown.
+Do not interpret the stop threshold as a capacity ceiling or blame Cloudflare.
+
+Separate HTTPS origin measurement used an authenticated SSH local forward with
+original Host/SNI and certificate verification. All 1,776 requests passed. The
+10/second stage completed 900 requests in about 90 seconds (p95 231ms); 50 paced
+HTTP sessions completed 548 requests over a 90-second stage (p95 210ms). Sessions
+were staggered over 30 seconds, with four reads per 30-second cycle. This excludes
+full browser/assets/images, accounts, submissions and analytics writes. Maximum
+users and sustained CPU-credit capacity are NOT established; credits were not read.
+Host CPU peaked at 43.1%, available memory stayed above 568MiB, with no swap growth,
+OOM or service restart. Final public health/listing reads passed and listing content
+matched excluding generated_at. Original timers and collector failure state remain.
+Tunnel/monitor stopped; no service/config/frontend/protection change, collector or
+outbox invocation, Git commit/push. Evidence: data/azure-capacity-2026-12-09/summary.json
+(includes both interrupted public attempts). Reverify before further testing.
+
+## Custom domain application active · December 9, 2026
+
+After the user reported saving Google callback/CAPTCHA additions, switched the
+existing Azure app to https://communit-ph.tech. COMMUNIT_PUBLIC_ORIGIN changed in
+communit.env; API restarted and Caddy reloaded. www redirects with 308; old Azure
+browser pages redirect with 302/no-store while /api and /api/* still proxy the
+API for health and existing bounded mail projections. User enabled Cloudflare
+proxying for root/www; authoritative DNS and six HTTPS responses confirm the edge
+proxy. Five browser flows and the actual bounded mail-reader sandbox pass through
+Cloudflare. Full(strict) dashboard setting remains unconfirmed; Azure origin is
+still directly reachable. No firewall/tunnel or forwarded-client-IP change made.
+
+Public HTTPS, 15 HTTP/metadata/redirect/private-path checks, source manifest (211)
+and four fresh SQLite backup integrity checks passed. Public listing content is
+unchanged, excluding only per-response generated_at from comparison. First attempt
+rolled configuration back because that changing timestamp was compared bytewise;
+no database restore occurred. Successful backup:
+/var/backups/communit/domain-activation-20261209T105907Z/.
+
+Account UI and callback return use the new origin. CAPTCHA initially returned
+Google's "Invalid domain for site key". The user confirmed the edit had not been
+saved, then saved it; a fresh browser at 11:07:39 UTC verified the real checkbox
+on communit-ph.tech. Evidence: captcha-after-save.json/png in the same directory.
+Human Google sign-in and CAPTCHA challenge completion remain unverified. A read-only transient probe
+with mail storage restrictions passed new-origin event/course reads and mail
+preflight, with owner/notifications inaccessible and listing storage non-writable.
+No outbox pass was invoked. API/Caddy and existing three timers are active/enabled;
+global namespace restriction remains 1. No source/frontend/credential change,
+collector invocation, test account/submission/email, Vercel update or commit/push.
+Evidence: data/custom-domain-2026-12-09/, including cloudflare-final-http.json,
+browser-live.json and mail-projection-cloudflare-final.log. Default Python urllib
+receives Cloudflare 403/1010; normal browser/curl and actual mail requests pass.
+No Cloudflare security setting was relaxed. Reverify before further work.
+
+## Custom domain HTTPS staged · December 9, 2026
+
+User registered communit-ph.tech and completed Cloudflare activation. Registrar
+nameservers are cory.ns.cloudflare.com and nova.ns.cloudflare.com; root/www A
+records point to 20.2.201.157, DNS only. Caddy now has verified public certificates
+for both names. Root intentionally returns a no-store/noindex setup response with
+503 on every path; www redirects to the root with 308 and preserves the URI.
+The original Azure application block remains byte-for-byte unchanged and its
+public health check passes. Only Caddy was reloaded; application origin, API,
+private stores, mail/collector timers, frontend and Vercel were not changed.
+
+Before switching COMMUNIT_PUBLIC_ORIGIN, the user must add the exact callback
+https://communit-ph.tech/api/account/google/callback to the existing Google web
+client and communit-ph.tech to the existing reCAPTCHA key; keep old Azure entries.
+These Google changes are not confirmed yet. Do not present the setup page as the
+live application. Preserve bounded mail HTTPS projections and private boundaries.
+Caddy backup: /var/backups/communit/custom-domain-20261209T104146Z/.
+Evidence: data/custom-domain-2026-12-09/. Six HTTP checks and both certificate
+hostname/trust checks passed. No Git commit/push. Reverify before activation.
+
+## Azure features enabled · December 7, 2026
+
+User authorized remaining website features and selected existing Gmail SMTP for
+account emails. Analytics ingestion is verified (synthetic event removed). Future
+submission alerts use API-only private notifications.env. Account emails use SMTP,
+the five-minute timer, original opt-in/confirmation/unsubscribe, a 100-attempt/day
+cap and no automatic retry of uncertain sends. Initial empty outbox pass succeeded;
+Gmail TLS/login passed, but no test message/inbox delivery is certified.
+
+Keep the dedicated mail worker's bounded HTTPS public projections, inaccessible
+owner storage and account-only writable storage. API preflight retains inode/link
+checks; mail preflight validates the fixed masked owner location without traversing
+it. Offline previews retain their original full-app path. Do not expose credentials
+to the collector or relax these boundaries. No frontend runtime change.
+
+Cloud collector is enabled at 06:00 Asia/Manila against the API database. The scoped
+systemd-selected AppArmor profile permits namespaces; global Ubuntu restrictions
+remain on. All 26 real-VM broker/isolation checks passed. The copied-store trial
+completed all 58 rows, reporting TESDA robots403 and AWS Builder rendering failures.
+The first live run also completed all 58 rows at 23:45:45 PHT, publishing 22 events
+and six courses. Its exit1/failed state correctly reflects those two source failures;
+the next scheduled run remains enabled for December 8 at 06:00 PHT. Final listing
+integrity/FKs, public capability checks and all 211 installed source hashes pass.
+Keep failed sources visible and preserve their access restrictions. Collector cap:
+550 MiB RAM, 512 MiB swap, one CPU, 15 minutes. Half-hour health checks are enabled
+with local journal results; external alerts are not configured. Local-only manual
+fetch and deliberately disabled/rejected sources remain off.
+
+Fresh backups: /var/backups/communit/activation-20261207/; never restore over newer
+live data without reconciliation. Evidence: data/azure-activation-2026-12-07/;
+current details: docs/azure-beta-2026-12-07.md. Local frontend/API remain stopped,
+local collector schedule and Vercel unchanged. No commit/push. Reverify state.
+
+## Azure web application live · December 7, 2026
+
+User completed Google/CAPTCHA hostname setup and requested the working link.
+Azure web activation is now performed at
+https://communit-ph-beta.eastasia.cloudapp.azure.com. Caddy and communit-api.service
+are enabled; API listens only on loopback 8000. Code at `/srv/communit/app` is
+root:communit, service-readable/executable, not service-writable. Existing private
+accounts, submissions, owner configuration/grant and analytics were copied into
+separate private stores after backups. Never recopy the initial payload over new
+cloud writes. Original local services/data and Vercel remain unchanged.
+
+Current reconciliation resolves 19 snapshot differences, preserving original IDs,
+history, retirements, manual sources and scheduled learning-review holds. It keeps
+11 current public events/six courses and adds six saved scheduled events; no source
+fetch or verification-date refresh occurred. Four SQLite backup restores passed
+on Azure. Evidence and exact policies: `data/azure-migration-2026-12-07/`.
+
+Backend homepage/event metadata now uses the configured public origin, replaces
+duplicate card tags and includes the existing branded PNG fallback. Unknown events
+remain 404/noindex. The normal build adds that PNG; all 18 earlier frontend file
+hashes are unchanged. New verification includes 61 backend/deployment tests plus
+20 subtests, 11 static metadata tests, remote build/runtime preflights, public HTTP
+checks and five Chromium flows. Real CAPTCHA widget and invalid-token provider
+checks passed. Human Google sign-in and CAPTCHA completion remain unverified.
+
+Automatic collection, manual fetch, analytics collection and all email remain off.
+AppArmor namespace restrictions are still enabled and collector qualification is
+unfinished; never bypass its isolation boundary. Local collection continues into
+its separate local DB and is not synchronized to Azure. Monitoring, scheduled/off-VM
+backups, reboot persistence and browser load/capacity remain follow-up work. Cloud
+mail/collector timers were not installed. No real test submission/account creation,
+mail, Git commit/push or Vercel update. Full report and non-destructive setup-page
+rollback: `docs/azure-beta-2026-12-07.md`. This supersedes the earlier inactive-web
+status only; do not present the entire automatic collection/email system as live.
+
+## Azure HTTPS and staged build · December 7, 2026
+
+The user completed HTTP/HTTPS NSG rules and asked for the next deployment step.
+`communit-ph-beta.eastasia.cloudapp.azure.com` resolves to the existing VM.
+Caddy is now enabled/active with a publicly trusted certificate and HTTP→HTTPS
+redirect. All HTTPS paths intentionally return a plain setup message with 503,
+no-store and noindex; no application, private file or API is exposed. Previous
+Caddy config: `/etc/caddy/Caddyfile.before-communit-https`. Do not mistake this
+network/TLS milestone for application activation.
+
+A fresh 208-file source-only export was transferred and verified on the VM at
+`/srv/communit/staging/20261207-stage1`. Python dependencies, locked npm install,
+normal frontend build (18 files), compile check and 11 preflight fixture tests
+plus 20 subtests passed. An initial npm cache-permission failure was resolved
+with a private `/var/cache/communit/npm`, without widening the service home.
+Staged code is root:communit with no group/other writes; `/srv/communit/app`
+remains empty. No real database or private configuration was transferred.
+
+Evidence: `data/azure-bootstrap-2026-12-07/https-stage-verification.json`,
+`stage-app.log`, `enable-https.sh` and `stage-app.sh`. Actual runtime preflight,
+homepage social metadata migration, current-data reconciliation, backup/restore,
+Google/CAPTCHA hostname registration and browser isolation/capacity remain open.
+The global AppArmor user-namespace restriction remains enabled. No collector,
+account/mail worker, app service, local service or Vercel deployment was changed.
+Next Google callback: https://communit-ph-beta.eastasia.cloudapp.azure.com/api/account/google/callback
+
+## Azure VM bootstrap · December 7, 2026
+
+User created an Azure for Students Ubuntu 24.04 x64 B2ats_v2 VM in East Asia,
+attached a public IPv4 address and selected SSH access from Any source because
+their connection changes and uses CGNAT. Portal evidence confirms the Linux
+B2ats_v2 750-hour allowance and a P6 disk allowance through December 7, 2027.
+SSH as azureuser succeeded; IMDS confirms Standard_B2ats_v2 and a 64 GB Premium_LRS
+OS disk. Password and keyboard-interactive SSH authentication are disabled.
+The private key remains local; its permissions were restricted to 0600. Never
+publish its contents. Connection/evidence details are under ignored
+`data/azure-bootstrap-2026-12-07/`.
+
+Remote prerequisites now include Python 3.12.3 with venv support, checksum-verified
+official Node 22.23.5/npm 10.9.9, official Caddy 2.11.9, a dedicated non-login
+communit service user and private data directories. A 2 GiB swap file on the
+existing disk is active and persisted; the original fstab was backed up. This
+does not qualify the 1 GiB VM for full collector load. Caddy is installed but
+disabled/inactive; no application service, collector or mail worker was activated.
+Runtime/package checks passed; source-candidate contains 208 exported files with
+no credentials or databases and has not been built or deployed.
+
+The namespace probe fails under Ubuntu's AppArmor unprivileged-userns restriction.
+Keep that restriction and the renderer's fail-closed network/PID/user-namespace
+boundary; a scoped supported host configuration and real isolated-browser tests
+remain necessary. Do not globally disable AppArmor restrictions as a workaround.
+GitHub domain benefits are pending. The proposed temporary Azure DNS label is
+communit-ph-beta, but its actual hostname and HTTP/HTTPS NSG rules remain unverified.
+Current-store reconciliation, homepage metadata migration, capacity/isolation,
+backup/restore and account/CAPTCHA/mail configuration remain deployment work.
+No real databases or private configuration were transferred, no sources collected,
+and no local API/Vite, installed local units/dist, Vercel deployment or Git history
+was changed. Reverify remote/local state before continuing.
+
 ## GitHub cleanup and prototype retirement · December 7, 2026
 
 User requested removal of unnecessary prototypes and GitHub README files, then

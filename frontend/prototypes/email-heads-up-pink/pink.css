@@ -1,0 +1,114 @@
+/* Opaque invitation palettes, independent of the sampled event backdrop. */
+:root {
+  --email-surface: #ffd1e2;
+  --email-ink: #511c36;
+  --email-copy: #6b354e;
+  --email-action: #8c2454;
+  --email-hover: #6f163f;
+}
+
+[data-email-color="peach"] {
+  --email-surface: #ffdcc8;
+  --email-ink: #592b1b;
+  --email-copy: #70432f;
+  --email-action: #883d20;
+  --email-hover: #6b2f1a;
+}
+
+[data-email-color="butter"] {
+  --email-surface: #ffe69a;
+  --email-ink: #4e3814;
+  --email-copy: #654a22;
+  --email-action: #76521a;
+  --email-hover: #593a12;
+}
+
+[data-email-color="lilac"] {
+  --email-surface: #e1d7ff;
+  --email-ink: #38235e;
+  --email-copy: #51416d;
+  --email-action: #603b8d;
+  --email-hover: #47266e;
+}
+
+[data-email-color="sky"] {
+  --email-surface: #cbe7ff;
+  --email-ink: #193b59;
+  --email-copy: #34536d;
+  --email-action: #215b86;
+  --email-hover: #17456a;
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--email-surface);
+  color: var(--email-ink);
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation h3 {
+  color: var(--email-ink);
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation p {
+  color: var(--email-copy);
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link {
+  border-color: var(--email-action);
+  color: var(--email-action);
+  background: transparent;
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link:hover {
+  border-color: var(--email-hover);
+  background: var(--email-hover);
+  color: #ffffff;
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link:active {
+  border-color: var(--email-ink);
+  background: var(--email-ink);
+  color: #ffffff;
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link:focus-visible {
+  outline: 2px solid var(--email-action);
+  outline-offset: 4px;
+}
+
+[data-no-filters]:not([data-email-color="before"]) .event-updates-invitation ::selection {
+  background: var(--email-ink);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation { padding: 16px; }
+}
+
+@media (forced-colors: active) {
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation :is(h3, p) { color: CanvasText; }
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link {
+    color: LinkText;
+    border-color: LinkText;
+    background: Canvas;
+  }
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link:is(:hover, :active) {
+    color: HighlightText;
+    border-color: Highlight;
+    background: Highlight;
+  }
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation .event-updates-link:focus-visible {
+    outline-color: Highlight;
+  }
+  [data-no-filters]:not([data-email-color="before"]) .event-updates-invitation ::selection {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

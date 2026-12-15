@@ -177,13 +177,15 @@ def test_signed_submission_review_publication_and_rename_through_api(tmp_path, m
     write_owner(tmp_path / 'owner/config.json', 'fixture-owner', 'fixture-only-password')
     app = create_app(tmp_path / 'listings.sqlite3')
     app.config['TESTING'] = True
+    app.config.update(RECAPTCHA_SITE_KEY='fixture-site-key', RECAPTCHA_PROJECT_ID='fixture-project', RECAPTCHA_API_KEY='fixture-api-key')
+    monkeypatch.setattr('backend.submission_security.verify_captcha', lambda *a: 'verified')
     monkeypatch.setattr(socket, 'create_connection', lambda *a, **kw: pytest.fail('No external requests'))
     monkeypatch.setattr('backend.submission_routes.deliver', lambda *a, **kw: None)
     client, session = login(app, monkeypatch)
     assert post(client, '/profile', {'username': 'Bayan'}, session['csrf_token'], 'PATCH').status_code == 200
     start = (datetime.now(timezone.utc) + timedelta(days=2)).astimezone(MANILA).replace(microsecond=0)
     response = post(client, '/event-submissions', {'event_name': 'Community workshop',
-                    'event_start': start.isoformat(), 'event_link': 'https://example.org/event'}, session['csrf_token'])
+                    'event_start': start.isoformat(), 'event_link': 'https://example.org/event', 'captcha_token': 'fixture-contributor-token'}, session['csrf_token'])
     assert response.status_code == 202
     owner = app.test_client()
     headers = {'Origin': ORIGIN}

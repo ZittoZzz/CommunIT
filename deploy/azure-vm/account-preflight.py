@@ -63,6 +63,13 @@ def errors(values, mail=False):
                 'COMMUNIT_ANALYTICS_DATABASE', 'COMMUNIT_SUBMISSIONS_DATABASE'):
         if values.get(key):
             other = Path(values[key])
+            if mail and key in ('COMMUNIT_OWNER_CONFIG', 'COMMUNIT_ANALYTICS_DATABASE', 'COMMUNIT_SUBMISSIONS_DATABASE'):
+                # The mail unit masks owner storage. Require its fixed separate
+                # location without traversing it; API preflight checks inode/link
+                # separation outside this mask before activation.
+                if other.parent != Path('/var/lib/communit/owner') or '..' in other.parts:
+                    result.append('Mail worker owner paths must use the separate /var/lib/communit/owner directory.')
+                continue
             try:
                 if path.resolve() == other.resolve() or (path.exists() and other.exists() and path.samefile(other)):
                     result.append('Account storage must not alias listing, configuration or submission storage.')
@@ -75,10 +82,13 @@ def errors(values, mail=False):
         result.extend(storage_errors(path))
     dependencies = ['google-auth']
     if mail:
-        dependencies.append('azure-communication-email')
-        if (values.get('COMMUNIT_ACCOUNT_EMAIL_APPROVED') != '1' or values.get('COMMUNIT_ACCOUNT_EMAIL_TRANSPORT') != 'azure'
-                or not values.get('COMMUNIT_ACCOUNT_EMAIL_CONNECTION') or not values.get('COMMUNIT_ACCOUNT_EMAIL_SENDER')):
-            result.append('Azure email needs reviewed activation, sender and connection configuration.')
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from backend.account_delivery import configured as delivery_configured
+        if values.get('COMMUNIT_ACCOUNT_EMAIL_TRANSPORT') == 'azure':
+            dependencies.append('azure-communication-email')
+        config = {key.removeprefix('COMMUNIT_'): value for key, value in values.items()}
+        if values.get('COMMUNIT_ACCOUNT_EMAIL_APPROVED') != '1' or not delivery_configured(config):
+            result.append('Account email needs reviewed activation and valid Azure or SMTP configuration.')
         limit = values.get('COMMUNIT_ACCOUNT_EMAIL_DAILY_LIMIT', '100')
         if not limit.isdigit() or not 1 <= int(limit) <= 10000:
             result.append('Set an email daily limit between 1 and 10000.')

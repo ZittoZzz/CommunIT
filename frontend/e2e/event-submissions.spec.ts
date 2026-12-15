@@ -1,12 +1,14 @@
 import {test, expect, type Page} from './beta-fixtures';
+import {captchaFixture} from './submission-captcha-fixture';
 
 const rows = [{id: 'a'.repeat(32), event_name: 'Community cloud workshop', event_start: '2027-02-04T14:30:00+08:00', event_link: 'https://example.org/community-workshop', status: 'pending', created_at: '2026-12-04T04:00:00.000000Z', reviewed_at: null}];
 const report = {days: 7, timezone: 'Asia/Manila', tracking_enabled: false, totals: {visitors: 0, visits: 0, pageviews: 0, event_opens: 0, registration_clicks: 0, course_clicks: 0}, daily: [], events: [], courses: [], referrers: [], devices: [], actions: []};
 async function publicFixture(page: Page) {
+  await captchaFixture(page);
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.route('**/api/events', route => route.fulfill({json: {events: []}}));
   await page.route('**/api/opportunities', route => route.fulfill({json: {opportunities: []}}));
-  await page.route('**/api/account/event-submissions/config', route => route.fulfill({json: {enabled: true, captcha_required: false, csrf_token: 'fixture-csrf'}}));
+  await page.route('**/api/account/event-submissions/config', route => route.fulfill({json: {enabled: true, captcha_required: true, captcha_site_key: 'fixture-site-key', csrf_token: 'fixture-csrf'}}));
 }
 async function openForm(page: Page) {
   await page.goto('/');
@@ -45,9 +47,10 @@ test('submission invitation closes the listing and opens a page that sends Manil
   await expect(page.locator('.warm-hero')).toBeHidden();
   await expect(page.locator('#submit-event')).toBeHidden();
   await fill(page);
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
   await page.getByRole('button', {name: 'Submit for approval'}).click();
   await expect(page.getByRole('heading', {name: 'Thanks for sharing.'})).toBeVisible();
-  expect(requests).toEqual([{event_name: 'Community cloud workshop', event_start: '2027-02-04T14:30:00+08:00', event_link: 'https://example.org/community-workshop', website: ''}]);
+  expect(requests).toEqual([{event_name: 'Community cloud workshop', event_start: '2027-02-04T14:30:00+08:00', event_link: 'https://example.org/community-workshop', website: '', captcha_token: expect.stringMatching(/^fixture-captcha-/)}]);
   await expect(page.locator('.submission-success')).toBeFocused();
   await page.getByRole('button', {name: 'Submit another event'}).click();
   await expect(page.getByLabel('Event name', {exact: true})).toHaveValue('');
@@ -210,7 +213,7 @@ test('late configuration and acceptance never move focus away from the current p
   let configFinished = false;
   await page.route('**/api/account/event-submissions/config', async route => {
     await heldConfig;
-    await route.fulfill({json: {enabled: true, captcha_required: false, csrf_token: 'fixture-csrf'}});
+    await route.fulfill({json: {enabled: true, captcha_required: true, captcha_site_key: 'fixture-site-key', csrf_token: 'fixture-csrf'}});
     configFinished = true;
   });
   await openForm(page);
@@ -229,6 +232,7 @@ test('late configuration and acceptance never move focus away from the current p
     await heldSubmission;
     await route.fulfill({status: 202, json: {status: 'pending'}});
   });
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
   await page.getByRole('button', {name: 'Submit for approval'}).click();
   await expect(page.getByRole('button', {name: 'Submitting…', exact: true})).toBeDisabled();
   await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('link', {name: 'Sources', exact: true}).click();
@@ -250,17 +254,19 @@ test('errors, rate limits and unavailable intake retain details and permit retry
   await page.goto('/');
   await page.getByRole('link', {name: 'Submit Event', exact: true}).click();
   await expect(page.getByText('Event submissions are temporarily unavailable.', {exact: false})).toBeVisible();
-  await page.route('**/api/account/event-submissions/config', route => route.fulfill({json: {enabled: true, captcha_required: false, csrf_token: 'fixture-csrf'}}));
+  await page.route('**/api/account/event-submissions/config', route => route.fulfill({json: {enabled: true, captcha_required: true, captcha_site_key: 'fixture-site-key', csrf_token: 'fixture-csrf'}}));
   await page.getByRole('button', {name: 'Try again', exact: true}).click();
   await fill(page);
   for (const status of [503, 429, 400]) {
     await page.route('**/api/account/event-submissions', route => route.fulfill({status, json: {message: 'Enter a public website address.'}}));
-    await page.getByRole('button', {name: 'Submit for approval'}).click();
+    await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
+  await page.getByRole('button', {name: 'Submit for approval'}).click();
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByLabel('Event name', {exact: true})).toHaveValue('Community cloud workshop');
     await expect(page.getByRole('heading', {name: 'Thanks for sharing.'})).toHaveCount(0);
   }
   await page.route('**/api/account/event-submissions', route => route.abort());
+  await page.getByRole('button', {name: 'Complete test CAPTCHA'}).click();
   await page.getByRole('button', {name: 'Submit for approval'}).click();
   await expect(page.getByRole('alert')).toContainText('connection');
 });

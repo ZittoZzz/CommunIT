@@ -28,7 +28,7 @@ for (const width of [1440, 390]) test(`cold and cached direct readings initializ
   await expect(page.locator('#paper-title')).toHaveText(event.name);
   await page.evaluate(() => document.fonts.ready);
   await expect.poll(surface).toEqual(cold);
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await page.getByRole('link', {name: event.name, exact: true}).click();
   await expect.poll(surface).toEqual(cold);
 });

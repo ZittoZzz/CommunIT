@@ -105,7 +105,7 @@ test('section navigation preserves browser history and the original event return
   await arrived(page, '#courses');
   await page.getByRole('link', {name: 'Events', exact: true}).click();
   await card.click();
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await expect(card).toBeFocused();
 });
 

@@ -25,6 +25,7 @@ async function setup(page: Page, mode: Mode = 'native', quiet?: 'reduced' | 'for
   await page.emulateMedia({reducedMotion: quiet === 'reduced' ? 'reduce' : 'no-preference', forcedColors: quiet === 'forced' ? 'active' : 'none'});
   await page.route('**/api/events', route => route.fulfill({json: {events: [first, second]}}));
   await page.route('**/api/opportunities', route => route.fulfill({json: {opportunities: []}}));
+  await page.route('**/api/public-sources', route => route.fulfill({json: {communities: [], platforms: []}}));
   await page.addInitScript(({mode}) => {
     const native = document.startViewTransition?.bind(document);
     const pending: {run: () => Promise<void>; finish: () => void}[] = [];
@@ -124,13 +125,18 @@ test('native opening fades for 160ms and commits keyboard focus/history before a
   await expect(page.locator('#paper-title')).toHaveText(second.name);
   await expect(page.locator('#paper-title')).toBeFocused();
   await clean(page);
-  expect(await page.evaluate(() => history.length)).toBe(initialHistory + 1);
+  expect(await page.evaluate(() => history.length)).toBe(initialHistory + 2);
+  await page.locator('.warm-back').click();
+  await expect(page.locator('#paper-title')).toHaveText(first.name);
+  await expect(page.locator('.event-reading-related a')).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.__eventTransitionProbe.readyStyles.length)).toBe(3);
+  expect(await page.evaluate(() => window.__eventTransitionProbe.readyStyles[2])).toMatchObject({duration: '0.12s', marker: 'back', oldAnimation: 'none', newAnimation: 'event-snapshot-arrive'});
   await page.locator('.warm-back').click();
   await expect(original).toBeFocused();
   expect(new URL(page.url()).searchParams.has('event')).toBe(false);
-  await expect.poll(() => page.evaluate(() => window.__eventTransitionProbe.readyStyles.length)).toBe(3);
-  expect(await page.evaluate(() => window.__eventTransitionProbe.calls)).toBe(3);
-  expect(await page.evaluate(() => window.__eventTransitionProbe.readyStyles[2])).toMatchObject({duration: '0.12s', marker: 'back', oldAnimation: 'none', newAnimation: 'event-snapshot-arrive'});
+  await expect.poll(() => page.evaluate(() => window.__eventTransitionProbe.readyStyles.length)).toBe(4);
+  expect(await page.evaluate(() => window.__eventTransitionProbe.calls)).toBe(4);
+  expect(await page.evaluate(() => window.__eventTransitionProbe.readyStyles[3])).toMatchObject({duration: '0.12s', marker: 'back', oldAnimation: 'none', newAnimation: 'event-snapshot-arrive'});
   expect(await page.evaluate(() => window.__eventTransitionProbe.arrivals)).toEqual([]);
 });
 

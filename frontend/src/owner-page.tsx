@@ -1,4 +1,5 @@
-import {useCallback, useEffect, useRef, useState, type FormEvent} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
+import {OwnerMessages} from './owner-messages';
 import {OwnerSubmissions} from './owner-submissions';
 import {OwnerListings} from './owner-listings';
 import {mainNavigation} from './navigation';
@@ -19,7 +20,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   if (!response.ok) throw new RequestError(response.status);
   return response.json() as Promise<T>;
 }
-function ownerLocation(view: 'sign-in' | 'analytics') { history.replaceState(null, '', view === 'analytics' ? mainNavigation.analytics : mainNavigation.signIn); }
+function ownerLocation(view: 'sign-in' | 'analytics') {
+  if (view === 'sign-in') window.location.replace(mainNavigation.account);
+  else history.replaceState(null, '', mainNavigation.analytics);
+}
 const number = (value: number) => value.toLocaleString('en-PH');
 const dayLabel = (value: string) => new Date(`${value}T12:00:00+08:00`).toLocaleDateString('en-PH', {month: 'short', day: 'numeric', timeZone: 'Asia/Manila'});
 const metrics: [keyof Totals, string][] = [
@@ -60,19 +64,20 @@ function Report({report, labels}: {report: Analytics; labels: Record<string, str
   </>;
 }
 export default function OwnerPage() {
-  const [managementView, setManagementView] = useState<'submissions' | 'listings' | 'benchmarks'>('submissions');
+  const [managementView, setManagementView] = useState<'submissions' | 'listings' | 'benchmarks' | 'messages'>(() => new URLSearchParams(location.search).get('inbox') === 'messages' ? 'messages' : 'submissions');
   const [session, setSession] = useState<Session | null>(null);
   const [sessionError, setSessionError] = useState(false), [sessionAttempt, setSessionAttempt] = useState(0);
-  const [username, setUsername] = useState(''), [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false), [submitting, setSubmitting] = useState(false), [signingOut, setSigningOut] = useState(false);
-  const [authError, setAuthError] = useState(''), [logoutError, setLogoutError] = useState('');
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
   const [days, setDays] = useState(7), [report, setReport] = useState<Analytics | null>(null);
   const [reportError, setReportError] = useState(''), [reportAttempt, setReportAttempt] = useState(0);
   const [labels, setLabels] = useState<Record<string, string>>({});
-  const passwordInput = useRef<HTMLInputElement>(null), heading = useRef<HTMLHeadingElement>(null);
+  const [userCount, setUserCount] = useState<number | null>(null);
+  const [userCountError, setUserCountError] = useState(false), [userCountAttempt, setUserCountAttempt] = useState(0);
+  const heading = useRef<HTMLHeadingElement>(null);
   const expireSession = useCallback(() => {
     setSession({configured: true, authenticated: false}); setReport(null);
-    setAuthError('Your session has ended. Sign in again to continue.'); ownerLocation('sign-in');
+    ownerLocation('sign-in');
   }, []);
   useEffect(() => {
     const controller = new AbortController();
@@ -85,6 +90,21 @@ export default function OwnerPage() {
   useEffect(() => {
     if (session) heading.current?.focus({preventScroll: true});
   }, [session?.authenticated]);
+  useEffect(() => {
+    if (!session?.authenticated) return;
+    const controller = new AbortController();
+    setUserCount(null); setUserCountError(false);
+    request<{registered_users: number}>('/api/owner/users/count', {signal: controller.signal}).then(value => {
+      if (controller.signal.aborted) return;
+      if (!Number.isSafeInteger(value.registered_users) || value.registered_users < 0) throw new Error('Invalid user count');
+      setUserCount(value.registered_users);
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      if (error instanceof RequestError && (error.status === 401 || error.status === 403)) expireSession();
+      else setUserCountError(true);
+    });
+    return () => controller.abort();
+  }, [session?.authenticated, userCountAttempt, expireSession]);
   useEffect(() => {
     if (!session?.authenticated) return;
     const controller = new AbortController();
@@ -108,29 +128,17 @@ export default function OwnerPage() {
     request<Analytics>(`/api/owner/analytics?days=${days}`, {signal: controller.signal}).then(setReport).catch(error => {
       if (controller.signal.aborted) return;
       if (error instanceof RequestError && (error.status === 401 || error.status === 403)) {
-        setSession({configured: true, authenticated: false}); setAuthError('Your session has ended. Sign in again to continue.'); ownerLocation('sign-in');
+        setSession({configured: true, authenticated: false}); ownerLocation('sign-in');
       } else setReportError('Activity could not be loaded. Please try again.');
     });
     return () => controller.abort();
   }, [session?.authenticated, days, reportAttempt]);
-  async function signIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); if (submitting) return;
-    setSubmitting(true); setAuthError('');
-    try {
-      const value = await request<Session>('/api/owner/sign-in', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username, password})});
-      if (!value.authenticated) throw new RequestError(401);
-      setSession(value); setPassword(''); setLogoutError(''); ownerLocation('analytics');
-    } catch (error) {
-      setAuthError(error instanceof RequestError && error.status === 429 ? 'Too many sign-in attempts. Try again in 15 minutes.' : error instanceof RequestError && error.status === 401 ? 'The username or password wasn’t recognized. Please try again.' : 'Sign-in is unavailable right now. Please try again.');
-      setPassword(''); requestAnimationFrame(() => passwordInput.current?.focus());
-    } finally { setSubmitting(false); }
-  }
   async function signOut() {
     if (signingOut) return;
     setSigningOut(true); setLogoutError('');
     try {
       await request('/api/owner/sign-out', {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': session?.csrf_token || ''}, body: '{}'});
-      setSession({configured: true, authenticated: false}); setReport(null); setAuthError(''); ownerLocation('sign-in');
+      setSession({configured: true, authenticated: false}); setReport(null); ownerLocation('sign-in');
     } catch (error) {
       if (error instanceof RequestError && error.status === 401) { setSession({configured: true, authenticated: false}); setReport(null); ownerLocation('sign-in'); }
       else setLogoutError('Sign-out could not be completed. Use Sign out to try again.');
@@ -146,22 +154,18 @@ export default function OwnerPage() {
     </header>
     <main className="owner-main" id="owner-content" tabIndex={-1}>
       {!session ? <div className="owner-auth"><h1>Owner access</h1>{sessionError ? <><p role="alert">Owner access could not be loaded.</p><button className="owner-button" onClick={() => setSessionAttempt(value => value + 1)}>Try again</button></> : <p role="status">Checking your session…</p>}</div>
-      : !session.authenticated ? <section className="owner-auth" aria-labelledby="owner-title">
-        <h1 ref={heading} tabIndex={-1} id="owner-title">Sign in</h1><p className="owner-muted">Owner access only. For a personal account, <a href={mainNavigation.account}>sign in with Google</a>.</p>
-        {!session.configured ? <p className="owner-notice" role="status">Owner sign-in is not configured yet. The owner account must be set up before signing in.</p> : <form onSubmit={signIn} method="post" className="owner-form" aria-busy={submitting}>
-          <div className="owner-field"><label htmlFor="owner-username">Username</label><input id="owner-username" name="username" autoComplete="username" required maxLength={64} autoCapitalize="none" spellCheck={false} value={username} onChange={event => setUsername(event.target.value)} disabled={submitting}/></div>
-          <div className="owner-field"><label htmlFor="owner-password">Password</label><div className="owner-password"><input ref={passwordInput} id="owner-password" name="password" required maxLength={1024} type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} disabled={submitting} aria-describedby={authError ? 'owner-auth-error' : undefined}/><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? 'Hide' : 'Show'}</button></div></div>
-          {authError && <p className="owner-error" id="owner-auth-error" role="alert">{authError}</p>}
-          <button type="submit" className="owner-button" disabled={submitting}>{submitting ? 'Signing in…' : 'Sign in'}</button>
-        </form>}
-        <a className="owner-return" href="/">Back to events</a>
-      </section> : <>
+      : !session.authenticated ? <p role="status">Opening your CommunIT account…</p> : <>
         <div className="owner-heading"><div><h1 ref={heading} tabIndex={-1}>Owner dashboard</h1><p className="owner-muted">Review community submissions and website activity.</p></div></div>
+        <div className="owner-user-count" aria-live="polite">
+          <dl><dt>Registered users</dt><dd>{userCount === null ? '—' : number(userCount)}</dd></dl>
+          {userCountError ? <div><p role="alert">User count is unavailable.</p><button type="button" className="owner-text-button" onClick={() => setUserCountAttempt(value => value + 1)}>Retry user count</button></div>
+            : <p className="owner-muted">{userCount === null ? 'Loading user count…' : 'Current total'}</p>}
+        </div>
         {logoutError && <p className="owner-notice" role="alert">{logoutError}</p>}
         <div className="owner-range owner-management-nav" role="group" aria-label="Manage events">
-          {([['submissions', 'Submissions'], ['listings', 'Current listings'], ['benchmarks', 'Benchmarks']] as const).map(([value, label]) => <button type="button" key={value} aria-pressed={managementView === value} onClick={() => setManagementView(value)}>{label}</button>)}
+          {([['submissions', 'Submissions'], ['messages', 'Messages'], ['listings', 'Current listings'], ['benchmarks', 'Benchmarks']] as const).map(([value, label]) => <button type="button" key={value} aria-pressed={managementView === value} onClick={() => setManagementView(value)}>{label}</button>)}
         </div>
-        {managementView === 'submissions' ? <OwnerSubmissions csrf={session.csrf_token || ''} onExpired={expireSession}/> : <OwnerListings key={managementView} view={managementView} csrf={session.csrf_token || ''} onExpired={expireSession}/>}
+        {managementView === 'submissions' ? <OwnerSubmissions csrf={session.csrf_token || ''} onExpired={expireSession}/> : managementView === 'messages' ? <OwnerMessages csrf={session.csrf_token || ''} onExpired={expireSession}/> : <OwnerListings key={managementView} view={managementView} csrf={session.csrf_token || ''} onExpired={expireSession}/>}
         <div className="owner-heading"><div><h2>Website activity</h2><p className="owner-muted">Understand how people find and use CommunIT.</p></div><div className="owner-range" role="group" aria-label="Reporting period">{[7, 30, 90].map(value => <button key={value} type="button" aria-pressed={days === value} onClick={() => setDays(value)}>Last {value} days</button>)}</div></div>
         {reportError && <div className="owner-notice"><p role="alert">{reportError}</p><button className="owner-text-button" onClick={() => setReportAttempt(value => value + 1)}>Reload activity</button></div>}
         {report ? <Report report={report} labels={labels}/> : !reportError && <p className="owner-loading" role="status">Loading activity…</p>}

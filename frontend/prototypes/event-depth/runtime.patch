@@ -1,0 +1,77 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,5 +1,6 @@
+ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type ComponentType } from 'react';
+ import './styles.css';
++import {PosterDepth} from './poster-depth';
+ import {eventExcerpt, EventDescription} from './event-copy';
+ import {publicDataUrl, snapshotCapturedAt, contributorUpdateEvent} from './public-data';
+ import {DeskItem, useDeskSlot} from './desk';
+@@ -555,7 +556,7 @@
+     const related = relatedEvents.filter(item => item.id !== event.id && item.section === 'upcoming' && item.topics?.some(topic => event.topics?.includes(topic) && topic in topics)).slice(0, 3);
+     return <article className="paper event-reading" aria-labelledby="paper-title">
+       <div className="event-reading-layout">
+-        <aside className="event-reading-poster" aria-label="Event poster"><EventCover event={event} large art={art} placeholder={imagePlaceholder}/></aside>
++        <aside className="event-reading-poster" aria-label="Event poster"><PosterDepth key={event.id} identity={event.id}><EventCover event={event} large art={art} placeholder={imagePlaceholder}/></PosterDepth></aside>
+           <section className="event-reading-essentials" aria-label="Event details at a glance">
+             <header className="event-reading-heading">
+               <h2 id="paper-title" tabIndex={-1}>{event.name}</h2>
+@@ -588,7 +589,7 @@
+             <EventCorrection eventId={event.id}/>
+             {provenance.length > 0 && <div className="provenance">{provenance.map(([label, value]) => <span key={label}>{label} <b>{recorded(value)}</b></span>)}</div>}
+       </EventReadingContent>
+-      {related.length > 0 && <section className="event-reading-related" aria-labelledby="related-events-title"><h3 id="related-events-title">More events like this</h3><ul>{related.map(item => <li key={item.id}><a href={eventLink(item.id)} onClick={click => {if (onSelectRelated && click.button === 0 && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault(); onSelectRelated(item.id);}}}><span><strong>{item.name}</strong><span>{[eventDay(item) ? recorded(eventDay(item)!) : null, detailText(item.organizer)].filter(Boolean).join(' · ')}</span></span><Icon name="chevron" size={18}/></a></li>)}</ul></section>}
++      {related.length > 0 && <section className="event-reading-related" aria-labelledby="related-events-title"><h3 id="related-events-title">More events like this</h3><ul>{related.map(item => <li key={item.id}><a href={eventLink(item.id)} onClick={click => {if (onSelectRelated && click.button === 0 && !click.metaKey && !click.ctrlKey && !click.shiftKey && !click.altKey) {click.preventDefault(); onSelectRelated(item.id);}}}><EventCover event={item} placeholder={<img src="/brand/event-placeholder-painting.webp" alt="" loading="lazy"/>}/><span className="related-event-copy"><span className="related-event-date">{eventDay(item) ? recorded(eventDay(item)!) : 'Date to be confirmed'}</span><strong>{item.name}</strong><span className="related-event-organizer">{detailText(item.organizer)}</span></span><Icon name="chevron" size={18}/></a></li>)}</ul></section>}
+     </article>;
+   }
+   return <article className="paper" aria-labelledby="paper-title">
+--- a/src/accounts.tsx
++++ b/src/accounts.tsx
+@@ -38,7 +38,7 @@
+   if (staticSnapshot || !session?.enabled || !session.configured || account?.error) return null;
+   if (session.authenticated && session.preferences.weekly_digest && session.email_confirmed) return null;
+   const pending = session.authenticated && session.preferences.weekly_digest && !session.email_confirmed;
+-  return <section className="event-updates-invitation" aria-labelledby="event-updates-title">
++  return <section className="event-updates-invitation" aria-labelledby="event-updates-title"><div className="event-updates-glass">
+     <h3 id="event-updates-title">{pending ? (session.email_delivery_available ? 'Your weekly roundup is nearly ready.' : 'Your email preferences are saved.') : 'Want to hear when new events are added?'}</h3>
+     <p>{!session.email_delivery_available ? 'Weekly email delivery isn’t available yet. You can save your preferences for later.' : pending ? 'Confirm your email to start receiving your weekly event digest.' : 'Get a weekly email with upcoming tech events from CommunIT.'}</p>
+     <a className="event-updates-link" href={mainNavigation.account} onClick={openAccount}>
+@@ -46,7 +46,7 @@
+       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+     </a>
+     <p className="event-updates-note">{session.authenticated ? 'You choose what reaches your inbox.' : 'Sign in to opt in. Unsubscribe anytime.'}</p>
+-  </section>;
++  </div></section>;
+ }
+ 
+ export function AccountProvider({children}: {children: ReactNode}) {
+@@ -70,7 +70,7 @@
+   }, [refresh]);
+   const clear = () => {epoch.current++; setSession({...emptySession, enabled: true, configured: true});};
+   const mutate = async <T,>(path: string, method: string, body: unknown = {}): Promise<T> => {
+-    if (staticSnapshot) throw new AccountError('Accounts aren’t available in this saved preview.', 503);
++    if (import.meta.env.VITE_EVENT_DEPTH_PREVIEW === 'true') throw new AccountError('Prototype only. Account changes and email sending are disabled.', 503);
+     try { return await api<T>(path, {method, headers: {'Content-Type': 'application/json', 'X-CSRF-Token': session?.csrf_token || ''}, body: JSON.stringify(body)}); }
+     catch (error) {
+       if (error instanceof AccountError && error.status === 401
+@@ -290,8 +290,8 @@
+       <p className={message ? 'account-notice' : 'sr-only'} role="status">{message}</p>
+       {mailAction && <section className="account-email-link" aria-labelledby="account-email-title"><h2 id="account-email-title">{mailAction === 'confirm' ? 'Confirm your weekly digest' : 'Stop weekly emails'}</h2><p>{mailAction === 'confirm' ? 'Confirm this email address to receive your CommunIT digest. You can unsubscribe at any time.' : 'Unsubscribe from the digest. Your account will stay available.'}</p><button className="button primary" disabled={busy || !emailLink.token || staticSnapshot || !!message} onClick={() => void perform(async () => {const result = await account.mutate<{message: string}>('/email/' + mailAction, 'POST', {token: emailLink.token}); setMessage(mailAction === 'unsubscribe' ? 'You’re unsubscribed. Your account is still available.' : result.message); await account.refresh();})}>{mailAction === 'confirm' ? 'Confirm email subscription' : 'Unsubscribe'}</button>{!emailLink.token && <p>This link is missing its confirmation code. Use the complete link from your email.</p>}</section>}
+       {!session ? <p role="status">Checking your account…</p> : !session.authenticated ? <div className="account-welcome">
+-        <section className="account-sign-in" aria-labelledby="account-sign-in-title"><h2 id="account-sign-in-title">A little more community.</h2><p>Use your Google account to get started. No new password to remember.</p>
+-          <button ref={googleButton} className="account-google" type="button" aria-label="Sign in with Google" disabled={busy || !session.configured || staticSnapshot} onClick={() => void signIn()}><img src="/brand/google-sign-in.svg" alt="" width="180" height="40"/><span>Sign in with Google</span></button>
++        <section className="account-sign-in" aria-labelledby="account-sign-in-title"><p>Prototype only. Google sign-in and email sending are disabled.</p><h2 id="account-sign-in-title">A little more community.</h2><p>Use your Google account to get started. No new password to remember.</p>
++          <button ref={googleButton} className="account-google" type="button" aria-label="Sign in with Google" disabled={true} onClick={() => void signIn()}><img src="/brand/google-sign-in.svg" alt="" width="180" height="40"/><span>Sign in with Google</span></button>
+           {busy && <p role="status">Opening Google…</p>}
+           {(staticSnapshot || (!account.error && !session.configured)) && <p className="account-muted">{staticSnapshot ? 'Accounts aren’t available in this saved preview. You can still browse every public listing.' : 'Sign-in isn’t available on this site yet. You can still browse every public listing.'}</p>}
+           {account.error && <><p role="alert">{account.error}</p><button className="account-text-button" onClick={event => retryAccess(event.currentTarget)}>Try again</button></>}
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -13,6 +13,7 @@
+ import './listing-card-glass.css';
+ import './learning-cards.css';
+ import './owner.css';
++import './depth.css';
+ 
+ // Retired owner password URL now opens the existing Google account page.
+ if (!staticSnapshot && new URLSearchParams(location.search).get('owner') === 'sign-in') {

@@ -91,7 +91,8 @@ def test_weekly_uniqueness_current_public_content_and_no_backfill(account_app, m
         rows = db.execute("SELECT * FROM account_outbox WHERE kind='digest'").fetchall()
         assert len(rows) == 1
         message = prepare_message(store, db, rows[0], events, [])
-        assert 'Published meetup' in message.get_content() and 'Past meetup' not in message.get_content() and 'Future month' not in message.get_content()
+        content = message.get_body(preferencelist=('plain',)).get_content()
+        assert 'Published meetup' in content and 'Past meetup' not in content and 'Future month' not in content
         assert prepare_message(store, db, rows[0], [], []) is None
         assert prepare_message(store, db, rows[0], events, [], now=int(time.time()) + 8 * 86400) is None
     enqueue_week(store, now=int(time.time()) + 8 * 86400)
@@ -151,6 +152,6 @@ def test_digest_converts_zoned_events_to_philippine_day(account_app, monkeypatch
     ]
     with store.connect() as db:
         item = db.execute("SELECT * FROM account_outbox WHERE kind='digest'").fetchone()
-        content = prepare_message(store, db, item, events, []).get_content()
+        content = prepare_message(store, db, item, events, []).get_body(preferencelist=('plain',)).get_content()
     assert 'Early Philippine meetup' in content and today.isoformat() in content
     assert 'Outside the next week' not in content and 'Invalid date' not in content

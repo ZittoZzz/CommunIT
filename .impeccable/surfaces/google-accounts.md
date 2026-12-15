@@ -114,3 +114,15 @@ blue-to-paper gradient and forced-color Canvas rule on the main/no-filters accou
 surface; keep cards, masthead, footer and all controls. Outside-card secondary
 copy inherits blue-muted text for contrast. This supersedes only the prior grey
 background. Evidence: `data/account-background-2026-12-05/`.
+
+
+## Account access refinement · December 10, 2026
+
+Account and dashboard page-arrival h1 elements keep programmatic focus without
+a control outline. Interactive elements keep their visible keyboard indicators.
+The browser owner password form is retired: legacy sign-in, anonymous owner
+access, expiry and completed owner logout lead to the Google account page.
+The account footer has no separate Owner access link. Existing approved Google
+owner grants still open the dashboard. Azure release and evidence:
+`data/heading-focus-2026-12-10/review.md`. This supersedes the password-form UI
+requirements above; backend authentication and private owner configuration remain.

@@ -52,20 +52,24 @@ export function EventBackdrop({imageUrl, host}: {imageUrl: string | null; host: 
     const measure = () => {
       // Read every bound before changing styles: these variables only position
       // decoration, so interleaved writes would force redundant layout work.
+      // Desktop renders #root at 90%. Rectangle values are viewport pixels;
+      // the variables are CSS pixels inside that scaled root.
       const bounds = board.getBoundingClientRect();
+      const scale = bounds.width / board.offsetWidth || 1;
+      const fromTop = (viewportY: number) => (viewportY - bounds.top) / scale;
       const headingBottom = heading.getBoundingClientRect().bottom;
       const contentTop = content.getBoundingClientRect().top;
       const footerTop = footer.getBoundingClientRect().top;
       // Bare event facts share the heading's light text. Keep their entire
       // reading area on the dark palette, including wrapped or expanded content.
       const lightTextBottom = Math.max(headingBottom, bareFacts?.getBoundingClientRect().bottom ?? headingBottom);
-      const hold = Math.ceil(lightTextBottom - bounds.top + 12);
-      const end = Math.max(hold + 120, window.innerHeight);
+      const hold = Math.ceil(fromTop(lightTextBottom) + 12);
+      const end = Math.max(hold + 120, Math.ceil(window.innerHeight / scale));
       setPixels(backdrop, '--event-color-hold', hold);
       setPixels(backdrop, '--event-color-end', end);
       // Keep these inherited properties on the decoration, not the whole page.
-      setPixels(readingPaper, '--event-reading-top', Math.ceil(contentTop - bounds.top - 20));
-      setPixels(readingPaper, '--event-reading-bottom', Math.ceil(bounds.bottom - footerTop + 32));
+      setPixels(readingPaper, '--event-reading-top', Math.ceil(fromTop(contentTop) - 20));
+      setPixels(readingPaper, '--event-reading-bottom', Math.ceil(fromTop(bounds.bottom) - fromTop(footerTop) + 32));
     };
     measure();
     const observer = new ResizeObserver(measure);

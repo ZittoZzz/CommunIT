@@ -1,7 +1,8 @@
 # INERT. Install and enable only on the approved Azure VM after delivery review.
 [Unit]
 Description=Process opted-in CommunIT account email
-After=network-online.target
+After=network-online.target communit-api.service
+Requires=communit-api.service
 Wants=network-online.target
 
 [Service]
@@ -21,6 +22,6 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
 ProtectSystem=strict
-# Current public API projections run normal listing retention on access.
-ReadWritePaths=/var/lib/communit/accounts /var/lib/communit/listings
-InaccessiblePaths=/var/lib/communit/owner
+# Public projections are read over HTTPS from the running API.
+ReadWritePaths=/var/lib/communit/accounts
+InaccessiblePaths=/var/lib/communit/owner -/etc/communit/notifications.env

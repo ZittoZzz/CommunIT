@@ -1,7 +1,6 @@
 import {useEffect, useRef, useState, type CSSProperties, type RefObject} from 'react';
 import type {BoardViewModel} from './App';
 import {usePosterMotion} from './warm-poster-motion';
-import {useHeroTyping} from './warm-hero-typing';
 import {useBrandEntrance, useBrandOpening} from './brand-loading';
 
 /** A stationary hit target lets the button surface follow the pointer safely. */
@@ -23,17 +22,12 @@ export function WarmHero({events, typingProgress, refined = false, interactive =
   });
   const opening = useBrandOpening();
   const stage = usePosterMotion(posters.map(event => event.image_url).join('|'), paused || opening, refined, interactive);
-  const typing = useHeroTyping(typingProgress, paused, opening);
   const {finishHero} = useBrandEntrance();
   useEffect(() => {
     if (opening) return;
-    if (typing.phase === 'static') { finishHero(); return; }
-    if (typing.phase !== 'complete') return;
-    // Let the completed brand phrase be read before a fresh section-link arrival.
-    const timer = window.setTimeout(finishHero, 300);
-    return () => window.clearTimeout(timer);
-  }, [opening, typing.phase, finishHero]);
-  const [typedLead, typedWord] = typing.text.split('\n');
+    typingProgress.current = 1;
+    finishHero();
+  }, [opening, typingProgress, finishHero]);
   const toggleMotion = () => setPaused(previous => {
     try { sessionStorage.setItem('communit:poster-motion-paused', String(!previous)); } catch { /* Optional preference storage. */ }
     return !previous;
@@ -78,11 +72,8 @@ export function WarmHero({events, typingProgress, refined = false, interactive =
       </div>)}
     </div>
     <div className="warm-hero-copy">
-      <h2 id="warm-hero-title" ref={typing.heading} className="warm-type-heading" aria-label="Find your next community" data-typing-phase={typing.phase}>
-        <span className="warm-type-reserve" aria-hidden="true">Find your next<br/><span>community</span></span>
-        <span className="warm-type-text" aria-hidden="true">{typedLead}{typedWord !== undefined && <><br/><span className="warm-type-accent">{typedWord}</span></>}</span>
-      </h2>
-      <p>{refined ? 'Tech meetups, workshops and competitions across the Philippines.' : <>Something to learn. People to meet.<br/>Tech events across the Philippines and online.</>}</p>
+      <h2 id="warm-hero-title">What’s on in<br/><span className="warm-type-accent">Philippine tech.</span></h2>
+      <p>{refined ? 'Meetups, workshops and competitions across the Philippines.' : <>Something to learn. People to meet.<br/>Events across the Philippines and online.</>}</p>
       <button className="warm-magnetic" onClick={browse}
         onPointerMove={event => {
           if (event.pointerType !== 'mouse' || quiet.current?.matches || document.hidden) return;
@@ -97,7 +88,7 @@ export function WarmHero({events, typingProgress, refined = false, interactive =
         <span ref={surface} className="warm-magnetic-surface">Browse events<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
       </button>
     </div>
-    {!refined && (posters.length > 1 || !['complete', 'static'].includes(typing.phase)) && <button className="warm-poster-toggle" onClick={toggleMotion} aria-label={paused ? 'Play hero motion' : 'Pause hero motion'}>
+    {!refined && (posters.length > 1) && <button className="warm-poster-toggle" onClick={toggleMotion} aria-label={paused ? 'Play hero motion' : 'Pause hero motion'}>
       <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{paused ? <path d="m6 3 10 7-10 7Z"/> : <path d="M6 3v14M14 3v14"/>}</svg>
       {paused ? 'Play motion' : 'Pause motion'}
     </button>}

@@ -1,0 +1,10 @@
+{
+  "name": "communit-launch-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.27 preview",
+    "check": "npx --yes hyperframes@0.10.27 check",
+    "render": "npx --yes hyperframes@0.10.27 render"
+  }
+}

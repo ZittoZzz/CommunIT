@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-12-09T11:27:55.289Z",
+  "source": "https://communit-ph.tech",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1.5,
+  "selectedTitle": "Meet n8n: Discover the Power of Automation",
+  "linkBox": {
+    "x": 322,
+    "y": 240.234375,
+    "width": 648,
+    "height": 28
+  },
+  "blocked": [
+    {
+      "method": "POST",
+      "url": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "url": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "url": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "url": "/cdn-cgi/rum"
+    },
+    {
+      "method": "POST",
+      "url": "/cdn-cgi/rum"
+    }
+  ],
+  "errors": []
+}

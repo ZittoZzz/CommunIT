@@ -847,6 +847,114 @@
         ],
         "createdAt": "2026-12-05T18:23:26.612Z",
         "reason": "Agent review: this exact generated performance fixture bundles the unchanged legacy 13-vertex selected-date underline from frontend/src/styles.css:116. The current shared reading layout does not use that selector; preserve the A/B evidence and keep source-level detection active."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "frontend/prototypes/about.html"
+        ],
+        "createdAt": "2026-12-09T11:52:23.017Z",
+        "reason": "Agent and independent Impeccable finish reviewer: all five findings misread logical padding-block. Browser-computed section padding is 34px on desktop and 28px on phones; credit-row padding is 20px and 18px. Screenshots and data/about-prototype-2026-12-09/verification.json confirm space at every flagged border. Scope only this prototype HTML and rule."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/heading-focus-2026-12-10/workspace-build/index.html"
+        ],
+        "createdAt": "2026-12-09T16:14:15.902Z",
+        "reason": "Agent review: this generated verification artifact bundles the unchanged 13-vertex legacy selected-date underline from frontend/src/styles.css:116. Its polygon is identical to the baseline/rebuild bundle. Preserve comparison evidence and retained legacy styling; exception is limited to this rule in this exact generated HTML artifact, with source checks still enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/heading-focus-2026-12-10/baseline/rebuild/index.html"
+        ],
+        "createdAt": "2026-12-09T16:14:16.226Z",
+        "reason": "Agent review: this generated baseline artifact bundles the unchanged 13-vertex legacy selected-date underline from frontend/src/styles.css:116, identical to the workspace-build bundle. Altering this archived comparison would invalidate baseline evidence. Preserve retained legacy styling; exception is limited to this rule in this exact generated HTML artifact, with source checks still enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/contact-live-2026-12-10/baseline/rebuild/index.html"
+        ],
+        "createdAt": "2026-12-09T16:39:01.705Z",
+        "reason": "Agent review: this generated baseline comparison bundles the unchanged 13-vertex legacy selected-date underline from frontend/src/styles.css:116. Its polygon exactly matches the saved baseline source and rebuilt CSS. Preserve archived comparison evidence; exception applies only to this rule in this exact generated HTML artifact, leaving source detection enabled."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-updates-live-2026-12-10/candidate/initial-build/index.html"
+        ],
+        "createdAt": "2026-12-10T04:57:29.677Z",
+        "reason": "Agent review: this archived initial candidate bundles the unchanged legacy .event-card.is-selected .date-day::after underline from frontend/src/styles.css:116. Baseline, candidate and main styles.css hashes are identical. Current Warm listings render .explore-card, so this legacy selector is inactive on the released surface. Preserve comparison evidence and historical styling; suppress only this rule in this exact generated HTML artifact, leaving source checks active."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/event-updates-live-2026-12-10/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-10T05:18:14.415Z",
+        "reason": "Agent review: this exact archived baseline contains the same unchanged legacy .event-card.is-selected .date-day::after 13-vertex underline as the previously reviewed initial candidate. Baseline styles.css SHA256 ffba6d0c07e4cfd48a19715a36cac62bc1d6ab8f9cdad7a52a48ced70114be6c matches main and candidate. Independent source review confirms current Warm listings render .explore-card, so the legacy selector is dormant. Preserve baseline evidence; scope this exception to this rule in this exact generated HTML file and keep source checks active."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/weekly-colors-live-2026-12-10/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-10T10:48:34.911Z",
+        "reason": "Agent review: immutable pre-release comparison artifact, reproduced byte-for-byte from live before this CSS-only release. The inherited selected-date underline polygon in styles.css predates this change; preserve baseline evidence. No application-source exemption."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "data/weekly-colors-live-2026-12-10/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-10T10:48:34.994Z",
+        "reason": "Agent review: this immutable baseline renders a light gray page, not a dark halo surface. Its inherited radial gradients provide poster shading and the approved pale glass listing. False positive for this saved comparison artifact; no application-source exemption."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/account-welcome-live-2026-12-10/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-10T13:31:05.899Z",
+        "reason": "Agent review: immutable pre-release baseline fixture, verified byte-identical to production before account changes. Legacy event-card contour predates this task; preserve release evidence. No source-wide exception."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "data/account-welcome-live-2026-12-10/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-10T13:31:06.271Z",
+        "reason": "Agent review: immutable pre-release baseline fixture. Linked CSS uses established light pastel surfaces, not a dark-page halo; user confirmed lilac email treatment and publication. Preserve baseline evidence; no source-wide exception."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "data/location-drilldown-live-2026-12-11/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-11T03:31:13.052Z",
+        "reason": "Agent: frozen pre-release build reproduced byte-for-byte from production; preserve this rollback and comparison artifact. Evidence: data/location-drilldown-live-2026-12-11/baseline-verification.json"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "data/location-drilldown-live-2026-12-11/baseline-build/index.html"
+        ],
+        "createdAt": "2026-12-11T03:31:13.088Z",
+        "reason": "Agent: frozen pre-release build reproduced byte-for-byte from production; preserve this rollback and comparison artifact. Evidence: data/location-drilldown-live-2026-12-11/baseline-verification.json"
       }
     ]
   },

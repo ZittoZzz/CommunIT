@@ -51,18 +51,18 @@ def configured(config):
     return False
 
 
-def _send_smtp(identifier, config):
+def _send_smtp(identifier, config, *, contact=False):
     host, port, user, password, sender, recipient = _smtp_settings(config)
     message = EmailMessage()
-    message['Subject'] = 'CommunIT: New event awaiting review'
+    message['Subject'] = 'CommunIT: New message awaiting review' if contact else 'CommunIT: New event awaiting review'
     message['From'], message['To'] = sender, recipient
     message['Date'] = format_datetime(datetime.now(timezone.utc))
     message['Message-ID'] = f'<{identifier}.submission@{sender.partition("@")[2]}>'
     message['Auto-Submitted'] = 'auto-generated'
-    message.set_content('A new event is waiting for review.\n\n'
+    message.set_content(('A new contact message or correction is waiting for review.\n\n' if contact else 'A new event is waiting for review.\n\n') +
                         'Submission: ' + identifier + '\n'
-                        'Open the owner dashboard:\n' + config['OWNER_ORIGIN'] + '/?owner=analytics\n\n'
-                        'The event remains pending until you review it.\n')
+                        'Open the owner dashboard:\n' + config['OWNER_ORIGIN'] + '/?owner=analytics' + ('&inbox=messages' if contact else '') + '\n\n'
+                        'Review all pending items in the dashboard. Email alerts are limited to 3 per hour and 10 per 24 hours.\n')
     connection = None
     sending = False
     status = 'failed'
@@ -93,14 +93,14 @@ def _send_smtp(identifier, config):
     return status
 
 
-def _send_webhook(identifier, config):
+def _send_webhook(identifier, config, *, contact=False):
     url = config['SUBMISSION_WEBHOOK_URL']
     try:
         submissions._public_url(url)
         response = requests.post(url, json={
-            'type': 'event_submission.pending', 'submission_id': identifier,
-            'message': 'A new event is waiting for review.',
-            'review_url': config['OWNER_ORIGIN'] + '/?owner=analytics',
+            'type': 'contact_message.pending' if contact else 'event_submission.pending', 'submission_id': identifier,
+            'message': 'A new message is waiting for review.' if contact else 'A new event is waiting for review.',
+            'review_url': config['OWNER_ORIGIN'] + '/?owner=analytics' + ('&inbox=messages' if contact else ''),
         }, timeout=(3, 5), allow_redirects=False)
         if 200 <= response.status_code < 300:
             return 'sent'
@@ -109,18 +109,33 @@ def _send_webhook(identifier, config):
     return 'failed'
 
 
-def deliver(identifier, storage, config):
+def deliver(identifier, storage, config, *, contact=False):
     if not configured(config):
         return
     # Both destinations are administrator configuration, never submitted data.
+    table = 'contact_messages' if contact else 'event_submissions'
     with storage() as db, submissions._transaction(db):
-        claimed = db.execute("UPDATE event_submissions SET notification_status='sending' "
+        pending = db.execute(f"SELECT 1 FROM {table} WHERE id=? AND notification_status='pending'", (identifier,)).fetchone()
+        if not pending:
+            return
+        now = int(submissions._now().timestamp())
+        db.execute('DELETE FROM event_submission_limits WHERE expires_at<=?', (now,))
+        day, hour = db.execute("SELECT COUNT(*),COALESCE(SUM(expires_at>?),0) FROM event_submission_limits WHERE bucket LIKE 'notification:%'",
+                               (now + 86400 - 3600,)).fetchone()
+        if day >= 10 or hour >= 3:
+            db.execute(f"UPDATE {table} SET notification_status='suppressed' WHERE id=?", (identifier,))
+            return
+        # Shared rolling quota is reserved before I/O. Failed or uncertain sends
+        # consume it too; process restarts cannot reset it or retry a claim.
+        db.execute('INSERT INTO event_submission_limits VALUES(?,1,?)', ('notification:' + identifier, now + 86400))
+        claimed = db.execute(f"UPDATE {table} SET notification_status='sending' "
                              "WHERE id=? AND notification_status='pending'", (identifier,)).rowcount
     if not claimed:
         return
-    status = (_send_smtp(identifier, config) if config.get('SUBMISSION_NOTIFICATION_TRANSPORT') == 'smtp'
-              else _send_webhook(identifier, config))
+    options = {'contact': True} if contact else {}
+    status = (_send_smtp(identifier, config, **options) if config.get('SUBMISSION_NOTIFICATION_TRANSPORT') == 'smtp'
+              else _send_webhook(identifier, config, **options))
     # An uncertain send is not retried automatically. An interrupted process
     # leaves 'sending' for the owner to inspect, without losing the submission.
     with storage() as db, submissions._transaction(db):
-        db.execute('UPDATE event_submissions SET notification_status=? WHERE id=?', (status, identifier))
+        db.execute(f'UPDATE {table} SET notification_status=? WHERE id=?', (status, identifier))

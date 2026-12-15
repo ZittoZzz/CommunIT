@@ -141,11 +141,10 @@ export function EventSubmissionPage({active, onBack, masthead, headingRef}: {act
   const [attempt, setAttempt] = useState(0), [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false), [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [captchaRequired, setCaptchaRequired] = useState(true), [siteKey, setSiteKey] = useState('');
+  const [siteKey, setSiteKey] = useState('');
   const [csrf, setCsrf] = useState(''), [token, setToken] = useState(''), [captchaReset, setCaptchaReset] = useState(0);
   const [website, setWebsite] = useState('');
   function settings(value: {captcha_required?: boolean; captcha_site_key?: string; csrf_token?: string}) {
-    setCaptchaRequired(value.captcha_required !== false);
     setSiteKey(value.captcha_site_key || ''); setCsrf(value.csrf_token || '');
   }
   const fieldError = (field: string) => fieldErrors[field] ? <p className="submission-error" id={`error-${field}`}>{fieldErrors[field]}</p> : null;
@@ -187,7 +186,7 @@ export function EventSubmissionPage({active, onBack, masthead, headingRef}: {act
       .then(async response => {
         if (!response.ok) throw new Error('Unavailable');
         const value = await response.json();
-        if (!controller.signal.aborted) { settings(value); setAvailability(value.enabled === true ? 'ready' : 'unavailable'); }
+        if (!controller.signal.aborted) { settings(value); setAvailability(value.enabled === true && value.captcha_site_key ? 'ready' : 'unavailable'); }
       }).catch(() => { if (!controller.signal.aborted) setAvailability('unavailable'); });
     return () => controller.abort();
   }, [active, attempt]);
@@ -211,20 +210,20 @@ export function EventSubmissionPage({active, onBack, masthead, headingRef}: {act
       const url = new URL(link.trim());
       if (url.protocol !== 'https:' || url.username || url.password || link.trim().length > 2048) throw new Error();
     } catch { errors.event_link = 'Enter a public event link starting with https://.'; }
-    if (captchaRequired && !token) errors.captcha = 'Complete the CAPTCHA before submitting.';
+    if (!token) errors.captcha = 'Complete the CAPTCHA before submitting.';
     if (Object.keys(errors).length) { showFields(errors); return; }
     inFlight.current = true; setSending(true);
     try {
       const response = await fetch('/api/account/event-submissions', {
         method: 'POST', credentials: 'same-origin', cache: 'no-store',
         headers: {'Content-Type': 'application/json', ...(csrf ? {'X-CSRF-Token': csrf} : {})},
-        body: JSON.stringify({event_name: trimmedName, event_start: `${date}T${time}:00+08:00`, event_link: link.trim(), website, ...(captchaRequired ? {captcha_token: token} : {})}),
+        body: JSON.stringify({event_name: trimmedName, event_start: `${date}T${time}:00+08:00`, event_link: link.trim(), website, captcha_token: token}),
       });
       if (response.status !== 202) {
         const body = await response.json().catch(() => ({}));
         if (body.code === 'captcha_required' || body.code === 'captcha_unconfigured') settings(body);
         if (body.code === 'csrf_expired') setAttempt(value => value + 1);
-        const message = [400, 409, 429].includes(response.status) && typeof body.message === 'string' ? body.message
+        const message = [400, 409, 429, 503].includes(response.status) && typeof body.message === 'string' ? body.message
           : 'Your submission could not be confirmed. Your details are still here; please try again.';
         if ([400, 409].includes(response.status) && ['event_name', 'event_start', 'event_date', 'event_time', 'event_link', 'captcha'].includes(body.field)) {
           showFields({[body.field === 'event_start' ? 'event_date' : body.field]: message});
@@ -253,12 +252,12 @@ export function EventSubmissionPage({active, onBack, masthead, headingRef}: {act
                   <div className="submission-schedule"><div className="submission-date-time"><div className="submission-field"><label htmlFor="submission-date">Event date</label><input id="submission-date" name="event_date" type="date" required min={dateBounds.min} max={dateBounds.max} value={date} onChange={event => setDate(event.target.value)} disabled={sending} aria-invalid={Boolean(fieldErrors.event_date)} aria-describedby={`submission-timezone submission-date-range${fieldErrors.event_date ? " error-event_date" : ""}`}/>{fieldError("event_date")}</div><div className="submission-field"><label htmlFor="submission-time">Start time</label><input id="submission-time" name="event_time" type="time" required value={time} onChange={event => setTime(event.target.value)} disabled={sending} aria-invalid={Boolean(fieldErrors.event_time)} aria-describedby={`submission-timezone${fieldErrors.event_time ? " error-event_time" : ""}`}/>{fieldError("event_time")}</div></div><p className="submission-note" id="submission-timezone">Philippine Time (UTC+8)</p><p className="submission-note" id="submission-date-range">Choose today through {recordedDateFormat.format(new Date(`${dateBounds.max}T00:00:00+08:00`))}, inclusive.</p></div>
                   <div className="submission-field"><label htmlFor="submission-link">Event link</label><input id="submission-link" name="event_link" type="url" inputMode="url" autoCapitalize="none" autoComplete="off" spellCheck={false} required maxLength={2048} placeholder="https://" value={link} onChange={event => setLink(event.target.value)} disabled={sending} aria-invalid={Boolean(fieldErrors.event_link)} aria-describedby={`submission-link-note${fieldErrors.event_link ? " error-event_link" : ""}`}/><p className="submission-note" id="submission-link-note">Use the organizer’s public event page.</p>{fieldError("event_link")}</div>
                   <div hidden aria-hidden="true"><label htmlFor="submission-website">Leave this blank</label><input id="submission-website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)}/></div>
-                  {captchaRequired && active && !sending && siteKey && <SubmissionCaptcha siteKey={siteKey} reset={captchaReset} onToken={setToken}/>}
+                  {active && !sending && siteKey && <SubmissionCaptcha siteKey={siteKey} reset={captchaReset} onToken={setToken}/>}
                   {fieldErrors.captcha && <p className="submission-error" role="alert">{fieldErrors.captcha}</p>}
                   {error && <p className="submission-error" role="alert">{error}</p>}
                   <div className="submission-form-close">
-                    <div><p className="submission-note">To receive contributor credit if your event is approved and published, submit while signed in and set a username in My account.</p><p className="submission-note" id="submission-captcha-note">Signed-in users can submit without completing a CAPTCHA.</p></div>
-                    <div className="submission-actions"><button className="submission-button" type="submit" disabled={sending} aria-describedby="submission-captcha-note">{sending ? 'Submitting…' : 'Submit for approval'}</button><button type="button" className="submission-text-button" onClick={onBack}>Cancel</button></div>
+                    <div><p className="submission-note">To receive contributor credit if your event is approved and published, submit while signed in and set a username in My account.</p></div>
+                    <div className="submission-actions"><button className="submission-button" type="submit" disabled={sending}>{sending ? 'Submitting…' : 'Submit for approval'}</button><button type="button" className="submission-text-button" onClick={onBack}>Cancel</button></div>
                   </div>
                 </form>}
             </>}

@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "outputDir": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check",
+  "frames": [
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-00-at-7.6s.png",
+      "time": 7.6
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-01-at-8.72s.png",
+      "time": 8.72
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-02-at-8.95s.png",
+      "time": 8.95
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-03-at-12.95s.png",
+      "time": 12.95
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-04-at-13.3s.png",
+      "time": 13.3
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-05-at-17.43s.png",
+      "time": 17.43
+    },
+    {
+      "path": "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/frame-06-at-17.8s.png",
+      "time": 17.8
+    }
+  ],
+  "contactSheets": [
+    "/home/miguel/Documents/GitHub/CommunIT/brag-output/transition-check/contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.10.27",
+    "updateAvailable": false
+  }
+}

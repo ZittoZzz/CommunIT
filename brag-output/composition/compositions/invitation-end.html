@@ -1,0 +1,51 @@
+<template>
+<style>
+@font-face{font-family:Manrope;src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+#root{position:absolute;inset:0;font-family:Manrope,sans-serif;color:var(--color-ink,#1e252b)}
+.ground{position:absolute;inset:0;background:var(--color-ground,#faf9f6)}
+.scene-content{position:absolute;inset:0}
+.ink{color:var(--color-ink,#1e252b)}
+.accent{color:var(--color-accent,#2454d3)}
+.label{font-size:30px;font-weight:650;letter-spacing:.005em;color:#596269}
+.screen-stage{position:absolute;left:192px;top:222px;width:1536px;height:744px;border:2px solid #d4d8db;border-radius:22px;overflow:hidden;background:#dfe1df;box-shadow:0 24px 70px rgba(30,37,43,.18)}
+.browser-bar{height:48px;background:#faf9f6;border-bottom:1px solid #d4d8db;display:flex;align-items:center;justify-content:center;color:#596269;font-size:28px;font-weight:600}
+.dots{position:absolute;left:24px;top:18px;display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:#a5adb2}
+.screen-viewport{position:relative;height:696px;overflow:hidden}
+.plate{position:absolute;inset:0}.plate img{display:block;width:1536px;height:960px;object-fit:contain;max-width:none}
+.chapter{position:absolute;left:192px;top:99px;font-size:64px;font-weight:750;line-height:1.2;letter-spacing:-.045em}
+.cursor{position:absolute;left:0;top:0;width:42px;height:54px;z-index:20;filter:drop-shadow(0 3px 3px rgba(0,0,0,.24));pointer-events:none}
+.cursor svg{width:42px;height:54px}
+
+
+#outro-mark{position:absolute;left:875px;top:186px;width:170px;height:170px}
+#outro-name{position:absolute;top:399px;width:100%;text-align:center;font-size:102px;line-height:1.2;letter-spacing:-.055em;font-weight:800}
+#outro-message{position:absolute;top:568px;width:100%;text-align:center;font-size:36px;font-weight:550;color:#596269}
+#outro-link{position:absolute;top:686px;left:192px;right:192px;text-align:center;font-size:50px;line-height:1.4;letter-spacing:-.025em;font-weight:750;color:var(--color-accent,#2454d3)}
+#outro-credit{position:absolute;top:946px;left:192px;right:192px;text-align:center;font-size:28px;font-weight:500;color:#596269}
+</style>
+<div id="root" data-composition-id="invitation-end" data-duration="4.53" data-width="1920" data-height="1080">
+ <div class="ground"></div>
+ <div id="invitation-end-clip" class="clip scene-content" data-start="0" data-duration="4.53" data-track-index="0">
+<img id="outro-mark" src="assets/communit-cit.svg" alt="CommunIT mark">
+<h2 id="outro-name" data-var-text="brand-name">CommunIT</h2>
+<p id="outro-message">Built for the Philippine tech community.</p>
+<p id="outro-link" data-var-text="closing-link">Explore communit-ph.tech</p>
+<p id="outro-credit">Music: Sascha Ende · ende.app · CC BY 4.0</p>
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+
+// beat-locked: identity landing begins at absolute 17.47s.
+// Audio-derived entrance scale; bass peak 0.8097. Settles once, no pulse loop.
+tl.fromTo('#outro-mark',{opacity:0,scale:1.0405},{opacity:1,scale:1,duration:.55,ease:'power3.out'},0);
+tl.fromTo('#outro-name',{opacity:0,y:20},{opacity:1,y:0,duration:.5,ease:'expo.out'},.12);
+tl.fromTo('#outro-message',{opacity:0},{opacity:1,duration:.35},.35);
+tl.fromTo('#outro-link',{opacity:0,y:10},{opacity:1,y:0,duration:.42,ease:'power3.out'},.55);
+tl.fromTo('#outro-credit',{opacity:0},{opacity:1,duration:.25},.60);
+
+window.__timelines=window.__timelines||{};
+window.__timelines['invitation-end']=tl;
+</script>
+</template>

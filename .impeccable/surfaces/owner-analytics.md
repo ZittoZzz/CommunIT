@@ -20,3 +20,26 @@ precise date-only display without an invented time, ongoing/end-unconfirmed labe
 search, native links, contributor-only removal confirmation and retained benchmarks.
 After a successful removal, move focus to Refresh after the dialog and disabled
 state have committed. Keep the existing ruled list, wrapping and forced colors.
+
+
+## Account access refinement · December 10, 2026
+
+Account and dashboard page-arrival h1 elements keep programmatic focus without
+a control outline. Interactive elements keep their visible keyboard indicators.
+The browser owner password form is retired: legacy sign-in, anonymous owner
+access, expiry and completed owner logout lead to the Google account page.
+The account footer has no separate Owner access link. Existing approved Google
+owner grants still open the dashboard. Azure release and evidence:
+`data/heading-focus-2026-12-10/review.md`. This supersedes the password-form UI
+requirements above; backend authentication and private owner configuration remain.
+
+## Registered users · December 10, 2026
+
+A compact definition list above the management tabs shows Registered users and
+Current total. It counts current account rows, independently of analytics periods;
+deleted accounts are excluded and owner accounts included. Keep existing Manrope,
+muted label, ink count and wrapping phone layout. Loading uses an em dash and
+status text; errors offer Retry user count without hiding other dashboard content.
+The owner-only endpoint returns only the count; expiry returns to Google account
+access. Live aggregate was verified without an authenticated browser session.
+Evidence: `data/event-poster-live-2026-12-10/`.

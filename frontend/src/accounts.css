@@ -10,6 +10,8 @@
 .account-introduction h1 {font-size:clamp(32px,4vw,40px);line-height:1.15;letter-spacing:-.03em;max-width:20ch;margin:0 0 12px;text-wrap:balance}
 .account-page-signed-in .account-introduction h1 {font-size:34px;margin-bottom:8px}
 .account-heading>p {font-size:16px;line-height:1.7;max-width:60ch;margin:0;color:var(--muted,#596269)}
+/* Page-arrival focus announces the heading without drawing a control outline. */
+.account-page .account-heading h1[tabindex="-1"]:focus {outline:none}
 .account-identity {display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:20px;border:1px solid #c4cac9;border-radius:12px;background:#faf9f6;overflow-wrap:anywhere}
 .account-identity>div {min-width:0;max-width:100%}
 .account-identity .account-avatar {display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#e7effa;color:#214aa7;font-size:15px;font-weight:750}
@@ -166,4 +168,252 @@
   .account-muted,.account-small,.account-page p,.account-page dd,.account-identity span,.account-checkbox>span>span {color:CanvasText}
   .account-google:disabled {opacity:1;color:GrayText}
   .account-page :is(button,a,input):focus-visible {outline-color:Highlight}
+}
+
+/* Compact account layout and account panel colors. */
+.account-page-signed-in .account-main {
+  max-width: 1240px;
+  padding-block: 0 12px;
+}
+.account-page-signed-in .account-introduction {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
+  align-items: center;
+  gap: 24px;
+  margin: 4px 0 16px;
+}
+.account-page-signed-in .account-heading {min-width: 0;}
+.account-page-signed-in .account-introduction h1 {font-size: 32px; margin-bottom: 4px; overflow-wrap: anywhere;}
+.account-page-signed-in .account-heading > p {font-size: 14px; line-height: 1.55;}
+.account-page-signed-in .account-identity {padding: 8px 16px; gap: 8px 12px;}
+.account-page-signed-in .account-identity p,
+.account-page-signed-in .account-identity span {line-height: 1.5;}
+.account-page-signed-in .account-identity-details {flex-basis: 180px;}
+.account-page-signed-in .account-identity-actions {gap: 4px 16px;}
+.account-page-signed-in .account-workspace {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.account-page-signed-in .account-setting {
+  padding: 16px;
+  gap: 8px;
+  align-content: start;
+}
+.account-page-signed-in .account-setting h2 {font-size: 18px; margin-bottom: 4px;}
+.account-page-signed-in .account-setting p,
+.account-page-signed-in .account-setting dd {line-height: 1.55;}
+.account-page-signed-in .account-setting form,
+.account-page-signed-in .account-data-content {max-width: none;}
+.account-page-signed-in .account-username-row {gap: 8px;}
+.account-page-signed-in .account-username-row input {flex-basis: 180px; min-height: 44px; padding: 8px 12px;}
+.account-page-signed-in .account-profile label {margin-bottom: 6px;}
+.account-page-signed-in .account-profile .account-small {margin-block: 8px 0;}
+.account-page-signed-in .account-credit-preview {margin-top: 12px; padding: 8px 12px;}
+.account-page-signed-in .account-checkbox {gap: 16px; padding-block: 8px;}
+.account-page-signed-in .account-checkbox > span > span {line-height: 1.5; margin-top: 2px;}
+.account-page-signed-in .account-preferences .account-small {margin-bottom: 8px;}
+.account-page-signed-in .account-delivery-note {padding: 8px 12px;}
+.account-page-signed-in .account-data,
+.account-page-signed-in .account-danger {padding-block: 12px;}
+.account-page-signed-in .account-data .account-setting-heading {display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px;}
+.account-page-signed-in .account-data .account-setting-heading h2 {margin-bottom: 0;}
+.account-page-signed-in .account-data-list {gap: 4px; margin-bottom: 8px;}
+.account-page-signed-in .account-data-list > div {gap: 4px 8px;}
+.account-page-signed-in .account-data-list dd {font-size: 13px;}
+.account-page-signed-in .account-data-content > p {font-size: 13px;}
+.account-page-signed-in .account-danger {grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 16px;}
+.account-page-signed-in .account-danger > .button {align-self: center;}
+.account-page-signed-in .account-delete-confirm {grid-column: 1 / -1;}
+.account-page-signed-in .source-page-footer {padding-block: 8px;}
+.account-page-signed-in .account-notice {max-width: none; margin-bottom: 12px;}
+
+/* Requested account colors, using the event invitation's lilac palette. */
+.account-page-signed-in .account-preferences {
+  --account-mail-ink: #38235e;
+  --account-mail-copy: #51416d;
+  --account-mail-action: #603b8d;
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background-color: #e1d7ff;
+  background-image: radial-gradient(ellipse 78% 76% at 100% 0%, #c6acf0, transparent 86%),
+    radial-gradient(ellipse 70% 58% at 0% 100%, #e5f3ce, transparent 90%),
+    linear-gradient(135deg, #ece2ff, #d9c7fa 64%, #e1d7ff);
+  color: var(--account-mail-ink);
+}
+.account-page-signed-in .account-preferences::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px;
+  border: 1px solid rgb(255 255 255 / .8);
+  border-radius: 10px;
+  background: rgb(255 255 255 / .44);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+.account-page-signed-in .account-preferences h2,
+.account-page-signed-in .account-preferences .account-checkbox strong {color: var(--account-mail-ink);}
+.account-page-signed-in .account-preferences p,
+.account-page-signed-in .account-preferences .account-checkbox > span > span {color: var(--account-mail-copy);}
+.account-page-signed-in .account-preferences .account-checkbox + .account-checkbox {border-color: #bbaace;}
+.account-page-signed-in .account-preferences .account-checkbox input:checked:not(:disabled) {
+  background: var(--account-mail-action);
+  border-color: var(--account-mail-action);
+}
+.account-page-signed-in .account-preferences .account-primary:not(:disabled) {
+  color: #fff;
+  background: var(--account-mail-action);
+  border-color: var(--account-mail-action);
+}
+.account-page-signed-in .account-preferences .account-primary:hover:not(:disabled) {background: #47266e; border-color: #47266e;}
+.account-page-signed-in .account-preferences :is(button, input):focus-visible {outline: 3px solid var(--account-mail-action); outline-offset: 3px;}
+.account-page-signed-in .account-preferences .account-delivery-note {background: #f2ebff; color: var(--account-mail-copy);}
+.account-page-signed-in .account-preferences ::selection {background: var(--account-mail-ink); color: #fff;}
+
+.account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #9b3030;
+  border-radius: 8px;
+  background: #fff7f6;
+  color: #9b3030;
+  font-weight: 700;
+  text-decoration: none;
+}
+.account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):hover:not(:disabled) {background: #f9eae8; border-color: #7d2525; color: #7d2525;}
+.account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):focus-visible {outline: 3px solid #9b3030; outline-offset: 3px;}
+.account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):disabled {background: #e9ecec; border-color: #889398; color: #596269;}
+
+.account-page-signed-in .account-data {background: #eef5fc; border-color: #c3d3e5; color: #234363;}
+.account-page-signed-in .account-data .account-setting-heading p,
+.account-page-signed-in .account-data .account-data-content > p {color: #354f6b;}
+.account-page-signed-in .account-data-list dt {background: #dceafa; color: #214aa7;}
+
+@media (prefers-reduced-transparency: reduce) {
+  .account-page-signed-in .account-preferences::before {background: #f2ebff; -webkit-backdrop-filter: none; backdrop-filter: none;}
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .account-page-signed-in .account-preferences::before {background: #f2ebff;}
+}
+@media (forced-colors: active) {
+  .account-page-signed-in .account-preferences,
+  .account-page-signed-in .account-data {background: Canvas; color: CanvasText; border-color: ButtonBorder;}
+  .account-page-signed-in .account-preferences::before {display: none;}
+  .account-page-signed-in .account-preferences :is(h2, p, .account-checkbox strong),
+  .account-page-signed-in .account-preferences .account-checkbox > span > span,
+  .account-page-signed-in .account-data .account-setting-heading p,
+  .account-page-signed-in .account-data .account-data-content > p {color: CanvasText;}
+  .account-page-signed-in .account-data-list dt,
+  .account-page-signed-in .account-preferences .account-delivery-note {background: Canvas; color: CanvasText;}
+  .account-page-signed-in .account-preferences .account-checkbox + .account-checkbox {border-color: ButtonBorder;}
+  .account-page-signed-in .account-preferences .account-checkbox input:checked:not(:disabled) {background: Field; border-color: ButtonBorder;}
+  .account-page-signed-in .account-preferences .account-primary:not(:disabled),
+  .account-page-signed-in .account-preferences .account-primary:hover:not(:disabled),
+  .account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button),
+  .account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):hover:not(:disabled) {background: ButtonFace; color: ButtonText; border-color: ButtonBorder;}
+  .account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):disabled {color: GrayText;}
+  .account-page-signed-in .account-preferences :is(button, input):focus-visible,
+  .account-page-signed-in .account-identity-actions > .account-text-button:not(.account-owner-button):focus-visible {outline-color: Highlight;}
+  .account-page-signed-in .account-preferences ::selection {background: Highlight; color: HighlightText;}
+}
+
+@media (max-width: 1099px) {
+  .account-page-signed-in .account-introduction {grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: 16px;}
+  .account-page-signed-in .account-identity-actions {margin-left: 56px;}
+  .account-page-signed-in .account-username-row input {flex-basis: 100%;}
+  .account-page-signed-in .account-danger {grid-template-columns: minmax(0, 1fr);}
+}
+@media (max-width: 799px) {
+  .account-page-signed-in .account-main {max-width: 640px;}
+  .account-page-signed-in .account-introduction {grid-template-columns: minmax(0, 1fr); gap: 12px;}
+  .account-page-signed-in .account-workspace {grid-template-columns: minmax(0, 1fr);}
+  .account-page-signed-in .account-heading {padding-block: 4px;}
+  .account-page-signed-in .account-introduction h1 {font-size: 30px;}
+  .account-page-signed-in .account-identity-actions {margin-left: 0;}
+  .account-page-signed-in .account-setting {padding: 16px;}
+  .account-page-signed-in .account-username-row .button {flex: 1 1 auto;}
+}
+
+/* Signed-out email invitation and illustrative digest. */
+.account-page-signed-out .account-main {max-width: 1120px; padding-block: 8px;}
+.account-page-signed-out .source-back {margin-bottom: 8px;}
+.account-page-signed-out .account-notice {max-width: none; padding-block: 8px; margin-bottom: 12px;}
+.account-page-signed-out .account-welcome {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start;}
+.account-page-signed-out .account-sign-in {
+  align-self: start;
+  padding: 20px;
+  border: 0;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 100% 0%, #f0e9ff, transparent 72%), #faf9f6;
+  color: #38235e;
+}
+.account-page-signed-out .account-heading h1 {font-size: clamp(32px, 3.5vw, 40px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: anywhere; max-width: 14ch; margin: 0 0 12px;}
+.account-page-signed-out .account-heading h1 > span {display: block;}
+.account-page-signed-out .account-invitation-accent {color: #603b8d; font-weight: 650;}
+.account-page-signed-out .account-sign-in .account-welcome-lead {font-size: 16px; line-height: 1.6; max-width: 40ch; margin: 0 0 12px; color: #51416d;}
+.account-page-signed-out .account-google {min-height: 56px; transition: filter 160ms ease-out;}
+.account-page-signed-out .account-google img {width: 216px; height: 48px; max-width: 100%;}
+.account-page-signed-out .account-google:hover:not(:disabled) {filter: brightness(.96);}
+.account-page-signed-out .account-google-help {font-size: 13px; line-height: 1.5; margin: 4px 0 0; color: #51416d; max-width: none;}
+.account-page-signed-out .account-email-availability {display: flex; align-items: start; gap: 8px; font-size: 13px; line-height: 1.6; margin: 12px 0 0; padding: 0; background: transparent; border-radius: 0; color: #51416d;}
+.account-email-availability > svg {flex: none; margin-top: 2px; color: #603b8d;}
+.account-invitation-privacy {display: flex; align-items: start; gap: 8px; padding-top: 8px; margin-top: 8px; border-top: 1px solid #d9cfea; color: #603b8d;}
+.account-invitation-privacy > svg {flex: none; margin-top: 2px;}
+.account-page-signed-out .account-sign-in .account-small {color: #51416d; font-size: 12px; line-height: 1.65; margin: 0; max-width: 65ch;}
+.account-page-signed-out .account-contributor-extra {font-size: 12px; line-height: 1.6; margin: 8px 0 0; color: #354f6b; max-width: none;}
+.account-page-signed-out .account-sign-in .account-muted {color: #51416d;}
+.account-email-preview {padding: 20px; border-radius: 16px; background: radial-gradient(ellipse at 0% 100%, #e5f3ce, transparent 75%), linear-gradient(135deg, #ece2ff, #d9c7fa); color: #38235e; min-width: 0;}
+.account-mail-sheet {padding: 20px; border: 1px solid rgb(255 255 255 / .8); border-radius: 12px; background: rgb(255 255 255 / .65);}
+.account-mail-sender {display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #cdbfe0;}
+.account-mail-sender > span:first-child {display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800;}
+.account-mail-sender > span:last-child {font-size: 12px; color: #51416d;}
+.account-email-preview h2 {font-size: 24px; max-width: 25ch; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; overflow-wrap: anywhere;}
+.account-mail-opening {font-size: 13px; line-height: 1.6; margin: 0 0 20px; color: #51416d;}
+.account-mail-content {display: flex; align-items: start; gap: 12px; margin-top: 16px;}
+.account-mail-content[hidden] {display: none;}
+.account-mail-content > svg {flex: none; margin-top: 2px; color: #603b8d;}
+.account-mail-content > div {min-width: 0;}
+.account-mail-content h3 {font-size: 15px; line-height: 1.5; margin: 0 0 4px; letter-spacing: 0;}
+.account-mail-content p {font-size: 13px; line-height: 1.6; margin: 0; color: #51416d;}
+.account-mail-footer {font-size: 12px; line-height: 1.6; margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #cdbfe0; color: #51416d;}
+.account-email-option {display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 8px; padding-block: 4px; cursor: pointer; font-size: 13px; font-weight: 700; line-height: 1.5;}
+.account-email-option input {flex: none; width: 18px; height: 18px; margin: 0; accent-color: #603b8d; cursor: pointer;}
+.account-email-option input:focus-visible {outline: 3px solid #603b8d; outline-offset: 4px;}
+.account-email-preview > p {font-size: 12px; line-height: 1.5; color: #51416d; margin: 0;}
+.account-page-signed-out .source-page-footer {max-width: 1120px; padding-block: 8px;}
+.account-page-signed-out ::selection {background: #38235e; color: #fff;}
+@media (max-width: 799px) {
+  .account-page-signed-out .account-main {max-width: 560px;}
+  .account-page-signed-out .account-welcome {grid-template-columns: minmax(0, 1fr); gap: 20px;}
+  .account-page-signed-out .account-sign-in {padding: 20px;}
+  .account-page-signed-out .account-heading h1 {max-width: 16ch; margin-bottom: 12px;}
+  .account-email-preview {padding: 16px;}
+  .account-mail-sheet {padding: 16px;}
+  .account-email-preview h2 {font-size: 22px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .account-page-signed-out .account-google {transition: none;}
+}
+@media (prefers-reduced-transparency: reduce) {
+  .account-mail-sheet {background: #f2ebff;}
+}
+@media (forced-colors: active) {
+  .account-page-signed-out .account-sign-in {background: Canvas; color: CanvasText; border: 1px solid ButtonBorder;}
+  .account-page-signed-out .account-invitation-accent, .account-email-availability > svg, .account-invitation-privacy {color: CanvasText;}
+  .account-invitation-privacy {border-color: ButtonBorder;}
+  .account-email-preview, .account-mail-sheet,
+  .account-page-signed-out .account-email-availability {background: Canvas; color: CanvasText; border: 1px solid ButtonBorder;}
+  .account-page-signed-out .account-sign-in :is(.account-welcome-lead, .account-google-help, .account-small, .account-muted, .account-contributor-extra),
+  .account-mail-sender > span:last-child,
+  .account-mail-opening, .account-mail-content p, .account-mail-content > svg,
+  .account-mail-footer, .account-email-preview > p {color: CanvasText;}
+  .account-mail-sender, .account-mail-footer {border-color: ButtonBorder;}
+  .account-email-option input {accent-color: auto;}
+  .account-email-option input:focus-visible {outline-color: Highlight;}
+  .account-page-signed-out ::selection {background: Highlight; color: HighlightText;}
 }

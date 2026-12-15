@@ -44,7 +44,7 @@ test('source masthead opens a reading page and restores filters, focus, scroll a
   await page.getByRole('button', {name:'Past meetup', exact:true}).click();
   await expect(page.locator('#paper-title')).toHaveText('Past meetup');
   await expect(page.locator('#sources-footer')).toHaveCount(0);
-  await page.getByRole('button', {name:'Back to events', exact:true}).click();
+  await page.getByRole('button', {name:'Back', exact:true}).click();
   await expect(page.locator('.explore-select')).toBeFocused();
 });
 
@@ -330,7 +330,7 @@ test('event and source history return to their own views without losing board co
   const card = page.getByRole('button', {name:event.name,exact:true});
   await card.click();
   await expect(page.locator('#paper-title')).toHaveText(event.name);
-  await page.getByRole('button', {name:'Back to events',exact:true}).click();
+  await page.getByRole('button', {name:'Back',exact:true}).click();
   await expect(page.locator('.explore-select')).toBeFocused();
   const sources = page.locator('.intro-sources-link');
   await sources.click();
