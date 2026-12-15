@@ -1,0 +1,31 @@
+<div class="email-prototype">
+  <button class="email-prototype-trigger" type="button" popovertarget="email-prototype-options">
+    <span class="email-prototype-current" aria-hidden="true"></span>
+    <span>Prototype colors · <span data-color-name>Pink</span></span>
+  </button>
+  <div id="email-prototype-options" popover="auto" aria-labelledby="email-prototype-title">
+    <div class="email-prototype-heading">
+      <h2 id="email-prototype-title">Email invitation colors</h2>
+      <button type="button" class="email-prototype-close" popovertarget="email-prototype-options" popovertargetaction="hide" aria-label="Close color options">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <form class="email-prototype-form">
+      <fieldset>
+        <legend>Panel color</legend>
+        <div class="email-prototype-swatches">
+          <label><input type="radio" name="email-color" value="pink" checked><span class="email-prototype-swatch" data-swatch="pink" aria-hidden="true"></span>Pink</label>
+          <label><input type="radio" name="email-color" value="peach"><span class="email-prototype-swatch" data-swatch="peach" aria-hidden="true"></span>Peach</label>
+          <label><input type="radio" name="email-color" value="butter"><span class="email-prototype-swatch" data-swatch="butter" aria-hidden="true"></span>Butter</label>
+          <label><input type="radio" name="email-color" value="lilac"><span class="email-prototype-swatch" data-swatch="lilac" aria-hidden="true"></span>Lilac</label>
+          <label><input type="radio" name="email-color" value="sky"><span class="email-prototype-swatch" data-swatch="sky" aria-hidden="true"></span>Sky</label>
+          <label><input type="radio" name="email-color" value="before"><span class="email-prototype-swatch" data-swatch="before" aria-hidden="true"></span>Original</label>
+        </div>
+      </fieldset>
+      <label class="email-prototype-event-label" for="email-prototype-event">Compare on an event</label>
+      <select id="email-prototype-event" name="preview-event">{{EVENT_OPTIONS}}</select>
+      <p>Colors stay the same as the poster background changes.</p>
+      <button class="email-prototype-preview" type="submit">View preview</button>
+    </form>
+  </div>
+</div>

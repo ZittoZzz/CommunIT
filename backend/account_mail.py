@@ -1,6 +1,7 @@
 """Explicit subscription consent and a durable, content-free email outbox."""
 from datetime import datetime, timedelta
 from email.message import EmailMessage
+from email.utils import formataddr
 import hashlib
 import hmac
 import re
@@ -149,8 +150,14 @@ def prepare_message(store, db, item, events, programs, now=None):
     lines += ['', 'Manage your preferences: ' + origin + '/?view=account', 'Unsubscribe: ' + link('unsubscribe')]
     message = EmailMessage()
     message['Subject'] = subject
-    message['From'] = store.app.config.get('ACCOUNT_EMAIL_SENDER') or 'CommunIT <preview@example.invalid>'
+    message['From'] = formataddr(('CommunIT', store.app.config.get('ACCOUNT_EMAIL_SENDER') or 'preview@example.invalid'))
     message['To'] = user['email']
     message['Message-ID'] = f"<{item['id']}@communit.invalid>"
     message.set_content('\n'.join(lines))
+    if item['kind'] == 'confirmation':
+        from .account_email_templates import confirmation_html
+        message.add_alternative(confirmation_html(origin, link('confirm'), link('unsubscribe')), subtype='html')
+    else:
+        from .account_email_templates import digest_html
+        message.add_alternative(digest_html(origin, selected[:12], offers, saved, link('unsubscribe')), subtype='html')
     return message

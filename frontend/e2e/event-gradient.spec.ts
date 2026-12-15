@@ -118,7 +118,7 @@ test('reopening an event commits its cached colors without a fallback-color fram
   await card.click();
   await expect(page.locator('.event-color-backdrop')).toHaveAttribute('data-sampled', '');
   const original = await tones(page);
-  await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+  await page.getByRole('button', {name: 'Back', exact: true}).click();
   await expect(card).toBeFocused();
   const reopened = await card.evaluate(button => {
     (button as HTMLButtonElement).click();
@@ -171,7 +171,12 @@ test('switching events discards a delayed palette and Back removes the reading g
     await settled;
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
     expect(await tones(page)).toEqual(current);
-    await page.getByRole('button', {name: 'Back to events', exact: true}).click();
+    for (const previous of [base, initial]) {
+      await page.getByRole('button', {name: 'Back', exact: true}).click();
+      await expect(page.locator('#paper-title')).toHaveText(previous.name);
+      await expect(page.locator('.event-color-backdrop>img')).toHaveAttribute('src', previous.image_url);
+    }
+    await page.getByRole('button', {name: 'Back', exact: true}).click();
     await expect(original).toBeFocused();
     await expect(page.locator('.event-color-backdrop')).toHaveCount(0);
     await expect(page.locator('.event-reading-paper')).toHaveCount(0);
@@ -237,7 +242,7 @@ test('forced colors hides the color field and restores Canvas and visible system
   });
   await expect(page.locator('.warm-board')).toHaveCSS('background-color', expected.background);
   await expect(page.locator('#paper-title')).toHaveCSS('color', expected.text);
-  const back = page.getByRole('button', {name: 'Back to events', exact: true});
+  const back = page.getByRole('button', {name: 'Back', exact: true});
   await back.focus();
   await expect(back).toBeFocused();
   await expect(back).toHaveCSS('outline-style', 'solid');
@@ -273,8 +278,9 @@ test('a long heading retains dark colors and prose has continuous paper after mo
       const content = document.querySelector('.event-reading-content')!;
       window.scrollTo(0, Math.max(0, content.getBoundingClientRect().top + scrollY - 120));
       const rect = content.getBoundingClientRect();
-      // Sample inside the paper backing and outside the prose glyphs.
-      return {x: Math.max(10, rect.left - 12), y: rect.top + 4};
+      const paper = document.querySelector('.event-reading-paper')!.getBoundingClientRect();
+      // Sample the card's inner padding; its edge now aligns with the poster.
+      return {x: paper.left + 8, y: rect.top + 4};
     });
     const paper = await renderedPixel(page, paperPoint.x, paperPoint.y);
     for (const [index, expected] of [250, 249, 246].entries()) expect(Math.abs(paper[index] - expected)).toBeLessThanOrEqual(1);

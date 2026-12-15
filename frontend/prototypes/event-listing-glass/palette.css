@@ -1,0 +1,81 @@
+/* Local luminous gradient study with a readable glass event row. */
+@media (forced-colors: none) {
+  .weekly-new-surface,
+  .weekly-closing-surface {
+    box-shadow: inset 0 2px 4px rgb(255 255 255 / .95),
+      inset 2px 0 5px rgb(255 255 255 / .55),
+      inset 0 -2px 5px rgb(255 255 255 / .45);
+  }
+  .weekly-new-surface {
+    background-color: #e0f3d0;
+    background-image:
+      radial-gradient(ellipse 42% 84% at 92% 8%, #d4b3f3 0%, rgb(220 198 242 / .7) 34%, transparent 80%),
+      radial-gradient(ellipse 76% 115% at 12% 40%, #b8ee91 0%, rgb(201 239 167 / .75) 38%, transparent 80%),
+      radial-gradient(ellipse 68% 84% at 44% 108%, #fff1b6 0%, rgb(255 241 196 / .8) 35%, transparent 82%),
+      linear-gradient(125deg, #f5ffe4, #dbf6d5 54%, #e4f4e4);
+  }
+  .weekly-new h2,
+  .weekly-new .weekly-event-link { color: #253a2b; }
+  .weekly-new :is(.weekly-organizer, .weekly-event-meta, .weekly-event-note, .weekly-status) { color: #3d4d3c; }
+  .weekly-new .weekly-event-date { color: #28543c; }
+  .weekly-new .weekly-event-link:hover h3 { color: #234c31; }
+  .weekly-new .weekly-event-link:active h3 { color: #172f20; }
+  .weekly-new a:focus-visible,
+  .weekly-new button:focus-visible { outline-color: #28543c; }
+  .weekly-new .weekly-page[aria-current="true"] > span { background: #28543c; border-color: #28543c; }
+  .weekly-new .weekly-page:hover > span,
+  .weekly-new .weekly-page:hover > svg { border-color: #28543c; }
+  .weekly-new ::selection { background: #28543c; color: #fff; }
+
+  .weekly-closing,
+  .weekly-closing h2,
+  .weekly-closing .weekly-event-link { color: #512b22; }
+  .weekly-closing-surface {
+    background-color: #ffd9be;
+    background-image:
+      radial-gradient(ellipse 37% 76% at 96% 4%, #d9b6ec 0%, rgb(226 192 235 / .6) 35%, transparent 80%),
+      radial-gradient(ellipse 82% 120% at 82% 55%, #ffa58e 0%, rgb(255 180 157 / .85) 36%, transparent 83%),
+      radial-gradient(ellipse 75% 105% at 8% 100%, #ffeaa0 0%, rgb(255 237 180 / .9) 40%, transparent 82%),
+      linear-gradient(125deg, #fff2da, #ffd6b9 55%, #ffd3c4);
+  }
+  .weekly-closing :is(.weekly-organizer, .weekly-event-meta, .weekly-event-note, .weekly-attendance) { color: #674236; }
+  .weekly-cutoff { color: #873321; }
+  .weekly-closing .weekly-event-link:hover h3 { color: #79301f; }
+  .weekly-closing .weekly-event-link:active h3 { color: #492116; }
+  .weekly-closing a:focus-visible,
+  .weekly-closing button:focus-visible { outline-color: #873321; }
+
+  .weekly-home .weekly-event-link {
+    padding: 12px;
+    border: 1px solid rgb(255 255 255 / .8);
+    border-radius: 12px;
+    background: rgb(255 255 255 / .46);
+    -webkit-backdrop-filter: blur(12px) saturate(1.08);
+    backdrop-filter: blur(12px) saturate(1.08);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .55);
+  }
+  .weekly-home .weekly-event-link:hover { background-color: rgb(255 255 255 / .56); }
+  .weekly-home .weekly-event-link:focus-visible { background-color: rgb(255 255 255 / .62); }
+
+  .weekly-closing .weekly-page,
+  .weekly-closing .weekly-ellipsis { color: #674236; }
+  .weekly-closing .weekly-page > span,
+  .weekly-closing .weekly-page > svg { border-color: #a46a55; background: #fff0e8; }
+  .weekly-closing .weekly-page[aria-current="true"] > span { background: #873321; border-color: #873321; color: #fff; }
+  .weekly-closing .weekly-page:hover > span,
+  .weekly-closing .weekly-page:hover > svg { border-color: #873321; }
+  .weekly-closing ::selection { background: #512b22; color: #fff; }
+
+  @media (max-width: 760px) {
+    .weekly-home .weekly-event-link { padding: 10px; }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .weekly-home .weekly-new .weekly-event-link { background: #f1f8e9; }
+    .weekly-home .weekly-closing .weekly-event-link { background: #fff1e5; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .weekly-home .weekly-event-link { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .weekly-home .weekly-new .weekly-event-link { background: #f1f8e9; }
+    .weekly-home .weekly-closing .weekly-event-link { background: #fff1e5; }
+  }
+}

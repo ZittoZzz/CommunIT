@@ -37,7 +37,7 @@ for (const width of [1440, 390, 320]) test(`saved listings, reading, Sources and
   await page.reload();
   await expect(page.locator('#paper-title')).toBeVisible();
   expect(page.url()).toBe(permalink);
-  await page.getByRole('button', {name: 'Back to events', exact: true}).first().click();
+  await page.getByRole('button', {name: 'Back', exact: true}).first().click();
   await expect(page.locator('.explore-select')).toHaveCount(upcoming.length);
   await nav.getByRole('link', {name: 'Sources', exact: true}).click();
   await expect(page.getByRole('heading', {name: 'Sources & method'})).toBeVisible();

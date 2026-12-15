@@ -1,3 +1,70 @@
+## Email-first welcome · deployed December 10, 2026
+
+The approved signed-out page is live at https://communit-ph.tech/?view=account.
+Compact lilac-white invitation and lilac/mint email illustration replace the old
+text-only benefits. The learning checkbox is illustrative, not a preference save.
+Back, normal Google sign-in, capability-driven email copy and signed-in settings
+are preserved. Desktop1350×610 fits; mobile expands naturally. Release verification
+and guarded rollback: `data/account-welcome-live-2026-12-10/review.md`.
+This supersedes the local-only status of the following welcome entries.
+
+## Warmer account invitation · December 10, 2026 (local only)
+
+User approved the right email preview and requested a more inviting left side.
+The invitation now has a soft lilac-white surface, a two-tone headline, larger
+Google action, warmer lead and compact icon-led delivery/privacy notes. The
+right preview is pixel-identical at1350×610. Default desktop still fits610px;
+phones and expanded content scroll naturally. Back and signed-in settings remain.
+Production build,18 account/navigation regressions and final six-width,
+keyboard/toggle, capability, forced-color and doubled-text checks pass. Preview:
+http://127.0.0.1:5205/?view=account&preview_account=guest (detached server healthy).
+Evidence: `data/account-welcome-2026-12-10/invitation-polish/review.md`.
+Main-source/local-build only; no deployment, backend/private data, real sign-in,
+mail, collection, commit or push. Physical devices/Safari remain untested.
+
+## Email-first signup · December 10, 2026 (local)
+
+The latest signed-out design makes weekly email the primary benefit, with the
+heading “Community, in your inbox.” Lilac/mint and white glass frame an
+illustrative email preview. Its checkbox previews learning content only; real
+preferences still require sign-in and email confirmation. Contributor credit
+is a small secondary note. This replaces the nickname demo described below.
+Default1350×610 fits; phone/expanded content grows naturally. All18 account/
+navigation regressions and final responsive/interaction checks pass. Evidence:
+`data/account-welcome-2026-12-10/email-focus/review.md`. Preview5205; not deployed.
+
+## Signed-out invitation · December 10, 2026 (local)
+
+The signed-out page now leads with “A little more community.” inside a compact
+lilac/mint invitation. Existing Google sign-in, privacy explanation and email
+availability remain. The second column demonstrates contributor credit through
+an editable, explicitly unsaved nickname preview. The input has no network or
+storage path. Below800px the invitation precedes benefits. Return reads “Back”
+and retains its existing destination/focus handling. Loading arrival focus is
+preserved across the heading replacement. Signed-in geometry is unchanged.
+
+References reviewed first: [Luma](https://luma.com/signin) and
+[Meetup signup](https://www.meetup.com/register/). Default1350×610 fits without
+scrolling;390px is113px shorter. All18 account/navigation regressions and final
+layout/interaction checks pass. Evidence: `data/account-welcome-2026-12-10/review.md`.
+Local preview/startup: `frontend/prototypes/account-welcome/README.md`. Not deployed.
+
+## Compact layout and panel colors · deployed December 10, 2026
+
+The user approved a compact account layout to reduce scrolling. The signed-in
+container now aligns to the site's1240px maximum, with title/identity on one row,
+contributor and email forms side by side, then shorter data/deletion panels.
+Below800px, sections stack in the same DOM/focus order. The regular owner view
+fits1366×768 and1153×760; long content, expanded confirmation and enlarged text
+grow naturally. All original content, form handlers and exact Back remain.
+
+Email preferences uses the deployed event invitation's lilac/mint gradients,
+white44% glass and plum/purple controls. Sign out is a red outlined44px button.
+Account data has faint blue#eef5fc. Reduced-transparency and forced-color
+fallbacks retain readable controls. Only `frontend/src/accounts.css` changed.
+Evidence/rollback: `data/account-compact-live-2026-12-10/review.md`.
+This supersedes the narrow720px signed-in composition described below.
+
 # Account layout · December 5, 2026
 
 The account page at `/?view=account` follows the user-supplied

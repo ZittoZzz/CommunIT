@@ -202,8 +202,12 @@
 [data-no-filters] .listing-calendar-grid button { padding: 4px; border: 2px solid transparent; border-radius: 12px; background: transparent; --calendar-control-fill: var(--tint); color: var(--accent); font-weight: 700; }
 [data-no-filters] .listing-calendar-grid button i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; position: absolute; bottom: 4px; left: calc(50% - 2px); }
 [data-no-filters] .listing-calendar-grid button:hover { --calendar-control-fill: var(--accent); color: var(--discovery-on-accent); }
-[data-no-filters] .listing-calendar-grid [aria-current=date] { background: var(--accent); background-clip: padding-box; color: var(--discovery-on-accent); border: 2px solid transparent; border-radius: 12px; font-weight: 750; }
-[data-no-filters] .listing-calendar-grid button[aria-current=date] { background: transparent; --calendar-control-fill: var(--accent); }
+[data-no-filters] .listing-calendar-grid button[data-viewing] { --calendar-control-fill: var(--accent); color: var(--discovery-on-accent); }
+[data-no-filters] .listing-calendar-grid button[data-jumping] { outline: 2px solid var(--accent); outline-offset: -2px; }
+[data-no-filters] .listing-calendar-grid [aria-current=date] { font-weight: 750; }
+[data-no-filters] .listing-calendar-day[aria-current=date] { color: var(--accent); }
+[data-no-filters] .listing-calendar-grid [aria-current=date] > span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+[data-no-filters] .listing-calendar-grid button[aria-current=date] i { display: none; }
 /* Match the navbar's initial pop without moving a number, icon or hit target. */
 [data-no-filters] .listing-calendar button { position: relative; isolation: isolate; }
 [data-no-filters] .listing-calendar button::before {
@@ -218,6 +222,29 @@
 }
 /* The pseudo-element sits inside the existing transparent 2px date gutter. */
 [data-no-filters] .listing-calendar-grid button::before { border-radius: 10px; }
+/* Mark the destination date itself, leaving the light listing canvas clear. */
+[data-no-filters] .explore-day-heading[data-calendar-arrival] time { color: var(--accent); }
+[data-no-filters] .explore-day-heading[data-calendar-arrival] strong { position: relative; color: var(--accent); }
+[data-no-filters] .explore-day-heading[data-calendar-arrival]::before { background: var(--accent); }
+[data-no-filters] .explore-day-heading[data-calendar-arrival] strong::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 3px;
+  background: var(--accent);
+  pointer-events: none;
+  transform-origin: left center;
+}
+@keyframes calendar-arrival {
+  0% { opacity: 1; transform: scaleX(0); }
+  25%, 65% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-no-filters] .listing-calendar-grid button { transition: color 160ms ease-out; }
+  [data-no-filters] .listing-calendar-grid button::before { transition: background-color 160ms ease-out; }
+  [data-no-filters] .explore-day-heading[data-calendar-arrival] strong::after { animation: calendar-arrival 1100ms cubic-bezier(.16, 1, .3, 1) both; }
+}
 @keyframes calendar-hover-pop {
   0%, 100% { transform: scale(1); }
   35% { transform: scale(1.07, .94); }
@@ -281,6 +308,12 @@
   [data-no-filters] .listing-calendar details::before { background: Canvas; box-shadow: none; }
   [data-no-filters] .listing-calendar button::before { display: none; }
   [data-no-filters] .listing-calendar-grid button { border: 1px solid LinkText; background: Canvas; color: LinkText; }
-  [data-no-filters] .listing-calendar-grid button:not([aria-current=date]):hover { color: LinkText; }
-  [data-no-filters] .listing-calendar-grid [aria-current=date], [data-no-filters] .listing-calendar-grid button[aria-current=date] { background: Highlight; color: HighlightText; border: 1px solid Highlight; outline: 2px solid Highlight; outline-offset: -2px; forced-color-adjust: none; }
+  [data-no-filters] .listing-calendar-day[aria-current=date] { color: CanvasText; }
+  [data-no-filters] .listing-calendar-grid button:not([data-viewing]):hover { color: LinkText; }
+  [data-no-filters] .listing-calendar-grid button[data-viewing] { background: Highlight; color: HighlightText; border: 1px solid Highlight; outline: 2px solid Highlight; outline-offset: -2px; forced-color-adjust: none; }
+  [data-no-filters] .listing-calendar-grid button[data-jumping] { outline-color: Highlight; }
+  [data-no-filters] .explore-day-heading[data-calendar-arrival] time { color: CanvasText; }
+  [data-no-filters] .explore-day-heading[data-calendar-arrival] strong { color: CanvasText; outline: 2px solid Highlight; outline-offset: 4px; }
+  [data-no-filters] .explore-day-heading[data-calendar-arrival]::before { background: Highlight; }
+  [data-no-filters] .explore-day-heading[data-calendar-arrival] strong::after { display: none; }
 }

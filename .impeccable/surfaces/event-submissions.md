@@ -11,6 +11,12 @@ Mode: Operate. Local extension of the adopted CommunIT design.
 
 ## Direction contract
 
+December 8 mobile refinement: at 600px and below, replace the solid right-aligned
+action with a left-aligned Submit Event text link and arrow beneath the copy.
+Keep a 44px tap target, keyboard focus, system-color fallback and the existing
+submission route. Preserve the pale-blue invitation, figures, factual copy and
+desktop button. Evidence: `data/mobile-submission-link-2026-12-08/`.
+
 THESIS: After browsing the list, a visitor can suggest a missing event with three facts and understand it awaits review.
 OWN-WORLD: Inherit paper, ink, Manrope, cobalt actions, eight-pixel control corners and visible focus. The listing invitation reuses the logo’s two figures and the latest reference’s flat pale-blue surface, in a compact horizontal strip that is noticeably shorter than event cards, with a small logo, two text lines and a right-aligned action. The i hops and t waves continuously while visible; reduced motion keeps the original static logo. The form stays restrained on opaque paper, against a fixed CommunIT cobalt-tinted blue-to-paper page gradient.
 STORY: “Good events bring us together.”, “Know one we’re missing? Help the community find it.” and Submit Event open a separate reading page at /?view=submit-event. Name, Philippine start date/time and public link go to private owner review. Back, Escape and history restore the browsing context; drafts remain in memory. Owner filters pending/approved/rejected; confirmed approval publishes the event and saves its benchmark reference.
@@ -37,3 +43,5 @@ Latest row refinement: event-image slot sizes, 8px/10px padding, 24/16/12px imag
 Latest compact reference supersedes the event-sized layout and metallic fill: a pale-blue strip (#e7effa), subtle blue edge and brighter action, with small animated i/t at left, the original copy and a right-side action. The readability follow-up uses 16px/14px text and a 40px visible button inside a 60px hit area. Desktop is 76px tall; phones wrap naturally with the action below. The title/copy remain verbatim. Five-width and forced-colors review: ship. Evidence: `.impeccable/review/submission-compact/`, `data/submission-compact-2026-12-04/`.
 
 December 5 page refinement: the shared 1240px alignment, zero extra gap before Back, 44px Back target, 12px content gap and fixed CommunIT blue-to-paper gradient replace the 1120px grey page. Navbar styling, paper form and all behaviors remain. Primary-agent rendered review: ship across six widths and accessibility/states; six form/navigation checks passed. Evidence: `.impeccable/review/submission-gradient/`, `data/submission-gradient-2026-12-05/`.
+
+December 10 local intake change: every event submission requires CAPTCHA, including accounts. Remove the previous signed-in exemption sentence without replacement account-specific copy. Preserve contributor-credit guidance, visual hierarchy and draft/history behavior. Contact and correction messages use the same CAPTCHA component and shared attempt/alert limits; see contact-intake.md.

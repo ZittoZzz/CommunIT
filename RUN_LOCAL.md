@@ -1,3 +1,36 @@
+## Compact mobile location preview · December 11, 2026
+
+Open http://127.0.0.1:5213/#locations. Start with
+`python3 data/location-mobile-2026-12-11/serve.py` after the isolated build documented
+in `data/location-mobile-2026-12-11/review.md`. Comparison: `?footer=before#locations`.
+Saved public data only; writes rejected. Main source updated, production unchanged.
+
+## Location drill-down publication · December 11, 2026
+
+The approved area/city browser is live. Fixture preview5212 remains available;
+temporary release candidate5216 is stopped. Startup for5212 is unchanged below.
+Release evidence: `data/location-drilldown-live-2026-12-11/review.md`.
+
+## Area-to-city preview · December 11, 2026
+
+Open http://127.0.0.1:5212/#locations. Saved public fixtures only; startup, isolated
+build and browser checks: `data/location-drilldown-2026-12-11/review.md`.
+Serve with `python3 data/location-drilldown-2026-12-11/serve.py` from repository root.
+Stop only that process; earlier previews remain available. Main source updated,
+main dist/production unchanged.
+
+## Location browser prototype · December 11, 2026
+
+Open http://127.0.0.1:5209/#locations. Fixture-only saved December10 public events,
+local images and advancing snapshot clock; no backend or private data.
+Build: `python3 frontend/prototypes/location-browse/build.py`.
+Serve: `python3 frontend/prototypes/location-browse/serve.py`.
+Uses its own ignored `data/location-browse-2026-12-11/frontend` and `build/`,
+existing frontend dependencies and `.tools/node/bin`. Main source/dist unchanged.
+Detached PID is in `data/location-browse-2026-12-11/server.json`; verify its command
+before stopping only that process. Earlier previews remain untouched.
+Details, checks and scope: `frontend/prototypes/location-browse/README.md`.
+
 # Run CommunIT locally
 
 Run commands from the repository root. Use Python 3.12+ and Node.js 22.12+ with npm. Routine checks use fixtures or an isolated saved-data copy. They do not require live collection or installed services.
@@ -21,7 +54,7 @@ The maintained frontend gate needs no database or backend:
 npm --prefix frontend run test:beta
 ```
 
-It builds into disposable `data/beta-build/`, starts a production preview on `127.0.0.1:5180`, runs Chromium checks with API fixtures and stops that preview. An occupied port fails the command. It does not overwrite `frontend/dist/` or use an existing API. The disabled-contact test is skipped when the normal inbox is enabled.
+It builds into disposable `data/beta-build/`, starts a production preview on `127.0.0.1:5180`, runs Chromium checks with API fixtures and stops that preview. An occupied port fails the command. It does not overwrite `frontend/dist/` or use an existing API.
 
 Backend checks use temporary fixtures. An explicit fallback path protects against accidental default connections:
 
@@ -127,10 +160,56 @@ The isolated integration configurations under `frontend/playwright.*.config.ts` 
 
 ## Contact, sharing and deployment
 
-Contact/correction links default to **communit.philippines@gmail.com**. `VITE_CONTACT_EMAIL` overrides this public build-time address; blank/invalid values hide contact UI. Set `CONTACT_TEST_EMAIL` to match for contact tests. These links open a visitor’s email draft and do not send mail automatically.
+Contact and correction links open the browser form at `/?view=contact`. Corrections carry the saved event ID. Messages and event suggestions require CAPTCHA for guests and accounts, and use the existing dedicated private submissions store. SMTP alerts share a cap of 3/hour and 10/24 hours; accepted items remain available in the owner dashboard. `VITE_CONTACT_EMAIL` no longer controls these links. See [intake, CAPTCHA and limits](docs/event-submissions.md).
+
+The feature is live at https://communit-ph.tech/?view=contact. The live release was built from current Azure sources with only this feature merged; unrelated local work remains local. For the disposable December 10 preview in this workspace, `http://127.0.0.1:5192/?view=contact` serves a labeled disposable preview with a test CAPTCHA and email disabled. Its ignored script is `data/contact-intake-2026-12-09/preview.py` (the task started December 9); start with `.venv/bin/python data/contact-intake-2026-12-09/preview.py`. Stop only that preview process when done. It uses temporary storage, never the real private databases.
 
 Share links use the current site’s `/?event=<saved-id>` URL. Localhost links remain local. Flask can inject event metadata into its production frontend response; Vite development HTML is generic. The separate [static snapshot build](docs/vercel-static-preview.md) generates homepage and per-event metadata from existing public JSON.
 
 Sources reads the public catalogue on demand without collection. Collection, learning review and deployment are separate operations: consult [source admission](docs/source-index.md), [learning review](docs/learning-auto-review.md), [deployment preparation](deploy/README.md) and [readiness limits](docs/readiness-qualification.md).
 
 Saved history, benchmarks, scheduled stores and private databases are outside routine setup or cleanup. The [project handoff](PROJECT_CONTEXT.md) contains dated workspace checkpoints; this guide describes fresh setup rather than assuming their local state.
+
+## Workspace-only calendar visual preview
+
+The local calendar and navbar search/filter refinement can be viewed at `http://localhost:5186/`
+while its local preview process is running. It uses labeled sample events with varied interests and attendance options,
+and no backend/private storage. Search and filters affect only these sample events. Its ignored build and fixture script exist only in this
+workspace; this is not a fresh-clone setup.
+
+Start with `python3 data/calendar-scroll-2026-12-09/serve.py` and stop with Ctrl+C.
+For the background instance started in this session, inspect the PID recorded in
+`data/calendar-scroll-2026-12-09/server.pid` before stopping that specific process.
+The log is alongside it. This preview does not publish or change the live site.
+
+## Calendar email reminder prototype · December 10, 2026
+
+Open http://127.0.0.1:5198/#events. The lilac reminder is separate below the calendar
+and stays visible when the phone calendar is collapsed. This is a saved-public-
+fixture build with synthetic accounts and no backend.
+
+```sh
+python3 frontend/prototypes/calendar-email-reminder/build.py
+python3 frontend/prototypes/calendar-email-reminder/serve.py
+```
+
+Server binds loopback5198. Stop with Ctrl+C or terminate only its verified PID
+(PID70604 at the current handoff). Other previews remain running. Before comparison,
+synthetic account states, verification command and isolation details are in
+`frontend/prototypes/calendar-email-reminder/README.md`. Main/live are unchanged;
+no real sign-in, account writes or email are available.
+
+## Consistent mobile listing preview · December 10, 2026
+
+Main-source mobile refinement is available on http://127.0.0.1:5204/#events.
+See [startup and comparison](frontend/prototypes/mobile-listing/README.md).
+This detached server serves an isolated build, saved public events and synthetic
+accounts; writes are rejected. It does not use a backend or private stores.
+
+## Account welcome preview · December 10, 2026
+
+Open http://127.0.0.1:5205/?view=account&preview_account=guest . Add
+`&layout=before` for the deployed comparison. Build/start/stop instructions:
+[account welcome README](frontend/prototypes/account-welcome/README.md).
+This loopback fixture server rejects all writes and sign-in; no backend/private
+stores or mail are connected. Existing previews5202–5204 stay independent.

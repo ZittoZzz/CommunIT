@@ -1,0 +1,60 @@
+<template>
+<style>
+@font-face{font-family:Manrope;src:url('assets/fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+#root{position:absolute;inset:0;font-family:Manrope,sans-serif;color:var(--color-ink,#1e252b)}
+.ground{position:absolute;inset:0;background:var(--color-ground,#faf9f6)}
+.scene-content{position:absolute;inset:0}
+.ink{color:var(--color-ink,#1e252b)}
+.accent{color:var(--color-accent,#2454d3)}
+.label{font-size:30px;font-weight:650;letter-spacing:.005em;color:#596269}
+.screen-stage{position:absolute;left:192px;top:222px;width:1536px;height:744px;border:2px solid #d4d8db;border-radius:22px;overflow:hidden;background:#dfe1df;box-shadow:0 24px 70px rgba(30,37,43,.18)}
+.browser-bar{height:48px;background:#faf9f6;border-bottom:1px solid #d4d8db;display:flex;align-items:center;justify-content:center;color:#596269;font-size:28px;font-weight:600}
+.dots{position:absolute;left:24px;top:18px;display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:#a5adb2}
+.screen-viewport{position:relative;height:696px;overflow:hidden}
+.plate{position:absolute;inset:0}.plate img{display:block;width:1536px;height:960px;object-fit:contain;max-width:none}
+.chapter{position:absolute;left:192px;top:99px;font-size:64px;font-weight:750;line-height:1.2;letter-spacing:-.045em}
+.cursor{position:absolute;left:0;top:0;width:42px;height:54px;z-index:20;filter:drop-shadow(0 3px 3px rgba(0,0,0,.24));pointer-events:none}
+.cursor svg{width:42px;height:54px}
+
+
+#intro-brand{position:absolute;left:192px;top:174px;display:flex;align-items:center;gap:22px;font-size:46px;font-weight:800;letter-spacing:-.04em}
+#intro-brand img{width:76px;height:76px}
+#intro-heading{position:absolute;left:192px;top:344px;font-size:87px;line-height:1.12;font-weight:750;letter-spacing:-.055em}
+#intro-heading strong{display:block;font-size:116px;font-weight:750;color:var(--color-accent,#2454d3);margin-top:12px}
+#intro-sub{position:absolute;left:192px;top:635px;font-size:34px;line-height:1.5;font-weight:500;color:#596269}
+#intro-screen{left:968px;top:260px;width:760px;height:526px;border-radius:20px}
+#intro-screen .browser-bar{height:42px;font-size:30px}
+#intro-screen .screen-viewport{height:484px}
+#intro-screen img{width:100%;height:auto;object-fit:contain;display:block}
+#intro-rule{position:absolute;left:192px;top:795px;width:120px;height:5px;background:var(--color-accent,#2454d3);border-radius:5px}
+</style>
+<div id="root" data-composition-id="invitation" data-duration="4.38" data-width="1920" data-height="1080">
+ <div class="ground"></div>
+ <div id="invitation-clip" class="clip scene-content" data-start="0" data-duration="4.38" data-track-index="0">
+<div id="intro-brand"><img src="assets/communit-cit.svg" alt="CommunIT mark"><span data-var-text="brand-name">CommunIT</span></div>
+<h1 id="intro-heading">Find your next<strong>communIT.</strong></h1>
+<p id="intro-sub">Tech events across<br>the Philippines.</p>
+<div id="intro-screen" class="screen-stage">
+ <div class="browser-bar">communit-ph.tech</div>
+ <div class="screen-viewport"><img src="assets/home.png" alt="Actual CommunIT homepage"></div>
+</div>
+<div id="intro-rule" aria-hidden="true"></div>
+</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+
+tl.fromTo('#intro-brand',{opacity:1,y:0},{opacity:1,y:0,duration:.1},0);
+tl.fromTo('#intro-heading',{opacity:0,y:28},{opacity:1,y:0,duration:.6,ease:'expo.out'},.08);
+tl.fromTo('#intro-sub',{opacity:0},{opacity:1,duration:.4,ease:'power2.out'},.38);
+tl.fromTo('#intro-screen',{opacity:0,y:46,scale:.965},{opacity:1,y:0,scale:1,duration:.72,ease:'power3.out'},.56);
+tl.fromTo('#intro-rule',{scaleX:0,transformOrigin:'0% 50%'},{scaleX:1,duration:.55,ease:'power3.out'},.56);
+tl.to('#intro-heading',{opacity:0,y:-12,duration:.24,ease:'power2.in'},4.10);
+tl.to('#intro-sub',{opacity:0,duration:.18},4.15);
+tl.to('#intro-screen',{opacity:0,duration:.22},4.16);
+
+window.__timelines=window.__timelines||{};
+window.__timelines['invitation']=tl;
+</script>
+</template>

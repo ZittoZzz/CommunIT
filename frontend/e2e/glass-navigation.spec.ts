@@ -87,8 +87,8 @@ for (const width of [1440, 820, 390, 320]) test(`shared navbar fits main and rea
   await page.emulateMedia({reducedMotion: 'reduce'});
   for (const route of ['/#events', '/?view=submit-event', '/?view=sources', '/?owner=sign-in']) {
     await page.goto(route);
-    // The lazy owner page replaces its loading shell, including the navbar.
-    if (route === '/?owner=sign-in') await expect(page.getByRole('heading', {name: 'Sign in', exact: true})).toBeVisible();
+    // Anonymous owner links now resolve to account access, replacing the shell.
+    if (route === '/?owner=sign-in') await expect(page.getByRole('heading', {name: 'Your CommunIT account', exact: true})).toBeVisible();
     const nav = page.getByRole('navigation', {name: 'Main navigation'}).filter({visible: true});
     await expect(nav.getByRole('link')).toHaveCount(4);
     for (const link of await nav.getByRole('link').all()) {
@@ -99,7 +99,14 @@ for (const width of [1440, 820, 390, 320]) test(`shared navbar fits main and rea
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const header = nav.locator('..');
-    expect((await header.boundingBox())!.height).toBe(56);
+    if (route === '/#events') {
+      const search = header.getByRole('searchbox', {name: 'Search events'});
+      await expect(search).toBeVisible();
+      const bounds = (await search.boundingBox())!;
+      const headerBounds = (await header.boundingBox())!;
+      expect(bounds.y + bounds.height).toBeLessThanOrEqual(headerBounds.y + headerBounds.height);
+      expect(headerBounds.height).toBeGreaterThanOrEqual(width < 1100 ? 104 : 60);
+    } else expect((await header.boundingBox())!.height).toBe(56);
     await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     await expect(header).toHaveCSS('box-shadow', 'none');
   }

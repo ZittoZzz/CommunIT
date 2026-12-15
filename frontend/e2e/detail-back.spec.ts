@@ -8,7 +8,7 @@ interface BackProbe {mode: Mode; calls: number; skips: number; errors: string[];
 declare global {interface Window {__backProbe: BackProbe}}
 const heading = (page: Page, kind: Kind) => page.locator(kind === 'event' ? '#paper-title' : '#learning-detail-title');
 const card = (page: Page, kind: Kind) => page.getByRole('link', {name: kind === 'event' ? event.name : course.title, exact: true});
-const back = (page: Page, kind: Kind) => page.getByRole('button', {name: kind === 'event' ? 'Back to events' : 'Back to courses', exact: true});
+const back = (page: Page, kind: Kind) => page.getByRole('button', {name: kind === 'event' ? 'Back' : 'Back to courses', exact: true});
 const directUrl = (kind: Kind) => kind === 'event' ? '/?event=back-event' : '/?view=program&program=back-course';
 async function setup(page: Page, kind: Kind, direct = false) {
   await page.route('**/api/events', route => route.fulfill({json: {events: [event]}}));

@@ -1,0 +1,29 @@
+/* Local prototype: align the reading paper with the existing poster/content grid. */
+[data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+  inset-inline: max(40px, calc((100% - 1240px) / 2));
+}
+
+/* Preserve comfortable padding after moving the paper edge inward. */
+[data-no-filters] .warm-board.warm-reading .event-reading-content,
+[data-no-filters] .warm-board.warm-reading .event-reading-related {
+  padding-inline: 20px;
+}
+
+@media (max-width: 1099px) {
+  [data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+    inset-inline: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-no-filters] .warm-board.warm-reading .event-reading-content,
+  [data-no-filters] .warm-board.warm-reading .event-reading-related {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  [data-no-filters] .warm-board.warm-reading > .event-reading-paper {
+    inset-inline: 16px;
+  }
+}

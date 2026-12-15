@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.813,
+        "selector": "#learning-plate",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 194,
+          "top": 251.39,
+          "right": 1726,
+          "bottom": 947.39,
+          "width": 1532,
+          "height": 696
+        },
+        "containerSelector": "#learning-screen > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 194,
+          "top": 272,
+          "right": 1726,
+          "bottom": 968,
+          "width": 1532,
+          "height": 696
+        },
+        "overflow": {
+          "top": 20.61
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/learning.html",
+        "bbox": {
+          "x": 194,
+          "y": 251.39,
+          "width": 1532,
+          "height": 696
+        },
+        "firstSeen": 15.813,
+        "lastSeen": 17.188,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.813,
+          17.188
+        ]
+      }
+    ],
+    "duration": 22,
+    "samples": [
+      0.688,
+      2.063,
+      3.438,
+      4.813,
+      6.188,
+      7.563,
+      8.938,
+      10.313,
+      11.688,
+      13.063,
+      14.438,
+      15.813,
+      17.188,
+      18.563,
+      19.938,
+      21.313
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.688,
+      4.813,
+      10.313,
+      15.813,
+      21.313
+    ],
+    "checked": 19,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/399e9eea-9295-4a5c-b51c-187ad03bdbd4/frame-00-at-0.7s.png",
+      ".hyperframes/artifacts/snapshots/399e9eea-9295-4a5c-b51c-187ad03bdbd4/frame-01-at-4.8s.png",
+      ".hyperframes/artifacts/snapshots/399e9eea-9295-4a5c-b51c-187ad03bdbd4/frame-02-at-10.3s.png",
+      ".hyperframes/artifacts/snapshots/399e9eea-9295-4a5c-b51c-187ad03bdbd4/frame-03-at-15.8s.png",
+      ".hyperframes/artifacts/snapshots/399e9eea-9295-4a5c-b51c-187ad03bdbd4/frame-04-at-21.3s.png"
+    ],
+    "times": [
+      0.688,
+      4.813,
+      10.313,
+      15.813,
+      21.313
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "a6466d92-b11e-451c-a30e-01907ccacdaf",
+    "revision": "e472cc9b-7345-490c-85fe-2ba954467326",
+    "report": "/home/miguel/Documents/GitHub/CommunIT/brag-output/composition/.hyperframes/artifacts/checks/a6466d92-b11e-451c-a30e-01907ccacdaf.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.27",
+    "updateAvailable": false
+  }
+}

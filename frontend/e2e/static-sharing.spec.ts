@@ -77,7 +77,7 @@ for (const width of [1440, 390]) test(`Share, direct reload, Back focus and retu
   await page.keyboard.press('Enter');
   expect(await page.evaluate(() => Reflect.get(window, 'sharedEvent'))).toEqual({title: event.name, url: `${baseURL}/?event=${event.id}`});
   await expect(share).toBeFocused();
-  await page.getByRole('button', {name: 'Back to events', exact: true}).first().click();
+  await page.getByRole('button', {name: 'Back', exact: true}).first().click();
   await expect(card).toBeFocused();
   expect(Math.abs(await page.evaluate(() => scrollY) - scroll)).toBeLessThan(3);
   await page.goto(`/?event=${event.id}`);

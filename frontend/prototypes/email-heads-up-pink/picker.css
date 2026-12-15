@@ -1,0 +1,107 @@
+/* Review controls only: appended outside the application root. */
+.email-prototype {
+  font-family: Manrope, sans-serif;
+  color: #1e252b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.email-prototype button,
+.email-prototype select { font: inherit; }
+.email-prototype-trigger {
+  position: fixed;
+  z-index: 100;
+  left: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #7d8b94;
+  border-radius: 12px;
+  color: #1e252b;
+  background: #faf9f6;
+  cursor: pointer;
+}
+.email-prototype-current,
+.email-prototype-swatch {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #7d6f7b;
+  border-radius: 50%;
+  background: var(--email-surface);
+}
+[data-email-color="before"] .email-prototype-current,
+.email-prototype-swatch[data-swatch="before"] { background: #faf9f6; }
+.email-prototype-swatch[data-swatch="pink"] { background: #ffd1e2; }
+.email-prototype-swatch[data-swatch="peach"] { background: #ffdcc8; }
+.email-prototype-swatch[data-swatch="butter"] { background: #ffe69a; }
+.email-prototype-swatch[data-swatch="lilac"] { background: #e1d7ff; }
+.email-prototype-swatch[data-swatch="sky"] { background: #cbe7ff; }
+#email-prototype-options {
+  position: fixed;
+  inset: auto auto max(72px, calc(env(safe-area-inset-bottom) + 56px)) 16px;
+  width: 356px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 144px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #7d8b94;
+  border-radius: 16px;
+  color: #1e252b;
+  background: #faf9f6;
+  scrollbar-color: #7d8b94 #faf9f6;
+}
+.email-prototype-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.email-prototype-heading h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+.email-prototype-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  margin: -8px -8px -8px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.email-prototype fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.email-prototype legend { margin-bottom: 8px; padding: 0; font-weight: 700; }
+.email-prototype-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.email-prototype-swatches label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid #7d8b94;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.email-prototype-swatches label:has(:checked) { background: #e7eefc; border-color: #2454d3; }
+.email-prototype input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: #2454d3; }
+.email-prototype-event-label { display: block; margin: 20px 0 8px; font-weight: 700; }
+.email-prototype select { width: 100%; min-height: 44px; padding: 8px; border: 1px solid #7d8b94; border-radius: 8px; background: #faf9f6; color: #1e252b; }
+.email-prototype p { margin: 8px 0 16px; font-size: 13px; color: #596269; }
+.email-prototype-preview { min-height: 44px; padding: 10px 16px; border: 1px solid #2454d3; border-radius: 10px; background: #2454d3; color: #ffffff; font-weight: 700; cursor: pointer; }
+.email-prototype-trigger:hover,
+.email-prototype-close:hover { background: #e7eefc; }
+.email-prototype-preview:hover { background: #1b41a8; }
+.email-prototype :is(button, input, select):focus-visible { outline: 2px solid #2454d3; outline-offset: 3px; }
+.email-prototype ::selection { background: #2454d3; color: #ffffff; }
+@media (forced-colors: active) {
+  .email-prototype :is(.email-prototype-trigger, #email-prototype-options, select) { background: Canvas; color: CanvasText; border-color: CanvasText; }
+  .email-prototype p { color: CanvasText; }
+  .email-prototype-swatches label { border-color: ButtonText; }
+  .email-prototype-swatches label:has(:checked) { border-color: Highlight; background: Canvas; outline: 1px solid Highlight; }
+  .email-prototype :is(.email-prototype-preview, .email-prototype-close) { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .email-prototype :is(button, input, select):focus-visible { outline-color: Highlight; }
+  .email-prototype ::selection { background: Highlight; color: HighlightText; }
+}

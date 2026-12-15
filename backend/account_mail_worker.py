@@ -1,5 +1,6 @@
 """One bounded outbox pass. No scheduling, collection, or delivery by default."""
 import argparse
+import json
 import os
 from pathlib import Path
 import time
@@ -9,6 +10,42 @@ from urllib.parse import urlsplit
 from .account_mail import enqueue_week, prepare_message, MANILA
 from .account_store import ROOT
 from .public_origin import public_origin
+from .account_delivery import configured as delivery_configured, smtp_send
+
+
+def public_rows(origin, endpoint, key):
+    import requests
+    # Read the same published projections as visitors, without owner storage,
+    # cookies, proxies, redirects or an independent listing-retention write.
+    with requests.Session() as client:
+        client.trust_env = False
+        with client.get(origin + endpoint, timeout=(5, 15), stream=True, allow_redirects=False) as response:
+            if response.status_code != 200:
+                raise ValueError('Published email content is unavailable.')
+            body = bytearray()
+            for block in response.iter_content(65536):
+                body.extend(block)
+                if len(body) > 4_000_000:
+                    raise ValueError('Published email content exceeds its limit.')
+    value = json.loads(body)
+    if not isinstance(value, dict) or not isinstance(value.get(key), list) or not all(isinstance(row, dict) for row in value[key]):
+        raise ValueError('Published email content is invalid.')
+    return value[key]
+
+
+def create_worker_app():
+    from flask import Flask
+    from .account_routes import register_accounts
+    app = Flask(__name__)
+    app.config.update(DATABASE=os.environ['CTF_DATABASE'],
+                      LEARNING_REVIEW_DATABASE=os.environ.get('CTF_LEARNING_REVIEW_DATABASE', ''))
+    register_accounts(app)
+    origin = public_origin(app.config['ACCOUNT_ORIGIN'])
+    if not origin or origin != app.config['ACCOUNT_ORIGIN'] or not origin.startswith('https://'):
+        raise ValueError('The mail worker requires the exact public HTTPS origin.')
+    app.extensions['account_public_events'] = lambda: public_rows(origin, '/api/events', 'events')
+    app.extensions['account_public_programs'] = lambda: public_rows(origin, '/api/opportunities', 'opportunities')
+    return app
 
 
 def preview_path(value):
@@ -25,18 +62,24 @@ def preview_path(value):
 
 def azure_send(config, message):
     from azure.communication.email import EmailClient
+    plain = message.get_body(preferencelist=('plain',))
+    html = message.get_body(preferencelist=('html',))
+    content = {'subject': str(message['Subject']),
+               'plainText': plain.get_content() if plain is not None else ''}
+    if html is not None:
+        content['html'] = html.get_content()
     # SDK submission retries are disabled: an ambiguous send is never replayed.
     with EmailClient.from_connection_string(config['ACCOUNT_EMAIL_CONNECTION'], retry_total=0,
                                             connection_timeout=5, read_timeout=15) as client:
         poller = client.begin_send({'senderAddress': config['ACCOUNT_EMAIL_SENDER'],
                                    'recipients': {'to': [{'address': str(message['To'])}]},
-                                   'content': {'subject': str(message['Subject']), 'plainText': message.get_content()}})
+                                   'content': content})
         result = poller.result(timeout=45)
         if not isinstance(result, dict) or result.get('status') != 'Succeeded':
             raise RuntimeError('Provider submission not confirmed.')
 
 
-def run_once(app, *, preview_dir=None, send=False, limit=25, sender=azure_send):
+def run_once(app, *, preview_dir=None, send=False, limit=25, sender=None):
     if (preview_dir is None) == (not send):
         raise ValueError('Choose preview or send explicitly.')
     if not 1 <= limit <= 100:
@@ -48,9 +91,10 @@ def run_once(app, *, preview_dir=None, send=False, limit=25, sender=azure_send):
             or (parsed.scheme != 'https' and parsed.hostname not in ('127.0.0.1', 'localhost', '::1'))):
         raise ValueError('Accounts are not configured.')
     if send and (os.environ.get('COMMUNIT_ACCOUNT_EMAIL_APPROVED') != '1'
-                 or app.config['ACCOUNT_EMAIL_TRANSPORT'] != 'azure'
-                 or not app.config['ACCOUNT_EMAIL_CONNECTION'] or not app.config['ACCOUNT_EMAIL_SENDER']):
+                 or not delivery_configured(app.config)):
         raise ValueError('Email delivery has not been configured and explicitly enabled.')
+    if sender is None:
+        sender = smtp_send if app.config['ACCOUNT_EMAIL_TRANSPORT'] == 'smtp' else azure_send
     daily_limit = int(app.config.get('ACCOUNT_EMAIL_DAILY_LIMIT', '100'))
     if not 1 <= daily_limit <= 10000:
         raise ValueError('Email daily limit must be between 1 and 10000.')
@@ -123,13 +167,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--preview-dir', help='Private .eml output directory; never sends email.')
-    mode.add_argument('--send', action='store_true', help='Explicitly enabled Azure delivery only.')
+    mode.add_argument('--send', action='store_true', help='Explicitly enabled Azure or SMTP delivery only.')
     parser.add_argument('--limit', type=int, default=25)
     args = parser.parse_args()
     if not os.environ.get('CTF_DATABASE') or not os.environ.get('CTF_SOURCES'):
         parser.error('Set explicit CTF_DATABASE and CTF_SOURCES before opening the app.')
-    from .app import create_app
-    app = create_app()
+    if args.send:
+        app = create_worker_app()
+    else:
+        # Preserve the existing offline/copied-store preview workflow.
+        from .app import create_app
+        app = create_app()
     with app.app_context():
         print(run_once(app, preview_dir=args.preview_dir, send=args.send, limit=args.limit))
 

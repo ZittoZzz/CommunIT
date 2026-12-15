@@ -2,9 +2,10 @@ import {useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Reac
 import {type BoardViewModel} from './App';
 import type {IntroBoard} from './intro-board';
 import {usePublicSources, type PublicSource} from './use-public-sources';
-import {ContactLink} from './contact';
+import {ContactLink, ContactNavigationContext} from './contact';
+import {ContactPage} from './contact-page';
 import './source-sharing.css';
-import {AccountNavLink, AccountPage} from './accounts';
+import {AccountNavLink, AccountPage, AccountNavigationContext} from './accounts';
 import {staticSnapshot} from './public-data';
 import {listingSection, mainNavigation, publicReadingView, SectionNavigationContext, type PublicReadingView} from './navigation';
 import {rememberBrandEntrance, useBrandEntrance, useBrandOpening} from './brand-loading';
@@ -40,7 +41,7 @@ type SectionPosition = {hash: string; waitForHero: boolean; href: string; suspen
 function readingEntry(): ReadingEntry | null {
   const entry = window.history.state?.communitReadingEntry;
   return entry && typeof entry.key === 'string' && typeof entry.parentKey === 'string'
-    && (entry.view === 'sources' || entry.view === 'submit-event' || entry.view === 'program' || entry.view === 'account') ? entry : null;
+    && (entry.view === 'sources' || entry.view === 'submit-event' || entry.view === 'program' || entry.view === 'account' || entry.view === 'contact') ? entry : null;
 }
 let readingSequence = 0;
 function nextReadingKey() { return `reading-${Date.now()}-${++readingSequence}`; }
@@ -73,6 +74,9 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
   const [submissionVisited, setSubmissionVisited] = useState(view === 'submit-event');
   const [programVisited, setProgramVisited] = useState(view === 'program');
   const [accountVisited, setAccountVisited] = useState(view === 'account');
+  const [contactVisited, setContactVisited] = useState(view === 'contact');
+  const [contactId, setContactId] = useState(() => new URLSearchParams(location.search).get('correction') || '');
+  const contactHeading = useRef<HTMLHeadingElement>(null);
   const sources = usePublicSources(sourcesOpen);
   const communities = sources.data?.communities || [];
   const platforms = sources.data?.platforms || [];
@@ -190,11 +194,13 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
     if (nextView === 'submit-event') setSubmissionVisited(true);
     if (nextView === 'program') setProgramVisited(true);
     if (nextView === 'account') setAccountVisited(true);
+    if (nextView === 'contact') { setContactVisited(true); setContactId(new URLSearchParams(location.search).get('correction') || ''); }
     setNavigation(current => ({view: nextView, programId: url.searchParams.get('program'), revision: current.revision + 1}));
   };
   const openSources = (event: MouseEvent<HTMLAnchorElement>) => openReading(event, 'sources');
   const openSubmission = (event: MouseEvent<HTMLAnchorElement>) => openReading(event, 'submit-event');
   const openProgram = (event: MouseEvent<HTMLAnchorElement>) => openReading(event, 'program');
+  const openContact = (event: MouseEvent<HTMLAnchorElement>) => openReading(event, 'contact');
   const openAccount = (event: MouseEvent<HTMLAnchorElement>) => openReading(event, 'account');
 
   const backToBoard = () => {
@@ -212,6 +218,7 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
       url.searchParams.delete('program');
       url.searchParams.delete('mail');
       url.searchParams.delete('auth_error');
+      url.searchParams.delete('correction');
       url.hash = '';
       window.history.replaceState({...window.history.state, communitReadingEntry: null,
         communitSources: false, communitPageHref: url.href}, '', url);
@@ -261,6 +268,7 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
         if (nextView === 'submit-event') setSubmissionVisited(true);
         if (nextView === 'program') setProgramVisited(true);
         if (nextView === 'account') setAccountVisited(true);
+        if (nextView === 'contact') { setContactVisited(true); setContactId(new URLSearchParams(location.search).get('correction') || ''); }
         setNavigation(current => ({view: nextView, programId: new URLSearchParams(location.search).get('program'), revision: current.revision + 1}));
       }, returningFromProgram ? 'back' : null);
     };
@@ -297,7 +305,10 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
           const courses = document.getElementById('courses');
           courses?.focus({preventScroll: true});
           courses?.scrollIntoView({block: 'start', behavior: 'instant'});
-        } else window.scrollTo({top: context.y, behavior: 'instant'});
+        } else {
+          document.querySelector<HTMLInputElement>('.warm-masthead input[type="search"]')?.focus({preventScroll: true});
+          window.scrollTo({top: context.y, behavior: 'instant'});
+        }
       };
       restore();
       const frame = window.requestAnimationFrame(restore);
@@ -305,19 +316,21 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
     }
     if (view) {
       window.scrollTo({top: 0, behavior: 'instant'});
-      (view === 'sources' ? sourceHeading : view === 'program' ? programHeading : view === 'account' ? accountHeading : submissionHeading).current?.focus({preventScroll: true});
+      (view === 'sources' ? sourceHeading : view === 'program' ? programHeading : view === 'account' ? accountHeading : view === 'contact' ? contactHeading : submissionHeading).current?.focus({preventScroll: true});
     } else if (position.kind === 'direct') {
       const trigger = position.from === 'submit-event'
         ? document.querySelector<HTMLElement>('#submit-event a') : position.from === 'account' ? document.querySelector<HTMLElement>('a[href="/?view=account"]') : position.from === 'program'
           ? document.getElementById('courses') : sourceLink.current;
-      trigger?.focus({preventScroll: true});
+      const visibleTrigger = trigger?.getClientRects().length ? trigger
+        : document.querySelector<HTMLInputElement>('.warm-masthead input[type="search"]');
+      visibleTrigger?.focus({preventScroll: true});
       if (position.from === 'submit-event' || position.from === 'program') trigger?.scrollIntoView({block: 'center', behavior: 'instant'});
       else window.scrollTo({top: 0, behavior: 'instant'});
     }
   }, [navigation]);
 
   useEffect(() => {
-    document.title = view === 'account' ? 'Your account | CommunIT' : view === 'program' ? `${program?.title || 'Learning program'} | CommunIT` : view === 'submit-event' ? 'Submit an event | CommunIT' : view === 'sources' ? 'Sources & method | CommunIT'
+    document.title = view === 'contact' ? 'Contact us | CommunIT' : view === 'account' ? 'Your account | CommunIT' : view === 'program' ? `${program?.title || 'Learning program'} | CommunIT` : view === 'submit-event' ? 'Submit an event | CommunIT' : view === 'sources' ? 'Sources & method | CommunIT'
       : board.reading && board.selected ? `${board.selected.name} | CommunIT` : 'CommunIT';
   }, [view, program?.title, board.reading, board.selected?.name]);
 
@@ -328,9 +341,9 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
   </header>;
   const sourceReturnView = currentEntry.current && returns.current.get(currentEntry.current.key)?.view;
   const sourceBackLabel = sourceReturnView === 'submit-event' ? 'Back to submission'
-    : sourceReturnView === 'program' ? 'Back to program' : sourceReturnView === 'account' ? 'Back to account' : 'Back to events';
+    : sourceReturnView === 'program' ? 'Back to program' : sourceReturnView === 'account' ? 'Back to account' : sourceReturnView === 'contact' ? 'Back to message' : 'Back to events';
 
-  return <SectionNavigationContext.Provider value={openSection}><OpportunityCatalogContext.Provider value={catalog}><ProgramNavigationContext.Provider value={openProgram}><SubmissionNavigationContext.Provider value={openSubmission}>
+  return <AccountNavigationContext.Provider value={openAccount}><SectionNavigationContext.Provider value={openSection}><OpportunityCatalogContext.Provider value={catalog}><ProgramNavigationContext.Provider value={openProgram}><SubmissionNavigationContext.Provider value={openSubmission}><ContactNavigationContext.Provider value={openContact}>
     <div className="source-board" hidden={view !== null}>
       <Presentation {...board} showcase={showcase} mastheadAction={appearanceControl}
       mastheadNavigation={<>{sectionNavigation}<a className="intro-sources-link" ref={sourceLink} href={sourceHref} onClick={openSources}><span className="glass-navigation-label">Sources</span></a>{showOwnerLink && <AccountNavLink onClick={openAccount}/>}</>}/></div>
@@ -378,7 +391,8 @@ export function SourceSharingBoard({appearanceControl, showcase, sectionNavigati
     </div>}
     {submissionVisited && <EventSubmissionPage active={view === 'submit-event'} onBack={backToBoard} masthead={readingMasthead()} headingRef={submissionHeading}/>}
     {programVisited && <LearningProgramDetail active={view === 'program'} item={program} catalog={catalog} onBack={backToBoard} masthead={readingMasthead()} headingRef={programHeading}/>}
+    {contactVisited && <ContactPage key={contactId} eventId={contactId} active={view === 'contact'} onBack={backToBoard} masthead={readingMasthead()} headingRef={contactHeading}/>}
     {accountVisited && <AccountPage active={view === 'account'} onBack={backToBoard} masthead={readingMasthead()} headingRef={accountHeading}/>}
-  </SubmissionNavigationContext.Provider></ProgramNavigationContext.Provider></OpportunityCatalogContext.Provider></SectionNavigationContext.Provider>;
+  </ContactNavigationContext.Provider></SubmissionNavigationContext.Provider></ProgramNavigationContext.Provider></OpportunityCatalogContext.Provider></SectionNavigationContext.Provider></AccountNavigationContext.Provider>;
 }
 

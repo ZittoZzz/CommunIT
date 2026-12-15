@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 0.917,
+        "selector": "div.screen-viewport > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 971.02,
+          "top": 308.16,
+          "right": 1728.97,
+          "bottom": 781.88,
+          "width": 757.95,
+          "height": 473.72
+        },
+        "containerSelector": "#intro-screen > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 971.02,
+          "top": 308.16,
+          "right": 1724.98,
+          "bottom": 790.85,
+          "width": 753.96,
+          "height": 482.69
+        },
+        "overflow": {
+          "right": 3.99
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-1",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/invitation.html",
+        "bbox": {
+          "x": 971.02,
+          "y": 308.16,
+          "width": 757.95,
+          "height": 473.72
+        },
+        "firstSeen": 0.917,
+        "lastSeen": 2.75,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          2.75
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.583,
+        "selector": "#learning-plate",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 194,
+          "top": 269.7,
+          "right": 1726,
+          "bottom": 965.7,
+          "width": 1532,
+          "height": 696
+        },
+        "containerSelector": "#learning-screen > div:nth-of-type(2)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 194,
+          "top": 272,
+          "right": 1726,
+          "bottom": 968,
+          "width": 1532,
+          "height": 696
+        },
+        "overflow": {
+          "top": 2.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/learning.html",
+        "bbox": {
+          "x": 194,
+          "y": 269.7,
+          "width": 1532,
+          "height": 696
+        },
+        "firstSeen": 15.583,
+        "lastSeen": 17.417,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          15.583,
+          17.417
+        ]
+      }
+    ],
+    "duration": 22,
+    "samples": [
+      0.917,
+      2.75,
+      4.583,
+      6.417,
+      8.25,
+      10.083,
+      11.917,
+      13.75,
+      15.583,
+      17.417,
+      19.25,
+      21.083
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.917,
+      4.583,
+      10.083,
+      15.583,
+      21.083
+    ],
+    "checked": 19,
+    "passed": 19
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"communit-ph.tech\" renders at 23 px for 3.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "communit-ph.tech",
+        "selector": "#intro-screen > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/invitation.html",
+        "bbox": {
+          "x": 1246.26,
+          "y": 284.76,
+          "width": 203.48,
+          "height": 31.63
+        },
+        "time": 0.75,
+        "times": [
+          0.75
+        ],
+        "fontPx": 22.73,
+        "floorPx": 28,
+        "seconds": 3.5,
+        "elements": [
+          {
+            "selector": "#intro-screen > div:nth-of-type(1)",
+            "text": "communit-ph.tech",
+            "fontPx": 22.73,
+            "time": 0.75,
+            "seconds": 3.5
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 176
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": true,
+    "files": [
+      ".hyperframes/artifacts/snapshots/3412bd19-dac5-4997-9590-c7325981e7ce/frame-00-at-0.9s.png",
+      ".hyperframes/artifacts/snapshots/3412bd19-dac5-4997-9590-c7325981e7ce/frame-01-at-4.6s.png",
+      ".hyperframes/artifacts/snapshots/3412bd19-dac5-4997-9590-c7325981e7ce/frame-02-at-10.1s.png",
+      ".hyperframes/artifacts/snapshots/3412bd19-dac5-4997-9590-c7325981e7ce/frame-03-at-15.6s.png",
+      ".hyperframes/artifacts/snapshots/3412bd19-dac5-4997-9590-c7325981e7ce/frame-04-at-21.1s.png"
+    ],
+    "times": [
+      0.917,
+      4.583,
+      10.083,
+      15.583,
+      21.083
+    ],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "2d1e010a-0cb1-451a-8edc-e6eec05e6132",
+    "revision": "ea289960-b805-4866-9b6b-f69a9457fe61",
+    "report": "/home/miguel/Documents/GitHub/CommunIT/brag-output/composition/.hyperframes/artifacts/checks/2d1e010a-0cb1-451a-8edc-e6eec05e6132.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.27",
+    "updateAvailable": false
+  }
+}

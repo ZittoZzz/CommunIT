@@ -31,6 +31,14 @@ Use `public_listing` on admitted source records, resolved through the selected p
 
 Opening/reopening or Refresh sources reads current configuration without a collection, database read or frontend rebuild. This is not live push while the page is idle. Keep method and limits readable during initial loading, errors and empty responses. Failed refreshes retain the last successful list with explicit feedback; Retry/Refresh retains keyboard focus and blocks repeated loading activation. Cancel inactive requests. Hide empty groups and their section links. Back, Escape and browser history restore the board's filters, opening link's focus and original scroll, including zero; direct visits and full source-page reloads fall back to the masthead link at the top of the board. Keep section jumps within the current history entry. The source-page composition introduces no raster assets. Canonical DESIGN.md and sidecar record the current composition, including the separately adopted night palette supplied by AppearanceBoard.
 
-Optional **Contact us** appears after **Coverage & limits** in the source page's section-link row and remains in its footer, sharing the board/detail footer's 13px cobalt underlined, 44px email link. It and **Report a correction** in event reading use the approved public project-default inbox, with an optional build-time `VITE_CONTACT_EMAIL` override. Correction drafts include the saved event title, same-site event permalink and freeform supporting details. An explicitly blank/invalid override hides the UI; no destination, automatic send or event removal is invented. Preserve visible focus and forced-colors support. RUN_LOCAL records the approved public inbox, override and Vite restart/build steps.
+**Contact us** appears after **Coverage & limits** and in the existing footers, retaining the underlined cobalt 44px link. It opens the in-site contact form. **Report a correction** opens that same form with its saved event ID attached. Both preserve native modified-click navigation, focus and return scroll. There is no mail-app dependency or public inbox build override. See the contact-intake surface brief and `docs/event-submissions.md` for the private queue, CAPTCHA and limits.
 
 The shared appearance control remains in the source-page masthead. Its navy palette and smooth reveal use `appearance.tsx`/`.css`; source data, loading/retry behavior and navigation do not change when the theme changes. See the appearance brief for control, storage, motion and accessibility rules.
+
+## Account-matched background · December 10, 2026
+
+Sources now uses the existing account/submission blue-to-paper background: #b7c9f4
+to #e7effa at 45%, then discovery paper at 85%, fixed to 100svh. Forced colors
+uses Canvas. Keep source rows, text, native links, section focus and Back behavior.
+This page-specific user request supersedes its earlier neutral background; the
+discovery board keeps its own background. Evidence: `data/event-poster-live-2026-12-10/`.

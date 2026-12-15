@@ -1,5 +1,7 @@
 # Sources & method · adopted November 28, 2026
 
+Current contact behavior was replaced locally on December 10, 2026: Contact us and Report a correction open an in-site form, with the correction’s event ID attached. The email-link descriptions below record the earlier implementation. See [the current intake contract](event-submissions.md#contact-and-correction-intake--december-10-local-change).
+
 The user confirmed that “sharing sources” means showing where events come from, approved the composition and reusable catalogue, then requested adoption in the live application files. The intro-masthead link and reading page belong to the canonical main app and normal production build. Visitor source submissions remain outside scope; optional contact and correction emails use a separately supplied public inbox.
 
 Open the main local app (startup and shutdown in [RUN_LOCAL](../RUN_LOCAL.md)):

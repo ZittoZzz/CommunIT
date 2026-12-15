@@ -17,7 +17,7 @@ from .source_index import load_sources, load_listing_scope, load_exclude_paid_tr
 from .listing_policy import paid_training
 from .public_sources import public_source_catalogue
 from .manual_collection import ManualCollection, local_request
-from .event_sharing import event_page_html
+from .event_sharing import event_page_html, home_page_html
 from .submission_contributors import with_contributors
 from .submission_publications import merge_publications
 
@@ -194,7 +194,10 @@ def create_app(database=None):
             response = make_response(event_page_html((dist / 'index.html').read_text(), event, origin), 200 if event else 404)
             response.headers['Cache-Control'] = 'no-cache'
             return response
-        return send_from_directory(dist, 'index.html')
+        origin = app.config.get('OWNER_ORIGIN') or request.url_root
+        response = make_response(home_page_html((dist / 'index.html').read_text(), origin))
+        response.headers['Cache-Control'] = 'no-cache'
+        return response
 
     @app.get('/<path:path>')
     def assets(path):

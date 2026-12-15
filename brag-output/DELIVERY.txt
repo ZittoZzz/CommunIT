@@ -1,0 +1,32 @@
+CommunIT launch video
+
+22 seconds · 1920 × 1080 · 30 fps · landscape
+Polished product demonstration with music and two quiet UI clicks.
+
+brag.mp4           Final shareable H.264/AAC video; poster replaces frame zero.
+brag.jpg           Selected settled opening frame, for a custom thumbnail.
+share-copy.txt     Ready-to-use caption with music attribution.
+credits.txt        Music license/source and asset provenance.
+composition/      Editable Hyperframes project, with all render assets local.
+
+The interface was captured from communit-ph.tech on December 9, 2026.
+Public listing content and conditions are shown as they appeared that day.
+
+Preview: http://localhost:3002/#project/composition
+The preview runs locally while its background server is active.
+It can also be opened in the HyperFrames desktop app.
+
+Re-render with Hyperframes 0.10.27, Node.js 22.19+, FFmpeg and Chrome.
+The package.json in composition contains pinned preview/check/render commands.
+This workstation uses its existing .tools/node runtime and a private renderer
+cache at /home/miguel/.communit-brag-cache; the renderer's skill launcher is
+under /tmp/communit-brag-tools/hyperframes/skills/hyperframes/scripts/plugin-cli.mjs.
+
+Before re-rendering, run Hyperframes check, then inspect snapshot frames.
+If changing the composition through the editor, edit the generated HTML directly.
+Running build-composition.py regenerates the original authored scenes and replaces
+manual edits; it is included only as a reproducible source for this first version.
+
+Supporting evidence: capture-evidence.json, check-final.json, transition-check/,
+render.log and verification.json.
+The application source, deployed website, services and Git history were not changed.

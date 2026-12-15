@@ -1,6 +1,7 @@
 import {memo, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type ComponentType} from 'react';
 import {BoardFilters, EventCover, EventDate, EventPaper, OpeningTicket, RefreshSlip, Icon, calendarDay, clockTime, eventDay, ongoingLabel, locationLabel, detailText, priceLabel, communityRegistration, topics, sections, sectionLabels, recorded, type Competition, type BoardViewModel} from './App';
 import './explore-board.css';
+import {useListingPalette} from './listing-card-palette';
 import {ContactLink} from './contact';
 import {shortDateFormat, weekdayFormat, narrowWeekdayFormat, recordedDateFormat} from './date-formats';
 
@@ -19,6 +20,7 @@ export function EventImagePlaceholder() {
 }
 
 const ExploreCard = memo(function ExploreCard({event, selected, onSelect, index, discovery = false, summaryOnly = false}: {event: Competition; selected: boolean; onSelect: (id:string)=>void; index: number; discovery?: boolean; summaryOnly?: boolean}) {
+  const palette = useListingPalette(event.image_url, discovery && summaryOnly);
   const interest = event.topics?.find(topic => topic in topics);
   const location = summaryOnly && event.format === 'online' ? 'Online' : locationLabel(event, !summaryOnly);
   const geography = event.geography === 'PH' ? 'Philippines' : event.geography === 'international_online' ? 'International' : null;
@@ -27,14 +29,16 @@ const ExploreCard = memo(function ExploreCard({event, selected, onSelect, index,
   const ongoing = ongoingLabel(event);
   const price = priceLabel(event.price);
   const badge = event.review?.required ? 'Flagged for review' : event.notices.length ? 'Notes to check' : priceLabel(event.price) || communityRegistration(event.registration_status);
-  return <article className={`explore-card${selected ? ' is-selected' : ''}`} data-art={index % 3}>
+  return <article className={`explore-card${selected ? ' is-selected' : ''}`} data-art={index % 3} ref={palette.ref} style={palette.style} data-listing-palette={palette.sampled}>
     <EventCover event={event} art={<SignalArt/>} placeholder={summaryOnly ? <EventImagePlaceholder/> : undefined}/>
     <div className="explore-card-copy">
+      <div className="explore-card-heading">
       {discovery ? startTime && <div className="explore-card-top"><time className="explore-start-time" dateTime={start!.value!} aria-label={`Starts at ${startTime} Philippine Time`}><Icon name="clock" size={14}/>{startTime}</time></div> : <div className="explore-card-top">{geography && <span className="explore-location-badge" data-geography={event.geography}><Icon name={event.geography === 'PH' ? 'pin' : 'globe'} size={14}/>{geography}</span>}<EventDate event={event}/>{interest && <span className="explore-topic">{topics[interest]}</span>}</div>}
       <h4 className="explore-card-title">{summaryOnly ? <a id={`notice-${event.id}`} className="explore-select" href={`/?${new URLSearchParams({event: event.id})}`} onClick={click => {
         if (click.defaultPrevented || click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return;
         click.preventDefault(); onSelect(event.id);
       }}>{event.name}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a> : <button id={`notice-${event.id}`} className="explore-select" aria-pressed={selected} aria-controls="pinned-paper" onClick={() => onSelect(event.id)}>{event.name}<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={discovery && selected ? "m5 12 4 4L19 6" : "M5 12h14m-6-6 6 6-6 6"}/></svg></button>}</h4>
+      </div>
       {detailText(event.organizer) && <p className="explore-organizer">{event.organizer}</p>}
       {!summaryOnly && ongoing && <p className="explore-ongoing"><Icon name="clock" size={14}/><span>{ongoing}</span></p>}
       <div className="explore-card-meta">{location && <span className="explore-location"><Icon name={event.format === 'online' ? 'globe' : 'pin'} size={14}/>{location}</span>}{!summaryOnly && discovery && price && <span className="explore-price">{price}</span>}{!summaryOnly && badge && (!discovery || badge !== price) && <span className="explore-badge">{badge}</span>}{discovery && interest && <span className="explore-topic">{topics[interest]}</span>}</div>

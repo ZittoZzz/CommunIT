@@ -51,7 +51,7 @@ export function SubmissionCaptcha({siteKey, reset, onToken}: {siteKey: string; r
     };
   }, [siteKey, reset, retry, onToken]);
   return <div className="submission-captcha">
-    <p className="submission-note">Complete the CAPTCHA to submit without signing in.</p>
+    <p className="submission-note">Security check</p>
     <div ref={element}/>
     {failed && <div role="status"><p className="submission-note">The CAPTCHA could not load. Your details are still here.</p><button type="button" className="submission-text-button" onClick={() => setRetry(value => value + 1)}>Retry CAPTCHA</button></div>}
   </div>;

@@ -196,7 +196,7 @@ def storage(path, protected=()):
         with _transaction(db):
             app_id = db.execute('PRAGMA application_id').fetchone()[0]
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'") if not row[0].startswith('sqlite_')}
-            allowed = {'event_submissions', 'event_submission_limits', 'event_submission_tokens', 'approved_event_benchmarks'}
+            allowed = {'event_submissions', 'event_submission_limits', 'event_submission_tokens', 'approved_event_benchmarks', 'contact_messages'}
             if app_id not in {0, APPLICATION_ID} or tables - allowed or (app_id == 0 and tables):
                 raise SubmissionStorageError('Submission storage is not a dedicated database.')
             db.execute(f'PRAGMA application_id={APPLICATION_ID}')
@@ -223,6 +223,15 @@ def storage(path, protected=()):
             db.execute('CREATE INDEX IF NOT EXISTS event_submission_queue ON event_submissions(status,created_at DESC,id DESC)')
             db.execute('CREATE TABLE IF NOT EXISTS event_submission_limits (bucket TEXT PRIMARY KEY,hits INTEGER NOT NULL,expires_at INTEGER NOT NULL)')
             db.execute('CREATE INDEX IF NOT EXISTS event_submission_limit_expiry ON event_submission_limits(expires_at)')
+            db.execute('''CREATE TABLE IF NOT EXISTS contact_messages (
+                id TEXT PRIMARY KEY, kind TEXT NOT NULL CHECK(kind IN ('contact','correction')),
+                event_id TEXT, event_name TEXT, name TEXT NOT NULL, reply_email TEXT NOT NULL,
+                message TEXT NOT NULL, created_at TEXT NOT NULL,
+                status TEXT NOT NULL CHECK(status IN ('unread','resolved')), resolved_at TEXT,
+                submitter_user_id TEXT, fingerprint TEXT NOT NULL,
+                notification_status TEXT NOT NULL)''')
+            db.execute('CREATE INDEX IF NOT EXISTS contact_message_queue ON contact_messages(status,created_at DESC,id DESC)')
+            db.execute('CREATE INDEX IF NOT EXISTS contact_message_duplicate ON contact_messages(fingerprint,created_at)')
             db.execute('CREATE UNIQUE INDEX IF NOT EXISTS event_submission_public_id ON event_submissions(public_event_id)')
             db.execute('''CREATE UNIQUE INDEX IF NOT EXISTS event_submission_active_url
                 ON event_submissions(normalized_url) WHERE published_at IS NOT NULL AND removed_at IS NULL''')
@@ -269,7 +278,9 @@ def consume_quota(db, secret, remote_addr, user_id=None):
     digest = hmac.new(key, ('event-submissions:' + identity).encode(), hashlib.sha256).hexdigest()
     timestamp = int(_now().timestamp())
     specs = [('global-hour', 3600, 100), ('global-day', 86400, 500)]
-    specs += [(f'user-day:{digest}', 86400, 20)] if user_id else [(f'client-hour:{digest}', 3600, 5)]
+    specs += [(f'user-hour:{digest}', 3600, 5), (f'user-day:{digest}', 86400, 20)] if user_id else [(f'client-hour:{digest}', 3600, 5)]
+    address_digest = hmac.new(key, ('submission-network:' + remote_addr).encode(), hashlib.sha256).hexdigest()
+    specs += [(f'network-hour:{address_digest}', 3600, 30), (f'network-day:{address_digest}', 86400, 100)]
     specs = [(f'{label}:{timestamp // duration}', (timestamp // duration + 1) * duration, limit)
              for label, duration, limit in specs]
     with _transaction(db):

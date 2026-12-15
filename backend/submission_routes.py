@@ -12,6 +12,7 @@ from flask import Blueprint, jsonify, request
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from . import event_submissions as submissions
+from . import contact_messages as messages
 from . import submission_security as security
 from .submission_notifications import configured as notifications_configured, deliver
 from .submission_publications import event_urls
@@ -38,7 +39,7 @@ def register_submissions(app, *, owner, owner_storage, session):
 
     @bp.before_request
     def guard():
-        request.max_content_length = 8192
+        request.max_content_length = 24576 if 'contact-messages' in request.path else 8192
         site = request.headers.get('Sec-Fetch-Site')
         origin = request.headers.get('Origin')
         expected = app.config.get('OWNER_ORIGIN')
@@ -61,7 +62,7 @@ def register_submissions(app, *, owner, owner_storage, session):
 
     @bp.errorhandler(RequestEntityTooLarge)
     def too_large(error):
-        return jsonify(message='The submission is too large. Shorten the event name or link.'), 413
+        return jsonify(message='The submission is too large. Shorten the details and try again.'), 413
 
     @bp.errorhandler(sqlite3.Error)
     @bp.errorhandler(OSError)
@@ -84,7 +85,7 @@ def register_submissions(app, *, owner, owner_storage, session):
             raw = request.get_data()
             # Werkzeug bounds a terminated stream without Content-Length but can
             # return exactly the cap; never parse that potentially truncated body.
-            if len(raw) >= 8192:
+            if len(raw) >= request.max_content_length:
                 raise RequestEntityTooLarge()
             return json.loads(raw, object_pairs_hook=unique)
         except (ValueError, UnicodeError, RecursionError):
@@ -99,19 +100,38 @@ def register_submissions(app, *, owner, owner_storage, session):
             return dict(row) if row else None
 
     def captcha_settings(user):
-        return {'captcha_required': user is None, 'captcha_provider': 'recaptcha-enterprise',
-                'captcha_site_key': app.config['RECAPTCHA_SITE_KEY'] if user is None else None,
+        return {'captcha_required': True, 'captcha_provider': 'recaptcha-enterprise',
+                'captcha_site_key': app.config['RECAPTCHA_SITE_KEY'],
                 'csrf_token': user['csrf'] if user else None}
+
+    def check_captcha(payload, user):
+        if not security.captcha_configured(app.config):
+            return jsonify(message='Submissions are temporarily unavailable.', code='captcha_unconfigured', **captcha_settings(user)), 503
+        token = payload.get('captcha_token')
+        if not isinstance(token, str) or not 1 <= len(token) <= 4096 or not token.strip() or submissions._has_controls(token):
+            return jsonify(message='Complete the CAPTCHA to submit. Your details are still here.', field='captcha', code='captcha_required', **captcha_settings(user)), 400
+        with storage() as db:
+            fresh = submissions.claim_token(db, token)
+        if not fresh:
+            return jsonify(message='Complete a new CAPTCHA and try again.', field='captcha', code='captcha_required', **captcha_settings(user)), 400
+        result = security.verify_captcha(token, app.config)
+        if result == 'unavailable':
+            return jsonify(message='CAPTCHA verification is temporarily unavailable. Your details are still here; please try again.', code='captcha_unavailable'), 503
+        if result != 'verified':
+            return jsonify(message='Complete a new CAPTCHA and try again.', field='captcha', code='captcha_required', **captcha_settings(user)), 400
+        return None
 
     @bp.get('/api/account/event-submissions/config')
     @bp.get('/api/event-submissions/config')
+    @bp.get('/api/account/contact-messages/config')
+    @bp.get('/api/contact-messages/config')
     def configuration():
         if not available():
             return jsonify(enabled=False)
         with storage():
             pass
         user = public_user()
-        return jsonify(enabled=bool(user or security.captcha_configured(app.config)), **captcha_settings(user))
+        return jsonify(enabled=security.captcha_configured(app.config), **captcha_settings(user))
 
     @bp.post('/api/account/event-submissions')
     @bp.post('/api/event-submissions')
@@ -132,21 +152,10 @@ def register_submissions(app, *, owner, owner_storage, session):
             response = jsonify(message='Too many submissions, please try again later.')
             response.headers['Retry-After'] = str(retry)
             return response, 429
-        captcha_status = 'not_required'
-        if user is None:
-            if not security.captcha_configured(app.config):
-                return jsonify(message='Anonymous submissions are temporarily unavailable.', code='captcha_unconfigured', **captcha_settings(None)), 503
-            token = payload.get('captcha_token')
-            if not isinstance(token, str) or not 1 <= len(token) <= 4096 or not token.strip() or submissions._has_controls(token):
-                return jsonify(message='Complete the CAPTCHA to submit. Your details are still here.', field='captcha', code='captcha_required', **captcha_settings(None)), 400
-            with storage() as db:
-                fresh = submissions.claim_token(db, token)
-            if not fresh:
-                return jsonify(message='Complete a new CAPTCHA and try again.', field='captcha', code='captcha_required', **captcha_settings(None)), 400
-            captcha_status = security.verify_captcha(token, app.config)
-            if captcha_status == 'invalid':
-                return jsonify(message='Complete a new CAPTCHA and try again.', field='captcha', code='captcha_required', **captcha_settings(None)), 400
-        # CAPTCHA precedes field processing for anonymous visitors. A bot trap
+        failure = check_captcha(payload, user)
+        if failure is not None:
+            return failure
+        # CAPTCHA precedes field processing for every visitor. A bot trap
         # returns the same receipt without a submission or notification.
         if isinstance(payload.get('website'), str) and payload['website']:
             return jsonify(status='pending'), 202
@@ -172,7 +181,7 @@ def register_submissions(app, *, owner, owner_storage, session):
                     continue
         with storage() as db:
             result = submissions.accept(db, config['secret'], address, data, user_id=user['id'] if user else None,
-                                        captcha_status=captcha_status, existing_urls=urls,
+                                        captcha_status='verified', existing_urls=urls,
                                         notify=notifications_configured(app.config), quota_checked=True)
         if result == 'duplicate':
             return jsonify(message='This event is already on the board or in review.', field='event_link'), 409
@@ -184,6 +193,48 @@ def register_submissions(app, *, owner, owner_storage, session):
             # Intake is committed. Notification failures never misreport it.
             app.logger.warning('Submission notification unavailable')
         return jsonify(status='pending'), 202
+
+    @bp.post('/api/account/contact-messages')
+    @bp.post('/api/contact-messages')
+    def contact_submit():
+        if not available():
+            return jsonify(message='Messages are temporarily unavailable.'), 503
+        config, user = owner(), public_user()
+        if user and not hmac.compare_digest(user['csrf'].encode(), request.headers.get('X-CSRF-Token', '').encode()):
+            return jsonify(message='Refresh the form and try again. Your details are still here.', code='csrf_expired'), 403
+        payload = body()
+        if not isinstance(payload, dict):
+            return jsonify(message='Provide the message details as a JSON object.', field='form'), 400
+        address = security.client_address(request, app.config)
+        with storage() as db:
+            retry = submissions.consume_quota(db, config['secret'], address, user['id'] if user else None)
+        if retry:
+            response = jsonify(message='Too many submissions. Please try again later. Your details are still here.')
+            response.headers['Retry-After'] = str(retry)
+            return response, 429
+        failure = check_captcha(payload, user)
+        if failure is not None:
+            return failure
+        if isinstance(payload.get('website'), str) and payload['website']:
+            return jsonify(status='received'), 202
+        public_events = app.extensions.get('submission_public_events')
+        if public_events is None:
+            raise submissions.SubmissionStorageError('Public event checks are unavailable.')
+        try:
+            data = messages.validate(payload, public_events)
+        except submissions.InvalidSubmission as error:
+            return jsonify(message=str(error), field=error.field), 400
+        with storage() as db:
+            result = messages.accept(db, config['secret'], address, data, user_id=user['id'] if user else None,
+                                     notify=notifications_configured(app.config))
+        if result == 'full':
+            return jsonify(message='Messages are temporarily unavailable. Your details are still here; please try again later.'), 503
+        if result != 'duplicate':
+            try:
+                deliver(result, storage, app.config, contact=True)
+            except (OSError, ValueError, sqlite3.Error, submissions.SubmissionStorageError):
+                app.logger.warning('Contact notification unavailable')
+        return jsonify(status='received'), 202
 
     def authenticated(*, mutation=False):
         config = owner()
@@ -215,6 +266,41 @@ def register_submissions(app, *, owner, owner_storage, session):
         except submissions.InvalidSubmission:
             return jsonify(message='Invalid queue cursor.'), 400
         return jsonify(result)
+
+    @bp.get('/api/owner/contact-messages')
+    def contact_queue():
+        _, failure = authenticated()
+        if failure is not None:
+            return failure
+        if set(request.args) - {'status', 'before'} or any(len(request.args.getlist(key)) != 1 for key in request.args):
+            return jsonify(message='Invalid inbox filters.'), 400
+        status = request.args.get('status', 'unread')
+        if status not in ('unread', 'resolved'):
+            return jsonify(message='Invalid inbox status.'), 400
+        try:
+            with storage() as db:
+                result = messages.listing(db, status, request.args.get('before'))
+        except submissions.InvalidSubmission:
+            return jsonify(message='Invalid inbox cursor.'), 400
+        return jsonify(result)
+
+    @bp.post('/api/owner/contact-messages/<identifier>/resolve')
+    def contact_resolve(identifier):
+        _, failure = authenticated(mutation=True)
+        if failure is not None:
+            return failure
+        payload = body()
+        if not isinstance(payload, dict) or set(payload) != {'resolve'} or payload['resolve'] is not True:
+            return jsonify(message='Confirm that this message is resolved.'), 400
+        if not re.fullmatch(r'[a-f0-9]{32}', identifier):
+            return jsonify(message='Message not found.'), 404
+        with storage() as db, submissions._transaction(db):
+            row = db.execute('SELECT status FROM contact_messages WHERE id=?', (identifier,)).fetchone()
+            if not row:
+                return jsonify(message='Message not found.'), 404
+            db.execute("UPDATE contact_messages SET status='resolved',resolved_at=? WHERE id=? AND status='unread'",
+                       (submissions._stamp(submissions._now()), identifier))
+        return jsonify(status='resolved')
 
     @bp.post('/api/owner/submissions/<submission_id>/review')
     def review(submission_id):

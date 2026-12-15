@@ -1,3 +1,31 @@
+## Unboxed event details · December 8, 2026
+
+Above 800px, the poster and details share rows for the heading, facts and actions.
+Two or three fact rows expand into available image height, aligning the bottom
+of the actions with the actual poster. Short artwork stays proportional and
+aligns at the bottom when wrapped content needs more room. Optional requirements
+occupy a separate row beneath the actions. At 800px and below, the original
+natural stack remains. This uses CSS subgrid with the existing flow as fallback.
+Verification: `data/aligned-event-facts-2026-12-08/`.
+
+The event heading, organizer and category tags now lead the details column,
+directly above the date, location, registration status and actions. On phones,
+the original picture comes first, followed by this entire group. Event details
+have no containing panel, padding, border, blur or shadow and scroll normally.
+The cost row is removed; recorded event prices and ticket information remain
+unchanged. Existing registration, sharing and calendar behavior is preserved.
+
+The bare group uses the heading's white and muted light text, with a neutral
+paper date badge and outlined secondary buttons. The existing fixed poster
+gradient holds its dark colors through the whole group before fading to paper.
+Its bounds update when details wrap or sharing expands, including when the
+poster is taller than the details. Forced colors uses system colors; the manual
+share-link input retains dark text on paper. Course details keep their panel.
+
+This supersedes the event facts-panel and title-above-poster composition below.
+Mobile artwork still fills the details column at widths up to 600px. Evidence:
+`data/bare-event-facts-2026-12-08/`.
+
 ## Back animation · December 6, 2026
 
 Back to events and Back to courses now use the same native 120ms ease-out
@@ -164,7 +192,7 @@ blur. Evidence sits on warm yellow
 other pages keep their existing background and palette. There are no global token,
 font or asset changes, new shadows or decorative animations.
 
-Keep the shared masthead, “Back to events,” native links/buttons, visible keyboard
+Keep the shared masthead, “Back,” native links/buttons, visible keyboard
 focus and heading focus after navigation. Category chips are informational list
 items, not filters or extra tab stops. Actions have 48px minimum targets; the
 correction link has a 44px target. Text and actions wrap naturally. Existing
@@ -224,10 +252,11 @@ native links and internal chevrons.
 At 1100px and below, the poster column becomes `minmax(220px, 34%)`, the title is
 36px and the evidence column is 320px. At 800px and
 below, both grids stack in DOM order with 28px gaps, the poster stops sticking and
-artwork is capped at 320px high. At 600px and below, the title is 30px, artwork is
-capped at 280px, facts-panel padding is 20px, the primary action fills a row and
+artwork is capped at 320px high. At 600px and below, the title is 30px, event artwork
+fills the same width as the facts panel with its original aspect ratio and no height
+cap; the fallback painting remains square. Facts-panel padding is 20px, the primary action fills a row and
 requirement labels stack above their values. The lower grid's top gap becomes
-32px. These are maximum artwork sizes, not fixed page or text heights.
+32px. These are responsive artwork sizes, not fixed page or text heights.
 
 Valid organizer artwork uses the existing recorded image and contain treatment.
 Missing, unsafe or failed artwork reuses the decorative painting at
@@ -309,6 +338,30 @@ Preserve the complete description (or existing summary fallback), ticket options
 event-page check, correction action, and recorded posted/first-seen provenance.
 Rearranging these facts does not advance verification or change the public data
 projection. Organizer and separate registration links retain URL validation.
+The December 10 disclosure starts with a preview of about 360 characters.
+“See more” reveals the full formatted description and the evidence note;
+“See less” collapses them. The button remains available with short/missing copy,
+and ticket options remain independent. Expansion is saved on the current history
+entry, including reload, and restored before recommendation Back restores scroll.
+New event pushes clear expansion; the original saved description is unchanged.
+Tapping the expanded About heading or description also collapses it.
+Text selection, native touch scrolling and nested controls keep their normal
+behavior. Area collapse focuses See more and brings the heading below the
+masthead when it is offscreen. The existing button remains the keyboard action.
+Initial preview evidence: `data/about-collapse-2026-12-10/`.
+The deployed readability pass uses a 68ch reading measure, 18px paragraph gaps and
+18px section headings. Expanded plain imports longer than 600 characters with
+no blank paragraph separators use their existing line boundaries for spacing;
+short source labels followed by prose and all-caps source labels become headings.
+Consecutive short name/role lines remain grouped. Existing formatted paragraphs,
+emphasis, bullets, source order and collapsed excerpts remain intact. This is
+presentation only, with no generated summary or stored-data edits. Evidence and
+preview startup: `data/about-readable-2026-12-10/`. Publication and guarded
+rollback: `data/about-readable-live-2026-12-10/review.md`.
+When a returning poster is still loading, its missing height can temporarily
+clamp the saved scroll position. Retry once after the image loads or fails and
+the layout commits. Wheel, touch, pointer, keyboard or resize input cancels that
+retry, as does leaving the event; never override subsequent reader interaction.
 Share uses the current CommunIT permalink; Share and Save retain distinct
 event-scoped React keys (`share:<id>` and `save:<id>`).
 
@@ -331,11 +384,14 @@ download URL is revoked after use.
 “More events like this” takes up to three other Upcoming events from the already
 loaded public listing projection, in its existing order, sharing a recognized
 interest. It adds no fetch or ranking claims. Native permalinks retain modified
-click and new-tab behavior. An ordinary click replaces the current event in the
-reading history entry, preserving the original listing scroll position and return
-card. Back/Escape returns to that original browsing context; direct links retain
-the existing listing fallback. Sources navigation continues through the shared
-auxiliary-page controller.
+click and new-tab behavior. An ordinary click pushes a separate event history
+entry and saves the outgoing event's scroll position and recommendation ID. The
+event button reads “Back”; it, Escape and browser Back return one event at a time,
+restoring recommendation focus and scroll before reaching the original listing
+card and browsing context. Direct links retain the existing in-site listing
+fallback, including after returning from recommendations. History survives reload;
+Forward retains normal event opening for entries without a saved departure.
+Sources navigation continues through the shared auxiliary-page controller.
 
 ## Implementation and verification
 

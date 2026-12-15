@@ -1,0 +1,125 @@
+/* Location shares the listing rail with the calendar. Its list height stays fixed
+   so drilling into a city scrolls inside the card and the calendar does not move. */
+.location-rail { min-width: 0; min-height: 0; color: #1e252b; scroll-margin-top: var(--listing-header-top, 90px); }
+.location-rail-card {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%;
+  position: relative; isolation: isolate;
+  padding: 12px 12px 10px; border-radius: 16px; background: #faf9f6;
+  box-shadow: 0 12px 32px rgb(30 37 43 / .08);
+}
+@media (min-width: 1100px) {
+  [data-no-filters] .location-rail-card { background: transparent; box-shadow: none; }
+  [data-no-filters] .location-rail-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 16px;
+    background: linear-gradient(135deg, rgb(250 249 246 / .7), rgb(250 249 246 / .3));
+    box-shadow: 0 12px 32px rgb(30 37 43 / .08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+  }
+  [data-no-filters] .location-rail .location-drill-head {
+    background: linear-gradient(180deg, rgb(250 249 246 / .86), rgb(250 249 246 / .62));
+    border-bottom-color: rgb(30 37 43 / .08);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  [data-no-filters] .location-rail .location-view.has-more::after {
+    background: linear-gradient(rgb(250 249 246 / 0), rgb(250 249 246 / .72));
+  }
+  [data-no-filters] .location-rail :is(.location-back, .location-row:not([aria-pressed="true"])):hover { background: rgb(30 37 43 / .06); }
+}
+.location-rail-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none; height: 32px; margin-bottom: 6px; }
+.location-rail-heading h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.location-rail-clear { min-height: 32px; padding: 4px 2px; border: 0; background: none; color: #6c2e46; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; }
+.location-view { position: relative; display: flex; flex-direction: column; flex: 1 1 236px; min-height: 0; max-height: 236px; overflow: hidden; }
+.location-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px;
+  scrollbar-width: thin; scrollbar-color: rgb(30 37 43 / .28) transparent;
+}
+.location-scroll::-webkit-scrollbar { width: 8px; }
+.location-scroll::-webkit-scrollbar-thumb { background: rgb(30 37 43 / .28); border-radius: 8px; }
+.location-view.has-more::after {
+  content: ""; position: absolute; left: 0; right: 12px; bottom: 0; height: 28px; pointer-events: none;
+  background: linear-gradient(rgb(250 249 246 / 0), #faf9f6);
+}
+.location-motion { min-height: 100%; }
+.location-drill-head { position: sticky; top: 0; z-index: 1; margin-bottom: 2px; padding-bottom: 4px; background: #faf9f6; border-bottom: 1px solid #e6d5dc; }
+.location-back, .location-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 6px 8px;
+  border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; font-weight: 650;
+  line-height: 1.35; text-align: left; cursor: pointer;
+}
+.location-back { font-size: 14px; font-weight: 750; }
+.location-row { justify-content: space-between; font-size: 13px; }
+.location-back:hover, .location-row:hover { background: #e9ecec; }
+.location-row[aria-pressed="true"] { background: var(--accent, #2454d3); color: var(--discovery-on-accent, #faf9f6); }
+.location-row[aria-pressed="true"]:hover { background: var(--action-hover, #1b41a8); }
+.location-row > span:first-child, .location-back > span { min-width: 0; overflow-wrap: anywhere; }
+.location-row-meta { display: inline-flex; align-items: center; gap: 2px; flex: none; color: #596269; font-size: 12px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.location-row[aria-pressed="true"] .location-row-meta { color: inherit; }
+.location-chevron { flex: none; }
+.location-chevron.back { transform: rotate(180deg); }
+.location-status { margin: 4px 2px 8px; color: #596269; font-size: 13px; line-height: 1.5; }
+.location-status p { margin: 0 0 8px; }
+.location-status button { min-height: 44px; padding: 8px 12px; border: 1px solid #c496a6; border-radius: 999px; background: #f9e3ed; color: #6c2e46; font: inherit; font-weight: 650; cursor: pointer; }
+.location-rail :focus:not(:focus-visible) { outline: none; }
+.location-rail :focus-visible, .mobile-location-button:focus-visible, .location-sheet :focus-visible { outline: 2px solid #6c2e46; outline-offset: 2px; }
+.location-row:focus-visible, .location-back:focus-visible { outline-offset: -2px; }
+.location-rail ::selection, .location-sheet ::selection { background: #6c2e46; color: #fff; }
+
+[data-no-filters] .listing-side-rail > .location-rail { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; }
+[data-no-filters] .listing-side-rail .listing-calendar { position: static; }
+@media (max-width: 1099px) and (min-width: 601px) {
+  .location-view { flex-basis: 200px; max-height: 200px; }
+  .location-rail-card { max-width: 308px; }
+}
+
+.location-result { margin: 0; font-size: 14px; line-height: 1.5; color: #4e2b3a; }
+html[data-no-filters] .warm-introduction { flex-wrap: wrap; gap: 12px 24px; }
+
+#mobile-location-slot { display: contents; }
+.mobile-location-button {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%;
+  background: #6c2e46; color: #fff; box-shadow: 0 3px 10px rgb(30 37 43 / .18); cursor: pointer;
+}
+.mobile-location-button[data-active] { box-shadow: 0 0 0 3px #f7d5df, 0 3px 10px rgb(30 37 43 / .18); }
+.location-backdrop { position: fixed; inset: 0; z-index: 55; background: rgb(30 37 43 / .35); }
+.location-backdrop[hidden] { display: none; }
+.location-sheet {
+  position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
+  max-height: min(85vh, 640px); padding: 16px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0; background: #faf9f6; box-shadow: 0 -12px 40px rgb(30 37 43 / .22);
+  animation: location-sheet-in 250ms cubic-bezier(.16, 1, .3, 1);
+}
+.location-sheet[hidden] { display: none; }
+.location-sheet .location-rail-card { padding: 0; background: transparent; box-shadow: none; }
+.location-sheet .location-view { flex-basis: auto; max-height: min(52vh, 420px); }
+.location-sheet .location-scroll { max-height: min(52vh, 420px); }
+.location-sheet .location-row, .location-sheet .location-back, .location-sheet .location-rail-clear { min-height: 44px; }
+@keyframes location-sheet-in { from { transform: translateY(105%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .location-sheet { animation: none; } }
+
+@media (pointer: coarse) {
+  .location-row, .location-back { min-height: 44px; }
+  .location-rail-clear { min-height: 44px; padding-inline: 8px; }
+}
+@supports not ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  [data-no-filters] .location-rail-card::before { background: var(--surface, #faf9f6); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-no-filters] .location-rail-card::before { background: var(--surface, #faf9f6); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-no-filters] .location-rail .location-drill-head { background: var(--surface, #faf9f6); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  [data-no-filters] .location-rail .location-view.has-more::after { background: linear-gradient(rgb(250 249 246 / 0), var(--surface, #faf9f6)); }
+}
+@media (forced-colors: active) {
+  .location-rail-card::before { display: none; }
+  .location-rail-card, .location-sheet { border: 1px solid CanvasText; background: Canvas; box-shadow: none; forced-color-adjust: none; }
+  .location-rail, .location-status, .location-row-meta, .location-result { color: CanvasText; }
+  .location-back, .location-row, .location-rail-clear, .location-status button, .mobile-location-button {
+    border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; box-shadow: none;
+  }
+  .location-row[aria-pressed="true"], .location-row[aria-pressed="true"] .location-row-meta { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .location-rail :focus-visible, .mobile-location-button:focus-visible, .location-sheet :focus-visible { outline-color: Highlight; }
+  .location-view.has-more::after { display: none; }
+  .location-drill-head { background: Canvas; border-bottom-color: CanvasText; }
+}
+
+/* The newly persistent empty deadline panel uses its own warm text palette. */
+.weekly-closing .weekly-status { color: inherit; }

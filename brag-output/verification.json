@@ -1,0 +1,71 @@
+{
+  "format": {
+    "programs": [],
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "duration": "22.000000",
+        "nb_frames": "660"
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "duration": "22.000000",
+        "nb_frames": "1033"
+      }
+    ],
+    "format": {
+      "duration": "22.000000",
+      "size": "2647042"
+    }
+  },
+  "posterTimestampSeconds": 2.5,
+  "posterBakedAsFirstFrame": true,
+  "posterPsnrDb": 41.75,
+  "durationAndFrameCountPreserved": true,
+  "encodedAudioSha256Unchanged": true,
+  "fullDecodePass": true,
+  "checkPassed": true,
+  "contrast": {
+    "checked": 19,
+    "passed": 19
+  },
+  "renderedFramesReviewed": [
+    0,
+    310,
+    470,
+    620
+  ],
+  "files": {
+    "brag.mp4": {
+      "bytes": 2647042,
+      "sha256": "9133de6784953b44a4aad927a6499ff4f82e3f53a7a714d6243141fa28c6b47e"
+    },
+    "brag.jpg": {
+      "bytes": 102018,
+      "sha256": "44dcf85f196b152aa59a3c44f076b3c2e0c32aa74a9096734f074e0cf52160a3"
+    },
+    "share-copy.txt": {
+      "bytes": 219,
+      "sha256": "2df907711b60cd4735b74f6e44f79eeda3493d9db69ecda3a19adc50643d4145"
+    }
+  },
+  "preview": "http://localhost:3002/#project/composition",
+  "tooling": {
+    "hyperframes": "0.10.27",
+    "gsap": "3.15.0",
+    "localRender": true
+  },
+  "limitations": [
+    "Interface captured December 9, 2026; listing availability can change.",
+    "Landscape version; no narration was requested."
+  ]
+}

@@ -1,0 +1,187 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -6,6 +6,8 @@
+ import {MASCOT_ENABLED, PeekingCat} from './mascot';
+ import {TopicArt} from './topic-art';
+ import {EventCorrection} from './contact';
++import {EventUpdatesInvitation} from './accounts';
++import './event-updates-invitation.css';
+ import {useEventTransition} from './use-event-opening';
+ import {publicReadingView} from './navigation';
+ import {opportunityTypes, validTaxonomy, type Taxonomy} from './opportunity-taxonomy';
+@@ -507,7 +509,10 @@
+         <button type="button" className="event-description-toggle" aria-expanded={expanded} aria-controls="event-description-text event-reading-evidence" onClick={toggle}>{expanded ? 'See less' : 'See more'}<Icon name="chevron" size={16}/></button>
+       </section>
+     </div>
+-    <aside id="event-reading-evidence" className="event-reading-evidence" aria-label="About this listing" hidden={!expanded}>{expanded && children}</aside>
++    <div className="event-reading-sidebar">
++      <EventUpdatesInvitation/>
++      <aside id="event-reading-evidence" className="event-reading-evidence" aria-label="About this listing" hidden={!expanded}>{expanded && children}</aside>
++    </div>
+   </div>;
+ }
+ 
+--- a/src/accounts.tsx
++++ b/src/accounts.tsx
+@@ -17,6 +17,37 @@
+ }
+ type AccountState = {session: AccountSession | null; error: string; refresh: () => Promise<void>; mutate: <T>(path: string, method: string, body?: unknown) => Promise<T>; update: (value: AccountSession) => void; clear: () => void};
+ const AccountContext = createContext<AccountState | null>(null);
++export const AccountNavigationContext = createContext<((event: MouseEvent<HTMLAnchorElement>) => void) | undefined>(undefined);
++
++export function EmailUpdatesFooterLink() {
++  const account = useContext(AccountContext);
++  const openAccount = useContext(AccountNavigationContext);
++  const session = account?.session;
++  if (staticSnapshot || !session?.enabled || account?.error) return null;
++  const subscribed = session.authenticated && session.preferences.weekly_digest;
++  return <a className="event-updates-link footer-email-updates" href={mainNavigation.account} onClick={openAccount}>
++    <span>{subscribed ? 'Manage email updates' : 'Get email updates'}</span>
++    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
++  </a>;
++}
++
++export function EventUpdatesInvitation() {
++  const account = useContext(AccountContext);
++  const openAccount = useContext(AccountNavigationContext);
++  const session = account?.session;
++  if (staticSnapshot || !session?.enabled || account?.error) return null;
++  if (session.authenticated && session.preferences.weekly_digest && session.email_confirmed) return null;
++  const pending = session.authenticated && session.preferences.weekly_digest && !session.email_confirmed;
++  return <section className="event-updates-invitation" aria-labelledby="event-updates-title">
++    <h3 id="event-updates-title">{pending ? 'Your weekly roundup is nearly ready.' : 'Want to hear when new events are added?'}</h3>
++    <p>{pending ? 'Confirm your email to start receiving your weekly event digest.' : 'Get a weekly email with upcoming tech events from CommunIT.'}</p>
++    <a className="event-updates-link" href={mainNavigation.account} onClick={openAccount}>
++      <span>{pending || session.authenticated ? 'Email preferences' : 'Get event updates'}</span>
++      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
++    </a>
++    <p className="event-updates-note">{session.authenticated ? 'You choose what reaches your inbox.' : 'Sign in to opt in. Unsubscribe anytime.'}</p>
++  </section>;
++}
+ 
+ export function AccountProvider({children}: {children: ReactNode}) {
+   const [session, setSession] = useState<AccountSession | null>(staticSnapshot ? emptySession : null);
+@@ -40,6 +71,7 @@
+   const clear = () => {epoch.current++; setSession({...emptySession, enabled: true, configured: true});};
+   const mutate = async <T,>(path: string, method: string, body: unknown = {}): Promise<T> => {
+     if (staticSnapshot) throw new AccountError('Accounts aren’t available in this saved preview.', 503);
++    if (import.meta.env.VITE_INVITATION_PREVIEW === 'true') throw new AccountError('Prototype only. Account changes and email sending are disabled.', 503);
+     try { return await api<T>(path, {method, headers: {'Content-Type': 'application/json', 'X-CSRF-Token': session?.csrf_token || ''}, body: JSON.stringify(body)}); }
+     catch (error) {
+       if (error instanceof AccountError && error.status === 401
+@@ -260,7 +292,8 @@
+       {mailAction && <section className="account-email-link" aria-labelledby="account-email-title"><h2 id="account-email-title">{mailAction === 'confirm' ? 'Confirm your weekly digest' : 'Stop weekly emails'}</h2><p>{mailAction === 'confirm' ? 'Confirm this email address to receive your CommunIT digest. You can unsubscribe at any time.' : 'Unsubscribe from the digest. Your account will stay available.'}</p><button className="button primary" disabled={busy || !emailLink.token || staticSnapshot || !!message} onClick={() => void perform(async () => {const result = await account.mutate<{message: string}>('/email/' + mailAction, 'POST', {token: emailLink.token}); setMessage(mailAction === 'unsubscribe' ? 'You’re unsubscribed. Your account is still available.' : result.message); await account.refresh();})}>{mailAction === 'confirm' ? 'Confirm email subscription' : 'Unsubscribe'}</button>{!emailLink.token && <p>This link is missing its confirmation code. Use the complete link from your email.</p>}</section>}
+       {!session ? <p role="status">Checking your account…</p> : !session.authenticated ? <div className="account-welcome">
+         <section className="account-sign-in" aria-labelledby="account-sign-in-title"><h2 id="account-sign-in-title">A little more community.</h2><p>Use your Google account to get started. No new password to remember.</p>
+-          <button ref={googleButton} className="account-google" type="button" aria-label="Sign in with Google" disabled={busy || !session.configured || staticSnapshot} onClick={() => void signIn()}><img src="/brand/google-sign-in.svg" alt="" width="180" height="40"/><span>Sign in with Google</span></button>
++          <button ref={googleButton} className="account-google" type="button" aria-label="Sign in with Google" disabled={busy || !session.configured || staticSnapshot || import.meta.env.VITE_INVITATION_PREVIEW === 'true'} onClick={() => void signIn()}><img src="/brand/google-sign-in.svg" alt="" width="180" height="40"/><span>Sign in with Google</span></button>
++          {import.meta.env.VITE_INVITATION_PREVIEW === 'true' && <p className="account-small">Prototype only. Google sign-in and email sending are disabled.</p>}
+           {busy && <p role="status">Opening Google…</p>}
+           {(staticSnapshot || (!account.error && !session.configured)) && <p className="account-muted">{staticSnapshot ? 'Accounts aren’t available in this saved preview. You can still browse every public listing.' : 'Sign-in isn’t available on this site yet. You can still browse every public listing.'}</p>}
+           {account.error && <><p role="alert">{account.error}</p><button className="account-text-button" onClick={event => retryAccess(event.currentTarget)}>Try again</button></>}
+--- a/src/source-sharing.tsx
++++ b/src/source-sharing.tsx
+@@ -5,7 +5,7 @@
+ import {ContactLink, ContactNavigationContext} from './contact';
+ import {ContactPage} from './contact-page';
+ import './source-sharing.css';
+-import {AccountNavLink, AccountPage} from './accounts';
++import {AccountNavLink, AccountPage, AccountNavigationContext} from './accounts';
+ import {staticSnapshot} from './public-data';
+ import {listingSection, mainNavigation, publicReadingView, SectionNavigationContext, type PublicReadingView} from './navigation';
+ import {rememberBrandEntrance, useBrandEntrance, useBrandOpening} from './brand-loading';
+@@ -338,7 +338,7 @@
+   const sourceBackLabel = sourceReturnView === 'submit-event' ? 'Back to submission'
+     : sourceReturnView === 'program' ? 'Back to program' : sourceReturnView === 'account' ? 'Back to account' : sourceReturnView === 'contact' ? 'Back to message' : 'Back to events';
+ 
+-  return <SectionNavigationContext.Provider value={openSection}><OpportunityCatalogContext.Provider value={catalog}><ProgramNavigationContext.Provider value={openProgram}><SubmissionNavigationContext.Provider value={openSubmission}><ContactNavigationContext.Provider value={openContact}>
++  return <AccountNavigationContext.Provider value={openAccount}><SectionNavigationContext.Provider value={openSection}><OpportunityCatalogContext.Provider value={catalog}><ProgramNavigationContext.Provider value={openProgram}><SubmissionNavigationContext.Provider value={openSubmission}><ContactNavigationContext.Provider value={openContact}>
+     <div className="source-board" hidden={view !== null}>
+       <Presentation {...board} showcase={showcase} mastheadAction={appearanceControl}
+       mastheadNavigation={<>{sectionNavigation}<a className="intro-sources-link" ref={sourceLink} href={sourceHref} onClick={openSources}><span className="glass-navigation-label">Sources</span></a>{showOwnerLink && <AccountNavLink onClick={openAccount}/>}</>}/></div>
+@@ -388,6 +388,6 @@
+     {programVisited && <LearningProgramDetail active={view === 'program'} item={program} catalog={catalog} onBack={backToBoard} masthead={readingMasthead()} headingRef={programHeading}/>}
+     {contactVisited && <ContactPage key={contactId} eventId={contactId} active={view === 'contact'} onBack={backToBoard} masthead={readingMasthead()} headingRef={contactHeading}/>}
+     {accountVisited && <AccountPage active={view === 'account'} onBack={backToBoard} masthead={readingMasthead()} headingRef={accountHeading}/>}
+-  </ContactNavigationContext.Provider></SubmissionNavigationContext.Provider></ProgramNavigationContext.Provider></OpportunityCatalogContext.Provider></SectionNavigationContext.Provider>;
+-}
+-
++  </ContactNavigationContext.Provider></SubmissionNavigationContext.Provider></ProgramNavigationContext.Provider></OpportunityCatalogContext.Provider></SectionNavigationContext.Provider></AccountNavigationContext.Provider>;
++}
++
+--- a/src/warm-discovery.tsx
++++ b/src/warm-discovery.tsx
+@@ -5,6 +5,7 @@
+ import './intro-board.css';
+ import {SourceSharingBoard} from './source-sharing';
+ import {ContactLink} from './contact';
++import {EmailUpdatesFooterLink} from './accounts';
+ import {EventSubmission} from './event-submissions';
+ import type {IntroBoard} from './intro-board';
+ import {dayKeyFormat, recordedDateFormat} from './date-formats';
+@@ -128,6 +129,7 @@
+       <div className="warm-footer-identity">
+         <a className="warm-footer-brand" href={home}>{!prototype && <img src="/brand/communit-cit.svg" width="24" height="24" alt=""/>}<span>CommunIT</span></a>
+         <p>Built for the Philippine tech community.</p>
++        {noFilters && <EmailUpdatesFooterLink/>}
+       </div>
+       <div className="warm-footer-meta">
+         {board.lastUpdated && <><p className="warm-footer-updated">{prototype ? 'Listings last updated' : 'Last listing check'} <time dateTime={board.lastUpdated} title="Latest verified event-page check among saved listings; not every listing was checked at this time.">{recorded(board.lastUpdated, true)}</time></p>{!prototype && <p className="warm-footer-check-note">Each listing shows its own check date.</p>}</>}
+--- a/src/listing-tools.tsx
++++ b/src/listing-tools.tsx
+@@ -1,6 +1,7 @@
+ import {useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'react';
+ import {Icon, topics, formats, type BoardViewModel} from './App';
+ import {ListingCalendar} from './listing-calendar';
++import {ListingFreshness} from './listing-freshness';
+ import './listing-tools.css';
+ 
+ function revealResults(focusHeading = false) {
+@@ -141,21 +142,24 @@
+   </div>;
+ }
+ 
+-/** The calendar keeps its own sticky rail and measured landing space. */
++/** Calendar and recent discoveries share one bounded sticky rail. */
+ export function ListingTools({board, today, collapse, onExpand}: {
+   board: BoardViewModel; today: string; collapse: boolean; onExpand: () => void;
+ }) {
+   const rail = useRef<HTMLDivElement>(null);
++  const sideRail = useRef<HTMLDivElement>(null);
+   const measure = useCallback(() => {
+     const masthead = document.querySelector('.warm-masthead');
+     // Preserve the last real dimensions while an auxiliary route hides the board.
+     if (!masthead?.getClientRects().length || !rail.current?.getClientRects().length) return;
+     const header = masthead.getBoundingClientRect().height;
+     const railHeight = rail.current.getBoundingClientRect().height;
+-    const height = matchMedia('(max-width: 1099px)').matches ? railHeight : 0;
+     const root = document.documentElement;
+     root.style.setProperty('--listing-header-top', `${header + 24}px`);
+     root.style.setProperty('--listing-tools-top', `${header + 12}px`);
++    // Updating the header variables first lets viewport bounds settle before
++    // measuring the combined phone rail used for unobscured date/card landings.
++    const height = matchMedia('(max-width: 1099px)').matches ? sideRail.current?.getBoundingClientRect().height || railHeight : 0;
+     root.style.setProperty('--listing-scroll-top', `${header + height + 24}px`);
+     rail.current.style.setProperty('--listing-panel-top', `${header + railHeight + 24}px`);
+   }, []);
+@@ -166,6 +170,7 @@
+     const observer = new ResizeObserver(measure);
+     if (masthead) observer.observe(masthead);
+     if (rail.current) observer.observe(rail.current);
++    if (sideRail.current) observer.observe(sideRail.current);
+     window.addEventListener('resize', measure);
+     return () => {
+       observer.disconnect();
+@@ -182,7 +187,10 @@
+     const top = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--listing-tools-top')) || 68;
+     if (rect && rect.top > top + 1) window.scrollBy({top: rect.top - top, behavior: 'instant'});
+   };
+-  return <div className="listing-tools" ref={rail} hidden={board.reading}>
+-    <ListingCalendar events={board.filtered} today={today} loaded={!!board.data} hidden={board.reading} filtered={board.hasFilters} collapse={collapse} onExpand={expand}/>
++  return <div className="listing-side-rail" ref={sideRail} hidden={board.reading}>
++    <div className="listing-tools" ref={rail}>
++      <ListingCalendar events={board.filtered} today={today} loaded={!!board.data} hidden={board.reading} filtered={board.hasFilters} collapse={collapse} onExpand={expand}/>
++    </div>
++    {board.data && <ListingFreshness events={board.filtered} today={today}/>}
+   </div>;
+ }

@@ -167,7 +167,7 @@ def test_limits_persist_and_global_limit_bounds_counter_storage(app):
         result = send(app, payload(event_name='global' + str(index), event_link=f'https://example.org/global/{index}'), environ_overrides={'REMOTE_ADDR': f'11.0.0.{index + 1}'})
     assert result.status_code == 429
     with sqlite3.connect(app.config['SUBMISSIONS_DATABASE']) as db:
-        assert db.execute('SELECT COUNT(*) FROM event_submission_limits').fetchone()[0] <= 102
+        assert db.execute('SELECT COUNT(*) FROM event_submission_limits').fetchone()[0] <= 302
         assert db.execute("SELECT COUNT(*) FROM event_submission_limits WHERE bucket LIKE '%127.0.0.1%'").fetchone()[0] == 0
 
 

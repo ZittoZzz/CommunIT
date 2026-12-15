@@ -1,0 +1,29 @@
+/* Desktop browser density only; retain phone scale and browser zoom freedom. */
+@media (min-width: 1100px) {
+  #root { zoom: .9; }
+}
+@media (max-width: 600px) {
+  .mobile-calendar-host { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 35; display: flex; flex-direction: column; gap: 10px; }
+  .mobile-calendar-host [hidden], .mobile-calendar-host[hidden] { display: none; }
+  .mobile-back-top { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; color: #263142; background: #faf9f6; box-shadow: 0 4px 16px rgb(30 37 43 / .2); cursor: pointer; }
+  .mobile-calendar-host[data-no-filters] .listing-tools { position: static; width: 48px; background: transparent; }
+  .mobile-calendar-host[data-no-filters] .listing-calendar { margin: 0; width: 48px; padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .mobile-calendar-host[data-no-filters] .listing-tools .listing-calendar details > summary { display: grid; place-items: center; justify-content: center; gap: 0; width: 48px; height: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--accent, #2454d3); color: #fff; box-shadow: 0 3px 10px rgb(30 37 43 / .18); }
+  .mobile-calendar-host .listing-calendar summary > svg { display: none; }
+  .mobile-calendar-host[data-no-filters] .listing-calendar-summary-icon { width: 24px; height: 24px; padding: 0; margin: 0; background: transparent; color: inherit; }
+  .mobile-calendar-host[data-no-filters] .listing-tools .listing-calendar-content { position: absolute; top: auto; bottom: 174px; left: auto; right: 0; width: min(340px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 214px); margin: 0; padding: 16px; transform: none; background: #faf9f6; color: #1e252b; }
+  .mobile-calendar-host .listing-calendar-grid { grid-auto-rows: minmax(36px, auto); }
+  .mobile-calendar-host :is(button,summary):focus-visible { outline: 3px solid #2454d3; outline-offset: 4px; }
+  .mobile-back-top:active { background: #e9ecec; }
+  /* Keep the original now-empty sticky rail from taking space above results. */
+  #root .listing-tools:has(> :empty), #root .listing-tools:not(:has(*)) { display: none; }
+}
+@media (forced-colors: active) {
+  .mobile-back-top, .mobile-calendar-host[data-no-filters] .listing-tools .listing-calendar details > summary { border: 1px solid ButtonText; background: ButtonFace; color: ButtonText; }
+}
+
+.listing-calendar .listing-calendar-navigation button[data-has-events]:not(:disabled) { background: var(--accent, #2454d3); color: #fff; border-radius: 50%; }
+.listing-calendar .listing-calendar-navigation button[data-has-events]:not(:disabled):hover { background: var(--action-hover, #1b41a8); }
+@media (forced-colors: active) {
+  .listing-calendar .listing-calendar-navigation button[data-has-events]:not(:disabled) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

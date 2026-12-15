@@ -8,4 +8,4 @@ These files prepare a separately configured backend deployment. Templates are in
 
 Read [Azure + Vercel preparation](../docs/azure-vercel-beta.md), [readiness qualification](../docs/readiness-qualification.md) and [account deployment](../docs/google-accounts.md) before using these templates. Listing, learning-overlay, account, submission and owner stores have separate roles. Do not treat source export as data reconciliation or activation.
 
-Azure hosting still needs its own routing configuration. Homepage metadata and its PNG also need carrying into the normal/backend build when migrating from the static site. Keep real credentials in private backend configuration, never in templates or `VITE_` variables.
+The Azure beta now uses Caddy routing and the normal backend build, including homepage/event metadata and the branded PNG. See [current Azure deployment](../docs/azure-beta-2026-12-07.md) for verified state, recovery and unfinished collector/mail work. Keep real credentials in private backend configuration, never in templates or `VITE_` variables.

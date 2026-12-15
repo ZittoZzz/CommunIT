@@ -100,7 +100,7 @@ test('Reject errors remain cancellable and an expired owner session removes the 
   await reject.click();
   await dialog.getByRole('button', {name: 'Reject submission', exact: true}).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.getByRole('heading', {name: 'Sign in', exact: true})).toBeVisible();
+  await expect(page.getByRole('heading', {name: 'Your CommunIT account', exact: true})).toBeVisible();
 });
 
 for (const width of [320, 390]) for (const mode of ['quiet', 'typing'] as const) {

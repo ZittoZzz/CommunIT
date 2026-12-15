@@ -1,0 +1,198 @@
+/* Poster-led white glass, driven by the application's existing card tilt. */
+@media (forced-colors: none) {
+  [data-no-filters] .warm-board .explore-day-events { row-gap: 24px; }
+  [data-no-filters] .warm-board .warm-card-frame > .explore-card {
+    --poster-ink: #29456c;
+    --poster-wash: #ccdce9;
+    --poster-light: #e6ecf3;
+    grid-template-columns: 184px minmax(0, 1fr);
+    gap: 24px;
+    padding: 16px 78px 16px 16px;
+    border-radius: 16px;
+    background: transparent;
+    transform-style: preserve-3d;
+    overflow: visible;
+  }
+  [data-no-filters] .warm-card-frame > .explore-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* No ribbing, rear plate or beveled edge. */
+  [data-no-filters] .warm-card-frame > .explore-card::before {
+    content: none;
+  }
+  /* One continuous face aligns the artwork, reading area and arrow. */
+  [data-no-filters] .warm-card-frame > .explore-card::after {
+    z-index: -1;
+    transform: translateZ(-2px);
+    border: 0;
+    background:
+      radial-gradient(ellipse at 56% 38%,
+        rgb(255 255 255 / .96), rgb(255 255 255 / .78) 36%, rgb(255 255 255 / 0) 80%),
+      radial-gradient(ellipse at 0% 90%, var(--poster-wash), transparent 68%),
+      linear-gradient(calc(112deg + var(--tilt-y, 0deg) * 6),
+        rgb(255 255 255 / .8), var(--poster-light));
+    -webkit-backdrop-filter: blur(18px) saturate(1.08);
+    backdrop-filter: blur(18px) saturate(1.08);
+    box-shadow: 0 8px 20px -14px rgb(35 42 57 / .24);
+  }
+  [data-no-filters] .warm-board .warm-card-frame .cover-thumb {
+    width: 184px;
+    height: 184px;
+    background: rgb(255 255 255 / .7);
+    transform: translateZ(12px);
+    box-shadow: 0 8px 14px -6px rgb(35 42 57 / .34),
+      0 2px 5px -2px rgb(35 42 57 / .2);
+    pointer-events: none;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-copy { padding-top: 0; }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-title {
+    color: #202b35;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    text-wrap: pretty;
+  }
+  [data-no-filters] .warm-board .warm-card-frame :is(.explore-organizer, .explore-card-meta, .explore-topic) { color: #354250; }
+  [data-no-filters] .warm-board .warm-card-frame .explore-start-time {
+    color: var(--poster-ink);
+    font-weight: 750;
+    font-size: 13px;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-top { margin-bottom: 10px; }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-meta { margin-top: 14px; gap: 8px 12px; align-items: center; }
+  [data-no-filters] .warm-board .warm-card-frame .explore-topic {
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / .8);
+    color: var(--poster-ink);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-select > svg {
+    display: block;
+    position: absolute;
+    right: 22px;
+    top: calc(50% - 21px);
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 11px;
+    box-sizing: content-box;
+    border-radius: 50%;
+    color: var(--poster-ink);
+    background: rgb(255 255 255 / .7);
+    pointer-events: none;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-select::after { border-radius: 16px; }
+
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    [data-no-filters] .warm-board .warm-card-frame .cover-thumb { transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    [data-no-filters] .warm-card-frame > .explore-card::after {
+      background: #f3f4f3;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-no-filters] .warm-card-frame > .explore-card::after { background: #f3f4f3; }
+  }
+}
+
+
+/* Mobile keeps every text field in one compact column beside the poster. */
+@media (max-width: 760px) {
+  [data-no-filters] .warm-board .warm-card-frame > .explore-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+    align-items: start;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .cover-thumb {
+    grid-column: 1;
+    grid-row: 1;
+    width: 80px;
+    height: 80px;
+    align-self: center;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-copy {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding: 0;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-top {
+    padding: 0;
+    margin: 0 0 4px;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-title {
+    font-size: 17px;
+    line-height: 1.35;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-organizer {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px;
+    gap: 6px 8px;
+    margin: 6px 0 0;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-location {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-items: baseline;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-location > svg {
+    align-self: start;
+    margin-top: 2px;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-topic {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    padding: 3px 6px;
+    font-size: 11px;
+    box-sizing: border-box;
+  }
+  /* The existing full-card link remains the touch target. */
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-meta::after {
+    content: '';
+    grid-column: 2;
+    grid-row: 2;
+    height: 32px;
+    pointer-events: none;
+  }
+  /* Without a topic, the arrow shares the location row instead of leaving
+     an empty second row beneath it. */
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-meta:not(:has(.explore-topic)) .explore-location {
+    grid-column: 1;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-card-meta:not(:has(.explore-topic))::after {
+    grid-row: 1;
+  }
+  [data-no-filters] .warm-board .warm-card-frame .explore-select > svg {
+    display: block;
+    position: absolute;
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    width: 16px;
+    height: 16px;
+    padding: 8px;
+    margin: 0;
+    box-sizing: content-box;
+    pointer-events: none;
+  }
+}
